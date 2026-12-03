@@ -225,6 +225,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .s-role .small{margin-top:calc(10*var(--k))}
 .s-role .shot{max-height:calc(560*var(--k));width:100%;object-fit:cover;object-position:top left}
 .s-role .cap{margin-top:calc(16*var(--k))}
+.small.cap{font-size:calc(36*var(--k));font-weight:700;color:var(--green-2)}
+.dark .small.cap{color:var(--beige)}
 .menu{background:var(--green);border-radius:calc(24*var(--k));padding:calc(30*var(--k)) calc(34*var(--k));color:var(--white);display:grid;grid-template-columns:1fr 1fr;column-gap:calc(30*var(--k))}
 .menu .mh{grid-column:1/-1;display:flex;align-items:center;gap:calc(14*var(--k));font-size:calc(34*var(--k));font-weight:800;margin-bottom:calc(18*var(--k))}
 .menu .mh img{width:calc(34*var(--k))}
@@ -238,7 +240,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* поиск и карточка объекта */
 .s-find .two{grid-template-columns:calc(760*var(--k)) minmax(0,1fr);margin-top:calc(50*var(--k))}
-.s-find .shot{width:calc(780*var(--k));margin-left:auto}
+.s-find .shot{width:calc(700*var(--k));margin-left:auto}
 .keys{display:inline-flex;gap:calc(10*var(--k));margin-top:calc(30*var(--k));align-items:center;font-size:calc(34*var(--k));font-weight:600}
 .keys kbd{font-family:inherit;font-weight:800;background:var(--white);border:calc(2*var(--k)) solid var(--grey-3);border-bottom-width:calc(5*var(--k));border-radius:calc(10*var(--k));padding:calc(4*var(--k)) calc(14*var(--k));color:var(--green)}
 .s-card .two{grid-template-columns:calc(420*var(--k)) minmax(0,1fr);margin-top:calc(46*var(--k))}
@@ -290,15 +292,23 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ——— интерфейс показа ——— */
 .progress{position:fixed;left:0;bottom:0;height:6px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;z-index:30;transition:transform .3s ease}
-.ctrl{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:31;display:none;align-items:center;gap:6px;padding:6px;border-radius:14px;
-  background:rgba(1,45,36,.82);color:var(--white);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:opacity .4s}
-.ctrl button{min-width:44px;height:44px;border-radius:10px;font-size:20px;font-weight:800;display:grid;place-items:center;padding:0 10px}
-.ctrl button:hover{background:rgba(255,255,255,.12)}
-.ctrl button:disabled{opacity:.3;cursor:default;background:none}
-.ctrl .cnt{font-size:16px;font-weight:700;min-width:70px;text-align:center;font-variant-numeric:tabular-nums}
-.ctrl .fs{font-size:15px;font-weight:700}
-.idle .ctrl{opacity:0}
 .idle{cursor:none}
+
+
+/* ——— анимация появления: элементы слайда выезжают по очереди ——— */
+@keyframes in-up{from{opacity:0;translate:0 70px;scale:.96}60%{opacity:1}to{opacity:1;translate:0 0;scale:1}}
+@keyframes in-left{from{opacity:0;translate:-90px 0}to{opacity:1;translate:0 0}}
+@keyframes in-right{from{opacity:0;translate:140px 30px;rotate:4deg}to{opacity:1;translate:0 0;rotate:0deg}}
+@keyframes in-pop{from{opacity:0;scale:.6}70%{opacity:1;scale:1.06}to{opacity:1;scale:1}}
+@keyframes in-bar{from{scale:0 1}to{scale:1 1}}
+@media (min-width:768px) and (prefers-reduced-motion:no-preference){
+  .slide.on .a-up,.slide.on .a-left,.slide.on .a-right,.slide.on .a-pop{animation:.75s cubic-bezier(.2,.9,.3,1.25) calc(var(--d,0) * 1s) both}
+  .slide.on .a-up{animation-name:in-up}
+  .slide.on .a-left{animation-name:in-left;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+  .slide.on .a-right{animation-name:in-right;animation-duration:.95s}
+  .slide.on .a-pop{animation-name:in-pop;animation-duration:.85s}
+  .slide.on .foot i{animation:in-bar .8s cubic-bezier(.2,.8,.2,1) .15s both;transform-origin:left}
+}
 
 /* ——— режим слайдов: планшет и компьютер ——— */
 @media (min-width:768px){
@@ -308,7 +318,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
   .slide.on{opacity:1;visibility:visible;transition:opacity .35s ease}
   .in{padding:88px 108px 120px}
-  .ctrl{display:flex}
 }
 @media (min-width:768px) and (prefers-reduced-motion:reduce){ .slide,.slide.on{transition:none} }
 
@@ -541,6 +550,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
           <li>Документы и&nbsp;договоры</li>
           <li>Фото с&nbsp;объектов</li>
         </ul>
+        <p class="small cap">Справа скриншоты экранов ERP: список объектов и&nbsp;ход стройки</p>
       </div>
       <div class="shots">
         <img class="shot a" src="assets/erp-obekty.webp" alt="ERP: список объектов с готовностью" width="1600" height="1000">
@@ -576,12 +586,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <ul class="dots">
         <li>Заводит новые объекты в&nbsp;ERP</li>
         <li>Ведёт договоры с&nbsp;заказчиками</li>
-        <li>Договоры с&nbsp;рабочими и&nbsp;выплаты по&nbsp;ним</li>
-        <li>План-график, документы и&nbsp;фото всех объектов</li>
+        <li>Заводит акты выполненных работ и&nbsp;сметы</li>
+        <li>Заводит ТЗ, схемы и&nbsp;планировки</li>
       </ul>
       <div>
         <img class="shot" src="assets/erp-novy.webp" alt="ERP: форма нового объекта" width="1600" height="1131">
-        <p class="small cap">Экран «Новый объект»</p>
+        <p class="small cap">Скриншот экрана ERP: «Новый объект»</p>
       </div>
     </div>
   </div>
@@ -596,12 +606,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <ul class="dots">
         <li>Видит все объекты</li>
         <li>Ведёт план-график по&nbsp;неделям</li>
-        <li>Договоры с&nbsp;бригадами и&nbsp;выплаты рабочим</li>
-        <li>Фото и&nbsp;видео с&nbsp;площадок</li>
+        <li>Договоры с&nbsp;бригадами и&nbsp;суммы договоров</li>
+        <li>Видит фото и&nbsp;видео с&nbsp;площадок</li>
       </ul>
       <div>
         <img class="shot" src="assets/erp-grafik.webp" alt="ERP: план-график объекта по неделям" width="1600" height="993">
-        <p class="small cap">Карточка объекта, вкладка «График»</p>
+        <p class="small cap">Скриншот экрана ERP: карточка объекта, вкладка «График»</p>
       </div>
     </div>
   </div>
@@ -661,7 +671,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
         </ul>
         <p class="keys"><kbd>Ctrl</kbd>+<kbd>K</kbd> или <kbd>⌘</kbd>+<kbd>K</kbd> на&nbsp;Mac</p>
       </div>
-      <img class="shot" src="assets/erp-poisk.webp" alt="ERP: поиск по номеру 26.28" width="900" height="780">
+      <div><img class="shot" src="assets/erp-poisk.webp" alt="ERP: поиск по номеру 26.28" width="900" height="780"><p class="small cap">Скриншот экрана ERP: поиск «26.28»</p></div>
     </div>
   </div>
   <div class="foot"><i></i><span>12</span></div>
@@ -676,7 +686,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
         <div class="tabs"><span>Этапы</span><span>График</span><span class="hl">Фото и&nbsp;видео</span><span>Договоры</span><span>Документы</span></div>
         <p class="real"><b>Фото без этапа</b> висят здесь, пока их&nbsp;не&nbsp;разберут руками</p>
       </div>
-      <img class="shot" src="assets/erp-foto.webp" alt="ERP: вкладка «Фото и видео», 19 фотографий без этапа" width="1600" height="841">
+      <div><img class="shot" src="assets/erp-foto.webp" alt="ERP: вкладка «Фото и видео», 19 фотографий без этапа" width="1600" height="841"><p class="small cap">Скриншот экрана ERP: вкладка «Фото и&nbsp;видео»</p></div>
     </div>
   </div>
   <div class="foot"><i></i><span>13</span></div>
@@ -755,7 +765,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <h2 class="t">Так это появляется в&nbsp;ERP</h2>
     <div class="two">
       <div><ul class="dots"><li>Раздел «Новости», вкладка «Стройка»</li><li>Фото ложатся на&nbsp;объект и&nbsp;этап</li><li>Статус этапа ставит ИИ-РЕВИЗОР</li><li>Нет этапа в&nbsp;подписи: фото висят «Без этапа»</li></ul></div>
-      <div><img class="shot" src="assets/erp-res-stroyka.webp" alt="«Новости» → «Стройка»: фото и&nbsp;статусы от&nbsp;ИИ-РЕВИЗОРА" width="1600" height="1145"><p class="small cap">«Новости» → «Стройка»: фото и&nbsp;статусы от&nbsp;ИИ-РЕВИЗОРА</p></div>
+      <div><img class="shot" src="assets/erp-res-stroyka.webp" alt="«Новости» → «Стройка»: фото и&nbsp;статусы от&nbsp;ИИ-РЕВИЗОРА" width="1600" height="1145"><p class="small cap">Скриншот экрана ERP: «Новости» → «Стройка»</p></div>
     </div>
   </div>
   <div class="foot"><i></i><span>17</span></div>
@@ -856,7 +866,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <h2 class="t">Счёт в&nbsp;ERP: запись и&nbsp;файл</h2>
     <div class="two">
       <div><ul class="dots"><li>Запись по&nbsp;объекту: безнал, «не&nbsp;оплачен»</li><li>Файл счёта прикреплён к&nbsp;записи</li><li>«Оплачен» ставится сам по&nbsp;письму банка</li></ul></div>
-      <div><img class="shot" src="assets/erp-res-scheta.webp" alt="Карточка платежа: документ «Счёт»" width="1600" height="897"><p class="small cap">Карточка платежа: документ «Счёт»</p></div>
+      <div><img class="shot" src="assets/erp-res-scheta.webp" alt="Карточка платежа: документ «Счёт»" width="1600" height="897"><p class="small cap">Скриншот экрана ERP: карточка платежа, документ «Счёт»</p></div>
     </div>
   </div>
   <div class="foot"><i></i><span>23</span></div>
@@ -894,7 +904,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <h2 class="t">Перевод в&nbsp;ERP: запись и&nbsp;чек</h2>
     <div class="two">
       <div><ul class="dots"><li>Запись: перевод с&nbsp;личной карты ПА</li><li>Заявка сразу уходит Павлу Александровичу</li><li>После оплаты ИИ-ФИНАНСИСТ прикрепляет чек</li></ul></div>
-      <div><img class="shot" src="assets/erp-res-perevody.webp" alt="Запись внёс и&nbsp;чек загрузил ИИ-ФИНАНСИСТ" width="1600" height="897"><p class="small cap">Запись внёс и&nbsp;чек загрузил ИИ-ФИНАНСИСТ</p></div>
+      <div><img class="shot" src="assets/erp-res-perevody.webp" alt="Запись внёс и&nbsp;чек загрузил ИИ-ФИНАНСИСТ" width="1600" height="897"><p class="small cap">Скриншот экрана ERP: запись и&nbsp;чек от&nbsp;ИИ-ФИНАНСИСТА</p></div>
     </div>
   </div>
   <div class="foot"><i></i><span>25</span></div>
@@ -932,7 +942,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <h2 class="t">Чек в&nbsp;ERP: покупка на&nbsp;объекте</h2>
     <div class="two">
       <div><ul class="dots"><li>Покупка по&nbsp;карте компании приходит из&nbsp;выписки банка</li><li>Агент находит её и&nbsp;ставит на&nbsp;объект</li><li>Фото чека прикреплено к&nbsp;записи</li></ul></div>
-      <div><img class="shot" src="assets/erp-res-cheki.webp" alt="Карточка покупки: документ «Чек»" width="1600" height="897"><p class="small cap">Карточка покупки: документ «Чек»</p></div>
+      <div><img class="shot" src="assets/erp-res-cheki.webp" alt="Карточка покупки: документ «Чек»" width="1600" height="897"><p class="small cap">Скриншот экрана ERP: карточка покупки, документ «Чек»</p></div>
     </div>
   </div>
   <div class="foot"><i></i><span>27</span></div>
@@ -1004,12 +1014,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 </main>
 
 <div class="progress" id="progress"></div>
-<nav class="ctrl" id="ctrl" aria-label="Листание слайдов">
-  <button id="prev" aria-label="Предыдущий слайд">←</button>
-  <span class="cnt" id="cnt">1 / 32</span>
-  <button id="next" aria-label="Следующий слайд">→</button>
-  <button id="fs" class="fs" aria-label="Полный экран (F)" title="Полный экран (F)">⛶</button>
-</nav>
 
 <script>
 (function(){
@@ -1017,8 +1021,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
   var total = slides.length, cur = 0;
   var deck = window.matchMedia("(min-width:768px)");
-  var prog = document.getElementById("progress"), cnt = document.getElementById("cnt");
-  var prev = document.getElementById("prev"), next = document.getElementById("next"), fs = document.getElementById("fs");
+  var prog = document.getElementById("progress");
 
   // типографика: неразрывный пробел после коротких слов
   (function nbsp(root){
@@ -1038,14 +1041,33 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     });
   })(document.getElementById("deck"));
 
+
+  // анимация: каждому элементу слайда свой вид и задержка по порядку
+  (function(){
+    var groups = ".dots,.cards4,.reg,.rolecards,.topics,.vs,.rules,.cols3,.loop,.why,.formula,.tabs,.thread,.scheme,.stack,.shots,.roles,.menu ul";
+    var side = "img.mascot,img.photo,img.chatimg,.panel,.shot,.menu";
+    slides.forEach(function(sl){
+      var d = 0.05, seen = [];
+      function mark(el, cls){ if (seen.indexOf(el) > -1) return; seen.push(el); el.classList.add(cls); el.style.setProperty("--d", d.toFixed(2)); d = Math.min(d + 0.09, 1.3); }
+      Array.prototype.forEach.call(sl.querySelectorAll(".in > *, .in .two > div > *, .in .two > ul"), function(el){
+        if (el.classList.contains("two")) return;
+        if (el.matches(side)) { mark(el, "a-right"); return; }
+        if (el.matches(groups)) {
+          Array.prototype.forEach.call(el.children, function(c){ if (!c.matches("svg")) mark(c, c.matches(side) ? "a-right" : "a-up"); });
+          return;
+        }
+        if (el.matches(".giant,.name,h1")) { mark(el, "a-pop"); return; }
+        mark(el, el.matches(".kick,.t,.lead,.brand,.sub") ? "a-left" : "a-up");
+      });
+    });
+  })();
+
   function fit(){
     var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
     document.documentElement.style.setProperty("--s", s);
   }
   function paint(){
-    cnt.textContent = (cur + 1) + " / " + total;
     prog.style.transform = "scaleX(" + ((cur + 1) / total) + ")";
-    prev.disabled = cur === 0; next.disabled = cur === total - 1;
     document.body.style.setProperty("--bg", slides[cur].classList.contains("dark") ? "#012D24" : "#F6F2E8");
   }
   function layout(){
@@ -1063,28 +1085,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     paint();
     if (history.replaceState) history.replaceState(null, "", "#" + (cur + 1));
   }
-  prev.addEventListener("click", function(e){ e.stopPropagation(); go(cur - 1); });
-  next.addEventListener("click", function(e){ e.stopPropagation(); go(cur + 1); });
   function toggleFs(){
     var d = document;
     if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
     else { var el = d.documentElement, rq = el.requestFullscreen || el.webkitRequestFullscreen; if (rq) rq.call(el); }
   }
-  fs.addEventListener("click", function(e){ e.stopPropagation(); toggleFs(); });
 
   document.addEventListener("keydown", function(e){
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key === "f" || e.key === "F" || e.key === "а" || e.key === "А") { e.preventDefault(); toggleFs(); return; }
     if (!deck.matches) return;
-    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " " || e.key === "ArrowDown") { e.preventDefault(); go(cur + 1); }
-    else if (e.key === "ArrowLeft" || e.key === "PageUp" || e.key === "ArrowUp") { e.preventDefault(); go(cur - 1); }
-    else if (e.key === "Home") { e.preventDefault(); go(0); }
-    else if (e.key === "End") { e.preventDefault(); go(total - 1); }
-  });
-  // клик по слайду: левая четверть назад, остальное вперёд
-  document.getElementById("deck").addEventListener("click", function(e){
-    if (!deck.matches) return;
-    if (e.clientX < window.innerWidth * 0.25) go(cur - 1); else go(cur + 1);
+    // листают только стрелки влево и вправо; PageUp/PageDown шлёт пульт-кликер
+    if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); go(cur + 1); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(cur - 1); }
   });
   // свайп на планшете
   var sx = 0, sy = 0;
@@ -1094,12 +1107,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) go(cur + (dx < 0 ? 1 : -1));
   }, { passive: true });
-  // колесо мыши
-  var lock = false;
-  document.addEventListener("wheel", function(e){
-    if (!deck.matches || lock || Math.abs(e.deltaY) < 30) return;
-    go(cur + (e.deltaY > 0 ? 1 : -1)); lock = true; setTimeout(function(){ lock = false; }, 700);
-  }, { passive: true });
   // на ленте номер слайда следует за прокруткой
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function(es){
@@ -1108,7 +1115,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     }, { rootMargin: "-45% 0px -50% 0px" });
     slides.forEach(function(s){ io.observe(s); });
   }
-  // кнопки прячутся, когда мышь не двигается
+  // курсор прячется, когда мышь не двигается
   var idleT;
   function wake(){ document.body.classList.remove("idle"); clearTimeout(idleT); idleT = setTimeout(function(){ if (deck.matches) document.body.classList.add("idle"); }, 2500); }
   document.addEventListener("mousemove", wake); wake();
