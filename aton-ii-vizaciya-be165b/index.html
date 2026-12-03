@@ -115,7 +115,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .dots{list-style:none;display:grid;align-content:start;gap:calc(26*var(--k));margin-top:calc(40*var(--k))}
 .dots li{position:relative;padding-left:calc(50*var(--k));font-size:calc(40*var(--k));font-weight:600;line-height:1.3}
 .dots li::before{content:'';position:absolute;left:0;top:calc(14*var(--k));width:calc(20*var(--k));height:calc(20*var(--k));border-radius:50%;background:var(--gold)}
-.shots{position:relative;height:calc(700*var(--k))}
+.shots{position:relative;height:calc(640*var(--k))}
 .shot{border-radius:calc(18*var(--k));overflow:hidden;border:calc(2*var(--k)) solid var(--grey-3);box-shadow:0 calc(24*var(--k)) calc(60*var(--k)) rgba(1,45,36,.18);background:var(--white)}
 .shots .a{position:absolute;left:0;top:0;width:calc(980*var(--k))}
 .shots .b{position:absolute;right:0;bottom:calc(10*var(--k));width:calc(760*var(--k))}
@@ -126,7 +126,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .role.soon{background:transparent;border:calc(4*var(--k)) dashed var(--gold);justify-content:space-between;gap:calc(12*var(--k))}
 .role.soon .chip{font-size:calc(26*var(--k))}
 .s-roles .two{grid-template-columns:calc(800*var(--k)) minmax(0,1fr);margin-top:calc(60*var(--k))}
-.s-roles .cap{margin-top:calc(20*var(--k))}
 .s-roles .shot{border-color:var(--green-2);box-shadow:none}
 
 /* ——— 7. Склад ——— */
@@ -224,8 +223,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .s-role .two{grid-template-columns:calc(640*var(--k)) minmax(0,1fr);margin-top:calc(44*var(--k))}
 .s-role .small{margin-top:calc(10*var(--k))}
 .s-role .shot{max-height:calc(560*var(--k));width:100%;object-fit:cover;object-position:top left}
-.s-role .cap{margin-top:calc(16*var(--k))}
-.small.cap{font-size:calc(36*var(--k));font-weight:700;color:var(--green-2)}
+.small.cap{font-size:calc(30*var(--k));font-weight:700;line-height:1.3;color:var(--green-2);margin-top:calc(22*var(--k))}
 .dark .small.cap{color:var(--beige)}
 .menu{background:var(--green);border-radius:calc(24*var(--k));padding:calc(30*var(--k)) calc(34*var(--k));color:var(--white);display:grid;grid-template-columns:1fr 1fr;column-gap:calc(30*var(--k))}
 .menu .mh{grid-column:1/-1;display:flex;align-items:center;gap:calc(14*var(--k));font-size:calc(34*var(--k));font-weight:800;margin-bottom:calc(18*var(--k))}
@@ -240,7 +238,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* поиск и карточка объекта */
 .s-find .two{grid-template-columns:calc(760*var(--k)) minmax(0,1fr);margin-top:calc(50*var(--k))}
-.s-find .shot{width:calc(700*var(--k));margin-left:auto}
+.s-find .shot,.s-find .cap{width:calc(700*var(--k));margin-left:auto}
 .keys{display:inline-flex;gap:calc(10*var(--k));margin-top:calc(30*var(--k));align-items:center;font-size:calc(34*var(--k));font-weight:600}
 .keys kbd{font-family:inherit;font-weight:800;background:var(--white);border:calc(2*var(--k)) solid var(--grey-3);border-bottom-width:calc(5*var(--k));border-radius:calc(10*var(--k));padding:calc(4*var(--k)) calc(14*var(--k));color:var(--green)}
 .s-card .two{grid-template-columns:calc(420*var(--k)) minmax(0,1fr);margin-top:calc(46*var(--k))}
@@ -258,10 +256,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .cards4 .card p{font-size:calc(34*var(--k));font-weight:500;line-height:1.35;color:var(--beige)}
 .cards4 .card p b{color:var(--white);font-weight:800}
 .bottomline{margin-top:calc(24*var(--k));font-size:calc(40*var(--k));font-weight:800;color:var(--gold);line-height:1.3}
-.s-chat .t,.s-chat .dots,.s-chat .cap{max-width:calc(1000*var(--k))}
+.s-chat .t,.s-chat .dots{max-width:calc(1000*var(--k))}
 .s-chat .dots{margin-top:calc(50*var(--k))}
-.s-chat .cap{margin-top:calc(40*var(--k));font-size:calc(36*var(--k))}
-.s-chat .chatimg{position:absolute;right:calc(108*var(--k));top:calc(70*var(--k));height:calc(880*var(--k));width:auto;max-width:none;border-radius:calc(24*var(--k));box-shadow:0 calc(20*var(--k)) calc(50*var(--k)) rgba(1,45,36,.2)}
+.s-chat .chatfig{position:absolute;right:calc(108*var(--k));top:calc(70*var(--k));width:calc(480*var(--k))}
+.s-chat .chatfig img{width:100%;border-radius:calc(24*var(--k));box-shadow:0 calc(20*var(--k)) calc(50*var(--k)) rgba(1,45,36,.2)}
 .reg{display:grid;grid-template-columns:1fr 1fr;gap:calc(18*var(--k)) calc(28*var(--k));margin-top:calc(32*var(--k))}
 .reg .it{display:grid;grid-template-columns:calc(76*var(--k)) 1fr;align-items:start;background:var(--white);border:calc(2*var(--k)) solid var(--grey-3);border-radius:calc(22*var(--k));padding:calc(20*var(--k)) calc(28*var(--k))}
 .reg .it .n{font-size:calc(60*var(--k));font-weight:800;line-height:1;color:var(--gold)}
@@ -269,7 +267,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .reg .it span{display:block;font-size:calc(32*var(--k));font-weight:500;line-height:1.35;margin-top:calc(8*var(--k))}
 .s-erpres .two{grid-template-columns:calc(560*var(--k)) minmax(0,1fr);margin-top:calc(44*var(--k))}
 .s-erpres .shot{max-height:calc(620*var(--k));width:100%;object-fit:cover;object-position:top left}
-.s-erpres .cap{margin-top:calc(12*var(--k))}
 
 /* ——— 11. Почему важно ——— */
 .loop{display:flex;align-items:center;gap:calc(18*var(--k));margin-top:calc(56*var(--k));flex-wrap:wrap}
@@ -294,6 +291,22 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .progress{position:fixed;left:0;bottom:0;height:6px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;z-index:30;transition:transform .3s ease}
 .idle{cursor:none}
 
+
+
+/* ——— финал ——— */
+.s-end .brand{display:flex;align-items:center;gap:calc(22*var(--k))}
+.s-end .brand img{width:calc(60*var(--k))}
+.s-end .brand b{font-size:calc(40*var(--k));font-weight:800;letter-spacing:.02em}
+.s-end .thanks{font-size:calc(118*var(--k));font-weight:800;line-height:1.02;letter-spacing:-.02em;color:var(--gold);margin-top:calc(80*var(--k))}
+.s-end .sub{font-size:calc(42*var(--k));font-weight:700;line-height:1.3;color:var(--beige);margin-top:calc(34*var(--k));max-width:calc(820*var(--k))}
+.s-end .tg{display:flex;align-items:center;gap:calc(34*var(--k));margin-top:calc(46*var(--k))}
+.s-end .qr{flex:none;width:calc(230*var(--k));height:calc(230*var(--k));background:var(--white);border-radius:calc(20*var(--k));padding:calc(14*var(--k))}
+.s-end .tg b{display:block;font-size:calc(56*var(--k));font-weight:800;color:var(--white)}
+.s-end .tg span{display:block;font-size:calc(30*var(--k));font-weight:600;line-height:1.3;color:var(--beige);margin-top:calc(8*var(--k));max-width:calc(560*var(--k))}
+.s-end .panel{position:absolute;top:0;right:0;bottom:0;width:calc(840*var(--k));background:var(--paper)}
+.s-end .panel::before{content:'';position:absolute;left:0;top:0;bottom:0;width:calc(34*var(--k));background:var(--sand)}
+.s-end .panel img{position:absolute;bottom:calc(20*var(--k));left:50%;height:calc(1000*var(--k));width:auto;max-width:none;transform:translateX(-46%)}
+.s-end .foot > span{color:var(--green)}
 
 /* ——— анимация появления: элементы слайда выезжают по очереди ——— */
 @keyframes in-up{from{opacity:0;translate:0 70px;scale:.96}60%{opacity:1}to{opacity:1;translate:0 0;scale:1}}
@@ -441,13 +454,25 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .cards4 .card p,.reg .it span{font-size:16px}
   .bottomline{font-size:19px}
   .s-erpres .two{grid-template-columns:1fr;margin-top:22px}
-  .s-chat .chatimg{position:static;height:auto;width:100%;margin-top:20px;border-radius:12px}
+  .s-chat .chatfig{position:static;width:100%;margin-top:20px}
+  .s-chat .chatfig img{border-radius:12px}
   .s-chat .dots{margin-top:20px}
-  .s-chat .cap{margin-top:14px;font-size:15px}
   .s-erpres .shot{max-height:none}
   .reg .it{grid-template-columns:36px 1fr;padding:14px}
   .reg .it .n{font-size:28px}
   .reg .it b{font-size:19px}
+  .s-end .in{padding-bottom:0}
+  .s-end .brand b{font-size:20px}
+  .s-end .brand img{width:34px}
+  .s-end .thanks{font-size:44px;margin-top:28px}
+  .s-end .sub{font-size:20px;margin-top:16px}
+  .s-end .tg{gap:16px;margin-top:22px}
+  .s-end .qr{width:120px;height:120px;padding:8px;border-radius:12px}
+  .s-end .tg b{font-size:24px}
+  .s-end .tg span{font-size:15px}
+  .s-end .panel{position:relative;width:auto;height:380px;margin:36px -20px 0}
+  .s-end .panel::before{width:100%;height:10px;bottom:auto}
+  .s-end .panel img{height:360px;bottom:0;transform:translateX(-50%)}
   .loop{margin-top:24px;gap:8px}
   .loop .st{font-size:15px;padding:8px 14px}
   .loop .ar{font-size:20px}
@@ -550,11 +575,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
           <li>Документы и&nbsp;договоры</li>
           <li>Фото с&nbsp;объектов</li>
         </ul>
-        <p class="small cap">Справа скриншоты экранов ERP: список объектов и&nbsp;ход стройки</p>
       </div>
-      <div class="shots">
-        <img class="shot a" src="assets/erp-obekty.webp" alt="ERP: список объектов с готовностью" width="1600" height="1000">
-        <img class="shot b" src="assets/erp-hod-stroyki.webp" alt="ERP: ход стройки объекта" width="1600" height="623">
+      <div>
+        <div class="shots">
+          <img class="shot a" src="assets/erp-obekty.webp" alt="ERP: список объектов с готовностью" width="1600" height="1000">
+          <img class="shot b" src="assets/erp-hod-stroyki.webp" alt="ERP: ход стройки объекта" width="1600" height="623">
+        </div>
+        <p class="small cap">Скриншоты экранов ERP: список объектов и&nbsp;ход стройки</p>
       </div>
     </div>
   </div>
@@ -604,7 +631,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <h2 class="t">Строительство: ход стройки</h2>
     <div class="two">
       <ul class="dots">
-        <li>Видит все объекты</li>
+        <li>Ведёт все объекты</li>
         <li>Ведёт план-график по&nbsp;неделям</li>
         <li>Договоры с&nbsp;бригадами и&nbsp;суммы договоров</li>
         <li>Видит фото и&nbsp;видео с&nbsp;площадок</li>
@@ -697,8 +724,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <p class="kick">Чат «СТРОЙКА ATON» → ИИ-РЕВИЗОР</p>
     <h2 class="t">Сюда отчитываемся о&nbsp;работе на&nbsp;объектах</h2>
 <ul class="dots"><li>Фото и&nbsp;видео работ по&nbsp;объектам и&nbsp;этапам</li><li>В&nbsp;чате работает ИИ-РЕВИЗОР</li><li>Он разносит фото по&nbsp;объекту и&nbsp;этапу в&nbsp;ERP</li><li>Агент спросил: отвечаем реплаем</li></ul>
-    <p class="real cap"><b>На скрине как сейчас:</b> подпись «Дом 26.28» без этапа, 13 фото и&nbsp;3 видео легли без привязки к&nbsp;этапу</p>
-    <img class="chatimg" src="assets/chat-stroyka.webp" alt="Чат «СТРОЙКА ATON» сейчас" width="800" height="1315">
+    <figure class="chatfig"><img src="assets/chat-stroyka.webp" alt="Чат «СТРОЙКА ATON» сейчас" width="800" height="1315"><p class="small cap">Скриншот чата<br>«СТРОЙКА&nbsp;ATON»</p></figure>
   </div>
   <div class="foot"><i></i><span>14</span></div>
 </section>
@@ -794,8 +820,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <p class="kick">Чат «ПЛАТЕЖИ ATON» → ИИ-ФИНАНСИСТ</p>
     <h2 class="t">Сюда отправляем счета, переводы и&nbsp;чеки</h2>
 <ul class="dots"><li>Три темы: СЧЕТА, ПЕРЕВОДЫ, ЧЕКИ</li><li>В&nbsp;чате работает ИИ-ФИНАНСИСТ</li><li>Он вносит платежи в&nbsp;ERP и&nbsp;отвечает ссылкой</li><li>Агент спросил: отвечаем реплаем</li></ul>
-    <p class="real cap"><b>На скрине хороший пример:</b> чек с&nbsp;подписью «26.28» в&nbsp;теме ЧЕКИ разнесён сразу</p>
-    <img class="chatimg" src="assets/chat-platezhi.webp" alt="Чат «ПЛАТЕЖИ ATON» сейчас" width="800" height="1315">
+    <figure class="chatfig"><img src="assets/chat-platezhi.webp" alt="Чат «ПЛАТЕЖИ ATON» сейчас" width="800" height="1315"><p class="small cap">Скриншот чата<br>«ПЛАТЕЖИ&nbsp;ATON»</p></figure>
   </div>
   <div class="foot"><i></i><span>20</span></div>
 </section>
@@ -1011,6 +1036,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <div class="foot"><i></i><span>32</span></div>
 </section>
 
+<section class="slide dark s-end" data-title="Спасибо">
+  <div class="in">
+    <div class="brand"><img src="assets/logo.png" alt="" width="134" height="163"><b>СК АТОН</b></div>
+    <h2 class="thanks">Спасибо<br>за&nbsp;внимание!</h2>
+    <p class="sub">Все вопросы задавайте Станиславу в&nbsp;личные сообщения в&nbsp;Telegram</p>
+    <div class="tg"><img class="qr" src="assets/qr-telegram.svg" alt="QR-код: t.me/stavzzz" width="230" height="230"><div><b>@stavzzz</b><span>Отсканируйте QR-код камерой телефона</span></div></div>
+    <div class="panel"><img class="mascot" src="assets/atonchik-04.webp" alt="Атончик машет рукой" width="733" height="1100"></div>
+  </div>
+  <div class="foot"><i></i><span>33</span></div>
+</section>
+
 </main>
 
 <div class="progress" id="progress"></div>
@@ -1045,7 +1081,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   // анимация: каждому элементу слайда свой вид и задержка по порядку
   (function(){
     var groups = ".dots,.cards4,.reg,.rolecards,.topics,.vs,.rules,.cols3,.loop,.why,.formula,.tabs,.thread,.scheme,.stack,.shots,.roles,.menu ul";
-    var side = "img.mascot,img.photo,img.chatimg,.panel,.shot,.menu";
+    var side = "img.mascot,img.photo,.chatfig,.panel,.shot,.menu";
     slides.forEach(function(sl){
       var d = 0.05, seen = [];
       function mark(el, cls){ if (seen.indexOf(el) > -1) return; seen.push(el); el.classList.add(cls); el.style.setProperty("--d", d.toFixed(2)); d = Math.min(d + 0.09, 1.3); }
@@ -1056,7 +1092,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
           Array.prototype.forEach.call(el.children, function(c){ if (!c.matches("svg")) mark(c, c.matches(side) ? "a-right" : "a-up"); });
           return;
         }
-        if (el.matches(".giant,.name,h1")) { mark(el, "a-pop"); return; }
+        if (el.matches(".giant,.name,h1,.thanks")) { mark(el, "a-pop"); return; }
         mark(el, el.matches(".kick,.t,.lead,.brand,.sub") ? "a-left" : "a-up");
       });
     });
