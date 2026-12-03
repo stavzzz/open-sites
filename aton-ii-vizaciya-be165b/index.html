@@ -247,6 +247,28 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .tabs span.hl{background:var(--green);color:var(--white);border-color:var(--green)}
 .s-card .real{margin-top:calc(30*var(--k))}
 
+
+/* агенты, чаты, регламенты, экраны ERP */
+.cards4{display:grid;grid-template-columns:1fr 1fr;gap:calc(24*var(--k));margin-top:calc(36*var(--k))}
+.cards4 .card{background:var(--green-2);border-radius:calc(24*var(--k));padding:calc(24*var(--k)) calc(36*var(--k))}
+.cards4 .card .num{font-size:calc(40*var(--k));color:var(--gold)}
+.cards4 .card h3{font-size:calc(44*var(--k));font-weight:800;line-height:1.15;margin:calc(8*var(--k)) 0 calc(12*var(--k))}
+.cards4 .card p{font-size:calc(34*var(--k));font-weight:500;line-height:1.35;color:var(--beige)}
+.cards4 .card p b{color:var(--white);font-weight:800}
+.bottomline{margin-top:calc(24*var(--k));font-size:calc(40*var(--k));font-weight:800;color:var(--gold);line-height:1.3}
+.s-chat .t,.s-chat .dots,.s-chat .cap{max-width:calc(1000*var(--k))}
+.s-chat .dots{margin-top:calc(50*var(--k))}
+.s-chat .cap{margin-top:calc(40*var(--k));font-size:calc(36*var(--k))}
+.s-chat .chatimg{position:absolute;right:calc(108*var(--k));top:calc(70*var(--k));height:calc(880*var(--k));width:auto;max-width:none;border-radius:calc(24*var(--k));box-shadow:0 calc(20*var(--k)) calc(50*var(--k)) rgba(1,45,36,.2)}
+.reg{display:grid;grid-template-columns:1fr 1fr;gap:calc(18*var(--k)) calc(28*var(--k));margin-top:calc(32*var(--k))}
+.reg .it{display:grid;grid-template-columns:calc(76*var(--k)) 1fr;align-items:start;background:var(--white);border:calc(2*var(--k)) solid var(--grey-3);border-radius:calc(22*var(--k));padding:calc(20*var(--k)) calc(28*var(--k))}
+.reg .it .n{font-size:calc(60*var(--k));font-weight:800;line-height:1;color:var(--gold)}
+.reg .it b{display:block;font-size:calc(40*var(--k));font-weight:800;line-height:1.3;color:var(--green)}
+.reg .it span{display:block;font-size:calc(32*var(--k));font-weight:500;line-height:1.35;margin-top:calc(8*var(--k))}
+.s-erpres .two{grid-template-columns:calc(560*var(--k)) minmax(0,1fr);margin-top:calc(44*var(--k))}
+.s-erpres .shot{max-height:calc(620*var(--k));width:100%;object-fit:cover;object-position:top left}
+.s-erpres .cap{margin-top:calc(12*var(--k))}
+
 /* ——— 11. Почему важно ——— */
 .loop{display:flex;align-items:center;gap:calc(18*var(--k));margin-top:calc(56*var(--k));flex-wrap:wrap}
 .loop .st{border:calc(3*var(--k)) solid var(--green-3);border-radius:calc(40*var(--k));padding:calc(16*var(--k)) calc(28*var(--k));font-size:calc(38*var(--k));font-weight:700;color:var(--mint)}
@@ -402,6 +424,20 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .keys{font-size:16px}
   .tabs{display:flex;flex-wrap:wrap;gap:8px}
   .tabs span{font-size:15px;padding:6px 10px}
+  .cards4,.reg{grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cards4 .card{padding:18px}
+  .cards4 .card .num{font-size:20px}
+  .cards4 .card h3{font-size:22px}
+  .cards4 .card p,.reg .it span{font-size:16px}
+  .bottomline{font-size:19px}
+  .s-erpres .two{grid-template-columns:1fr;margin-top:22px}
+  .s-chat .chatimg{position:static;height:auto;width:100%;margin-top:20px;border-radius:12px}
+  .s-chat .dots{margin-top:20px}
+  .s-chat .cap{margin-top:14px;font-size:15px}
+  .s-erpres .shot{max-height:none}
+  .reg .it{grid-template-columns:36px 1fr;padding:14px}
+  .reg .it .n{font-size:28px}
+  .reg .it b{font-size:19px}
   .loop{margin-top:24px;gap:8px}
   .loop .st{font-size:15px;padding:8px 14px}
   .loop .ar{font-size:20px}
@@ -458,6 +494,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <div class="foot"><i></i><span>03</span></div>
 </section>
 
+<section class="slide dark s-agents" data-title="Агенты">
+  <div class="in">
+    <p class="kick">ИИ-агенты</p>
+    <h2 class="t">Агенты: цифровые сотрудники компании</h2>
+<div class="cards4"><div class="card"><span class="num">01</span><h3>Работают 24/7</h3><p>Без выходных и&nbsp;праздников</p></div><div class="card"><span class="num">02</span><h3>Делают строго свою работу</h3><p>У&nbsp;каждого свой регламент и&nbsp;свои задачи</p></div><div class="card"><span class="num">03</span><h3>Относимся как к&nbsp;коллегам</h3><p>Пишем чётко и&nbsp;полностью, отвечаем на&nbsp;их вопросы</p></div><div class="card"><span class="num">04</span><h3>Их работу проверяют люди</h3><p>Павел Александрович и&nbsp;Лариса Юрьевна перепроверяют данные в&nbsp;ERP. <b>Ошибка агента = ручная правка</b></p></div></div><p class="bottomline">Поэтому с&nbsp;агентами работаем строго по&nbsp;регламенту</p>
+  </div>
+  <div class="foot"><i></i><span>04</span></div>
+</section>
+
 <section class="slide s-scheme" data-title="Что уже работает">
   <div class="in">
     <p class="kick">Что уже работает</p>
@@ -479,7 +524,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <div class="node soon n-kl"><span class="chip gold">скоро</span><h3>ИИ-КЛАДОВЩИК</h3></div>
     </div>
   </div>
-  <div class="foot"><i></i><span>04</span></div>
+  <div class="foot"><i></i><span>05</span></div>
 </section>
 
 <section class="slide s-erp" data-title="ERP">
@@ -502,10 +547,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       </div>
     </div>
   </div>
-  <div class="foot"><i></i><span>05</span></div>
+  <div class="foot"><i></i><span>06</span></div>
 </section>
 
-<!-- роли, поиск, карточка -->
 <section class="slide dark s-rolesall" data-title="Роли в ERP">
   <div class="in">
     <p class="kick">Роли в ERP</p>
@@ -520,7 +564,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     </div>
     <p class="small">Закрытое не&nbsp;показывается вовсе: ни&nbsp;серой кнопкой, ни&nbsp;пустой таблицей</p>
   </div>
-  <div class="foot"><i></i><span>06</span></div>
+  <div class="foot"><i></i><span>07</span></div>
 </section>
 
 <section class="slide s-role" data-title="ПТО">
@@ -540,7 +584,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       </div>
     </div>
   </div>
-  <div class="foot"><i></i><span>07</span></div>
+  <div class="foot"><i></i><span>08</span></div>
 </section>
 
 <section class="slide s-role" data-title="Строительство">
@@ -560,7 +604,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       </div>
     </div>
   </div>
-  <div class="foot"><i></i><span>08</span></div>
+  <div class="foot"><i></i><span>09</span></div>
 </section>
 
 <section class="slide s-role" data-title="Бухгалтер">
@@ -580,7 +624,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       </div>
     </div>
   </div>
-  <div class="foot"><i></i><span>09</span></div>
+  <div class="foot"><i></i><span>10</span></div>
 </section>
 
 <section class="slide dark s-role" data-title="Владелец">
@@ -600,7 +644,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       </div>
     </div>
   </div>
-  <div class="foot"><i></i><span>10</span></div>
+  <div class="foot"><i></i><span>11</span></div>
 </section>
 
 <section class="slide s-find" data-title="Поиск">
@@ -619,7 +663,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <img class="shot" src="assets/erp-poisk.webp" alt="ERP: поиск по номеру 26.28" width="900" height="780">
     </div>
   </div>
-  <div class="foot"><i></i><span>11</span></div>
+  <div class="foot"><i></i><span>12</span></div>
 </section>
 
 <section class="slide s-card" data-title="Карточка объекта">
@@ -634,20 +678,18 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <img class="shot" src="assets/erp-foto.webp" alt="ERP: вкладка «Фото и видео», 19 фотографий без этапа" width="1600" height="841">
     </div>
   </div>
-  <div class="foot"><i></i><span>12</span></div>
+  <div class="foot"><i></i><span>13</span></div>
 </section>
 
-<section class="slide s-sklad" data-title="Склад">
+<section class="slide s-chat" data-title="Чат СТРОЙКА">
   <div class="in">
-    <p class="kick">Скоро</p>
-    <h2 class="t">Склад и&nbsp;ИИ-КЛАДОВЩИК</h2>
-    <div class="stack">
-      <div class="row"><span class="num">01</span><div><b>Склад сейчас делается</b></div></div>
-      <div class="row"><span class="num">02</span><div><b>Появится новый агент: ИИ-КЛАДОВЩИК</b><span>Он поможет управлять складом</span></div></div>
-    </div>
-    <img class="mascot png" src="assets/atonchik-sklad.webp" alt="Атончик-кладовщик с планшетом" width="733" height="1100">
+    <p class="kick">Чат «СТРОЙКА ATON» → ИИ-РЕВИЗОР</p>
+    <h2 class="t">Сюда отчитываемся о&nbsp;работе на&nbsp;объектах</h2>
+<ul class="dots"><li>Фото и&nbsp;видео работ по&nbsp;объектам и&nbsp;этапам</li><li>В&nbsp;чате работает ИИ-РЕВИЗОР</li><li>Он разносит фото по&nbsp;объекту и&nbsp;этапу в&nbsp;ERP</li><li>Агент спросил: отвечаем реплаем</li></ul>
+    <p class="real cap"><b>На скрине как сейчас:</b> подпись «Дом 26.28» без этапа, 13 фото и&nbsp;3 видео легли без привязки к&nbsp;этапу</p>
+    <img class="chatimg" src="assets/chat-stroyka.webp" alt="Чат «СТРОЙКА ATON» сейчас" width="800" height="1315">
   </div>
-  <div class="foot"><i></i><span>13</span></div>
+  <div class="foot"><i></i><span>14</span></div>
 </section>
 
 <section class="slide s-rev" data-title="СТРОЙКА ATON">
@@ -669,40 +711,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       </div>
     </div>
     <img class="mascot" src="assets/atonchik-07.webp" alt="" width="733" height="1100">
-  </div>
-  <div class="foot"><i></i><span>14</span></div>
-</section>
-
-<section class="slide dark s-fin" data-title="ПЛАТЕЖИ ATON">
-  <div class="in">
-    <p class="kick">Чат «ПЛАТЕЖИ ATON» → ИИ-ФИНАНСИСТ</p>
-    <h2 class="t">Три темы: что писать в&nbsp;каждую</h2>
-    <div class="topics">
-      <div class="topic">
-        <span class="chip gold">СЧЕТА</span>
-        <ul>
-          <li>Счёт: PDF или фото</li>
-          <li class="plus">+</li>
-          <li>Подпись: объект, что за&nbsp;материал</li>
-        </ul>
-      </div>
-      <div class="topic">
-        <span class="chip gold">ПЕРЕВОДЫ</span>
-        <ul>
-          <li>Одной строкой:</li>
-          <li class="line"><span>телефон или карта</span><span>банк</span><span>получатель</span><span>сумма</span><span>за что, объект</span></li>
-        </ul>
-      </div>
-      <div class="topic">
-        <span class="chip gold">ЧЕКИ</span>
-        <ul>
-          <li>Фото чека</li>
-          <li class="plus">+</li>
-          <li>Объект</li>
-          <li class="mut">и&nbsp;что купили</li>
-        </ul>
-      </div>
-    </div>
   </div>
   <div class="foot"><i></i><span>15</span></div>
 </section>
@@ -740,7 +748,81 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <div class="foot"><i></i><span>16</span></div>
 </section>
 
-<!-- ПЛАТЕЖИ: три темы -->
+<section class="slide s-erpres" data-title="ERP СТРОЙКА">
+  <div class="in">
+    <p class="kick">Чат «СТРОЙКА ATON» → ERP</p>
+    <h2 class="t">Так это появляется в&nbsp;ERP</h2>
+    <div class="two">
+      <div><ul class="dots"><li>Раздел «Новости», вкладка «Стройка»</li><li>Фото ложатся на&nbsp;объект и&nbsp;этап</li><li>Статус этапа ставит ИИ-РЕВИЗОР</li><li>Нет этапа в&nbsp;подписи: фото висят «Без этапа»</li></ul></div>
+      <div><img class="shot" src="assets/erp-res-stroyka.webp" alt="«Новости» → «Стройка»: фото и&nbsp;статусы от&nbsp;ИИ-РЕВИЗОРА" width="1600" height="1145"><p class="small cap">«Новости» → «Стройка»: фото и&nbsp;статусы от&nbsp;ИИ-РЕВИЗОРА</p></div>
+    </div>
+  </div>
+  <div class="foot"><i></i><span>17</span></div>
+</section>
+
+<section class="slide s-reg" data-title="Регламент СТРОЙКА">
+  <div class="in">
+    <p class="kick">Регламент · чат «СТРОЙКА ATON»</p>
+    <h2 class="t">Как отчитываться о&nbsp;работе</h2>
+<div class="reg"><div class="it"><span class="n">1</span><div><b>Одно сообщение = одна работа на&nbsp;одном объекте</b><span>Разные работы и&nbsp;объекты: разными сообщениями</span></div></div><div class="it"><span class="n">2</span><div><b>Фото и&nbsp;подпись в&nbsp;одном сообщении</b><span>Подпись отдельно: агент переспрашивает</span></div></div><div class="it"><span class="n">3</span><div><b>Подпись: объект + что сделано + статус</b><span>«26.28, кладка стен 2 этажа, готово»</span></div></div><div class="it"><span class="n">4</span><div><b>Статус: «готово» или «в&nbsp;процессе»</b><span>Планы на&nbsp;завтра агент не&nbsp;записывает</span></div></div><div class="it"><span class="n">5</span><div><b>До 10 фото и&nbsp;видео в&nbsp;одном сообщении</b><span>Больше: следующим сообщением с&nbsp;той&nbsp;же подписью</span></div></div><div class="it"><span class="n">6</span><div><b>Видео агент не&nbsp;смотрит</b><span>Видео он разносит только по&nbsp;подписи</span></div></div></div>
+  </div>
+  <div class="foot"><i></i><span>18</span></div>
+</section>
+
+<section class="slide dark s-why2" data-title="Зачем фото">
+  <div class="in">
+    <p class="kick">Почему это важно</p>
+    <h2 class="t">Фото и&nbsp;видео = <em>доказательство работы</em></h2>
+<div class="cards4"><div class="card"><span class="num">01</span><h3>Для заказчика</h3><p>Фото по&nbsp;этапам с&nbsp;датой показывают, что и&nbsp;когда сделано</p></div><div class="card"><span class="num">02</span><h3>При споре с&nbsp;клиентом</h3><p>Скрытые работы (фундамент, армирование, утепление) потом не&nbsp;видно. <b>Без фото их нечем подтвердить</b></p></div><div class="card"><span class="num">03</span><h3>Для руководства</h3><p>Павел Александрович и&nbsp;ПТО видят ход стройки без выезда на&nbsp;объект</p></div><div class="card"><span class="num">04</span><h3>Без этапа = ручная работа</h3><p>Фото без этапа потом разбирают руками</p></div></div><p class="bottomline">Отчёт фото и&nbsp;видео: обязательная часть работы</p>
+  </div>
+  <div class="foot"><i></i><span>19</span></div>
+</section>
+
+<section class="slide s-chat" data-title="Чат ПЛАТЕЖИ">
+  <div class="in">
+    <p class="kick">Чат «ПЛАТЕЖИ ATON» → ИИ-ФИНАНСИСТ</p>
+    <h2 class="t">Сюда отправляем счета, переводы и&nbsp;чеки</h2>
+<ul class="dots"><li>Три темы: СЧЕТА, ПЕРЕВОДЫ, ЧЕКИ</li><li>В&nbsp;чате работает ИИ-ФИНАНСИСТ</li><li>Он вносит платежи в&nbsp;ERP и&nbsp;отвечает ссылкой</li><li>Агент спросил: отвечаем реплаем</li></ul>
+    <p class="real cap"><b>На скрине хороший пример:</b> чек с&nbsp;подписью «26.28» в&nbsp;теме ЧЕКИ разнесён сразу</p>
+    <img class="chatimg" src="assets/chat-platezhi.webp" alt="Чат «ПЛАТЕЖИ ATON» сейчас" width="800" height="1315">
+  </div>
+  <div class="foot"><i></i><span>20</span></div>
+</section>
+
+<section class="slide dark s-fin" data-title="ПЛАТЕЖИ ATON">
+  <div class="in">
+    <p class="kick">Чат «ПЛАТЕЖИ ATON» → ИИ-ФИНАНСИСТ</p>
+    <h2 class="t">Три темы: что писать в&nbsp;каждую</h2>
+    <div class="topics">
+      <div class="topic">
+        <span class="chip gold">СЧЕТА</span>
+        <ul>
+          <li>Счёт: PDF или фото</li>
+          <li class="plus">+</li>
+          <li>Подпись: объект, что за&nbsp;материал</li>
+        </ul>
+      </div>
+      <div class="topic">
+        <span class="chip gold">ПЕРЕВОДЫ</span>
+        <ul>
+          <li>Одной строкой:</li>
+          <li class="line"><span>телефон или карта</span><span>банк</span><span>получатель</span><span>сумма</span><span>за что, объект</span></li>
+        </ul>
+      </div>
+      <div class="topic">
+        <span class="chip gold">ЧЕКИ</span>
+        <ul>
+          <li>Фото чека</li>
+          <li class="plus">+</li>
+          <li>Объект</li>
+          <li class="mut">и&nbsp;что купили</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><i></i><span>21</span></div>
+</section>
+
 <section class="slide s-vs s-pay" data-title="СЧЕТА">
   <div class="in">
     <p class="kick">Чат «ПЛАТЕЖИ ATON» · тема СЧЕТА</p>
@@ -764,7 +846,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       </div>
     </div>
   </div>
-  <div class="foot"><i></i><span>17</span></div>
+  <div class="foot"><i></i><span>22</span></div>
+</section>
+
+<section class="slide s-erpres" data-title="ERP СЧЕТА">
+  <div class="in">
+    <p class="kick">Тема СЧЕТА → ERP</p>
+    <h2 class="t">Счёт в&nbsp;ERP: запись и&nbsp;файл</h2>
+    <div class="two">
+      <div><ul class="dots"><li>Запись по&nbsp;объекту: безнал, «не&nbsp;оплачен»</li><li>Файл счёта прикреплён к&nbsp;записи</li><li>«Оплачен» ставится сам по&nbsp;письму банка</li></ul></div>
+      <div><img class="shot" src="assets/erp-res-scheta.webp" alt="Карточка платежа: документ «Счёт»" width="1600" height="897"><p class="small cap">Карточка платежа: документ «Счёт»</p></div>
+    </div>
+  </div>
+  <div class="foot"><i></i><span>23</span></div>
 </section>
 
 <section class="slide s-vs s-pay" data-title="ПЕРЕВОДЫ">
@@ -790,7 +884,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       </div>
     </div>
   </div>
-  <div class="foot"><i></i><span>18</span></div>
+  <div class="foot"><i></i><span>24</span></div>
+</section>
+
+<section class="slide s-erpres" data-title="ERP ПЕРЕВОДЫ">
+  <div class="in">
+    <p class="kick">Тема ПЕРЕВОДЫ → ERP</p>
+    <h2 class="t">Перевод в&nbsp;ERP: запись и&nbsp;чек</h2>
+    <div class="two">
+      <div><ul class="dots"><li>Запись: перевод с&nbsp;личной карты ПА</li><li>Заявка сразу уходит Павлу Александровичу</li><li>После оплаты ИИ-ФИНАНСИСТ прикрепляет чек</li></ul></div>
+      <div><img class="shot" src="assets/erp-res-perevody.webp" alt="Запись внёс и&nbsp;чек загрузил ИИ-ФИНАНСИСТ" width="1600" height="897"><p class="small cap">Запись внёс и&nbsp;чек загрузил ИИ-ФИНАНСИСТ</p></div>
+    </div>
+  </div>
+  <div class="foot"><i></i><span>25</span></div>
 </section>
 
 <section class="slide s-vs s-pay" data-title="ЧЕКИ">
@@ -816,7 +922,37 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       </div>
     </div>
   </div>
-  <div class="foot"><i></i><span>19</span></div>
+  <div class="foot"><i></i><span>26</span></div>
+</section>
+
+<section class="slide s-erpres" data-title="ERP ЧЕКИ">
+  <div class="in">
+    <p class="kick">Тема ЧЕКИ → ERP</p>
+    <h2 class="t">Чек в&nbsp;ERP: покупка на&nbsp;объекте</h2>
+    <div class="two">
+      <div><ul class="dots"><li>Покупка по&nbsp;карте компании приходит из&nbsp;выписки банка</li><li>Агент находит её и&nbsp;ставит на&nbsp;объект</li><li>Фото чека прикреплено к&nbsp;записи</li></ul></div>
+      <div><img class="shot" src="assets/erp-res-cheki.webp" alt="Карточка покупки: документ «Чек»" width="1600" height="897"><p class="small cap">Карточка покупки: документ «Чек»</p></div>
+    </div>
+  </div>
+  <div class="foot"><i></i><span>27</span></div>
+</section>
+
+<section class="slide s-reg" data-title="Регламент ПЛАТЕЖИ">
+  <div class="in">
+    <p class="kick">Регламент · чат «ПЛАТЕЖИ ATON»</p>
+    <h2 class="t">Как работать с&nbsp;платежами</h2>
+<div class="reg"><div class="it"><span class="n">1</span><div><b>Одно сообщение = один счёт, одна заявка или один чек</b><span>Всё нужное в&nbsp;одном сообщении</span></div></div><div class="it"><span class="n">2</span><div><b>Пиши в&nbsp;нужную тему</b><span>СЧЕТА, ПЕРЕВОДЫ или ЧЕКИ</span></div></div><div class="it"><span class="n">3</span><div><b>СЧЕТА: файл + объект + что за&nbsp;материал</b><span>Сумма в&nbsp;подписи должна совпадать со&nbsp;счётом</span></div></div><div class="it"><span class="n">4</span><div><b>ПЕРЕВОДЫ: одной строкой</b><span>телефон или карта · банк · получатель · сумма · за&nbsp;что, объект</span></div></div><div class="it"><span class="n">5</span><div><b>ЧЕКИ: фото чека целиком + объект</b><span>Чеки покупок по&nbsp;карте компании, чек должен читаться</span></div></div><div class="it"><span class="n">6</span><div><b>Агент спросил: ответь реплаем</b><span>Пока нет ответа, платёж не&nbsp;внесён</span></div></div></div>
+  </div>
+  <div class="foot"><i></i><span>28</span></div>
+</section>
+
+<section class="slide dark s-report" data-title="Отчёт">
+  <div class="in">
+    <p class="kick">Контроль</p>
+    <h2 class="t">Каждое утро: <em>отчёт о&nbsp;платежах</em></h2>
+<div class="cards4"><div class="card"><span class="num">01</span><h3>По будням в&nbsp;10:00</h3><p>ИИ-ФИНАНСИСТ пишет отчёт Павлу Александровичу и&nbsp;Ларисе Юрьевне в&nbsp;личку. В&nbsp;понедельник за&nbsp;пт–вс</p></div><div class="card"><span class="num">02</span><h3>Это деньги компании</h3><p>Каждый платёж виден в&nbsp;отчёте и&nbsp;в&nbsp;ERP</p></div><div class="card"><span class="num">03</span><h3>Неточный платёж правят руками</h3><p>Лариса Юрьевна и&nbsp;Павел Александрович тратят время на&nbsp;перепроверку</p></div><div class="card"><span class="num">04</span><h3>Чёткое сообщение = платёж сразу на&nbsp;месте</h3><p>Объект, сумма и&nbsp;документ в&nbsp;одном сообщении</p></div></div>
+  </div>
+  <div class="foot"><i></i><span>29</span></div>
 </section>
 
 <section class="slide dark s-why" data-title="Почему это важно">
@@ -834,7 +970,20 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <div class="card"><span class="num">02</span><h3>Данные в&nbsp;ERP ложатся неточно</h3><p>Потом их&nbsp;<b>правят руками</b>.</p></div>
     </div>
   </div>
-  <div class="foot"><i></i><span>20</span></div>
+  <div class="foot"><i></i><span>30</span></div>
+</section>
+
+<section class="slide s-sklad" data-title="Склад">
+  <div class="in">
+    <p class="kick">Скоро</p>
+    <h2 class="t">Склад и&nbsp;ИИ-КЛАДОВЩИК</h2>
+    <div class="stack">
+      <div class="row"><span class="num">01</span><div><b>Склад сейчас делается</b></div></div>
+      <div class="row"><span class="num">02</span><div><b>Появится новый агент: ИИ-КЛАДОВЩИК</b><span>Он поможет управлять складом</span></div></div>
+    </div>
+    <img class="mascot png" src="assets/atonchik-sklad.webp" alt="Атончик-кладовщик с планшетом" width="733" height="1100">
+  </div>
+  <div class="foot"><i></i><span>31</span></div>
 </section>
 
 <section class="slide s-rules" data-title="Три правила">
@@ -848,7 +997,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     </div>
     <img class="mascot" src="assets/atonchik-05.webp" alt="Атончик с ключами" width="733" height="1100">
   </div>
-  <div class="foot"><i></i><span>21</span></div>
+  <div class="foot"><i></i><span>32</span></div>
 </section>
 
 </main>
@@ -856,7 +1005,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <div class="progress" id="progress"></div>
 <nav class="ctrl" id="ctrl" aria-label="Листание слайдов">
   <button id="prev" aria-label="Предыдущий слайд">←</button>
-  <span class="cnt" id="cnt">1 / 21</span>
+  <span class="cnt" id="cnt">1 / 32</span>
   <button id="next" aria-label="Следующий слайд">→</button>
   <button id="fs" class="fs" aria-label="Полный экран (F)" title="Полный экран (F)">⛶</button>
 </nav>
