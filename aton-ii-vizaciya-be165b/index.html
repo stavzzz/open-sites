@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>СК АТОН + ИИ: как работать с агентами</title>
+<!-- Сбор команды 04.12.2026. Стиль: палитра СК АТОН и дека «Атончик в digital» (сетка, кикер, номер слайда).
+     Шрифт Manrope (OFL) вместо Gilroy: законного веб-файла Gilroy нет. Скрины ERP со стенда, без сумм и ФИО. -->
+<link rel="icon" href="assets/logo.png" type="image/png">
+<link rel="preload" href="assets/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:200 800;
+  src:url(assets/manrope-cyrillic.woff2) format('woff2');
+  unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:200 800;
+  src:url(assets/manrope-latin.woff2) format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+20BD,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --green:#012D24; --green-2:#145344; --green-3:#1D7467; --olive:#69825B;
+  --grey:#21282B; --grey-2:#949392; --grey-3:#D2D2CF;
+  --gold:#EAA417; --sand:#DFAE73; --beige:#E7D9C5; --mint:#E3ECDD; --brown:#2E1905;
+  --paper:#F6F2E8; --white:#FFFFFF;
+  --k:1px; /* единица холста: 1px на холсте 1920×1080 */
+  --sans:'Manrope',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--grey);background:var(--green);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+.nw{white-space:nowrap}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+/* ——— слайд: общие элементы ——— */
+.slide{position:relative;overflow:hidden;background:var(--paper);color:var(--grey)}
+.slide.dark{background:var(--green);color:var(--white)}
+.in{position:relative;height:100%}
+.kick{font-size:calc(28*var(--k));font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--green-2);margin-bottom:calc(18*var(--k))}
+.dark .kick{color:var(--sand)}
+.t{font-size:calc(76*var(--k));font-weight:800;line-height:1.08;letter-spacing:-.01em;color:var(--green);text-wrap:balance;max-width:calc(1500*var(--k))}
+.dark .t{color:var(--white)}
+.t em{font-style:normal;color:var(--gold)}
+.lead{font-size:calc(44*var(--k));font-weight:700;line-height:1.25;color:var(--green)}
+.dark .lead{color:var(--white)}
+.p{font-size:calc(40*var(--k));font-weight:500;line-height:1.35}
+.small{font-size:calc(34*var(--k));font-weight:500;line-height:1.35;color:var(--grey-2)}
+.dark .small{color:var(--beige)}
+.num{font-weight:800;color:var(--sand)}
+.light-num{color:var(--gold)}
+.foot{position:absolute;left:calc(108*var(--k));right:calc(108*var(--k));bottom:calc(52*var(--k));display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.foot i{display:block;width:calc(162*var(--k));height:calc(4*var(--k));background:var(--green)}
+.foot > span{font-size:calc(26*var(--k));font-weight:700;color:var(--green)}
+.dark .foot i{background:var(--sand)}
+.dark .foot > span{color:var(--beige)}
+.mascot{mix-blend-mode:multiply;pointer-events:none;user-select:none}
+.mascot.png{mix-blend-mode:normal}
+.chip{display:inline-block;padding:calc(8*var(--k)) calc(18*var(--k));border-radius:calc(12*var(--k));font-weight:700;font-size:calc(30*var(--k));line-height:1.25;background:var(--beige);color:var(--green)}
+.chip.gold{background:var(--gold);color:var(--grey)}
+
+/* ——— 1. Титул ——— */
+.s-title .brand{display:flex;align-items:center;gap:calc(22*var(--k))}
+.s-title .brand img{width:calc(60*var(--k));height:auto}
+.s-title .brand b{font-size:calc(40*var(--k));font-weight:800;letter-spacing:.02em}
+.s-title h1{font-size:calc(150*var(--k));font-weight:800;line-height:1;letter-spacing:-.02em;margin-top:calc(120*var(--k))}
+.s-title .foot > span{color:var(--green)}
+.s-title h1 em{font-style:normal;color:var(--gold)}
+.s-title .sub{font-size:calc(66*var(--k));font-weight:700;line-height:1.15;color:var(--beige);margin-top:calc(30*var(--k));max-width:calc(820*var(--k))}
+.s-title .bar{width:calc(246*var(--k));height:calc(8*var(--k));background:var(--gold);margin:calc(64*var(--k)) 0 calc(34*var(--k))}
+.s-title .date{font-size:calc(38*var(--k));font-weight:700;color:var(--sand)}
+.s-title .panel{position:absolute;top:0;right:0;bottom:0;width:calc(840*var(--k));background:var(--paper)}
+.s-title .panel::before{content:'';position:absolute;left:0;top:0;bottom:0;width:calc(34*var(--k));background:var(--sand)}
+.s-title .panel img{position:absolute;bottom:calc(20*var(--k));left:50%;height:calc(1000*var(--k));width:auto;max-width:none;transform:translateX(-46%)}
+
+/* ——— 2. Кто я ——— */
+.s-me .name{font-size:calc(132*var(--k));font-weight:800;line-height:1;letter-spacing:-.02em;color:var(--green);margin-top:calc(150*var(--k))}
+.s-me .role{width:fit-content;position:relative;z-index:1;margin-top:calc(46*var(--k));font-size:calc(52*var(--k));padding:calc(14*var(--k)) calc(30*var(--k))}
+.s-me .what{font-size:calc(52*var(--k));font-weight:600;line-height:1.25;margin-top:calc(54*var(--k));max-width:calc(900*var(--k))}
+.s-me .mascot{position:absolute;right:calc(60*var(--k));bottom:calc(-20*var(--k));height:calc(1000*var(--k));width:auto;max-width:none}
+
+/* ——— 3. ИИ-ВИЗАЦИЯ ——— */
+.s-viz .giant{font-size:calc(236*var(--k));font-weight:800;line-height:.95;letter-spacing:-.03em;color:var(--gold);margin-top:calc(24*var(--k))}
+.s-viz .who{font-size:calc(64*var(--k));font-weight:800;color:var(--white);margin-top:calc(18*var(--k))}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(48*var(--k))}
+.s-viz .cols3{margin-top:calc(70*var(--k))}
+.s-viz .col{border-top:calc(4*var(--k)) solid var(--sand);padding-top:calc(30*var(--k))}
+.s-viz .col .num{font-size:calc(40*var(--k))}
+.s-viz .col h3{font-size:calc(50*var(--k));font-weight:800;line-height:1.15;margin:calc(10*var(--k)) 0 calc(14*var(--k))}
+.s-viz .col p{font-size:calc(40*var(--k));font-weight:500;line-height:1.35;color:var(--beige)}
+
+/* ——— 4. Схема ——— */
+.scheme{position:relative;margin-top:calc(30*var(--k));height:calc(720*var(--k))}
+.scheme svg{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;border-radius:calc(24*var(--k));padding:calc(28*var(--k)) calc(34*var(--k));background:var(--white);border:calc(2*var(--k)) solid var(--grey-3)}
+.node h3{font-size:calc(46*var(--k));font-weight:800;color:var(--green);line-height:1.1}
+.node .chip{margin:calc(14*var(--k)) 0 calc(14*var(--k))}
+.node p{font-size:calc(38*var(--k));font-weight:500;line-height:1.3}
+.node.erp{background:var(--green);border-color:var(--green);color:var(--white);text-align:center;display:flex;flex-direction:column;justify-content:center}
+.node.erp h3{color:var(--white);font-size:calc(64*var(--k))}
+.node.erp p{color:var(--beige);margin-top:calc(8*var(--k))}
+.node.soon{background:transparent;border:calc(4*var(--k)) dashed var(--gold);text-align:center;display:flex;align-items:center;justify-content:center;gap:calc(18*var(--k))}
+.node.soon h3{font-size:calc(40*var(--k))}
+.n-erp{left:calc(632*var(--k));top:calc(262*var(--k));width:calc(440*var(--k));height:calc(196*var(--k))}
+.n-bro{left:calc(302*var(--k));top:0;width:calc(1100*var(--k));height:calc(196*var(--k))}
+.n-fin{left:0;top:calc(198*var(--k));width:calc(560*var(--k));height:calc(324*var(--k))}
+.n-rev{right:0;top:calc(198*var(--k));width:calc(560*var(--k));height:calc(324*var(--k))}
+.n-kl{left:calc(552*var(--k));top:calc(586*var(--k));width:calc(600*var(--k));height:calc(120*var(--k))}
+.n-bro{display:grid;grid-template-columns:auto 1fr;column-gap:calc(30*var(--k));align-items:center}
+.n-bro h3{font-size:calc(64*var(--k))}
+
+/* ——— 5. ERP ——— */
+.two{display:grid;grid-template-columns:calc(620*var(--k)) minmax(0,1fr);gap:calc(72*var(--k));margin-top:calc(56*var(--k))}
+.dots{list-style:none;display:grid;gap:calc(26*var(--k));margin-top:calc(40*var(--k))}
+.dots li{position:relative;padding-left:calc(50*var(--k));font-size:calc(40*var(--k));font-weight:600;line-height:1.25}
+.dots li::before{content:'';position:absolute;left:0;top:calc(14*var(--k));width:calc(20*var(--k));height:calc(20*var(--k));border-radius:50%;background:var(--gold)}
+.shots{position:relative;height:calc(700*var(--k))}
+.shot{border-radius:calc(18*var(--k));overflow:hidden;border:calc(2*var(--k)) solid var(--grey-3);box-shadow:0 calc(24*var(--k)) calc(60*var(--k)) rgba(1,45,36,.18);background:var(--white)}
+.shots .a{position:absolute;left:0;top:0;width:calc(980*var(--k))}
+.shots .b{position:absolute;right:0;bottom:calc(10*var(--k));width:calc(760*var(--k))}
+
+/* ——— 6. Роли ——— */
+.roles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:calc(22*var(--k));align-content:start}
+.role{border-radius:calc(20*var(--k));background:var(--green-2);padding:calc(30*var(--k)) calc(32*var(--k));font-size:calc(40*var(--k));font-weight:800;line-height:1.15;min-height:calc(128*var(--k));display:flex;align-items:center}
+.role.soon{background:transparent;border:calc(4*var(--k)) dashed var(--gold);justify-content:space-between;gap:calc(12*var(--k))}
+.role.soon .chip{font-size:calc(26*var(--k))}
+.s-roles .two{grid-template-columns:calc(800*var(--k)) minmax(0,1fr);margin-top:calc(60*var(--k))}
+.s-roles .cap{margin-top:calc(20*var(--k))}
+.s-roles .shot{border-color:var(--green-2);box-shadow:none}
+
+/* ——— 7. Склад ——— */
+.s-sklad .mascot{position:absolute;right:calc(120*var(--k));bottom:calc(-30*var(--k));height:calc(1010*var(--k));width:auto;max-width:none}
+.s-sklad .stack{margin-top:calc(80*var(--k));display:grid;gap:calc(40*var(--k));max-width:calc(1000*var(--k))}
+.s-sklad .row{display:grid;grid-template-columns:calc(96*var(--k)) 1fr;align-items:start}
+.s-sklad .row .num{font-size:calc(52*var(--k));color:var(--gold);line-height:1.1}
+.s-sklad .row b{display:block;font-size:calc(54*var(--k));font-weight:800;color:var(--green);line-height:1.15}
+.s-sklad .row > div > span{display:block;font-size:calc(40*var(--k));font-weight:500;margin-top:calc(10*var(--k))}
+
+/* ——— 8. Ревизор ——— */
+.formula{display:flex;align-items:center;gap:calc(22*var(--k));margin-top:calc(64*var(--k));flex-wrap:wrap}
+.formula .tile{background:var(--green);color:var(--white);border-radius:calc(20*var(--k));padding:calc(28*var(--k)) calc(34*var(--k));font-size:calc(42*var(--k));font-weight:800;line-height:1.15}
+.formula .tile small{display:block;font-size:calc(28*var(--k));font-weight:600;color:var(--sand);margin-top:calc(6*var(--k))}
+.formula .op{font-size:calc(64*var(--k));font-weight:800;color:var(--gold)}
+.s-rev .note{margin-top:calc(26*var(--k))}
+.s-rev .mascot{position:absolute;right:calc(70*var(--k));bottom:calc(-20*var(--k));height:calc(860*var(--k));width:auto;max-width:none}
+.example{margin-top:calc(56*var(--k));display:flex;align-items:flex-end;gap:calc(26*var(--k))}
+.example .lbl{font-size:calc(28*var(--k));font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--green-2);margin-bottom:calc(14*var(--k))}
+
+/* сообщения чата */
+.bub{background:var(--white);border-radius:calc(22*var(--k)) calc(22*var(--k)) calc(22*var(--k)) calc(6*var(--k));padding:calc(14*var(--k));box-shadow:0 calc(6*var(--k)) calc(24*var(--k)) rgba(1,45,36,.10);width:max-content;max-width:100%}
+.bub .ph{display:grid;grid-template-columns:repeat(3,calc(150*var(--k)));gap:calc(6*var(--k));border-radius:calc(14*var(--k));overflow:hidden}
+.bub .ph img{width:100%;height:calc(190*var(--k));object-fit:cover}
+.bub .cap{font-size:calc(38*var(--k));font-weight:600;line-height:1.3;padding:calc(12*var(--k)) calc(10*var(--k)) calc(4*var(--k));color:var(--grey)}
+.bub .cap.none{color:var(--grey-2);font-style:italic;font-weight:500}
+.bub.txt{padding:calc(16*var(--k)) calc(24*var(--k))}
+.bub.txt .cap{padding:0}
+.bub.bot{background:var(--mint);border-radius:calc(22*var(--k)) calc(22*var(--k)) calc(22*var(--k)) calc(6*var(--k))}
+.bub.bot .who{font-size:calc(26*var(--k));font-weight:800;letter-spacing:.06em;color:var(--green-3);margin-bottom:calc(4*var(--k))}
+.thread{display:grid;grid-template-columns:minmax(0,1fr);gap:calc(14*var(--k));justify-items:start}
+.when{font-size:calc(30*var(--k));font-weight:600;color:var(--grey-2)}
+
+/* ——— 9. Финансист ——— */
+.topics{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(36*var(--k));margin-top:calc(60*var(--k))}
+.topic{background:var(--green-2);border-radius:calc(24*var(--k));padding:calc(36*var(--k)) calc(36*var(--k)) calc(40*var(--k));min-height:calc(560*var(--k))}
+.topic .chip{font-size:calc(34*var(--k));font-weight:800;letter-spacing:.04em}
+.topic ul{list-style:none;margin-top:calc(34*var(--k));display:grid;gap:calc(14*var(--k))}
+.topic li{font-size:calc(42*var(--k));font-weight:600;line-height:1.3}
+.topic li.plus{color:var(--gold);font-weight:800;font-size:calc(44*var(--k));line-height:1}
+.topic li.mut{color:var(--beige);font-weight:500}
+.topic .line{margin-top:calc(8*var(--k));display:grid;gap:calc(8*var(--k))}
+.topic .line > span{font-size:calc(40*var(--k));font-weight:600;line-height:1.25}
+.topic .line > span::before{content:'· ';color:var(--gold);font-weight:800}
+
+/* ——— 10. Как не надо / как надо ——— */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:calc(60*var(--k));margin-top:calc(34*var(--k))}
+.s-vs .real{margin-top:calc(30*var(--k))}
+.side{display:grid;grid-template-columns:calc(200*var(--k)) minmax(0,1fr);gap:calc(20*var(--k));align-items:start}
+.side .mascot{width:100%;height:auto;margin-top:calc(10*var(--k))}
+.verdict{display:flex;align-items:center;gap:calc(16*var(--k));font-size:calc(46*var(--k));font-weight:800;margin-bottom:calc(18*var(--k));color:var(--green)}
+.mark{flex:none;width:calc(58*var(--k));height:calc(58*var(--k));border-radius:50%;display:grid;place-items:center;font-size:calc(34*var(--k));font-weight:800;color:var(--white)}
+.mark.no{background:var(--brown)}
+.mark.yes{background:var(--green-3)}
+.side .bub .ph{grid-template-columns:repeat(3,calc(120*var(--k)))}
+.side .bub .ph img{height:calc(130*var(--k))}
+.side .bub .cap{font-size:calc(37*var(--k))}
+.side .bub.txt{padding:calc(12*var(--k)) calc(22*var(--k))}
+.real{margin-top:calc(36*var(--k));border-left:calc(6*var(--k)) solid var(--gold);padding:calc(6*var(--k)) 0 calc(6*var(--k)) calc(26*var(--k));font-size:calc(36*var(--k));font-weight:500;line-height:1.35}
+.real b{font-weight:800;color:var(--green)}
+
+.table{margin-top:calc(46*var(--k));display:grid;gap:calc(18*var(--k))}
+.tr{display:grid;grid-template-columns:calc(300*var(--k)) calc(600*var(--k)) minmax(0,1fr);gap:calc(22*var(--k));align-items:stretch}
+.th{font-size:calc(30*var(--k));font-weight:800;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:calc(14*var(--k));color:var(--green-2)}
+.th .mark{width:calc(46*var(--k));height:calc(46*var(--k));font-size:calc(26*var(--k))}
+.td{border-radius:calc(20*var(--k));padding:calc(24*var(--k)) calc(28*var(--k));font-size:calc(40*var(--k));font-weight:600;line-height:1.3;display:flex;align-items:center}
+.td.topic-name{background:var(--green);color:var(--white);font-weight:800;letter-spacing:.04em}
+.td.no{background:var(--beige);color:var(--brown)}
+.td.yes{background:var(--white);color:var(--green);border:calc(3*var(--k)) solid var(--green-3)}
+.td small{display:block;font-size:calc(32*var(--k));font-weight:600;color:var(--green-3);margin-top:calc(6*var(--k))}
+
+/* ——— 11. Почему важно ——— */
+.loop{display:flex;align-items:center;gap:calc(18*var(--k));margin-top:calc(56*var(--k));flex-wrap:wrap}
+.loop .st{border:calc(3*var(--k)) solid var(--green-3);border-radius:calc(40*var(--k));padding:calc(16*var(--k)) calc(28*var(--k));font-size:calc(38*var(--k));font-weight:700;color:var(--mint)}
+.loop .ar{font-size:calc(44*var(--k));color:var(--sand);font-weight:800}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:calc(40*var(--k));margin-top:calc(60*var(--k))}
+.why .card{background:var(--green-2);border-radius:calc(24*var(--k));padding:calc(40*var(--k)) calc(44*var(--k))}
+.why .card .num{font-size:calc(44*var(--k));color:var(--gold)}
+.why .card h3{font-size:calc(52*var(--k));font-weight:800;line-height:1.15;margin:calc(14*var(--k)) 0 calc(18*var(--k))}
+.why .card p{font-size:calc(40*var(--k));font-weight:500;line-height:1.35;color:var(--beige)}
+.why .card p b{color:var(--white);font-weight:800}
+
+/* ——— 12. Три правила ——— */
+.rules{margin-top:calc(60*var(--k));display:grid;gap:calc(30*var(--k));max-width:calc(1200*var(--k))}
+.rule{display:grid;grid-template-columns:calc(140*var(--k)) 1fr;align-items:center;background:var(--white);border-radius:calc(24*var(--k));padding:calc(30*var(--k)) calc(40*var(--k));border:calc(2*var(--k)) solid var(--grey-3)}
+.rule .n{font-size:calc(110*var(--k));font-weight:800;line-height:.9;color:var(--gold)}
+.rule b{font-size:calc(54*var(--k));font-weight:800;line-height:1.15;color:var(--green)}
+.rule > div > span{display:block;font-size:calc(38*var(--k));font-weight:500;color:var(--grey);margin-top:calc(8*var(--k))}
+.s-rules .mascot{position:absolute;right:calc(70*var(--k));bottom:calc(-20*var(--k));height:calc(1000*var(--k));width:auto;max-width:none}
+
+/* ——— интерфейс показа ——— */
+.progress{position:fixed;left:0;bottom:0;height:6px;background:var(--gold);width:0;z-index:30;transition:width .3s ease}
+.ctrl{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:31;display:none;align-items:center;gap:6px;padding:6px;border-radius:14px;
+  background:rgba(1,45,36,.82);color:var(--white);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:opacity .4s}
+.ctrl button{min-width:44px;height:44px;border-radius:10px;font-size:20px;font-weight:800;display:grid;place-items:center;padding:0 10px}
+.ctrl button:hover{background:rgba(255,255,255,.12)}
+.ctrl button:disabled{opacity:.3;cursor:default;background:none}
+.ctrl .cnt{font-size:16px;font-weight:700;min-width:70px;text-align:center;font-variant-numeric:tabular-nums}
+.ctrl .fs{font-size:15px;font-weight:700}
+.idle .ctrl{opacity:0}
+.idle{cursor:none}
+
+/* ——— режим слайдов: планшет и компьютер ——— */
+@media (min-width:768px){
+  html,body{height:100%;overflow:hidden}
+  body{background:var(--bg,var(--green));transition:background .3s}
+  .slide{position:absolute;left:50%;top:50%;width:1920px;height:1080px;margin:-540px 0 0 -960px;transform:scale(var(--s,.5));
+    opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
+  .slide.on{opacity:1;visibility:visible;transition:opacity .35s ease}
+  .in{padding:88px 108px 120px}
+  .ctrl{display:flex}
+}
+@media (min-width:768px) and (prefers-reduced-motion:reduce){ .slide,.slide.on{transition:none} }
+
+/* ——— лента: телефон ——— */
+@media (max-width:767px){
+  :root{--k:.44px}
+  .slide{border-bottom:1px solid rgba(1,45,36,.12)}
+  .in{padding:44px 20px 64px}
+  .foot{left:20px;right:20px;bottom:22px}
+  .foot i{width:60px;height:3px}
+  .foot > span{font-size:13px}
+  .kick{font-size:13px;margin-bottom:10px}
+  .t{font-size:30px}
+  .p,.dots li,.topic li,.topic .line > span,.why .card p,.rule > div > span,.s-sklad .row > div > span,.s-viz .col p,.node p{font-size:17px}
+  .chip{font-size:14px}
+  .small,.real,.when,.td small{font-size:15px}
+
+  .s-title .in{padding-bottom:0}
+  .s-title h1{font-size:54px;margin-top:48px}
+  .s-title .sub{font-size:26px}
+  .s-title .bar{margin:28px 0 16px;width:120px;height:5px}
+  .s-title .date{font-size:17px}
+  .s-title .brand b{font-size:20px}
+  .s-title .brand img{width:34px}
+  .s-title .panel{position:relative;width:auto;height:380px;margin:36px -20px 0}
+  .s-title .panel::before{width:100%;height:10px;bottom:auto}
+  .s-title .panel img{height:360px;bottom:0;transform:translateX(-50%)}
+
+  .s-me .name{font-size:46px;margin-top:20px}
+  .s-me .role{font-size:20px;margin-top:20px;padding:8px 14px}
+  .s-me .what{font-size:22px;margin-top:22px}
+  .s-me .mascot,.s-rev .mascot,.s-rules .mascot{position:static;height:300px;margin:24px auto 0}
+
+  .s-viz .giant{font-size:min(13vw,60px)}
+  .s-viz .who{font-size:26px}
+  .cols3,.topics,.why,.vs,.roles,.two,.s-roles .two{grid-template-columns:1fr}
+  .s-viz .cols3{margin-top:36px;gap:24px}
+  .s-viz .col h3{font-size:24px}
+  .s-viz .col .num{font-size:20px}
+
+  .scheme{height:auto;display:grid;gap:12px;margin-top:24px}
+  .scheme svg{display:none}
+  .node{position:static;width:auto!important;height:auto!important;padding:18px 18px}
+  .node h3,.n-bro h3{font-size:24px}
+  .node.erp{order:-1;padding:22px}
+  .node.erp h3{font-size:30px}
+  .n-bro{display:block}
+  .node.soon{flex-wrap:wrap}
+  .node.soon h3{font-size:20px}
+
+  .two{gap:28px;margin-top:24px}
+  .lead{font-size:22px}
+  .dots{gap:12px;margin-top:16px}
+  .dots li{padding-left:26px}
+  .dots li::before{width:12px;height:12px;top:7px}
+  .shots{height:auto;display:grid;gap:12px}
+  .shots .a,.shots .b{position:static;width:auto}
+  .shot{border-radius:12px}
+
+  .role{font-size:20px;min-height:0;padding:16px 18px}
+  .role.soon .chip{font-size:13px}
+
+  .s-sklad .mascot{position:static;height:320px;margin:28px auto 0}
+  .s-sklad .stack{margin-top:28px;gap:20px}
+  .s-sklad .row{grid-template-columns:44px 1fr}
+  .s-sklad .row .num{font-size:24px}
+  .s-sklad .row b{font-size:22px}
+
+  .formula{margin-top:24px;gap:10px}
+  .formula .tile{font-size:20px;padding:14px 16px}
+  .formula .tile small{font-size:13px}
+  .formula .op{font-size:28px}
+  .example{margin-top:28px;flex-direction:column;align-items:flex-start}
+  .example .lbl{font-size:13px}
+  .bub .ph,.side .bub .ph{grid-template-columns:repeat(3,1fr)}
+  .bub .ph img,.side .bub .ph img{height:96px}
+  .bub .cap,.side .bub .cap{font-size:17px}
+  .bub.bot .who{font-size:12px}
+
+  .topics{margin-top:24px;gap:14px}
+  .topic{min-height:0;padding:20px}
+  .topic .chip{font-size:16px}
+  .topic ul{margin-top:16px}
+  .topic li.plus{font-size:22px}
+
+  .vs{gap:40px;margin-top:20px}
+  .side{grid-template-columns:96px 1fr;gap:14px}
+  .verdict{font-size:24px;margin-bottom:14px}
+  .mark{width:34px;height:34px;font-size:18px}
+
+  .table{margin-top:24px;gap:22px}
+  .tr{grid-template-columns:1fr;gap:8px}
+  .tr.head{display:none}
+  .td{font-size:17px;padding:14px 16px}
+  .td.no::before{content:'✕ ';font-weight:800;margin-right:6px}
+  .td.yes::before{content:'✓ ';font-weight:800;margin-right:6px}
+
+  .loop{margin-top:24px;gap:8px}
+  .loop .st{font-size:15px;padding:8px 14px}
+  .loop .ar{font-size:20px}
+  .why{margin-top:24px;gap:14px}
+  .why .card{padding:22px}
+  .why .card .num{font-size:22px}
+  .why .card h3{font-size:24px}
+
+  .rules{margin-top:24px;gap:14px}
+  .rule{grid-template-columns:52px 1fr;padding:18px}
+  .rule .n{font-size:44px}
+  .rule b{font-size:22px}
+}
+</style>
+</head>
+<body>
+
+<main id="deck">
+
+<!-- 1 -->
+<section class="slide dark s-title" data-title="Титул">
+  <div class="in">
+    <div class="brand"><img src="assets/logo.png" alt="" width="134" height="163"><b>СК АТОН</b></div>
+    <h1>СК АТОН<br><em>+ ИИ</em></h1>
+    <p class="sub">Как работать с&nbsp;ИИ-агентами</p>
+    <div class="bar"></div>
+    <p class="date">Сбор команды · 04.12.2026</p>
+    <div class="panel"><img class="mascot" src="assets/atonchik-01.webp" alt="Атончик показывает палец вверх" width="733" height="1100"></div>
+  </div>
+  <div class="foot"><i></i><span>01</span></div>
+</section>
+
+<!-- 2 -->
+<section class="slide s-me" data-title="Кто я">
+  <div class="in">
+    <p class="kick">Кто я</p>
+    <p class="name">Станислав<br>Панков</p>
+    <p class="chip gold role">ИИ-ДИРЕКТОР</p>
+    <p class="what">Строю ERP и&nbsp;ИИ-агентов СК АТОН</p>
+    <img class="mascot" src="assets/atonchik-04.webp" alt="" width="733" height="1100">
+  </div>
+  <div class="foot"><i></i><span>02</span></div>
+</section>
+
+<!-- 3 -->
+<section class="slide dark s-viz" data-title="ИИ-ВИЗАЦИЯ">
+  <div class="in">
+    <p class="kick">Что происходит</p>
+    <p class="giant">ИИ-ВИЗАЦИЯ</p>
+    <p class="who">СК АТОН</p>
+    <div class="cols3">
+      <div class="col"><span class="num">01</span><h3>Уже идёт</h3><p>ИИ-агенты работают в&nbsp;наших чатах и&nbsp;в&nbsp;ERP</p></div>
+      <div class="col"><span class="num">02</span><h3>Будет нарастать</h3><p>Агентов и&nbsp;задач для них станет больше</p></div>
+      <div class="col"><span class="num">03</span><h3>Наша задача</h3><p>Адаптироваться и&nbsp;работать по&nbsp;регламентам. Теперь это обязательно</p></div>
+    </div>
+  </div>
+  <div class="foot"><i></i><span>03</span></div>
+</section>
+
+<!-- 4 -->
+<section class="slide s-scheme" data-title="Что уже работает">
+  <div class="in">
+    <p class="kick">Что уже работает</p>
+    <h2 class="t">ERP в центре, агенты вокруг</h2>
+    <div class="scheme">
+      <svg viewBox="0 0 1704 720" preserveAspectRatio="none" aria-hidden="true">
+        <g stroke="#145344" stroke-width="4" fill="none">
+          <line x1="560" y1="360" x2="632" y2="360"/>
+          <line x1="1072" y1="360" x2="1144" y2="360"/>
+          <line x1="852" y1="196" x2="852" y2="262"/>
+        </g>
+        <line x1="852" y1="458" x2="852" y2="586" stroke="#EAA417" stroke-width="4" stroke-dasharray="12 10"/>
+        <g fill="#EAA417"><circle cx="632" cy="360" r="9"/><circle cx="1072" cy="360" r="9"/><circle cx="852" cy="262" r="9"/></g>
+      </svg>
+      <div class="node erp n-erp"><h3>ERP</h3><p>вся информация</p></div>
+      <div class="node n-bro"><h3>БРО</h3><p>Главный агент: видит всю систему. Помогает Павлу Александровичу управлять бизнесом</p></div>
+      <div class="node n-fin"><h3>ИИ-ФИНАНСИСТ</h3><span class="chip">чат «ПЛАТЕЖИ ATON»</span><p>Счета, переводы, чеки</p></div>
+      <div class="node n-rev"><h3>ИИ-РЕВИЗОР</h3><span class="chip">чат «СТРОЙКА ATON»</span><p>Фото и&nbsp;видео работ по&nbsp;объектам и&nbsp;этапам</p></div>
+      <div class="node soon n-kl"><span class="chip gold">скоро</span><h3>ИИ-КЛАДОВЩИК</h3></div>
+    </div>
+  </div>
+  <div class="foot"><i></i><span>04</span></div>
+</section>
+
+<!-- 5 -->
+<section class="slide s-erp" data-title="ERP">
+  <div class="in">
+    <p class="kick">ERP</p>
+    <h2 class="t">Всё в одной системе</h2>
+    <div class="two">
+      <div>
+        <p class="lead">Бухгалтерия теперь ведётся в&nbsp;ERP</p>
+        <ul class="dots">
+          <li>Учёт всех операций по&nbsp;стройке</li>
+          <li>Объекты и&nbsp;этапы</li>
+          <li>Документы и&nbsp;договоры</li>
+          <li>Фото с&nbsp;объектов</li>
+        </ul>
+      </div>
+      <div class="shots">
+        <img class="shot a" src="assets/erp-obekty.webp" alt="ERP: список объектов с готовностью" width="1600" height="1000">
+        <img class="shot b" src="assets/erp-hod-stroyki.webp" alt="ERP: ход стройки объекта" width="1600" height="623">
+      </div>
+    </div>
+  </div>
+  <div class="foot"><i></i><span>05</span></div>
+</section>
+
+<!-- 6 -->
+<section class="slide dark s-roles" data-title="Роли в ERP">
+  <div class="in">
+    <p class="kick">Роли в ERP</p>
+    <h2 class="t">Каждый видит свой экран</h2>
+    <div class="two">
+      <div class="roles">
+        <div class="role">ПТО</div>
+        <div class="role">Строительство</div>
+        <div class="role">Владелец</div>
+        <div class="role">Бухгалтер</div>
+        <div class="role soon">Снабжение<span class="chip gold">скоро</span></div>
+        <div class="role soon">Кладовщик<span class="chip gold">скоро</span></div>
+      </div>
+      <div>
+        <img class="shot" src="assets/erp-etapy.webp" alt="ERP: экран ПТО, этапы объекта" width="1600" height="1005">
+        <p class="small cap">Экран ПТО: этапы объекта</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><i></i><span>06</span></div>
+</section>
+
+<!-- 7 -->
+<section class="slide s-sklad" data-title="Склад">
+  <div class="in">
+    <p class="kick">Скоро</p>
+    <h2 class="t">Склад и&nbsp;ИИ-КЛАДОВЩИК</h2>
+    <div class="stack">
+      <div class="row"><span class="num">01</span><div><b>Склад сейчас делается</b></div></div>
+      <div class="row"><span class="num">02</span><div><b>Появится новый агент: ИИ-КЛАДОВЩИК</b><span>Он поможет управлять складом</span></div></div>
+    </div>
+    <img class="mascot png" src="assets/atonchik-sklad.webp" alt="Атончик-кладовщик с планшетом" width="733" height="1100">
+  </div>
+  <div class="foot"><i></i><span>07</span></div>
+</section>
+
+<!-- 8 -->
+<section class="slide s-rev" data-title="СТРОЙКА ATON">
+  <div class="in">
+    <p class="kick">Чат «СТРОЙКА ATON» → ИИ-РЕВИЗОР</p>
+    <h2 class="t">Одно сообщение = фото + подпись</h2>
+    <div class="formula">
+      <div class="tile">Фото или видео</div><span class="op">+</span>
+      <div class="tile">Объект<small>номер, например 26.28</small></div><span class="op">+</span>
+      <div class="tile">Что сделано<small>этап и статус</small></div>
+    </div>
+    <div class="example">
+      <div>
+        <p class="lbl">Пример</p>
+        <div class="bub">
+          <div class="ph"><img src="assets/foto-1.webp" alt=""><img src="assets/foto-2.webp" alt=""><img src="assets/foto-3.webp" alt=""></div>
+          <p class="cap">26.28, кладка стен 2 этажа, готово</p>
+        </div>
+      </div>
+    </div>
+    <img class="mascot" src="assets/atonchik-07.webp" alt="" width="733" height="1100">
+  </div>
+  <div class="foot"><i></i><span>08</span></div>
+</section>
+
+<!-- 9 -->
+<section class="slide dark s-fin" data-title="ПЛАТЕЖИ ATON">
+  <div class="in">
+    <p class="kick">Чат «ПЛАТЕЖИ ATON» → ИИ-ФИНАНСИСТ</p>
+    <h2 class="t">Три темы: что писать в&nbsp;каждую</h2>
+    <div class="topics">
+      <div class="topic">
+        <span class="chip gold">СЧЕТА</span>
+        <ul>
+          <li>Счёт: PDF или фото</li>
+          <li class="plus">+</li>
+          <li>Подпись: объект, что за&nbsp;материал</li>
+        </ul>
+      </div>
+      <div class="topic">
+        <span class="chip gold">ПЕРЕВОДЫ</span>
+        <ul>
+          <li>Одной строкой:</li>
+          <li class="line"><span>телефон или карта</span><span>банк</span><span>получатель</span><span>сумма</span><span>за что, объект</span></li>
+        </ul>
+      </div>
+      <div class="topic">
+        <span class="chip gold">ЧЕКИ</span>
+        <ul>
+          <li>Фото чека</li>
+          <li class="plus">+</li>
+          <li>Объект</li>
+          <li class="mut">и&nbsp;что купили</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><i></i><span>09</span></div>
+</section>
+
+<!-- 10 -->
+<section class="slide s-vs" data-title="СТРОЙКА: как надо">
+  <div class="in">
+    <p class="kick">Чат «СТРОЙКА ATON»</p>
+    <h2 class="t">Как не надо и&nbsp;как надо</h2>
+    <div class="vs">
+      <div class="side">
+        <img class="mascot png" src="assets/atonchik-grustny.webp" alt="Грустный Атончик" width="733" height="1100">
+        <div>
+          <p class="verdict"><span class="mark no">✕</span>Как не надо</p>
+          <div class="thread">
+            <div class="bub"><div class="ph"><img src="assets/foto-1.webp" alt=""><img src="assets/foto-2.webp" alt=""><img src="assets/foto-3.webp" alt=""></div><p class="cap none">без подписи</p></div>
+            <div class="bub txt"><p class="cap">это 26.28 <span class="when">· через минуту</span></p></div>
+            <div class="bub txt bot"><p class="who">ИИ-РЕВИЗОР</p><p class="cap">🤔 Жду объект и&nbsp;что сделано</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="side">
+        <img class="mascot png" src="assets/atonchik-vesyoly.webp" alt="Весёлый Атончик" width="733" height="1100">
+        <div>
+          <p class="verdict"><span class="mark yes">✓</span>Как надо</p>
+          <div class="thread">
+            <div class="bub"><div class="ph"><img src="assets/foto-1.webp" alt=""><img src="assets/foto-2.webp" alt=""><img src="assets/foto-3.webp" alt=""></div><p class="cap">26.28, кладка стен 2 этажа, готово</p></div>
+            <div class="bub txt bot"><p class="who">ИИ-РЕВИЗОР</p><p class="cap">📸 Фото принял!</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="real"><b>Было в&nbsp;чате:</b> 13 фото и&nbsp;3 видео с&nbsp;подписью «Дом 26.28», без этапа. Легли без привязки к&nbsp;этапу, теперь их&nbsp;разбирают руками.</p>
+  </div>
+  <div class="foot"><i></i><span>10</span></div>
+</section>
+
+<!-- 11 -->
+<section class="slide s-vs2" data-title="ПЛАТЕЖИ: как надо">
+  <div class="in">
+    <p class="kick">Чат «ПЛАТЕЖИ ATON»</p>
+    <h2 class="t">Как не надо и&nbsp;как надо</h2>
+    <div class="table">
+      <div class="tr head"><span></span><span class="th"><span class="mark no">✕</span>Как не надо</span><span class="th"><span class="mark yes">✓</span>Как надо</span></div>
+      <div class="tr"><div class="td topic-name">ПЕРЕВОДЫ</div><div class="td no">«скиньте Саше за&nbsp;доставку»</div><div class="td yes">+7 900 000-00-00, ОЗОН БАНК, Александр&nbsp;И., 3000&nbsp;₽, доставка планкена, База</div></div>
+      <div class="tr"><div class="td topic-name">СЧЕТА</div><div class="td no">PDF без подписи</div><div class="td yes">PDF + «26.10, котёл и&nbsp;сантехника»</div></div>
+      <div class="tr"><div class="td topic-name">ЧЕКИ</div><div class="td no">Чек без подписи или чек в&nbsp;теме СЧЕТА</div><div class="td yes"><span>Фото чека + «26.28» в&nbsp;теме ЧЕКИ<small>Финансист ответил «✅ Разнёс!» сразу</small></span></div></div>
+    </div>
+  </div>
+  <div class="foot"><i></i><span>11</span></div>
+</section>
+
+<!-- 12 -->
+<section class="slide dark s-why" data-title="Почему это важно">
+  <div class="in">
+    <p class="kick">Почему это важно</p>
+    <h2 class="t">Неполное сообщение = <em>лишний круг вопросов</em></h2>
+    <div class="loop" aria-hidden="true">
+      <span class="st">Сообщение без данных</span><span class="ar">→</span>
+      <span class="st">Агент переспрашивает</span><span class="ar">→</span>
+      <span class="st">Ждём ответ</span><span class="ar">→</span>
+      <span class="st">Ещё круг</span>
+    </div>
+    <div class="why">
+      <div class="card"><span class="num">01</span><h3>Каждый круг тратит токены</h3><p>Токены: <b>топливо ИИ</b>. За&nbsp;него платит Павел Александрович.</p></div>
+      <div class="card"><span class="num">02</span><h3>Данные в&nbsp;ERP ложатся неточно</h3><p>Потом их&nbsp;<b>правят руками</b>.</p></div>
+    </div>
+  </div>
+  <div class="foot"><i></i><span>12</span></div>
+</section>
+
+<!-- 13 -->
+<section class="slide s-rules" data-title="Три правила">
+  <div class="in">
+    <p class="kick">Итог · можно сфотографировать</p>
+    <h2 class="t">Три правила</h2>
+    <div class="rules">
+      <div class="rule"><span class="n">1</span><div><b>Одно сообщение = вся информация</b></div></div>
+      <div class="rule"><span class="n">2</span><div><b>Пиши в&nbsp;нужный чат и&nbsp;нужную тему</b></div></div>
+      <div class="rule"><span class="n">3</span><div><b>Агент спросил? Ответь реплаем</b><span>Ответ на&nbsp;его вопрос (reply), а&nbsp;не&nbsp;новым сообщением</span></div></div>
+    </div>
+    <img class="mascot" src="assets/atonchik-05.webp" alt="Атончик с ключами" width="733" height="1100">
+  </div>
+  <div class="foot"><i></i><span>13</span></div>
+</section>
+
+</main>
+
+<div class="progress" id="progress"></div>
+<nav class="ctrl" id="ctrl" aria-label="Листание слайдов">
+  <button id="prev" aria-label="Предыдущий слайд">←</button>
+  <span class="cnt" id="cnt">1 / 13</span>
+  <button id="next" aria-label="Следующий слайд">→</button>
+  <button id="fs" class="fs" aria-label="Полный экран (F)" title="Полный экран (F)">⛶</button>
+</nav>
+
+<script>
+(function(){
+  "use strict";
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var total = slides.length, cur = 0;
+  var deck = window.matchMedia("(min-width:768px)");
+  var prog = document.getElementById("progress"), cnt = document.getElementById("cnt");
+  var prev = document.getElementById("prev"), next = document.getElementById("next"), fs = document.getElementById("fs");
+
+  // типографика: неразрывный пробел после коротких слов
+  (function nbsp(root){
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) n.nodeValue = n.nodeValue.replace(/(^|[\s«(])([А-Яа-яЁё]{1,2})\s+/g, "$1$2 ");
+    // слова с дефисом (ИИ-агенты) не переносим по дефису
+    var hy = [], w2 = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    while ((n = w2.nextNode())) if (/[А-Яа-яЁёA-Za-z]-[А-Яа-яЁёA-Za-z]/.test(n.nodeValue)) hy.push(n);
+    hy.forEach(function(t){
+      var f = document.createDocumentFragment();
+      t.nodeValue.split(/([^\s «»(),.:;!?]+-[^\s «»(),.:;!?]+)/).forEach(function(part, i){
+        if (!part) return;
+        if (i % 2) { var sp = document.createElement("span"); sp.className = "nw"; sp.textContent = part; f.appendChild(sp); }
+        else f.appendChild(document.createTextNode(part));
+      });
+      t.parentNode.replaceChild(f, t);
+    });
+  })(document.getElementById("deck"));
+
+  function fit(){
+    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    document.documentElement.style.setProperty("--s", s);
+  }
+  function paint(){
+    cnt.textContent = (cur + 1) + " / " + total;
+    prog.style.width = ((cur + 1) / total * 100) + "%";
+    prev.disabled = cur === 0; next.disabled = cur === total - 1;
+    document.body.style.setProperty("--bg", slides[cur].classList.contains("dark") ? "#012D24" : "#F6F2E8");
+  }
+  function layout(){
+    slides.forEach(function(s, i){
+      var on = !deck.matches || i === cur;
+      s.classList.toggle("on", deck.matches && i === cur);
+      if (on) { s.removeAttribute("aria-hidden"); s.inert = false; }
+      else { s.setAttribute("aria-hidden", "true"); s.inert = true; }
+    });
+  }
+  function go(i, fromScroll){
+    cur = Math.max(0, Math.min(total - 1, i));
+    if (deck.matches) layout();
+    else if (!fromScroll) slides[cur].scrollIntoView();
+    paint();
+    if (history.replaceState) history.replaceState(null, "", "#" + (cur + 1));
+  }
+  prev.addEventListener("click", function(e){ e.stopPropagation(); go(cur - 1); });
+  next.addEventListener("click", function(e){ e.stopPropagation(); go(cur + 1); });
+  function toggleFs(){
+    var d = document;
+    if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    else { var el = d.documentElement, rq = el.requestFullscreen || el.webkitRequestFullscreen; if (rq) rq.call(el); }
+  }
+  fs.addEventListener("click", function(e){ e.stopPropagation(); toggleFs(); });
+
+  document.addEventListener("keydown", function(e){
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === "f" || e.key === "F" || e.key === "а" || e.key === "А") { e.preventDefault(); toggleFs(); return; }
+    if (!deck.matches) return;
+    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " " || e.key === "ArrowDown") { e.preventDefault(); go(cur + 1); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp" || e.key === "ArrowUp") { e.preventDefault(); go(cur - 1); }
+    else if (e.key === "Home") { e.preventDefault(); go(0); }
+    else if (e.key === "End") { e.preventDefault(); go(total - 1); }
+  });
+  // клик по слайду: левая четверть назад, остальное вперёд
+  document.getElementById("deck").addEventListener("click", function(e){
+    if (!deck.matches) return;
+    if (e.clientX < window.innerWidth * 0.25) go(cur - 1); else go(cur + 1);
+  });
+  // свайп на планшете
+  var sx = 0, sy = 0;
+  document.addEventListener("touchstart", function(e){ sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  document.addEventListener("touchend", function(e){
+    if (!deck.matches) return;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) go(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  // колесо мыши
+  var lock = false;
+  document.addEventListener("wheel", function(e){
+    if (!deck.matches || lock || Math.abs(e.deltaY) < 30) return;
+    go(cur + (e.deltaY > 0 ? 1 : -1)); lock = true; setTimeout(function(){ lock = false; }, 700);
+  }, { passive: true });
+  // на ленте номер слайда следует за прокруткой
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(es){
+      if (deck.matches) return;
+      es.forEach(function(en){ if (en.isIntersecting) go(slides.indexOf(en.target), true); });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    slides.forEach(function(s){ io.observe(s); });
+  }
+  // кнопки прячутся, когда мышь не двигается
+  var idleT;
+  function wake(){ document.body.classList.remove("idle"); clearTimeout(idleT); idleT = setTimeout(function(){ if (deck.matches) document.body.classList.add("idle"); }, 2500); }
+  document.addEventListener("mousemove", wake); wake();
+
+  window.addEventListener("hashchange", function(){
+    var n = parseInt((location.hash || "").slice(1), 10);
+    if (n >= 1 && n <= total && n - 1 !== cur) go(n - 1);
+  });
+  window.addEventListener("resize", fit);
+  function onMode(){ fit(); layout(); if (!deck.matches) slides[cur].scrollIntoView(); }
+  if (deck.addEventListener) deck.addEventListener("change", onMode); else deck.addListener(onMode);
+
+  var h = parseInt((location.hash || "").slice(1), 10);
+  cur = h >= 1 && h <= total ? h - 1 : 0;
+  fit(); layout(); paint();
+  if (!deck.matches && cur > 0) slides[cur].scrollIntoView();
+})();
+</script>
+</body>
+</html>
