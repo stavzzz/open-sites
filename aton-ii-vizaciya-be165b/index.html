@@ -22,6 +22,7 @@
   --grey:#21282B; --grey-2:#949392; --grey-3:#D2D2CF;
   --gold:#EAA417; --sand:#DFAE73; --beige:#E7D9C5; --mint:#E3ECDD; --brown:#2E1905;
   --paper:#F6F2E8; --white:#FFFFFF;
+  --red:#C8372D; --red-bg:#FBE6E2; --ok:#1E8A4C; --ok-bg:#E3F2E7;
   --k:1px; /* единица холста: 1px на холсте 1920×1080 */
   --sans:'Manrope',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
 }
@@ -111,7 +112,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ——— 5. ERP ——— */
 .two{display:grid;grid-template-columns:calc(620*var(--k)) minmax(0,1fr);gap:calc(72*var(--k));margin-top:calc(56*var(--k))}
-.dots{list-style:none;display:grid;gap:calc(26*var(--k));margin-top:calc(40*var(--k))}
+.dots{list-style:none;display:grid;align-content:start;gap:calc(26*var(--k));margin-top:calc(40*var(--k))}
 .dots li{position:relative;padding-left:calc(50*var(--k));font-size:calc(40*var(--k));font-weight:600;line-height:1.25}
 .dots li::before{content:'';position:absolute;left:0;top:calc(14*var(--k));width:calc(20*var(--k));height:calc(20*var(--k));border-radius:50%;background:var(--gold)}
 .shots{position:relative;height:calc(700*var(--k))}
@@ -178,8 +179,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .side .mascot{width:100%;height:auto;margin-top:calc(10*var(--k))}
 .verdict{display:flex;align-items:center;gap:calc(16*var(--k));font-size:calc(46*var(--k));font-weight:800;margin-bottom:calc(18*var(--k));color:var(--green)}
 .mark{flex:none;width:calc(58*var(--k));height:calc(58*var(--k));border-radius:50%;display:grid;place-items:center;font-size:calc(34*var(--k));font-weight:800;color:var(--white)}
-.mark.no{background:var(--brown)}
-.mark.yes{background:var(--green-3)}
+.mark.no{background:var(--red)}
+.mark.yes{background:var(--ok)}
 .side .bub .ph{grid-template-columns:repeat(3,calc(120*var(--k)))}
 .side .bub .ph img{height:calc(130*var(--k))}
 .side .bub .cap{font-size:calc(37*var(--k))}
@@ -187,15 +188,64 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .real{margin-top:calc(36*var(--k));border-left:calc(6*var(--k)) solid var(--gold);padding:calc(6*var(--k)) 0 calc(6*var(--k)) calc(26*var(--k));font-size:calc(36*var(--k));font-weight:500;line-height:1.35}
 .real b{font-weight:800;color:var(--green)}
 
-.table{margin-top:calc(46*var(--k));display:grid;gap:calc(18*var(--k))}
-.tr{display:grid;grid-template-columns:calc(300*var(--k)) calc(600*var(--k)) minmax(0,1fr);gap:calc(22*var(--k));align-items:stretch}
-.th{font-size:calc(30*var(--k));font-weight:800;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:calc(14*var(--k));color:var(--green-2)}
-.th .mark{width:calc(46*var(--k));height:calc(46*var(--k));font-size:calc(26*var(--k))}
-.td{border-radius:calc(20*var(--k));padding:calc(24*var(--k)) calc(28*var(--k));font-size:calc(40*var(--k));font-weight:600;line-height:1.3;display:flex;align-items:center}
-.td.topic-name{background:var(--green);color:var(--white);font-weight:800;letter-spacing:.04em}
-.td.no{background:var(--beige);color:var(--brown)}
-.td.yes{background:var(--white);color:var(--green);border:calc(3*var(--k)) solid var(--green-3)}
-.td small{display:block;font-size:calc(32*var(--k));font-weight:600;color:var(--green-3);margin-top:calc(6*var(--k))}
+
+/* как не надо / как надо: красный и зелёный */
+.side{background:var(--white);border-radius:calc(26*var(--k));padding:calc(28*var(--k))}
+.side.no{background:var(--red-bg)}
+.side.yes{background:var(--ok-bg)}
+.verdict.no{color:var(--red)}
+.verdict.yes{color:var(--ok)}
+.say{font-size:calc(34*var(--k));font-weight:700;line-height:1.3;margin-top:calc(18*var(--k))}
+.say.no{color:var(--red)}
+.say.yes{color:var(--ok)}
+.ttag{display:inline-block;font-size:calc(26*var(--k));font-weight:800;letter-spacing:.06em;color:var(--green-2);background:var(--white);border-radius:calc(10*var(--k));padding:calc(6*var(--k)) calc(14*var(--k));margin-bottom:calc(14*var(--k))}
+.bub.file{display:flex;align-items:center;gap:calc(18*var(--k));padding:calc(18*var(--k)) calc(26*var(--k))}
+.ficon{flex:none;width:calc(62*var(--k));height:calc(78*var(--k));border-radius:calc(8*var(--k));background:var(--green);color:var(--white);font-size:calc(22*var(--k));font-weight:800;display:grid;place-items:center}
+.fname{font-size:calc(34*var(--k));font-weight:700;line-height:1.2}
+.fname small{display:block;font-size:calc(26*var(--k));color:var(--grey-2);font-weight:600}
+.bub .rc{width:calc(200*var(--k));height:calc(190*var(--k));background:#E9E6DE;border-radius:calc(14*var(--k));display:grid;place-items:center}
+.bub .rc svg{height:86%;width:auto}
+.vs .real{margin-top:calc(22*var(--k))}
+
+.s-pay .side{grid-template-columns:calc(220*var(--k)) minmax(0,1fr);padding:calc(28*var(--k))}
+.s-pay .bub .rc{width:calc(170*var(--k));height:calc(150*var(--k))}
+.s-pay .vs{margin-top:calc(36*var(--k))}
+.s-pay .say{font-size:calc(36*var(--k))}
+.s-pay .side .bub .cap{font-size:calc(38*var(--k))}
+
+/* роли */
+.rolecards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(26*var(--k));margin-top:calc(56*var(--k))}
+.rcard{background:var(--green-2);border-radius:calc(22*var(--k));padding:calc(30*var(--k)) calc(34*var(--k));min-height:calc(220*var(--k))}
+.rcard b{display:block;font-size:calc(46*var(--k));font-weight:800;line-height:1.1}
+.rcard span{display:block;font-size:calc(36*var(--k));font-weight:500;line-height:1.3;color:var(--beige);margin-top:calc(12*var(--k))}
+.rcard.soon{background:transparent;border:calc(4*var(--k)) dashed var(--gold)}
+.rcard.soon .chip{display:inline-block;margin-top:calc(16*var(--k))}
+.s-rolesall .small{margin-top:calc(34*var(--k))}
+.s-role .two{grid-template-columns:calc(640*var(--k)) minmax(0,1fr);margin-top:calc(44*var(--k))}
+.s-role .small{margin-top:calc(10*var(--k))}
+.s-role .shot{max-height:calc(560*var(--k));width:100%;object-fit:cover;object-position:top left}
+.s-role .cap{margin-top:calc(16*var(--k))}
+.menu{background:var(--green);border-radius:calc(24*var(--k));padding:calc(30*var(--k)) calc(34*var(--k));color:var(--white);display:grid;grid-template-columns:1fr 1fr;column-gap:calc(30*var(--k))}
+.menu .mh{grid-column:1/-1;display:flex;align-items:center;gap:calc(14*var(--k));font-size:calc(34*var(--k));font-weight:800;margin-bottom:calc(18*var(--k))}
+.menu .mh img{width:calc(34*var(--k))}
+.menu ul{list-style:none;display:grid;gap:calc(6*var(--k));align-content:start}
+.menu li{font-size:calc(28*var(--k));font-weight:600;padding:calc(4*var(--k)) calc(16*var(--k));border-radius:calc(10*var(--k));color:var(--beige)}
+.menu li.head{color:var(--sand);font-size:calc(24*var(--k));font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding-bottom:0}
+.menu li.hl{background:var(--green-2);color:var(--white)}
+.menu li.own{background:var(--gold);color:var(--grey)}
+.dark .menu{background:#0A3A30;border:calc(3*var(--k)) solid var(--green-2)}
+.dark .menu li.hl{background:var(--green-3)}
+
+/* поиск и карточка объекта */
+.s-find .two{grid-template-columns:calc(760*var(--k)) minmax(0,1fr);margin-top:calc(50*var(--k))}
+.s-find .shot{width:calc(780*var(--k));margin-left:auto}
+.keys{display:inline-flex;gap:calc(10*var(--k));margin-top:calc(30*var(--k));align-items:center;font-size:calc(34*var(--k));font-weight:600}
+.keys kbd{font-family:inherit;font-weight:800;background:var(--white);border:calc(2*var(--k)) solid var(--grey-3);border-bottom-width:calc(5*var(--k));border-radius:calc(10*var(--k));padding:calc(4*var(--k)) calc(14*var(--k));color:var(--green)}
+.s-card .two{grid-template-columns:calc(420*var(--k)) minmax(0,1fr);margin-top:calc(46*var(--k))}
+.tabs{display:grid;gap:calc(14*var(--k));justify-items:start}
+.tabs span{font-size:calc(36*var(--k));font-weight:700;color:var(--green);background:var(--white);border:calc(2*var(--k)) solid var(--grey-3);border-radius:calc(12*var(--k));padding:calc(10*var(--k)) calc(20*var(--k))}
+.tabs span.hl{background:var(--green);color:var(--white);border-color:var(--green)}
+.s-card .real{margin-top:calc(30*var(--k))}
 
 /* ——— 11. Почему важно ——— */
 .loop{display:flex;align-items:center;gap:calc(18*var(--k));margin-top:calc(56*var(--k));flex-wrap:wrap}
@@ -252,7 +302,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .t{font-size:30px}
   .p,.dots li,.topic li,.topic .line > span,.why .card p,.rule > div > span,.s-sklad .row > div > span,.s-viz .col p,.node p{font-size:17px}
   .chip{font-size:14px}
-  .small,.real,.when,.td small{font-size:15px}
+  .small,.real,.when,.say,.fname small,.ttag{font-size:15px}
 
   .s-title .in{padding-bottom:0}
   .s-title h1{font-size:54px;margin-top:48px}
@@ -327,13 +377,30 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .verdict{font-size:24px;margin-bottom:14px}
   .mark{width:34px;height:34px;font-size:18px}
 
-  .table{margin-top:24px;gap:22px}
-  .tr{grid-template-columns:1fr;gap:8px}
-  .tr.head{display:none}
-  .td{font-size:17px;padding:14px 16px}
-  .td.no::before{content:'✕ ';font-weight:800;margin-right:6px}
-  .td.yes::before{content:'✓ ';font-weight:800;margin-right:6px}
 
+  .side,.s-pay .side{padding:14px;grid-template-columns:96px 1fr}
+  .s-pay .say{font-size:16px}
+  .s-pay .side .bub .cap{font-size:17px}
+  .say{font-size:16px}
+  .ttag{padding:4px 10px}
+  .fname{font-size:17px}
+  .ficon{width:34px;height:42px;font-size:12px}
+  .bub .rc{width:110px;height:104px}
+  .rolecards{grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .rcard{min-height:0;padding:16px 18px}
+  .rcard b{font-size:22px}
+  .rcard span{font-size:16px}
+  .s-role .two,.s-find .two,.s-card .two{grid-template-columns:1fr;margin-top:22px}
+  .s-role .shot{max-height:none}
+  .s-find .shot{width:100%}
+  .menu{padding:16px;column-gap:10px}
+  .menu .mh{font-size:18px}
+  .menu .mh img{width:20px}
+  .menu li{font-size:15px;padding:5px 8px}
+  .menu li.head{font-size:12px}
+  .keys{font-size:16px}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px}
+  .tabs span{font-size:15px;padding:6px 10px}
   .loop{margin-top:24px;gap:8px}
   .loop .st{font-size:15px;padding:8px 14px}
   .loop .ar{font-size:20px}
@@ -353,7 +420,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <main id="deck">
 
-<!-- 1 -->
 <section class="slide dark s-title" data-title="Титул">
   <div class="in">
     <div class="brand"><img src="assets/logo.png" alt="" width="134" height="163"><b>СК АТОН</b></div>
@@ -366,7 +432,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <div class="foot"><i></i><span>01</span></div>
 </section>
 
-<!-- 2 -->
 <section class="slide s-me" data-title="Кто я">
   <div class="in">
     <p class="kick">Кто я</p>
@@ -378,7 +443,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <div class="foot"><i></i><span>02</span></div>
 </section>
 
-<!-- 3 -->
 <section class="slide dark s-viz" data-title="ИИ-ВИЗАЦИЯ">
   <div class="in">
     <p class="kick">Что происходит</p>
@@ -393,7 +457,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <div class="foot"><i></i><span>03</span></div>
 </section>
 
-<!-- 4 -->
 <section class="slide s-scheme" data-title="Что уже работает">
   <div class="in">
     <p class="kick">Что уже работает</p>
@@ -418,7 +481,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <div class="foot"><i></i><span>04</span></div>
 </section>
 
-<!-- 5 -->
 <section class="slide s-erp" data-title="ERP">
   <div class="in">
     <p class="kick">ERP</p>
@@ -442,30 +504,138 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <div class="foot"><i></i><span>05</span></div>
 </section>
 
-<!-- 6 -->
-<section class="slide dark s-roles" data-title="Роли в ERP">
+<!-- роли, поиск, карточка -->
+<section class="slide dark s-rolesall" data-title="Роли в ERP">
   <div class="in">
     <p class="kick">Роли в ERP</p>
     <h2 class="t">Каждый видит свой экран</h2>
-    <div class="two">
-      <div class="roles">
-        <div class="role">ПТО</div>
-        <div class="role">Строительство</div>
-        <div class="role">Владелец</div>
-        <div class="role">Бухгалтер</div>
-        <div class="role soon">Снабжение<span class="chip gold">скоро</span></div>
-        <div class="role soon">Кладовщик<span class="chip gold">скоро</span></div>
-      </div>
-      <div>
-        <img class="shot" src="assets/erp-etapy.webp" alt="ERP: экран ПТО, этапы объекта" width="1600" height="1005">
-        <p class="small cap">Экран ПТО: этапы объекта</p>
-      </div>
+    <div class="rolecards">
+      <div class="rcard"><b>Владелец</b><span>Видит всё</span></div>
+      <div class="rcard"><b>Бухгалтер</b><span>Деньги: приход, расход, зарплаты, налоги</span></div>
+      <div class="rcard"><b>ПТО</b><span>Заводит объекты, ведёт договоры с&nbsp;заказчиками</span></div>
+      <div class="rcard"><b>Строительство</b><span>Ход стройки и&nbsp;договоры с&nbsp;бригадами</span></div>
+      <div class="rcard soon"><b>Снабжение</b><span class="chip gold">скоро</span></div>
+      <div class="rcard soon"><b>Кладовщик</b><span class="chip gold">скоро</span></div>
     </div>
+    <p class="small">Закрытое не&nbsp;показывается вовсе: ни&nbsp;серой кнопкой, ни&nbsp;пустой таблицей</p>
   </div>
   <div class="foot"><i></i><span>06</span></div>
 </section>
 
-<!-- 7 -->
+<section class="slide s-role" data-title="ПТО">
+  <div class="in">
+    <p class="kick">Роль · ПТО</p>
+    <h2 class="t">ПТО: объекты и&nbsp;договоры</h2>
+    <div class="two">
+      <ul class="dots">
+        <li>Заводит новые объекты в&nbsp;ERP</li>
+        <li>Ведёт договоры с&nbsp;заказчиками</li>
+        <li>Договоры с&nbsp;рабочими и&nbsp;выплаты по&nbsp;ним</li>
+        <li>План-график, документы и&nbsp;фото всех объектов</li>
+      </ul>
+      <div>
+        <img class="shot" src="assets/erp-novy.webp" alt="ERP: форма нового объекта" width="1600" height="1131">
+        <p class="small cap">Экран «Новый объект»</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><i></i><span>07</span></div>
+</section>
+
+<section class="slide s-role" data-title="Строительство">
+  <div class="in">
+    <p class="kick">Роль · Строительство</p>
+    <h2 class="t">Строительство: ход стройки</h2>
+    <div class="two">
+      <ul class="dots">
+        <li>Видит все объекты</li>
+        <li>Ведёт план-график по&nbsp;неделям</li>
+        <li>Договоры с&nbsp;бригадами и&nbsp;выплаты рабочим</li>
+        <li>Фото и&nbsp;видео с&nbsp;площадок</li>
+      </ul>
+      <div>
+        <img class="shot" src="assets/erp-grafik.webp" alt="ERP: план-график объекта по неделям" width="1600" height="993">
+        <p class="small cap">Карточка объекта, вкладка «График»</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><i></i><span>08</span></div>
+</section>
+
+<section class="slide s-role" data-title="Бухгалтер">
+  <div class="in">
+    <p class="kick">Роль · Бухгалтер</p>
+    <h2 class="t">Бухгалтер: все деньги компании</h2>
+    <p class="small">В меню подсвечена её ежедневная работа</p>
+    <div class="two">
+      <ul class="dots">
+        <li>Приход и&nbsp;расход, зарплаты, налоги</li>
+        <li>Касса компании каждый день</li>
+        <li>Подотчёт, чеки и&nbsp;карты компании</li>
+        <li>Отвечает на&nbsp;вопросы по&nbsp;выплатам в&nbsp;очереди «Проверить»</li>
+      </ul>
+      <div>
+        <div class="menu"><div class="mh"><img src="assets/logo.png" alt="" width="134" height="163">АТОН</div><ul><li>Обзор</li><li>Новости</li><li class="hl">Финансы</li><li>Стройка</li><li>Заказчики</li><li>Рабочие</li><li>Сотрудники</li><li>Организации</li></ul><ul><li class="head">Финансы</li><li class="hl">Касса</li><li class="hl">Подотчёт</li><li class="hl">Чеки</li><li class="hl">Карты</li><li class="hl">Офис</li><li>Объекты</li><li>Задолженность</li><li class="hl">Операции банка</li><li class="hl">Письма банка</li></ul></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><i></i><span>09</span></div>
+</section>
+
+<section class="slide dark s-role" data-title="Владелец">
+  <div class="in">
+    <p class="kick">Роль · Владелец</p>
+    <h2 class="t">Владелец: видит всё</h2>
+    <p class="small">В меню все разделы, «Доступы» только у&nbsp;него</p>
+    <div class="two">
+      <ul class="dots">
+        <li>Прибыль и&nbsp;маржа по&nbsp;объектам есть только у&nbsp;него</li>
+        <li>Ставит «Принято» по&nbsp;выплатам</li>
+        <li>Доступы и&nbsp;журнал действий</li>
+        <li>БРО отвечает ему по&nbsp;данным ERP</li>
+      </ul>
+      <div>
+        <div class="menu"><div class="mh"><img src="assets/logo.png" alt="" width="134" height="163">АТОН</div><ul><li class="hl">Обзор</li><li>Новости</li><li>Финансы</li><li>Стройка</li><li>Заказчики</li><li>Рабочие</li><li>Сотрудники</li><li>Организации</li><li class="own">Доступы</li></ul><ul><li class="head">Финансы</li><li>Касса</li><li>Подотчёт</li><li>Чеки</li><li>Карты</li><li>Офис</li><li>Объекты</li><li>Задолженность</li><li>Операции банка</li><li>Письма банка</li></ul></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><i></i><span>10</span></div>
+</section>
+
+<section class="slide s-find" data-title="Поиск">
+  <div class="in">
+    <p class="kick">Как быстро найти</p>
+    <h2 class="t">Одно поле поиска на&nbsp;всю систему</h2>
+    <div class="two">
+      <div>
+        <ul class="dots">
+          <li>Номер объекта, работа, фамилия или договор</li>
+          <li>Находит объекты, этапы, деньги, договоры и&nbsp;документы</li>
+          <li>Каждый видит в&nbsp;поиске только своё</li>
+        </ul>
+        <p class="keys"><kbd>Ctrl</kbd>+<kbd>K</kbd> или <kbd>⌘</kbd>+<kbd>K</kbd> на&nbsp;Mac</p>
+      </div>
+      <img class="shot" src="assets/erp-poisk.webp" alt="ERP: поиск по номеру 26.28" width="900" height="780">
+    </div>
+  </div>
+  <div class="foot"><i></i><span>11</span></div>
+</section>
+
+<section class="slide s-card" data-title="Карточка объекта">
+  <div class="in">
+    <p class="kick">Карточка объекта</p>
+    <h2 class="t">Всё по&nbsp;объекту в&nbsp;одном месте</h2>
+    <div class="two">
+      <div>
+        <div class="tabs"><span>Этапы</span><span>График</span><span class="hl">Фото и&nbsp;видео</span><span>Договоры</span><span>Документы</span></div>
+        <p class="real"><b>Фото без этапа</b> висят здесь, пока их&nbsp;не&nbsp;разберут руками</p>
+      </div>
+      <img class="shot" src="assets/erp-foto.webp" alt="ERP: вкладка «Фото и видео», 19 фотографий без этапа" width="1600" height="841">
+    </div>
+  </div>
+  <div class="foot"><i></i><span>12</span></div>
+</section>
+
 <section class="slide s-sklad" data-title="Склад">
   <div class="in">
     <p class="kick">Скоро</p>
@@ -476,10 +646,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     </div>
     <img class="mascot png" src="assets/atonchik-sklad.webp" alt="Атончик-кладовщик с планшетом" width="733" height="1100">
   </div>
-  <div class="foot"><i></i><span>07</span></div>
+  <div class="foot"><i></i><span>13</span></div>
 </section>
 
-<!-- 8 -->
 <section class="slide s-rev" data-title="СТРОЙКА ATON">
   <div class="in">
     <p class="kick">Чат «СТРОЙКА ATON» → ИИ-РЕВИЗОР</p>
@@ -500,10 +669,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     </div>
     <img class="mascot" src="assets/atonchik-07.webp" alt="" width="733" height="1100">
   </div>
-  <div class="foot"><i></i><span>08</span></div>
+  <div class="foot"><i></i><span>14</span></div>
 </section>
 
-<!-- 9 -->
 <section class="slide dark s-fin" data-title="ПЛАТЕЖИ ATON">
   <div class="in">
     <p class="kick">Чат «ПЛАТЕЖИ ATON» → ИИ-ФИНАНСИСТ</p>
@@ -535,19 +703,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       </div>
     </div>
   </div>
-  <div class="foot"><i></i><span>09</span></div>
+  <div class="foot"><i></i><span>15</span></div>
 </section>
 
-<!-- 10 -->
 <section class="slide s-vs" data-title="СТРОЙКА: как надо">
   <div class="in">
     <p class="kick">Чат «СТРОЙКА ATON»</p>
     <h2 class="t">Как не надо и&nbsp;как надо</h2>
     <div class="vs">
-      <div class="side">
+      <div class="side no">
         <img class="mascot png" src="assets/atonchik-grustny.webp" alt="Грустный Атончик" width="733" height="1100">
         <div>
-          <p class="verdict"><span class="mark no">✕</span>Как не надо</p>
+          <p class="verdict no"><span class="mark no">✕</span>Как не надо</p>
+          <span class="ttag">чат «СТРОЙКА ATON»</span>
           <div class="thread">
             <div class="bub"><div class="ph"><img src="assets/foto-1.webp" alt=""><img src="assets/foto-2.webp" alt=""><img src="assets/foto-3.webp" alt=""></div><p class="cap none">без подписи</p></div>
             <div class="bub txt"><p class="cap">это 26.28 <span class="when">· через минуту</span></p></div>
@@ -555,10 +723,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
           </div>
         </div>
       </div>
-      <div class="side">
+      <div class="side yes">
         <img class="mascot png" src="assets/atonchik-vesyoly.webp" alt="Весёлый Атончик" width="733" height="1100">
         <div>
-          <p class="verdict"><span class="mark yes">✓</span>Как надо</p>
+          <p class="verdict yes"><span class="mark yes">✓</span>Как надо</p>
+          <span class="ttag">чат «СТРОЙКА ATON»</span>
           <div class="thread">
             <div class="bub"><div class="ph"><img src="assets/foto-1.webp" alt=""><img src="assets/foto-2.webp" alt=""><img src="assets/foto-3.webp" alt=""></div><p class="cap">26.28, кладка стен 2 этажа, готово</p></div>
             <div class="bub txt bot"><p class="who">ИИ-РЕВИЗОР</p><p class="cap">📸 Фото принял!</p></div>
@@ -566,27 +735,89 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
         </div>
       </div>
     </div>
-    <p class="real"><b>Было в&nbsp;чате:</b> 13 фото и&nbsp;3 видео с&nbsp;подписью «Дом 26.28», без этапа. Легли без привязки к&nbsp;этапу, теперь их&nbsp;разбирают руками.</p>
   </div>
-  <div class="foot"><i></i><span>10</span></div>
+  <div class="foot"><i></i><span>16</span></div>
 </section>
 
-<!-- 11 -->
-<section class="slide s-vs2" data-title="ПЛАТЕЖИ: как надо">
+<!-- ПЛАТЕЖИ: три темы -->
+<section class="slide s-vs s-pay" data-title="СЧЕТА">
   <div class="in">
-    <p class="kick">Чат «ПЛАТЕЖИ ATON»</p>
-    <h2 class="t">Как не надо и&nbsp;как надо</h2>
-    <div class="table">
-      <div class="tr head"><span></span><span class="th"><span class="mark no">✕</span>Как не надо</span><span class="th"><span class="mark yes">✓</span>Как надо</span></div>
-      <div class="tr"><div class="td topic-name">ПЕРЕВОДЫ</div><div class="td no">«скиньте Саше за&nbsp;доставку»</div><div class="td yes">+7 900 000-00-00, ОЗОН БАНК, Александр&nbsp;И., 3000&nbsp;₽, доставка планкена, База</div></div>
-      <div class="tr"><div class="td topic-name">СЧЕТА</div><div class="td no">PDF без подписи</div><div class="td yes">PDF + «26.10, котёл и&nbsp;сантехника»</div></div>
-      <div class="tr"><div class="td topic-name">ЧЕКИ</div><div class="td no">Чек без подписи или чек в&nbsp;теме СЧЕТА</div><div class="td yes"><span>Фото чека + «26.28» в&nbsp;теме ЧЕКИ<small>Финансист ответил «✅ Разнёс!» сразу</small></span></div></div>
+    <p class="kick">Чат «ПЛАТЕЖИ ATON» · тема СЧЕТА</p>
+    <h2 class="t">СЧЕТА: как не надо и&nbsp;как надо</h2>
+    <div class="vs">
+      <div class="side no">
+        <img class="mascot png" src="assets/atonchik-grustny.webp" alt="Грустный Атончик" width="733" height="1100">
+        <div>
+          <p class="verdict no"><span class="mark no">✕</span>Как не надо</p>
+          <div class="thread"><span class="ttag">тема СЧЕТА</span><div class="bub"><div class="bub file" style="box-shadow:none;padding:0"><span class="ficon">PDF</span><span class="fname">Счёт.pdf<small>1 страница</small></span></div><p class="cap none">без подписи</p></div></div>
+          <p class="say no">→ Агент не&nbsp;знает объект: переспрашивает и&nbsp;ничего не&nbsp;вносит</p>
+        </div>
+      </div>
+      <div class="side yes">
+        <img class="mascot png" src="assets/atonchik-vesyoly.webp" alt="Весёлый Атончик" width="733" height="1100">
+        <div>
+          <p class="verdict yes"><span class="mark yes">✓</span>Как надо</p>
+          <div class="thread"><span class="ttag">тема СЧЕТА</span><div class="bub"><div class="bub file" style="box-shadow:none;padding:0"><span class="ficon">PDF</span><span class="fname">Счёт.pdf<small>1 страница</small></span></div><p class="cap">26.10, котёл и&nbsp;сантехника</p></div></div>
+          <p class="say yes">→ Счёт сразу в&nbsp;ERP, в&nbsp;ответ ссылка на&nbsp;карточку</p>
+        </div>
+      </div>
     </div>
   </div>
-  <div class="foot"><i></i><span>11</span></div>
+  <div class="foot"><i></i><span>17</span></div>
 </section>
 
-<!-- 12 -->
+<section class="slide s-vs s-pay" data-title="ПЕРЕВОДЫ">
+  <div class="in">
+    <p class="kick">Чат «ПЛАТЕЖИ ATON» · тема ПЕРЕВОДЫ</p>
+    <h2 class="t">ПЕРЕВОДЫ: как не надо и&nbsp;как надо</h2>
+    <div class="vs">
+      <div class="side no">
+        <img class="mascot png" src="assets/atonchik-grustny.webp" alt="Грустный Атончик" width="733" height="1100">
+        <div>
+          <p class="verdict no"><span class="mark no">✕</span>Как не надо</p>
+          <div class="thread"><span class="ttag">тема ПЕРЕВОДЫ</span><div class="bub txt"><p class="cap">скиньте Саше за&nbsp;доставку</p></div></div>
+          <p class="say no">→ Нет телефона или карты, банка, суммы и&nbsp;объекта: агент переспрашивает</p>
+        </div>
+      </div>
+      <div class="side yes">
+        <img class="mascot png" src="assets/atonchik-vesyoly.webp" alt="Весёлый Атончик" width="733" height="1100">
+        <div>
+          <p class="verdict yes"><span class="mark yes">✓</span>Как надо</p>
+          <div class="thread"><span class="ttag">тема ПЕРЕВОДЫ</span><div class="bub txt"><p class="cap">+7 900 000-00-00, ОЗОН БАНК, Александр&nbsp;И., 3000&nbsp;₽, доставка планкена, База</p></div><div class="bub txt bot"><p class="who">ИИ-ФИНАНСИСТ</p><p class="cap">Принял, передал Павлу</p></div></div>
+          <p class="say yes">→ Заявка сразу уходит Павлу Александровичу</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><i></i><span>18</span></div>
+</section>
+
+<section class="slide s-vs s-pay" data-title="ЧЕКИ">
+  <div class="in">
+    <p class="kick">Чат «ПЛАТЕЖИ ATON» · тема ЧЕКИ</p>
+    <h2 class="t">ЧЕКИ: как не надо и&nbsp;как надо</h2>
+    <div class="vs">
+      <div class="side no">
+        <img class="mascot png" src="assets/atonchik-grustny.webp" alt="Грустный Атончик" width="733" height="1100">
+        <div>
+          <p class="verdict no"><span class="mark no">✕</span>Как не надо</p>
+          <div class="thread"><span class="ttag">тема ЧЕКИ</span><div class="bub"><div class="rc"><svg viewBox="0 0 120 160" aria-hidden="true"><path d="M10 4h100v148l-10-7-10 7-10-7-10 7-10-7-10 7-10-7-10 7-10-7-10 7z" fill="#fff" stroke="#C9C7C0" stroke-width="2"/><g fill="#C9C7C0"><rect x="34" y="16" width="52" height="8" rx="3"/><rect x="22" y="38" width="76" height="5" rx="2"/><rect x="22" y="50" width="60" height="5" rx="2"/><rect x="22" y="62" width="70" height="5" rx="2"/><rect x="22" y="74" width="50" height="5" rx="2"/></g><rect x="22" y="96" width="76" height="9" rx="3" fill="#949392"/><g fill="#C9C7C0"><rect x="22" y="116" width="40" height="5" rx="2"/><rect x="70" y="112" width="28" height="28" rx="2"/></g></svg></div><p class="cap none">без подписи</p></div></div>
+          <p class="say no">→ Без объекта агент переспрашивает. Чек в&nbsp;теме СЧЕТА тоже мимо</p>
+        </div>
+      </div>
+      <div class="side yes">
+        <img class="mascot png" src="assets/atonchik-vesyoly.webp" alt="Весёлый Атончик" width="733" height="1100">
+        <div>
+          <p class="verdict yes"><span class="mark yes">✓</span>Как надо</p>
+          <div class="thread"><span class="ttag">тема ЧЕКИ</span><div class="bub"><div class="rc"><svg viewBox="0 0 120 160" aria-hidden="true"><path d="M10 4h100v148l-10-7-10 7-10-7-10 7-10-7-10 7-10-7-10 7-10-7-10 7z" fill="#fff" stroke="#C9C7C0" stroke-width="2"/><g fill="#C9C7C0"><rect x="34" y="16" width="52" height="8" rx="3"/><rect x="22" y="38" width="76" height="5" rx="2"/><rect x="22" y="50" width="60" height="5" rx="2"/><rect x="22" y="62" width="70" height="5" rx="2"/><rect x="22" y="74" width="50" height="5" rx="2"/></g><rect x="22" y="96" width="76" height="9" rx="3" fill="#949392"/><g fill="#C9C7C0"><rect x="22" y="116" width="40" height="5" rx="2"/><rect x="70" y="112" width="28" height="28" rx="2"/></g></svg></div><p class="cap">26.28</p></div><div class="bub txt bot"><p class="who">ИИ-ФИНАНСИСТ</p><p class="cap">✅ Разнёс!</p></div></div>
+          <p class="say yes">→ Покупка разнесена на&nbsp;объект</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><i></i><span>19</span></div>
+</section>
+
 <section class="slide dark s-why" data-title="Почему это важно">
   <div class="in">
     <p class="kick">Почему это важно</p>
@@ -602,10 +833,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <div class="card"><span class="num">02</span><h3>Данные в&nbsp;ERP ложатся неточно</h3><p>Потом их&nbsp;<b>правят руками</b>.</p></div>
     </div>
   </div>
-  <div class="foot"><i></i><span>12</span></div>
+  <div class="foot"><i></i><span>20</span></div>
 </section>
 
-<!-- 13 -->
 <section class="slide s-rules" data-title="Три правила">
   <div class="in">
     <p class="kick">Итог · можно сфотографировать</p>
@@ -617,7 +847,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     </div>
     <img class="mascot" src="assets/atonchik-05.webp" alt="Атончик с ключами" width="733" height="1100">
   </div>
-  <div class="foot"><i></i><span>13</span></div>
+  <div class="foot"><i></i><span>21</span></div>
 </section>
 
 </main>
@@ -625,7 +855,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <div class="progress" id="progress"></div>
 <nav class="ctrl" id="ctrl" aria-label="Листание слайдов">
   <button id="prev" aria-label="Предыдущий слайд">←</button>
-  <span class="cnt" id="cnt">1 / 13</span>
+  <span class="cnt" id="cnt">1 / 21</span>
   <button id="next" aria-label="Следующий слайд">→</button>
   <button id="fs" class="fs" aria-label="Полный экран (F)" title="Полный экран (F)">⛶</button>
 </nav>
