@@ -272,6 +272,8 @@
   .event__tag--vip { color: #0a0a0f; background: var(--amber); }
   .note--plan { margin: 6px 0 28px; }
   .event--tba .event__time { text-transform: none; }
+  .note__list { margin: 8px 0 0 18px; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+  .note__list li { line-height: 1.5; }
 </style>
 </head>
 <body>
@@ -507,7 +509,7 @@
   <!-- ═══ РАСШИРЕННАЯ ПРОГРАММА: даты уточняются ═══ -->
   <div class="note note--plan">
     <span class="note__icon">🗓</span>
-    <span><strong>Ориентиры по второй части интенсива.</strong> Онлайн-воркшопы Артемия Миллера ориентировочно 6–7 января. Для VIP офлайн-воркшоп в Дубае и дожимной день пройдут в январе. Конкретные дни выберем коллективным голосованием, большинством, и заранее сделаем анонс: чтобы вы спокойно подготовились и пришли со своими руководителями или ассистентами. Ведущий онлайн-программы Стас Панков, на отдельные встречи подключаем Артемия, Романа и экспертов по кастомным офисам.</span>
+    <div><strong>Ориентиры по второй части интенсива:</strong><ul class="note__list"><li>Онлайн-воркшопы Артемия Миллера пройдут ориентировочно в начале января.</li><li>Для VIP офлайн-воркшоп в Дубае и финальный день по ИИ-визации бизнес-процессов пройдут также в январе.</li><li>Точные дни выберем коллективным голосованием в учебном чате и заранее сделаем анонс.</li><li>Ведущий онлайн-программы Стас Панков. На отдельные встречи подключаем Артемия Миллера, Романа Пищулова и экспертов нашего отдела разработки и внедрения ИИ в бизнес-процессы.</li></ul></div>
   </div>
 
   <div class="module">
@@ -582,7 +584,7 @@
           <div class="event__time">Дата уточняется</div>
           <div class="event__name">Сессия с руководителем разработки</div>
           <div class="event__topic">Какие кастомные решения внедрить в ваши процессы и продукт, что собрать самому, а что требует разработчика</div>
-          <div class="event__lead">Ведущий: Стас Панков · подключаем руководителя разработки и экспертов по кастомным офисам</div>
+          <div class="event__lead">Ведущий: Стас Панков · подключаем экспертов отдела разработки и внедрения ИИ в бизнес-процессы</div>
         </div>
         <div class="event__tag event__tag--tba" data-tip="Дату объявим в чате потока и добавим сюда">Скоро</div>
       </div>
@@ -602,7 +604,7 @@
         <div class="event__indicator event__indicator--tba"></div>
         <div class="event__date" data-tip="Дату объявим в чате потока и добавим сюда"><div class="event__day-num">··</div><div class="event__day-name">ДАТА</div><div class="event__month">СКОРО</div></div>
         <div class="event__body">
-          <div class="event__time">Ориентировочно СР 06.01, онлайн</div>
+          <div class="event__time">Ориентировочно начало января, онлайн</div>
           <div class="event__name">Воркшоп 1. Главный агент на каждый отдел</div>
           <div class="event__topic">Методология циклов, выбор KPI для отделов: продажи, маркетинг, финансы, производство. Над агентами отдела ставим главного агента</div>
           <div class="event__lead">Ведущий: Стас Панков · с Артемием Миллером</div>
@@ -613,7 +615,7 @@
         <div class="event__indicator event__indicator--tba"></div>
         <div class="event__date" data-tip="Дату объявим в чате потока и добавим сюда"><div class="event__day-num">··</div><div class="event__day-name">ДАТА</div><div class="event__month">СКОРО</div></div>
         <div class="event__body">
-          <div class="event__time">Ориентировочно ЧТ 07.01, онлайн</div>
+          <div class="event__time">Ориентировочно начало января, онлайн</div>
           <div class="event__name">Воркшоп 2. Внедряем циклы на своих агентов</div>
           <div class="event__topic">Главные агенты докручивают показатели. Демо: главный агент отдела и KPI, за который он отвечает</div>
           <div class="event__lead">Ведущий: Стас Панков · с Артемием Миллером</div>
@@ -638,7 +640,7 @@
         <div class="event__body">
           <div class="event__time">Январь, офлайн. Даты выберем голосованием</div>
           <div class="event__name">Офлайн-воркшоп в Дубае со спикерами</div>
-          <div class="event__topic">Два дня: приходите своей командой, с руководителями или ассистентами. Дожимаем идеи и подбиваем, что получилось, а что нет</div>
+          <div class="event__topic">Два дня: приходите своей командой, с руководителями или ассистентами. Прорабатываем идеи и подбиваем, что получилось, а что нет</div>
           <div class="event__lead">Для тарифа VIP · со спикерами программы</div>
         </div>
         <div class="event__tag event__tag--vip" data-tip="Только для тарифа VIP">VIP</div>
@@ -647,9 +649,9 @@
         <div class="event__indicator event__indicator--tba"></div>
         <div class="event__date" data-tip="Дату объявим в чате потока и добавим сюда"><div class="event__day-num">··</div><div class="event__day-name">ДАТА</div><div class="event__month">СКОРО</div></div>
         <div class="event__body">
-          <div class="event__time">Конец января, офлайн. Дату выберем голосованием</div>
-          <div class="event__name">Дожимной день в Дубае</div>
-          <div class="event__topic">Смотрим вместе с вашей командой, что внедрено, а что нет, и дожимаем окончательно</div>
+          <div class="event__time">Январь, офлайн. Дату выберем голосованием</div>
+          <div class="event__name">Финальный день в Дубае: ИИ-визация бизнес-процессов</div>
+          <div class="event__topic">Вместе с вашей командой разбираем, что уже внедрено, и договариваемся, что внедрять дальше</div>
           <div class="event__lead">Для тарифа VIP · со спикерами программы</div>
         </div>
         <div class="event__tag event__tag--vip" data-tip="Только для тарифа VIP">VIP</div>
