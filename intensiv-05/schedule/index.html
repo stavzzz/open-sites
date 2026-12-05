@@ -270,6 +270,8 @@
   .event__rec { display: inline-flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600;
     color: var(--text-secondary); background: rgba(139,135,158,.1); padding: 3px 10px; border-radius: 6px; }
   .event__tag--vip { color: #0a0a0f; background: var(--amber); }
+  .note--plan { margin: 6px 0 28px; }
+  .event--tba .event__time { text-transform: none; }
 </style>
 </head>
 <body>
@@ -321,6 +323,7 @@
           <div class="event__time">12:00 МСК</div>
           <div class="event__name">Вступление</div>
           <div class="event__topic">Знакомство с интенсивом: как устроено обучение, что соберём за время интенсива и как проходить уроки</div>
+          <div class="event__lead">Ведущий: Стас Панков</div>
           <div class="event__actions"><a href="https://mainroom.pro/pl/teach/control/lesson/view?id=351179151" target="_blank" data-tip="Урок на платформе. Откроется СБ 05.12 в 12:00 МСК" class="btn-primary btn-primary--video" onclick="event.stopPropagation()">▶ Вступление</a><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D0%98%D0%98-%D0%92%D0%98%D0%97%D0%90%D0%A6%D0%98%D0%AF%3A+%D0%92%D1%81%D1%82%D1%83%D0%BF%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5&amp;dates=20261205T090000Z%2F20261205T090500Z&amp;details=%D0%A1%D1%81%D1%8B%D0%BB%D0%BA%D0%B0+%D0%BD%D0%B0+%D1%83%D1%80%D0%BE%D0%BA%3A+https%3A%2F%2Fmainroom.pro%2Fpl%2Fteach%2Fcontrol%2Flesson%2Fview%3Fid%3D351179151%0A%D0%A0%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5+%D0%B8%D0%BD%D1%82%D0%B5%D0%BD%D1%81%D0%B8%D0%B2%D0%B0%3A+https%3A%2F%2Fstavzzz.github.io%2Fopen-sites%2Fintensiv-05%2Fschedule%2F&amp;ctz=Europe%2FMoscow" target="_blank" rel="noopener" class="gcal-btn" data-tip="Добавить в Google Календарь: СБ 05.12 в 12:00 МСК, напоминание на 5 минут" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18M12 13.5v4M10 15.5h4"/></svg>В календарь</a></div>
         </div>
         <div class="event__tag event__tag--video" data-tip="Видеоурок в записи, смотрите в любое время после выхода">Урок</div>
@@ -332,6 +335,7 @@
           <div class="event__time">12:00 МСК</div>
           <div class="event__name">Подготовка рабочей среды</div>
           <div class="event__topic">Виртуальная карта США, свой сервер и VPN, почта с двухфакторной защитой, подписки Claude Max и ChatGPT</div>
+          <div class="event__lead">Ведущий: Стас Панков</div>
           <div class="event__actions"><a href="https://mainroom.pro/pl/teach/control/lesson/view?id=351179152" target="_blank" data-tip="Урок на платформе. Откроется ПН 07.12 в 12:00 МСК" class="btn-primary btn-primary--video" onclick="event.stopPropagation()">▶ Подготовка рабочей среды</a><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D0%98%D0%98-%D0%92%D0%98%D0%97%D0%90%D0%A6%D0%98%D0%AF%3A+%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BA%D0%B0+%D1%80%D0%B0%D0%B1%D0%BE%D1%87%D0%B5%D0%B9+%D1%81%D1%80%D0%B5%D0%B4%D1%8B&amp;dates=20261207T090000Z%2F20261207T090500Z&amp;details=%D0%A1%D1%81%D1%8B%D0%BB%D0%BA%D0%B0+%D0%BD%D0%B0+%D1%83%D1%80%D0%BE%D0%BA%3A+https%3A%2F%2Fmainroom.pro%2Fpl%2Fteach%2Fcontrol%2Flesson%2Fview%3Fid%3D351179152%0A%D0%A0%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5+%D0%B8%D0%BD%D1%82%D0%B5%D0%BD%D1%81%D0%B8%D0%B2%D0%B0%3A+https%3A%2F%2Fstavzzz.github.io%2Fopen-sites%2Fintensiv-05%2Fschedule%2F&amp;ctz=Europe%2FMoscow" target="_blank" rel="noopener" class="gcal-btn" data-tip="Добавить в Google Календарь: ПН 07.12 в 12:00 МСК, напоминание на 5 минут" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18M12 13.5v4M10 15.5h4"/></svg>В календарь</a></div><div class="event__actions event__actions--soon"><span class="btn-primary btn-materials btn-soon" role="button" aria-disabled="true" tabindex="0" data-tip="Чек-лист для Claude Code. Откроется вместе с выходом урока: ПН 07.12 в 12:00 МСК">📄 Чек-лист для Claude Code</span><span class="btn-primary btn-materials btn-soon" role="button" aria-disabled="true" tabindex="0" data-tip="Чек-лист для Codex. Откроется вместе с выходом урока: ПН 07.12 в 12:00 МСК">📄 Чек-лист для Codex</span></div>
         </div>
         <div class="event__tag event__tag--video" data-tip="Видеоурок в записи, смотрите в любое время после выхода">Урок</div>
@@ -343,6 +347,7 @@
           <div class="event__time">12:00 МСК</div>
           <div class="event__name">Инфраструктура и вайб-кодинг</div>
           <div class="event__topic">Claude Code в редакторе и защита, GitHub и скиллы, свой сервер с OpenClaw, подписка ChatGPT, Telegram-бот с голосовыми</div>
+          <div class="event__lead">Ведущий: Стас Панков</div>
           <div class="event__actions"><a href="https://mainroom.pro/pl/teach/control/lesson/view?id=351179153" target="_blank" data-tip="Урок на платформе. Откроется ЧТ 10.12 в 12:00 МСК" class="btn-primary btn-primary--video" onclick="event.stopPropagation()">▶ Инфраструктура и вайб-кодинг</a><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D0%98%D0%98-%D0%92%D0%98%D0%97%D0%90%D0%A6%D0%98%D0%AF%3A+%D0%98%D0%BD%D1%84%D1%80%D0%B0%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0+%D0%B8+%D0%B2%D0%B0%D0%B9%D0%B1-%D0%BA%D0%BE%D0%B4%D0%B8%D0%BD%D0%B3&amp;dates=20261210T090000Z%2F20261210T090500Z&amp;details=%D0%A1%D1%81%D1%8B%D0%BB%D0%BA%D0%B0+%D0%BD%D0%B0+%D1%83%D1%80%D0%BE%D0%BA%3A+https%3A%2F%2Fmainroom.pro%2Fpl%2Fteach%2Fcontrol%2Flesson%2Fview%3Fid%3D351179153%0A%D0%A0%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5+%D0%B8%D0%BD%D1%82%D0%B5%D0%BD%D1%81%D0%B8%D0%B2%D0%B0%3A+https%3A%2F%2Fstavzzz.github.io%2Fopen-sites%2Fintensiv-05%2Fschedule%2F&amp;ctz=Europe%2FMoscow" target="_blank" rel="noopener" class="gcal-btn" data-tip="Добавить в Google Календарь: ЧТ 10.12 в 12:00 МСК, напоминание на 5 минут" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18M12 13.5v4M10 15.5h4"/></svg>В календарь</a></div><div class="event__actions event__actions--soon"><span class="btn-primary btn-materials btn-soon" role="button" aria-disabled="true" tabindex="0" data-tip="Чек-лист для Claude Code. Откроется вместе с выходом урока: ЧТ 10.12 в 12:00 МСК">📄 Чек-лист для Claude Code</span><span class="btn-primary btn-materials btn-soon" role="button" aria-disabled="true" tabindex="0" data-tip="Чек-лист для Codex. Откроется вместе с выходом урока: ЧТ 10.12 в 12:00 МСК">📄 Чек-лист для Codex</span></div>
         </div>
         <div class="event__tag event__tag--video" data-tip="Видеоурок в записи, смотрите в любое время после выхода">Урок</div>
@@ -367,6 +372,7 @@
           <div class="event__time">12:00 МСК</div>
           <div class="event__name">Связка №1. Личный ИИ-секретарь в Telegram</div>
           <div class="event__topic">Google Календарь голосом и текстом: встречи со ссылкой Meet, повторы, напоминания, план дня и недели</div>
+          <div class="event__lead">Ведущий: Стас Панков</div>
           <div class="event__actions"><a href="https://mainroom.pro/pl/teach/control/lesson/view?id=351179155" target="_blank" data-tip="Урок на платформе. Откроется ПН 14.12 в 12:00 МСК" class="btn-primary btn-primary--video" onclick="event.stopPropagation()">▶ Связка №1</a><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D0%98%D0%98-%D0%92%D0%98%D0%97%D0%90%D0%A6%D0%98%D0%AF%3A+%D0%A1%D0%B2%D1%8F%D0%B7%D0%BA%D0%B0+%E2%84%961.+%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9+%D0%98%D0%98-%D1%81%D0%B5%D0%BA%D1%80%D0%B5%D1%82%D0%B0%D1%80%D1%8C+%D0%B2+Telegram&amp;dates=20261214T090000Z%2F20261214T090500Z&amp;details=%D0%A1%D1%81%D1%8B%D0%BB%D0%BA%D0%B0+%D0%BD%D0%B0+%D1%83%D1%80%D0%BE%D0%BA%3A+https%3A%2F%2Fmainroom.pro%2Fpl%2Fteach%2Fcontrol%2Flesson%2Fview%3Fid%3D351179155%0A%D0%A0%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5+%D0%B8%D0%BD%D1%82%D0%B5%D0%BD%D1%81%D0%B8%D0%B2%D0%B0%3A+https%3A%2F%2Fstavzzz.github.io%2Fopen-sites%2Fintensiv-05%2Fschedule%2F&amp;ctz=Europe%2FMoscow" target="_blank" rel="noopener" class="gcal-btn" data-tip="Добавить в Google Календарь: ПН 14.12 в 12:00 МСК, напоминание на 5 минут" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18M12 13.5v4M10 15.5h4"/></svg>В календарь</a></div><div class="event__actions event__actions--soon"><span class="btn-primary btn-materials btn-soon" role="button" aria-disabled="true" tabindex="0" data-tip="Чек-лист для Claude Code. Откроется вместе с выходом урока: ПН 14.12 в 12:00 МСК">📄 Чек-лист для Claude Code</span><span class="btn-primary btn-materials btn-soon" role="button" aria-disabled="true" tabindex="0" data-tip="Чек-лист для Codex. Откроется вместе с выходом урока: ПН 14.12 в 12:00 МСК">📄 Чек-лист для Codex</span></div>
         </div>
         <div class="event__tag event__tag--video" data-tip="Видеоурок в записи, смотрите в любое время после выхода">Урок</div>
@@ -378,6 +384,7 @@
           <div class="event__time">18:00 МСК</div>
           <div class="event__name">Онлайн-разбор 1</div>
           <div class="event__topic">Ответы на вопросы по подготовке рабочей среды и инфраструктуре</div>
+          <div class="event__lead">Ведущий: Стас Панков</div>
           <div class="event__meta"><div class="event__duration">⏱ 1–2 часа</div><div class="event__rec">● Запись будет доступна на платформе</div></div>
           <div class="event__actions"><a href="https://mainroom.pro/pl/teach/control/lesson/view?id=351179154" target="_blank" data-tip="Эфир и запись разбора на платформе. Старт ПН 14.12 в 18:00 МСК, длится 1–2 часа" class="btn-primary btn-primary--meet" onclick="event.stopPropagation()">▶ Разбор 1</a><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D0%98%D0%98-%D0%92%D0%98%D0%97%D0%90%D0%A6%D0%98%D0%AF%3A+%D0%9E%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD-%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80+1&amp;dates=20261214T150000Z%2F20261214T170000Z&amp;details=%D0%A1%D1%81%D1%8B%D0%BB%D0%BA%D0%B0+%D0%BD%D0%B0+%D1%83%D1%80%D0%BE%D0%BA%3A+https%3A%2F%2Fmainroom.pro%2Fpl%2Fteach%2Fcontrol%2Flesson%2Fview%3Fid%3D351179154%0A%D0%A0%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5+%D0%B8%D0%BD%D1%82%D0%B5%D0%BD%D1%81%D0%B8%D0%B2%D0%B0%3A+https%3A%2F%2Fstavzzz.github.io%2Fopen-sites%2Fintensiv-05%2Fschedule%2F&amp;ctz=Europe%2FMoscow" target="_blank" rel="noopener" class="gcal-btn" data-tip="Добавить в Google Календарь: ПН 14.12 в 18:00 МСК, эфир 1–2 часа" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18M12 13.5v4M10 15.5h4"/></svg>В календарь</a></div>
         </div>
@@ -390,6 +397,7 @@
           <div class="event__time">12:00 МСК</div>
           <div class="event__name">Связка №2. Бот для задач в Telegram + Trello</div>
           <div class="event__topic">Задачи текстом или голосом превращаются в карточки Trello с исполнителями, вся команда видит общую доску</div>
+          <div class="event__lead">Ведущий: Стас Панков</div>
           <div class="event__actions"><a href="https://mainroom.pro/pl/teach/control/lesson/view?id=351179156" target="_blank" data-tip="Урок на платформе. Откроется СР 16.12 в 12:00 МСК" class="btn-primary btn-primary--video" onclick="event.stopPropagation()">▶ Связка №2</a><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D0%98%D0%98-%D0%92%D0%98%D0%97%D0%90%D0%A6%D0%98%D0%AF%3A+%D0%A1%D0%B2%D1%8F%D0%B7%D0%BA%D0%B0+%E2%84%962.+%D0%91%D0%BE%D1%82+%D0%B4%D0%BB%D1%8F+%D0%B7%D0%B0%D0%B4%D0%B0%D1%87+%D0%B2+Telegram+%2B+Trello&amp;dates=20261216T090000Z%2F20261216T090500Z&amp;details=%D0%A1%D1%81%D1%8B%D0%BB%D0%BA%D0%B0+%D0%BD%D0%B0+%D1%83%D1%80%D0%BE%D0%BA%3A+https%3A%2F%2Fmainroom.pro%2Fpl%2Fteach%2Fcontrol%2Flesson%2Fview%3Fid%3D351179156%0A%D0%A0%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5+%D0%B8%D0%BD%D1%82%D0%B5%D0%BD%D1%81%D0%B8%D0%B2%D0%B0%3A+https%3A%2F%2Fstavzzz.github.io%2Fopen-sites%2Fintensiv-05%2Fschedule%2F&amp;ctz=Europe%2FMoscow" target="_blank" rel="noopener" class="gcal-btn" data-tip="Добавить в Google Календарь: СР 16.12 в 12:00 МСК, напоминание на 5 минут" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18M12 13.5v4M10 15.5h4"/></svg>В календарь</a></div><div class="event__actions event__actions--soon"><span class="btn-primary btn-materials btn-soon" role="button" aria-disabled="true" tabindex="0" data-tip="Чек-лист для Claude Code. Откроется вместе с выходом урока: СР 16.12 в 12:00 МСК">📄 Чек-лист для Claude Code</span><span class="btn-primary btn-materials btn-soon" role="button" aria-disabled="true" tabindex="0" data-tip="Чек-лист для Codex. Откроется вместе с выходом урока: СР 16.12 в 12:00 МСК">📄 Чек-лист для Codex</span></div>
         </div>
         <div class="event__tag event__tag--video" data-tip="Видеоурок в записи, смотрите в любое время после выхода">Урок</div>
@@ -401,6 +409,7 @@
           <div class="event__time">12:00 МСК</div>
           <div class="event__name">Связка №3. Финансовый бот в Telegram + Google Таблицы</div>
           <div class="event__topic">Расходы и доходы компании текстом, голосом или фото чека в общую таблицу PNL, отчёты по расписанию</div>
+          <div class="event__lead">Ведущий: Стас Панков</div>
           <div class="event__actions"><a href="https://mainroom.pro/pl/teach/control/lesson/view?id=351179158" target="_blank" data-tip="Урок на платформе. Откроется ПТ 18.12 в 12:00 МСК" class="btn-primary btn-primary--video" onclick="event.stopPropagation()">▶ Связка №3</a><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D0%98%D0%98-%D0%92%D0%98%D0%97%D0%90%D0%A6%D0%98%D0%AF%3A+%D0%A1%D0%B2%D1%8F%D0%B7%D0%BA%D0%B0+%E2%84%963.+%D0%A4%D0%B8%D0%BD%D0%B0%D0%BD%D1%81%D0%BE%D0%B2%D1%8B%D0%B9+%D0%B1%D0%BE%D1%82+%D0%B2+Telegram+%2B+Google+%D0%A2%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D1%8B&amp;dates=20261218T090000Z%2F20261218T090500Z&amp;details=%D0%A1%D1%81%D1%8B%D0%BB%D0%BA%D0%B0+%D0%BD%D0%B0+%D1%83%D1%80%D0%BE%D0%BA%3A+https%3A%2F%2Fmainroom.pro%2Fpl%2Fteach%2Fcontrol%2Flesson%2Fview%3Fid%3D351179158%0A%D0%A0%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5+%D0%B8%D0%BD%D1%82%D0%B5%D0%BD%D1%81%D0%B8%D0%B2%D0%B0%3A+https%3A%2F%2Fstavzzz.github.io%2Fopen-sites%2Fintensiv-05%2Fschedule%2F&amp;ctz=Europe%2FMoscow" target="_blank" rel="noopener" class="gcal-btn" data-tip="Добавить в Google Календарь: ПТ 18.12 в 12:00 МСК, напоминание на 5 минут" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18M12 13.5v4M10 15.5h4"/></svg>В календарь</a></div><div class="event__actions event__actions--soon"><span class="btn-primary btn-materials btn-soon" role="button" aria-disabled="true" tabindex="0" data-tip="Чек-лист для Claude Code. Откроется вместе с выходом урока: ПТ 18.12 в 12:00 МСК">📄 Чек-лист для Claude Code</span><span class="btn-primary btn-materials btn-soon" role="button" aria-disabled="true" tabindex="0" data-tip="Чек-лист для Codex. Откроется вместе с выходом урока: ПТ 18.12 в 12:00 МСК">📄 Чек-лист для Codex</span></div>
         </div>
         <div class="event__tag event__tag--video" data-tip="Видеоурок в записи, смотрите в любое время после выхода">Урок</div>
@@ -412,6 +421,7 @@
           <div class="event__time">18:00 МСК</div>
           <div class="event__name">Онлайн-разбор 2</div>
           <div class="event__topic">Ответы на вопросы по связкам №1 и №2</div>
+          <div class="event__lead">Ведущий: Стас Панков</div>
           <div class="event__meta"><div class="event__duration">⏱ 1–2 часа</div><div class="event__rec">● Запись будет доступна на платформе</div></div>
           <div class="event__actions"><a href="https://mainroom.pro/pl/teach/control/lesson/view?id=351179157" target="_blank" data-tip="Эфир и запись разбора на платформе. Старт ПТ 18.12 в 18:00 МСК, длится 1–2 часа" class="btn-primary btn-primary--meet" onclick="event.stopPropagation()">▶ Разбор 2</a><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D0%98%D0%98-%D0%92%D0%98%D0%97%D0%90%D0%A6%D0%98%D0%AF%3A+%D0%9E%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD-%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80+2&amp;dates=20261218T150000Z%2F20261218T170000Z&amp;details=%D0%A1%D1%81%D1%8B%D0%BB%D0%BA%D0%B0+%D0%BD%D0%B0+%D1%83%D1%80%D0%BE%D0%BA%3A+https%3A%2F%2Fmainroom.pro%2Fpl%2Fteach%2Fcontrol%2Flesson%2Fview%3Fid%3D351179157%0A%D0%A0%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5+%D0%B8%D0%BD%D1%82%D0%B5%D0%BD%D1%81%D0%B8%D0%B2%D0%B0%3A+https%3A%2F%2Fstavzzz.github.io%2Fopen-sites%2Fintensiv-05%2Fschedule%2F&amp;ctz=Europe%2FMoscow" target="_blank" rel="noopener" class="gcal-btn" data-tip="Добавить в Google Календарь: ПТ 18.12 в 18:00 МСК, эфир 1–2 часа" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18M12 13.5v4M10 15.5h4"/></svg>В календарь</a></div>
         </div>
@@ -424,6 +434,7 @@
           <div class="event__time">12:00 МСК</div>
           <div class="event__name">Связка №4. ИИ-консультант по базе знаний в Telegram</div>
           <div class="event__topic">Ответы по документам компании строго с источником, доступ по отделам, карта вопросов без ответа</div>
+          <div class="event__lead">Ведущий: Стас Панков</div>
           <div class="event__actions"><a href="https://mainroom.pro/pl/teach/control/lesson/view?id=351179159" target="_blank" data-tip="Урок на платформе. Откроется ПН 21.12 в 12:00 МСК" class="btn-primary btn-primary--video" onclick="event.stopPropagation()">▶ Связка №4</a><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D0%98%D0%98-%D0%92%D0%98%D0%97%D0%90%D0%A6%D0%98%D0%AF%3A+%D0%A1%D0%B2%D1%8F%D0%B7%D0%BA%D0%B0+%E2%84%964.+%D0%98%D0%98-%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D0%BD%D1%82+%D0%BF%D0%BE+%D0%B1%D0%B0%D0%B7%D0%B5+%D0%B7%D0%BD%D0%B0%D0%BD%D0%B8%D0%B9+%D0%B2+Telegram&amp;dates=20261221T090000Z%2F20261221T090500Z&amp;details=%D0%A1%D1%81%D1%8B%D0%BB%D0%BA%D0%B0+%D0%BD%D0%B0+%D1%83%D1%80%D0%BE%D0%BA%3A+https%3A%2F%2Fmainroom.pro%2Fpl%2Fteach%2Fcontrol%2Flesson%2Fview%3Fid%3D351179159%0A%D0%A0%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5+%D0%B8%D0%BD%D1%82%D0%B5%D0%BD%D1%81%D0%B8%D0%B2%D0%B0%3A+https%3A%2F%2Fstavzzz.github.io%2Fopen-sites%2Fintensiv-05%2Fschedule%2F&amp;ctz=Europe%2FMoscow" target="_blank" rel="noopener" class="gcal-btn" data-tip="Добавить в Google Календарь: ПН 21.12 в 12:00 МСК, напоминание на 5 минут" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18M12 13.5v4M10 15.5h4"/></svg>В календарь</a></div><div class="event__actions event__actions--soon"><span class="btn-primary btn-materials btn-soon" role="button" aria-disabled="true" tabindex="0" data-tip="Чек-лист для Claude Code. Откроется вместе с выходом урока: ПН 21.12 в 12:00 МСК">📄 Чек-лист для Claude Code</span><span class="btn-primary btn-materials btn-soon" role="button" aria-disabled="true" tabindex="0" data-tip="Чек-лист для Codex. Откроется вместе с выходом урока: ПН 21.12 в 12:00 МСК">📄 Чек-лист для Codex</span></div>
         </div>
         <div class="event__tag event__tag--video" data-tip="Видеоурок в записи, смотрите в любое время после выхода">Урок</div>
@@ -435,6 +446,7 @@
           <div class="event__time">12:00 МСК</div>
           <div class="event__name">Связка №5. Транскрибатор аудио и видео в Telegram</div>
           <div class="event__topic">Аудио, видео и ролики с YouTube в текст: расшифровка, протокол встречи, задачи и архив во втором мозге</div>
+          <div class="event__lead">Ведущий: Стас Панков</div>
           <div class="event__actions"><a href="https://mainroom.pro/pl/teach/control/lesson/view?id=351179161" target="_blank" data-tip="Урок на платформе. Откроется СР 23.12 в 12:00 МСК" class="btn-primary btn-primary--video" onclick="event.stopPropagation()">▶ Связка №5</a><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D0%98%D0%98-%D0%92%D0%98%D0%97%D0%90%D0%A6%D0%98%D0%AF%3A+%D0%A1%D0%B2%D1%8F%D0%B7%D0%BA%D0%B0+%E2%84%965.+%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BA%D1%80%D0%B8%D0%B1%D0%B0%D1%82%D0%BE%D1%80+%D0%B0%D1%83%D0%B4%D0%B8%D0%BE+%D0%B8+%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE+%D0%B2+Telegram&amp;dates=20261223T090000Z%2F20261223T090500Z&amp;details=%D0%A1%D1%81%D1%8B%D0%BB%D0%BA%D0%B0+%D0%BD%D0%B0+%D1%83%D1%80%D0%BE%D0%BA%3A+https%3A%2F%2Fmainroom.pro%2Fpl%2Fteach%2Fcontrol%2Flesson%2Fview%3Fid%3D351179161%0A%D0%A0%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5+%D0%B8%D0%BD%D1%82%D0%B5%D0%BD%D1%81%D0%B8%D0%B2%D0%B0%3A+https%3A%2F%2Fstavzzz.github.io%2Fopen-sites%2Fintensiv-05%2Fschedule%2F&amp;ctz=Europe%2FMoscow" target="_blank" rel="noopener" class="gcal-btn" data-tip="Добавить в Google Календарь: СР 23.12 в 12:00 МСК, напоминание на 5 минут" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18M12 13.5v4M10 15.5h4"/></svg>В календарь</a></div><div class="event__actions event__actions--soon"><span class="btn-primary btn-materials btn-soon" role="button" aria-disabled="true" tabindex="0" data-tip="Чек-лист для Claude Code. Откроется вместе с выходом урока: СР 23.12 в 12:00 МСК">📄 Чек-лист для Claude Code</span><span class="btn-primary btn-materials btn-soon" role="button" aria-disabled="true" tabindex="0" data-tip="Чек-лист для Codex. Откроется вместе с выходом урока: СР 23.12 в 12:00 МСК">📄 Чек-лист для Codex</span></div>
         </div>
         <div class="event__tag event__tag--video" data-tip="Видеоурок в записи, смотрите в любое время после выхода">Урок</div>
@@ -446,6 +458,7 @@
           <div class="event__time">18:00 МСК</div>
           <div class="event__name">Онлайн-разбор 3</div>
           <div class="event__topic">Ответы на вопросы по связкам №3 и №4</div>
+          <div class="event__lead">Ведущий: Стас Панков</div>
           <div class="event__meta"><div class="event__duration">⏱ 1–2 часа</div><div class="event__rec">● Запись будет доступна на платформе</div></div>
           <div class="event__actions"><a href="https://mainroom.pro/pl/teach/control/lesson/view?id=351179160" target="_blank" data-tip="Эфир и запись разбора на платформе. Старт ЧТ 24.12 в 18:00 МСК, длится 1–2 часа" class="btn-primary btn-primary--meet" onclick="event.stopPropagation()">▶ Разбор 3</a><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D0%98%D0%98-%D0%92%D0%98%D0%97%D0%90%D0%A6%D0%98%D0%AF%3A+%D0%9E%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD-%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80+3&amp;dates=20261224T150000Z%2F20261224T170000Z&amp;details=%D0%A1%D1%81%D1%8B%D0%BB%D0%BA%D0%B0+%D0%BD%D0%B0+%D1%83%D1%80%D0%BE%D0%BA%3A+https%3A%2F%2Fmainroom.pro%2Fpl%2Fteach%2Fcontrol%2Flesson%2Fview%3Fid%3D351179160%0A%D0%A0%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5+%D0%B8%D0%BD%D1%82%D0%B5%D0%BD%D1%81%D0%B8%D0%B2%D0%B0%3A+https%3A%2F%2Fstavzzz.github.io%2Fopen-sites%2Fintensiv-05%2Fschedule%2F&amp;ctz=Europe%2FMoscow" target="_blank" rel="noopener" class="gcal-btn" data-tip="Добавить в Google Календарь: ЧТ 24.12 в 18:00 МСК, эфир 1–2 часа" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18M12 13.5v4M10 15.5h4"/></svg>В календарь</a></div>
         </div>
@@ -458,6 +471,7 @@
           <div class="event__time">12:00 МСК</div>
           <div class="event__name">Связка №6. Suvvy - ИИ-менеджер по продажам</div>
           <div class="event__topic">Ответы клиентам круглосуточно по вашей базе знаний и скрипту продаж, лиды в CRM. Без сервера и кода</div>
+          <div class="event__lead">Ведущий: Стас Панков</div>
           <div class="event__actions"><a href="https://mainroom.pro/pl/teach/control/lesson/view?id=351179162" target="_blank" data-tip="Урок на платформе. Откроется ПТ 25.12 в 12:00 МСК" class="btn-primary btn-primary--video" onclick="event.stopPropagation()">▶ Связка №6</a><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D0%98%D0%98-%D0%92%D0%98%D0%97%D0%90%D0%A6%D0%98%D0%AF%3A+%D0%A1%D0%B2%D1%8F%D0%B7%D0%BA%D0%B0+%E2%84%966.+Suvvy+-+%D0%98%D0%98-%D0%BC%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80+%D0%BF%D0%BE+%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%D0%BC&amp;dates=20261225T090000Z%2F20261225T090500Z&amp;details=%D0%A1%D1%81%D1%8B%D0%BB%D0%BA%D0%B0+%D0%BD%D0%B0+%D1%83%D1%80%D0%BE%D0%BA%3A+https%3A%2F%2Fmainroom.pro%2Fpl%2Fteach%2Fcontrol%2Flesson%2Fview%3Fid%3D351179162%0A%D0%A0%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5+%D0%B8%D0%BD%D1%82%D0%B5%D0%BD%D1%81%D0%B8%D0%B2%D0%B0%3A+https%3A%2F%2Fstavzzz.github.io%2Fopen-sites%2Fintensiv-05%2Fschedule%2F&amp;ctz=Europe%2FMoscow" target="_blank" rel="noopener" class="gcal-btn" data-tip="Добавить в Google Календарь: ПТ 25.12 в 12:00 МСК, напоминание на 5 минут" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18M12 13.5v4M10 15.5h4"/></svg>В календарь</a></div><div class="event__actions event__actions--soon"><span class="btn-primary btn-materials btn-soon" role="button" aria-disabled="true" tabindex="0" data-tip="Чек-лист для Claude Code. Откроется вместе с выходом урока: ПТ 25.12 в 12:00 МСК">📄 Чек-лист для Claude Code</span><span class="btn-primary btn-materials btn-soon" role="button" aria-disabled="true" tabindex="0" data-tip="Чек-лист для Codex. Откроется вместе с выходом урока: ПТ 25.12 в 12:00 МСК">📄 Чек-лист для Codex</span></div>
         </div>
         <div class="event__tag event__tag--video" data-tip="Видеоурок в записи, смотрите в любое время после выхода">Урок</div>
@@ -469,6 +483,7 @@
           <div class="event__time">12:00 МСК</div>
           <div class="event__name">Связка №7. ИИ-биохакер: дневник тела на голосовых</div>
           <div class="event__topic">Питание голосом и по фото, КБЖУ и микронутриенты по базе USDA, вода, тренировки и ежедневный разбор</div>
+          <div class="event__lead">Ведущий: Стас Панков</div>
           <div class="event__actions"><a href="https://mainroom.pro/pl/teach/control/lesson/view?id=351179163" target="_blank" data-tip="Урок на платформе. Откроется ПН 28.12 в 12:00 МСК" class="btn-primary btn-primary--video" onclick="event.stopPropagation()">▶ Связка №7</a><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D0%98%D0%98-%D0%92%D0%98%D0%97%D0%90%D0%A6%D0%98%D0%AF%3A+%D0%A1%D0%B2%D1%8F%D0%B7%D0%BA%D0%B0+%E2%84%967.+%D0%98%D0%98-%D0%B1%D0%B8%D0%BE%D1%85%D0%B0%D0%BA%D0%B5%D1%80%3A+%D0%B4%D0%BD%D0%B5%D0%B2%D0%BD%D0%B8%D0%BA+%D1%82%D0%B5%D0%BB%D0%B0+%D0%BD%D0%B0+%D0%B3%D0%BE%D0%BB%D0%BE%D1%81%D0%BE%D0%B2%D1%8B%D1%85&amp;dates=20261228T090000Z%2F20261228T090500Z&amp;details=%D0%A1%D1%81%D1%8B%D0%BB%D0%BA%D0%B0+%D0%BD%D0%B0+%D1%83%D1%80%D0%BE%D0%BA%3A+https%3A%2F%2Fmainroom.pro%2Fpl%2Fteach%2Fcontrol%2Flesson%2Fview%3Fid%3D351179163%0A%D0%A0%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5+%D0%B8%D0%BD%D1%82%D0%B5%D0%BD%D1%81%D0%B8%D0%B2%D0%B0%3A+https%3A%2F%2Fstavzzz.github.io%2Fopen-sites%2Fintensiv-05%2Fschedule%2F&amp;ctz=Europe%2FMoscow" target="_blank" rel="noopener" class="gcal-btn" data-tip="Добавить в Google Календарь: ПН 28.12 в 12:00 МСК, напоминание на 5 минут" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18M12 13.5v4M10 15.5h4"/></svg>В календарь</a></div><div class="event__actions event__actions--soon"><span class="btn-primary btn-materials btn-soon" role="button" aria-disabled="true" tabindex="0" data-tip="Чек-лист для Claude Code. Откроется вместе с выходом урока: ПН 28.12 в 12:00 МСК">📄 Чек-лист для Claude Code</span><span class="btn-primary btn-materials btn-soon" role="button" aria-disabled="true" tabindex="0" data-tip="Чек-лист для Codex. Откроется вместе с выходом урока: ПН 28.12 в 12:00 МСК">📄 Чек-лист для Codex</span></div>
         </div>
         <div class="event__tag event__tag--video" data-tip="Видеоурок в записи, смотрите в любое время после выхода">Урок</div>
@@ -480,6 +495,7 @@
           <div class="event__time">18:00 МСК</div>
           <div class="event__name">Онлайн-разбор 4</div>
           <div class="event__topic">Финальный разбор: ответы на вопросы по связкам №5–№7 и всему интенсиву</div>
+          <div class="event__lead">Ведущий: Стас Панков</div>
           <div class="event__meta"><div class="event__duration">⏱ 1–2 часа</div><div class="event__rec">● Запись будет доступна на платформе</div></div>
           <div class="event__actions"><a href="https://mainroom.pro/pl/teach/control/lesson/view?id=351179164" target="_blank" data-tip="Эфир и запись разбора на платформе. Старт СР 30.12 в 18:00 МСК, длится 1–2 часа" class="btn-primary btn-primary--meet" onclick="event.stopPropagation()">▶ Разбор 4</a><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D0%98%D0%98-%D0%92%D0%98%D0%97%D0%90%D0%A6%D0%98%D0%AF%3A+%D0%9E%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD-%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80+4&amp;dates=20261230T150000Z%2F20261230T170000Z&amp;details=%D0%A1%D1%81%D1%8B%D0%BB%D0%BA%D0%B0+%D0%BD%D0%B0+%D1%83%D1%80%D0%BE%D0%BA%3A+https%3A%2F%2Fmainroom.pro%2Fpl%2Fteach%2Fcontrol%2Flesson%2Fview%3Fid%3D351179164%0A%D0%A0%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5+%D0%B8%D0%BD%D1%82%D0%B5%D0%BD%D1%81%D0%B8%D0%B2%D0%B0%3A+https%3A%2F%2Fstavzzz.github.io%2Fopen-sites%2Fintensiv-05%2Fschedule%2F&amp;ctz=Europe%2FMoscow" target="_blank" rel="noopener" class="gcal-btn" data-tip="Добавить в Google Календарь: СР 30.12 в 18:00 МСК, эфир 1–2 часа" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18M12 13.5v4M10 15.5h4"/></svg>В календарь</a></div>
         </div>
@@ -489,6 +505,11 @@
   </div>
 
   <!-- ═══ РАСШИРЕННАЯ ПРОГРАММА: даты уточняются ═══ -->
+  <div class="note note--plan">
+    <span class="note__icon">🗓</span>
+    <span><strong>Ориентиры по второй части интенсива.</strong> Онлайн-воркшопы Артемия Миллера ориентировочно 6–7 января. Для VIP офлайн-воркшоп в Дубае 12–13 декабря и дожимной день в конце января. Ведущий всей программы Стас Панков, на отдельные встречи подключаем Артемия, Романа и экспертов по кастомным офисам. Точные даты объявим в чате потока и добавим сюда.</span>
+  </div>
+
   <div class="module">
     <div class="module__header">
       <div class="module__num">03</div>
@@ -505,7 +526,7 @@
           <div class="event__time">Дата уточняется</div>
           <div class="event__name">Связка №8. Контент-связка: агент-ресерчер + агент-копирайтер</div>
           <div class="event__topic">Ресерчер собирает фактуру по теме: рынок, конкуренты, вопросы аудитории. Копирайтер пишет тексты по ней и по базе знаний вашего бизнеса</div>
-          <div class="event__lead">Ведёт Артемий Миллер</div>
+          <div class="event__lead">Ведущий: Стас Панков · с Артемием Миллером</div>
         </div>
         <div class="event__tag event__tag--tba" data-tip="Дату объявим в чате потока и добавим сюда">Скоро</div>
       </div>
@@ -516,7 +537,7 @@
           <div class="event__time">Дата уточняется</div>
           <div class="event__name">Связка №9. SEO-статейник: генератор статей + SEO-специалист</div>
           <div class="event__topic">Статьи по материалам ресерчера, доводка под поисковые запросы. Цепочка «ресерчер, копирайтер, SEO» работает как контент-отдел</div>
-          <div class="event__lead">Ведёт Артемий Миллер</div>
+          <div class="event__lead">Ведущий: Стас Панков · с Артемием Миллером</div>
         </div>
         <div class="event__tag event__tag--tba" data-tip="Дату объявим в чате потока и добавим сюда">Скоро</div>
       </div>
@@ -539,7 +560,7 @@
           <div class="event__time">Дата уточняется</div>
           <div class="event__name">Урок «А что дальше» + демо связок</div>
           <div class="event__topic">Демо участников по 5 минут, как связки складываются в единый контур, задание: описать свои процессы и рутину</div>
-          <div class="event__lead">Ведёт Роман Пищулов</div>
+          <div class="event__lead">Ведущий: Стас Панков · с Романом Пищуловым</div>
         </div>
         <div class="event__tag event__tag--tba" data-tip="Дату объявим в чате потока и добавим сюда">Скоро</div>
       </div>
@@ -550,7 +571,7 @@
           <div class="event__time">Дата уточняется</div>
           <div class="event__name">Стратегическая сессия в Zoom</div>
           <div class="event__topic">Каждый участник набрасывает карту своего ИИ-офиса: какие агенты нужны под его задачи и отделы</div>
-          <div class="event__lead">Ведёт Стас Панков</div>
+          <div class="event__lead">Ведущий: Стас Панков</div>
         </div>
         <div class="event__tag event__tag--tba" data-tip="Дату объявим в чате потока и добавим сюда">Скоро</div>
       </div>
@@ -561,7 +582,7 @@
           <div class="event__time">Дата уточняется</div>
           <div class="event__name">Сессия с руководителем разработки</div>
           <div class="event__topic">Какие кастомные решения внедрить в ваши процессы и продукт, что собрать самому, а что требует разработчика</div>
-          <div class="event__lead">Приглашённый эксперт</div>
+          <div class="event__lead">Ведущий: Стас Панков · подключаем руководителя разработки и экспертов по кастомным офисам</div>
         </div>
         <div class="event__tag event__tag--tba" data-tip="Дату объявим в чате потока и добавим сюда">Скоро</div>
       </div>
@@ -572,7 +593,7 @@
     <div class="module__header">
       <div class="module__num">05</div>
       <div class="module__info">
-        <div class="module__title">Хакатон циклов</div>
+        <div class="module__title">Онлайн-воркшопы Артемия Миллера</div>
         <div class="module__name">Модуль 5</div>
       </div>
     </div>
@@ -581,10 +602,10 @@
         <div class="event__indicator event__indicator--tba"></div>
         <div class="event__date" data-tip="Дату объявим в чате потока и добавим сюда"><div class="event__day-num">··</div><div class="event__day-name">ДАТА</div><div class="event__month">СКОРО</div></div>
         <div class="event__body">
-          <div class="event__time">Дата уточняется</div>
-          <div class="event__name">Хакатон, день 1. Главный агент на каждый отдел</div>
+          <div class="event__time">Ориентировочно СР 06.01, онлайн</div>
+          <div class="event__name">Воркшоп 1. Главный агент на каждый отдел</div>
           <div class="event__topic">Методология циклов, выбор KPI для отделов: продажи, маркетинг, финансы, производство. Над агентами отдела ставим главного агента</div>
-          <div class="event__lead">Ведёт Артемий Миллер</div>
+          <div class="event__lead">Ведущий: Стас Панков · с Артемием Миллером</div>
         </div>
         <div class="event__tag event__tag--tba" data-tip="Дату объявим в чате потока и добавим сюда">Скоро</div>
       </div>
@@ -592,10 +613,10 @@
         <div class="event__indicator event__indicator--tba"></div>
         <div class="event__date" data-tip="Дату объявим в чате потока и добавим сюда"><div class="event__day-num">··</div><div class="event__day-name">ДАТА</div><div class="event__month">СКОРО</div></div>
         <div class="event__body">
-          <div class="event__time">Дата уточняется</div>
-          <div class="event__name">Хакатон, день 2. Внедряем циклы на своих агентов</div>
+          <div class="event__time">Ориентировочно ЧТ 07.01, онлайн</div>
+          <div class="event__name">Воркшоп 2. Внедряем циклы на своих агентов</div>
           <div class="event__topic">Главные агенты докручивают показатели. Демо: главный агент отдела и KPI, за который он отвечает</div>
-          <div class="event__lead">Ведёт Артемий Миллер</div>
+          <div class="event__lead">Ведущий: Стас Панков · с Артемием Миллером</div>
         </div>
         <div class="event__tag event__tag--tba" data-tip="Дату объявим в чате потока и добавим сюда">Скоро</div>
       </div>
@@ -615,10 +636,10 @@
         <div class="event__indicator event__indicator--tba"></div>
         <div class="event__date" data-tip="Дату объявим в чате потока и добавим сюда"><div class="event__day-num">··</div><div class="event__day-name">ДАТА</div><div class="event__month">СКОРО</div></div>
         <div class="event__body">
-          <div class="event__time">Дата уточняется</div>
-          <div class="event__name">Офлайн-встреча в Дубае: 2 дня в середине программы</div>
-          <div class="event__topic">Малая группа с кураторами и авторами продукта, дорабатываем ваши решения вживую</div>
-          <div class="event__lead">Для тарифа VIP</div>
+          <div class="event__time">Ориентировочно СБ–ВС 12–13.12, офлайн</div>
+          <div class="event__name">Офлайн-воркшоп в Дубае со спикерами</div>
+          <div class="event__topic">Два дня в середине программы: приходите своей командой, дожимаем идеи и подбиваем, что получилось, а что нет</div>
+          <div class="event__lead">Ведущий: Стас Панков · для тарифа VIP</div>
         </div>
         <div class="event__tag event__tag--vip" data-tip="Только для тарифа VIP">VIP</div>
       </div>
@@ -626,10 +647,10 @@
         <div class="event__indicator event__indicator--tba"></div>
         <div class="event__date" data-tip="Дату объявим в чате потока и добавим сюда"><div class="event__day-num">··</div><div class="event__day-name">ДАТА</div><div class="event__month">СКОРО</div></div>
         <div class="event__body">
-          <div class="event__time">Дата уточняется</div>
-          <div class="event__name">Офлайн-встреча в Дубае: финальный день</div>
-          <div class="event__topic">Завершаем задачи вместе с кураторами и авторами продукта</div>
-          <div class="event__lead">Для тарифа VIP</div>
+          <div class="event__time">Ориентировочно конец января, офлайн</div>
+          <div class="event__name">Дожимной день в Дубае</div>
+          <div class="event__topic">Смотрим вместе с вашей командой, что внедрено, а что нет, и дожимаем окончательно</div>
+          <div class="event__lead">Ведущий: Стас Панков · для тарифа VIP</div>
         </div>
         <div class="event__tag event__tag--vip" data-tip="Только для тарифа VIP">VIP</div>
       </div>
@@ -652,7 +673,7 @@
           <div class="event__time">Дата уточняется</div>
           <div class="event__name">Дорожная карта + итоги</div>
           <div class="event__topic">Каждый представляет карту своего ИИ-офиса: что работает, какие KPI держат главные агенты, что внедрять дальше</div>
-          <div class="event__lead">Обратная связь от Стаса, Артемия и приглашённого эксперта</div>
+          <div class="event__lead">Ведущий: Стас Панков · обратная связь от Артемия и приглашённого эксперта</div>
         </div>
         <div class="event__tag event__tag--tba" data-tip="Дату объявим в чате потока и добавим сюда">Скоро</div>
       </div>
