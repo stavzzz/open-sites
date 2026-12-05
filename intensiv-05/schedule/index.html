@@ -256,6 +256,14 @@
   .event__actions--soon { flex-wrap: nowrap; }
   @media (max-width: 640px) { .event__actions--soon { flex-wrap: wrap; } }
   @media (max-width: 480px) { .event__actions .gcal-btn, .event__actions .btn-soon { width: 100%; justify-content: center; } }
+
+  /* Расширенная программа: события без даты */
+  .event__indicator--tba { background: repeating-linear-gradient(180deg, var(--amber) 0 7px, transparent 7px 12px); }
+  .event--tba .event__day-num { color: var(--text-muted); letter-spacing: 2px; }
+  .event--tba .event__month { color: var(--amber); opacity: 1; }
+  .event--tba .event__time { color: var(--amber); }
+  .event__tag--tba { color: var(--amber-glow); background: var(--amber-soft); }
+  .event__lead { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600; color: var(--accent-glow); margin-top: 8px; }
 </style>
 </head>
 <body>
@@ -283,8 +291,8 @@
         <div class="summary__item-num summary__item-num--green">4</div>
         <div class="summary__item-label">онлайн-разбора</div>
       </div>
-      <div class="summary__item" data-tip="Новая связка выходит через день: ПН, СР, ПТ">
-        <div class="summary__item-num summary__item-num--amber">7</div>
+      <div class="summary__item" data-tip="Семь связок через день и две маркетинговые с Артемием Миллером">
+        <div class="summary__item-num summary__item-num--amber">9</div>
         <div class="summary__item-label">ИИ-связок</div>
       </div>
     </div>
@@ -470,6 +478,143 @@
           <div class="event__actions"><a href="https://mainroom.pro/pl/teach/control/lesson/view?id=351179164" target="_blank" data-tip="Эфир и запись разбора на платформе. Старт СР 30.12 в 18:00 МСК, длится час" class="btn-primary btn-primary--meet" onclick="event.stopPropagation()">▶ Разбор 4</a><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D0%98%D0%98-%D0%92%D0%98%D0%97%D0%90%D0%A6%D0%98%D0%AF%3A+%D0%9E%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD-%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80+4&amp;dates=20261230T150000Z%2F20261230T160000Z&amp;details=%D0%A1%D1%81%D1%8B%D0%BB%D0%BA%D0%B0+%D0%BD%D0%B0+%D1%83%D1%80%D0%BE%D0%BA%3A+https%3A%2F%2Fmainroom.pro%2Fpl%2Fteach%2Fcontrol%2Flesson%2Fview%3Fid%3D351179164%0A%D0%A0%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5+%D0%B8%D0%BD%D1%82%D0%B5%D0%BD%D1%81%D0%B8%D0%B2%D0%B0%3A+https%3A%2F%2Fstavzzz.github.io%2Fopen-sites%2Fintensiv-05%2Fschedule%2F&amp;ctz=Europe%2FMoscow" target="_blank" rel="noopener" class="gcal-btn" data-tip="Добавить в Google Календарь: СР 30.12 в 18:00 МСК, эфир на час" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18M12 13.5v4M10 15.5h4"/></svg>В календарь</a></div>
         </div>
         <div class="event__tag event__tag--meet" data-tip="Живой эфир со Стасом, приносите вопросы">Разбор</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ РАСШИРЕННАЯ ПРОГРАММА: даты уточняются ═══ -->
+  <div class="module">
+    <div class="module__header">
+      <div class="module__num">03</div>
+      <div class="module__info">
+        <div class="module__title">Маркетинг на агентах</div>
+        <div class="module__name">Модуль 3</div>
+      </div>
+    </div>
+    <div class="module__card">
+      <div class="event event--tba">
+        <div class="event__indicator event__indicator--tba"></div>
+        <div class="event__date" data-tip="Дату объявим в чате потока и добавим сюда"><div class="event__day-num">··</div><div class="event__day-name">ДАТА</div><div class="event__month">СКОРО</div></div>
+        <div class="event__body">
+          <div class="event__time">Дата уточняется</div>
+          <div class="event__name">Связка №8. Контент-связка: агент-ресерчер + агент-копирайтер</div>
+          <div class="event__topic">Ресерчер собирает фактуру по теме: рынок, конкуренты, вопросы аудитории. Копирайтер пишет тексты по ней и по базе знаний вашего бизнеса</div>
+          <div class="event__lead">Ведёт Артемий Миллер</div>
+        </div>
+        <div class="event__tag event__tag--tba" data-tip="Дату объявим в чате потока и добавим сюда">Скоро</div>
+      </div>
+      <div class="event event--tba">
+        <div class="event__indicator event__indicator--tba"></div>
+        <div class="event__date" data-tip="Дату объявим в чате потока и добавим сюда"><div class="event__day-num">··</div><div class="event__day-name">ДАТА</div><div class="event__month">СКОРО</div></div>
+        <div class="event__body">
+          <div class="event__time">Дата уточняется</div>
+          <div class="event__name">Связка №9. SEO-статейник: генератор статей + SEO-специалист</div>
+          <div class="event__topic">Статьи по материалам ресерчера, доводка под поисковые запросы. Цепочка «ресерчер, копирайтер, SEO» работает как контент-отдел</div>
+          <div class="event__lead">Ведёт Артемий Миллер</div>
+        </div>
+        <div class="event__tag event__tag--tba" data-tip="Дату объявим в чате потока и добавим сюда">Скоро</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="module">
+    <div class="module__header">
+      <div class="module__num">04</div>
+      <div class="module__info">
+        <div class="module__title">Ваш ИИ-офис</div>
+        <div class="module__name">Модуль 4</div>
+      </div>
+    </div>
+    <div class="module__card">
+      <div class="event event--tba">
+        <div class="event__indicator event__indicator--tba"></div>
+        <div class="event__date" data-tip="Дату объявим в чате потока и добавим сюда"><div class="event__day-num">··</div><div class="event__day-name">ДАТА</div><div class="event__month">СКОРО</div></div>
+        <div class="event__body">
+          <div class="event__time">Дата уточняется</div>
+          <div class="event__name">Урок «А что дальше» + демо связок</div>
+          <div class="event__topic">Демо участников по 5 минут, как связки складываются в единый контур, задание: описать свои процессы и рутину</div>
+          <div class="event__lead">Ведёт Роман Пищулов</div>
+        </div>
+        <div class="event__tag event__tag--tba" data-tip="Дату объявим в чате потока и добавим сюда">Скоро</div>
+      </div>
+      <div class="event event--tba">
+        <div class="event__indicator event__indicator--tba"></div>
+        <div class="event__date" data-tip="Дату объявим в чате потока и добавим сюда"><div class="event__day-num">··</div><div class="event__day-name">ДАТА</div><div class="event__month">СКОРО</div></div>
+        <div class="event__body">
+          <div class="event__time">Дата уточняется</div>
+          <div class="event__name">Стратегическая сессия в Zoom</div>
+          <div class="event__topic">Каждый участник набрасывает карту своего ИИ-офиса: какие агенты нужны под его задачи и отделы</div>
+          <div class="event__lead">Ведёт Стас Панков</div>
+        </div>
+        <div class="event__tag event__tag--tba" data-tip="Дату объявим в чате потока и добавим сюда">Скоро</div>
+      </div>
+      <div class="event event--tba">
+        <div class="event__indicator event__indicator--tba"></div>
+        <div class="event__date" data-tip="Дату объявим в чате потока и добавим сюда"><div class="event__day-num">··</div><div class="event__day-name">ДАТА</div><div class="event__month">СКОРО</div></div>
+        <div class="event__body">
+          <div class="event__time">Дата уточняется</div>
+          <div class="event__name">Сессия с руководителем разработки</div>
+          <div class="event__topic">Какие кастомные решения внедрить в ваши процессы и продукт, что собрать самому, а что требует разработчика</div>
+          <div class="event__lead">Приглашённый эксперт</div>
+        </div>
+        <div class="event__tag event__tag--tba" data-tip="Дату объявим в чате потока и добавим сюда">Скоро</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="module">
+    <div class="module__header">
+      <div class="module__num">05</div>
+      <div class="module__info">
+        <div class="module__title">Хакатон циклов</div>
+        <div class="module__name">Модуль 5</div>
+      </div>
+    </div>
+    <div class="module__card">
+      <div class="event event--tba">
+        <div class="event__indicator event__indicator--tba"></div>
+        <div class="event__date" data-tip="Дату объявим в чате потока и добавим сюда"><div class="event__day-num">··</div><div class="event__day-name">ДАТА</div><div class="event__month">СКОРО</div></div>
+        <div class="event__body">
+          <div class="event__time">Дата уточняется</div>
+          <div class="event__name">Хакатон, день 1. Главный агент на каждый отдел</div>
+          <div class="event__topic">Методология циклов, выбор KPI для отделов: продажи, маркетинг, финансы, производство. Над агентами отдела ставим главного агента</div>
+          <div class="event__lead">Ведёт Артемий Миллер</div>
+        </div>
+        <div class="event__tag event__tag--tba" data-tip="Дату объявим в чате потока и добавим сюда">Скоро</div>
+      </div>
+      <div class="event event--tba">
+        <div class="event__indicator event__indicator--tba"></div>
+        <div class="event__date" data-tip="Дату объявим в чате потока и добавим сюда"><div class="event__day-num">··</div><div class="event__day-name">ДАТА</div><div class="event__month">СКОРО</div></div>
+        <div class="event__body">
+          <div class="event__time">Дата уточняется</div>
+          <div class="event__name">Хакатон, день 2. Внедряем циклы на своих агентов</div>
+          <div class="event__topic">Главные агенты докручивают показатели. Демо: главный агент отдела и KPI, за который он отвечает</div>
+          <div class="event__lead">Ведёт Артемий Миллер</div>
+        </div>
+        <div class="event__tag event__tag--tba" data-tip="Дату объявим в чате потока и добавим сюда">Скоро</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="module">
+    <div class="module__header">
+      <div class="module__num">06</div>
+      <div class="module__info">
+        <div class="module__title">Финал</div>
+        <div class="module__name">Модуль 6</div>
+      </div>
+    </div>
+    <div class="module__card">
+      <div class="event event--tba">
+        <div class="event__indicator event__indicator--tba"></div>
+        <div class="event__date" data-tip="Дату объявим в чате потока и добавим сюда"><div class="event__day-num">··</div><div class="event__day-name">ДАТА</div><div class="event__month">СКОРО</div></div>
+        <div class="event__body">
+          <div class="event__time">Дата уточняется</div>
+          <div class="event__name">Дорожная карта + итоги</div>
+          <div class="event__topic">Каждый представляет карту своего ИИ-офиса: что работает, какие KPI держат главные агенты, что внедрять дальше</div>
+          <div class="event__lead">Обратная связь от Стаса, Артемия и приглашённого эксперта</div>
+        </div>
+        <div class="event__tag event__tag--tba" data-tip="Дату объявим в чате потока и добавим сюда">Скоро</div>
       </div>
     </div>
   </div>
