@@ -158,6 +158,10 @@
     font-weight: 700; text-underline-offset: 2px; transition: all .2s;
   }
   .footer__contact a:hover { color: #5eead4; text-decoration-color: #5eead4; }
+  .footer__contact p { margin: 0 auto 14px; max-width: 640px; line-height: 1.6; text-wrap: balance; }
+  .footer__contact .footer__q { color: var(--text-primary);font-weight: 700; font-size: 20px; }
+  .footer__contact .footer__bye { margin-bottom: 0; }
+  .footer__tg { white-space: nowrap; }
   .gcal-btn {
     display: inline-flex; align-items: center; gap: 6px;
     font-family: 'JetBrains Mono', monospace; font-size:14px; font-weight: 600;
@@ -695,7 +699,11 @@
   </div>
 
   <div class="footer">
-    <div class="footer__contact">Возникли вопросы? Напишите в&nbsp;учебный чат потока или в&nbsp;личные сообщения <a href="https://t.me/stavzzz" target="_blank">@stavzzz</a> или <a href="https://t.me/mariya_eliseeva_v" target="_blank">@mariya_eliseeva_v</a> в&nbsp;Telegram. Спасибо и&nbsp;на&nbsp;связи!</div>
+    <div class="footer__contact">
+      <p class="footer__q">Возникли вопросы?</p>
+      <p>Напишите в&nbsp;учебный чат потока или в&nbsp;личные сообщения<br><span class="footer__tg"><a href="https://t.me/stavzzz" target="_blank">@stavzzz</a> или <a href="https://t.me/mariya_eliseeva_v" target="_blank">@mariya_eliseeva_v</a></span> в&nbsp;Telegram</p>
+      <p class="footer__bye">Спасибо и&nbsp;на&nbsp;связи!</p>
+    </div>
   </div>
 
 </div>
