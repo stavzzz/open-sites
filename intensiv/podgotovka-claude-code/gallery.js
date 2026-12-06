@@ -1,6 +1,9 @@
 const viewer = document.querySelector('#shot-viewer');
 const fullImage = viewer.querySelector('img');
 const caption = viewer.querySelector('#shot-caption');
+fullImage.addEventListener('load', () => {
+  viewer.style.setProperty('--shot-ratio', fullImage.naturalWidth / fullImage.naturalHeight);
+});
 
 for (const preview of document.querySelectorAll('.shot-preview')) {
   preview.addEventListener('click', () => {
