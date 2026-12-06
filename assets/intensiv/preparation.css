@@ -106,7 +106,17 @@ button { font: inherit; cursor: pointer; }
 .footer { text-align: center; margin-top: 28px; }
 .footer__done { background: var(--green-tint); border: 1px solid rgba(52,211,153,.25); padding: 22px; border-radius: var(--radius); }
 .footer__done-text { color: var(--green); font-size: 22px; font-weight: 700; }
-.footer__contact { margin: 20px 0 12px; }
+.footer__contact { margin: 48px 0 20px; font-size: 17.5px; color: #8b879e; }
+.footer__contact p { max-width: 640px; margin: 0 auto 14px; line-height: 1.6; text-wrap: balance; }
+.footer__contact .footer__q { color: var(--text); font-weight: 700; font-size: 20px; }
+.footer__contact .footer__bye { margin-bottom: 0; }
+.footer__tg { white-space: nowrap; }
+.footer__contact a {
+  color: #2dd4bf; font-weight: 700; text-decoration: underline;
+  text-decoration-color: rgba(45,212,191,.4); text-underline-offset: 2px; transition: color .2s, text-decoration-color .2s;
+}
+.footer__contact a:hover, .footer__contact a:focus-visible { color: #5eead4; text-decoration-color: #5eead4; }
+@media (max-width: 360px) { .footer__tg { white-space: normal; } }
 .btn-reset { background: transparent; color: var(--secondary); font-size: 14px; }
 .btn-reset:hover, .btn-reset:focus-visible { border-color: var(--red); color: var(--red); }
 .goal { margin: 24px auto 0; padding: 20px 22px; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
