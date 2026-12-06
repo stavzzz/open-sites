@@ -35,6 +35,7 @@
       <li>Зарубежная виртуальная карта</li>
       <li>Аккаунт ChatGPT с доступом по вашей почте</li>
       <li>Подписка ChatGPT Plus или Pro для работы с Codex</li>
+      <li>Разрешён вход по коду устройства для подключения Codex на сервере</li>
     </ul>
   </section>
   <ol class="route" aria-label="Маршрут подготовки">
@@ -151,18 +152,37 @@
       </div>
     </details>
     <div class="item" data-key="chatgpt-pay"><div class="item__check"><input type="checkbox" aria-label="Оплатить ChatGPT"><span class="cm">✓</span></div><div class="item__body"><div class="item__text">Оплатить ChatGPT Plus или Pro</div><div class="item__hint"><ol><li>Нажмите на значок профиля в ChatGPT и выберите «Upgrade Plan» («Обновить план»).</li><li>Выберите <strong>Plus за $20/мес</strong> или <strong>Pro от $100/мес</strong>. Цены можно проверить на <a href="https://openai.com/chatgpt/pricing/" target="_blank" rel="noopener">официальной странице</a>.</li><li>Введите данные и биллинг-адрес карты из шага 03.</li><li>Вернитесь в настройки аккаунта ChatGPT и проверьте, что в разделе подписки указан выбранный тариф.</li></ol>Если при оплате появляется Link, попробуйте снять галочку подтверждения по телефону и оплатить только картой. Если оплата не проходит, напишите в поддержку Zarub.</div></div></div>
+    <div class="item" id="device-code" data-key="device-code-sign-in">
+      <div class="item__check"><input type="checkbox" aria-label="Разрешить вход по коду устройства для Codex"><span class="cm" aria-hidden="true">✓</span></div>
+      <div class="item__body">
+        <div class="item__text">Разрешить вход по коду устройства для Codex</div>
+        <div class="item__hint">
+          <p>В следующем уроке вы подключите Codex к OpenClaw на своём сервере. Этот способ входа позволяет подтвердить подключение в браузере на вашем компьютере, даже если на сервере нет браузера. Сейчас достаточно включить разрешение в ChatGPT.</p>
+          <ol>
+            <li>В том аккаунте ChatGPT, где вы проверили подписку, нажмите на значок профиля внизу слева и откройте <strong>Settings</strong> («Настройки»).</li>
+            <li>Выберите <strong>Security and login</strong> («Безопасность и вход»). Прокрутите до блока <strong>App security</strong> («Безопасность приложений»).</li>
+            <li>Включите <strong>Enable device code sign-in for Codex, Excel, PowerPoint, and Word</strong>. Отметьте этот пункт, когда переключатель справа включён, как на скриншоте.</li>
+          </ol>
+          <p>Когда в следующем уроке появится код устройства, вводите только код, который запросили сами. Никому его не передавайте.</p>
+        </div>
+      </div>
+      <figure class="lesson-shot">
+        <button type="button" class="shot-preview" aria-haspopup="dialog" aria-label="Увеличить скриншот настроек входа по коду устройства"><img class="shot" src="img/device-code-sign-in.png" width="2940" height="1674" loading="lazy" alt="В настройках ChatGPT стрелки показывают профиль, раздел Security and login и включённый переключатель входа по коду устройства"></button>
+        <figcaption>ChatGPT · Вход по коду устройства включён в разделе Security and login</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 </main>
 <footer class="footer">
   <div class="footer__done" id="doneBlock" hidden>
-    <div class="footer__done-text">Подписка ChatGPT проверена</div>
-    <div>Вы вошли в свой аккаунт ChatGPT и проверили, что подписка активна.</div>
+    <div class="footer__done-text">Аккаунт ChatGPT готов к следующему уроку</div>
+    <div>Подписка активна, вход по коду устройства разрешён.</div>
   </div>
   <section class="footer__final" aria-labelledby="preparation-complete">
     <div class="footer__final-emoji" aria-hidden="true">🧰</div>
     <h2 id="preparation-complete">Подготовка завершена!</h2>
-    <p>У вас есть рабочий профиль в Chrome и зарубежная виртуальная карта. Вы настроили Sirius VPN в Happ, вошли в ChatGPT и проверили подписку Plus или Pro.</p>
+    <p>У вас есть рабочий профиль в Chrome и зарубежная виртуальная карта. Вы настроили Sirius VPN в Happ, проверили подписку ChatGPT и разрешили вход по коду устройства. В следующем уроке вы подключите Codex к OpenClaw на сервере.</p>
   </section>
   <button type="button" class="btn-reset" id="resetProgress">Сбросить прогресс</button>
   <div class="footer__contact" id="contacts">
