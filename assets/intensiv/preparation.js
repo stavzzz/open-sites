@@ -33,9 +33,6 @@ for (const item of items) {
   const input = item.querySelector('input');
   input.checked = Boolean(state[item.dataset.key]);
   item.classList.toggle('checked', input.checked);
-  item.addEventListener('click', event => {
-    if (!event.target.closest('a, button, input, summary')) input.click();
-  });
   input.addEventListener('change', () => {
     state[item.dataset.key] = input.checked;
     item.classList.toggle('checked', input.checked);
