@@ -1,6 +1,3 @@
-.header { text-align: left; }
-.subtitle { margin-inline: 0; }
-.route { justify-content: flex-start; }
 .item__body { flex: 1; }
 
 .copy-btn { transition: background-color .16s, border-color .16s, color .16s; }
