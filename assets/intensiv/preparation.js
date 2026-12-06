@@ -100,6 +100,11 @@ for (const trigger of document.querySelectorAll('.term-trigger')) {
   trigger.addEventListener('click', show);
   document.addEventListener('pointerdown', e => { if (!trigger.contains(e.target) && !tip.contains(e.target)) hide(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
-  window.addEventListener('scroll', hide, {passive: true});
+  window.addEventListener('scroll', () => {
+    if (tip.hidden) return;
+    const anchor = trigger.getBoundingClientRect();
+    if (anchor.bottom < 0 || anchor.top > innerHeight) hide();
+    else show();
+  }, {passive: true});
   window.addEventListener('resize', hide);
 }
