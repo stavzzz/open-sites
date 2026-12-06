@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/intensiv/preparation.css?v=20261206-progress">
+<link rel="stylesheet" href="../../assets/intensiv/preparation.css?v=20261206-mentor">
 <script src="../../assets/intensiv/preparation.js?v=20261206-copy" defer></script>
-<link rel="stylesheet" href="../podgotovka-claude-code/lesson.css?v=20261206-confetti">
+<link rel="stylesheet" href="../podgotovka-claude-code/lesson.css?v=20261206-footer-gap">
 <script src="../podgotovka-claude-code/confetti.js" defer></script>
 <script src="../podgotovka-claude-code/gallery.js?v=20261206-gallery-center" defer></script>
 <style>
@@ -46,6 +46,33 @@
   </ol>
   <div class="time"><span aria-hidden="true">⏳</span> Время прохождения: 1–2 часа</div>
 </header>
+<details class="mentor-help spoiler" id="deepseek">
+  <summary>Впервые работаете с нейросетями? DeepSeek поможет пройти урок</summary>
+  <div class="spoiler__content">
+    <p>Если пока трудно понять, с чего начать, попросите бесплатный чат DeepSeek пройти этот урок вместе с вами. Он объяснит непонятные слова и подскажет, куда нажать.</p>
+    <ol>
+      <li><strong>Откройте <a href="https://chat.deepseek.com/" target="_blank" rel="noopener">чат DeepSeek ↗</a></strong> в новой вкладке. Войдите через Google или зарегистрируйтесь по электронной почте — подойдёт адрес Gmail.</li>
+      <li><strong>Отправьте промпт.</strong> Промпт — это задание для нейросети. Нажмите «Скопировать промпт» ниже, вставьте его в новый чат DeepSeek и отправьте. Если в чате есть кнопка «Поиск» (Search), включите её для сверки источников.</li>
+      <li><strong>Следующим сообщением отправьте чек-лист.</strong> Вернитесь сюда, сверните эту подсказку и щёлкните по тексту урока. Выделите всю страницу, скопируйте её, затем вернитесь в DeepSeek и вставьте текст в поле сообщения.</li>
+    </ol>
+    <p><strong>Шорткаты</strong> — сочетания клавиш для быстрых действий. С ними можно скопировать целую страницу за несколько секунд, без выделения мышью и поиска команд в меню.</p>
+    <ul>
+      <li><strong>Mac:</strong> <kbd>⌘A</kbd> — выделить всё, <kbd>⌘C</kbd> — скопировать, <kbd>⌘V</kbd> — вставить. Символ ⌘ обозначает клавишу Command.</li>
+      <li><strong>Windows:</strong> <kbd>Ctrl+A</kbd> — выделить всё, <kbd>Ctrl+C</kbd> — скопировать, <kbd>Ctrl+V</kbd> — вставить.</li>
+    </ul>
+    <p><strong>Промпт для урока «Подготовка рабочей среды для Codex»</strong></p>
+    <div class="mentor-prompt" id="mentor-prompt">Ты мой персональный наставник по интенсиву «ИИ-ВИЗАЦИЯ». Я впервые прохожу урок «Подготовка рабочей среды для Codex». Следующим сообщением пришлю текст чек-листа. Пока просто попроси прислать его. Страница с исходными ссылками: https://stavzzz.github.io/open-sites/intensiv/podgotovka-codex/
+
+Моя цель — подготовить Chrome, Sirius VPN в Happ и карту Zarub, войти в ChatGPT, проверить подписку Plus или Pro и разрешить вход по коду устройства. На этом урок заканчивается. Подключение Codex к OpenClaw на сервере мы разберём в следующем уроке.
+
+Когда получишь чек-лист, спроси, у меня Windows или macOS, и начни с первого пункта. Давай по одному небольшому действию: куда нажать и по какому признаку я пойму, что всё получилось. Объясняй простыми словами. Дождись моего «готово» перед следующим действием.
+
+Перед каждым шагом сверяй его инструкции и ссылки с открытыми официальными источниками сервиса. Если кнопка, цена или адрес изменились, объясни, что изменилось, и дай ссылку на источник. Если поиск недоступен или страницу открыть не удалось, прямо скажи, что осталось непроверенным.
+
+Если я застряну, спроси, что видно на экране, и помоги разобраться с одной причиной за раз. Для диагностики достаточно текста ошибки без личных данных. Не проси присылать пароли, коды из SMS, данные карты, настройки прокси и коды входа по устройству. В конце вместе со мной сверь результат по чек-листу.</div>
+    <button type="button" class="copy-btn" data-copy-target="mentor-prompt" aria-live="polite">📋 Скопировать промпт</button>
+  </div>
+</details>
 <div class="progress-wrap">
   <div class="progress-top"><span class="progress-label">Прогресс</span><span class="progress-count" id="progressCount" aria-live="polite">…</span></div>
   <div class="progress-bar" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
@@ -184,12 +211,12 @@
     <h2 id="preparation-complete">Подготовка завершена!</h2>
     <p>У вас есть рабочий профиль в Chrome и зарубежная виртуальная карта. Вы настроили Sirius VPN в Happ, проверили подписку ChatGPT и разрешили вход по коду устройства. В следующем уроке вы подключите Codex к OpenClaw на сервере.</p>
   </section>
-  <button type="button" class="btn-reset" id="resetProgress">Сбросить прогресс</button>
   <div class="footer__contact" id="contacts">
     <p class="footer__q">Возникли вопросы?</p>
     <p>Напишите в&nbsp;учебный чат потока или в&nbsp;личные сообщения<br><span class="footer__tg"><a href="https://t.me/stavzzz" target="_blank" rel="noopener">@stavzzz</a> или <a href="https://t.me/mariya_eliseeva_v" target="_blank" rel="noopener">@mariya_eliseeva_v</a></span> в&nbsp;Telegram</p>
     <p class="footer__bye">Спасибо и&nbsp;на&nbsp;связи!</p>
   </div>
+  <button type="button" class="btn-reset" id="resetProgress">Сбросить прогресс</button>
 </footer>
 </div>
 <dialog id="shot-viewer" aria-labelledby="shot-caption">
