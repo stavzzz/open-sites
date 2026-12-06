@@ -13,6 +13,12 @@
 <link rel="stylesheet" href="../podgotovka-claude-code/lesson.css?v=20261206-confetti">
 <script src="../podgotovka-claude-code/confetti.js" defer></script>
 <script src="../podgotovka-claude-code/gallery.js?v=20261206-gallery-center" defer></script>
+<style>
+  .sms-services { display: grid; gap: 10px; padding: 0; margin: 16px 0; list-style: none; }
+  .sms-services > li { margin: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+  .spoiler__content .sms-services p { margin: 6px 0 0; }
+  #sms-help { scroll-margin-top: 114px; }
+</style>
 </head>
 <body class="course-checklist" data-storage-key="iivizaciya_intensiv_setup_codex_v1" data-import-from="iivizaciya_intensiv_podgotovka_v2">
 <canvas id="confetti-canvas" aria-hidden="true"></canvas>
@@ -121,7 +127,29 @@
   <div class="section__card">
     <div class="note note--info"><span class="note__icon">🤖</span><span><strong>ChatGPT нужен для работы наших ИИ-связок.</strong> В этом разделе вы войдёте в аккаунт и подключите Plus или Pro.</span></div>
     <div class="item" data-key="chatgpt-register"><div class="item__check"><input type="checkbox" aria-label="Зарегистрироваться в ChatGPT"><span class="cm">✓</span></div><div class="item__body"><div class="item__text">Зарегистрироваться или войти в ChatGPT</div><div class="item__hint"><ol><li>Включите Sirius/Happ. Используйте одно VPN-подключение за раз.</li><li>В отдельном профиле Chrome откройте <a href="https://chatgpt.com/" target="_blank" rel="noopener">chatgpt.com</a>.</li><li>Войдите со своей почтой или создайте аккаунт.</li></ol>Покупать номер телефона заранее не нужно. Если ChatGPT попросит код из SMS, откройте подсказку ниже.</div><a class="item__link" href="https://chatgpt.com/" target="_blank" rel="noopener">chatgpt.com — открыть ChatGPT ↗</a></div></div>
-    <details class="spoiler"><summary>📱 Если попросили код из SMS</summary><div class="spoiler__content"><p>Если появился запрос, используйте мобильный номер, к которому у вас есть доступ. Укажите его страну. OpenAI не принимает VoIP-номера. <a href="https://help.openai.com/en/articles/8983040-what-does-phone-verification-look-like" target="_blank" rel="noopener">Какие номера поддерживаются ↗</a></p><p>Если выбираете номер США в одном из сервисов ниже, найдите в его списке OpenAI / ChatGPT. Приём SMS зависит от конкретного номера.</p><p><strong>hero-sms:</strong> <a href="https://hero-sms.com/" target="_blank" rel="noopener">hero-sms.com</a> — разовый номер.<br><strong>5sim:</strong> <a href="https://5sim.net/" target="_blank" rel="noopener">5sim.net</a> — разовый номер.<br><strong>mobilesms.io:</strong> <a href="https://mobilesms.io/" target="_blank" rel="noopener">mobilesms.io</a> — номер США на месяц, выберите Physical / Non-VoIP.</p><p>Код появится в личном кабинете выбранного сервиса. Не используйте один разовый номер для двух аккаунтов.</p></div></details>
+    <details class="spoiler" id="sms-help">
+      <summary>📱 Если попросили код из SMS</summary>
+      <div class="spoiler__content">
+        <p>Если ChatGPT запросил код, укажите мобильный номер, к которому у вас сохранится доступ. Выберите страну номера, дождитесь SMS и введите код в окне подтверждения.</p>
+        <p><strong>Что значит «резидентский номер»?</strong> Так продавцы иногда называют местный мобильный номер, который обслуживает сотовый оператор. В описании ищите обозначение <strong>SIM</strong> или <strong>Non-VoIP</strong>. Само слово «резидентский» ничего не говорит о сроке аренды или о том, примет ли номер OpenAI.</p>
+        <p><strong>VoIP</strong> — интернет-телефония. OpenAI не поддерживает такие номера для подтверждения. При этом SMS с обычной SIM-карты тоже можно читать на сайте: важно, кто обслуживает номер, а не где вы читаете сообщение. <a href="https://help.openai.com/en/articles/8983040-what-does-phone-verification-look-like" target="_blank" rel="noopener">Какие номера поддерживает OpenAI ↗</a></p>
+        <ul class="sms-services">
+          <li>
+            <strong><a href="https://hero-sms.com/" target="_blank" rel="noopener">Hero-SMS ↗</a> · Разовый приём SMS</strong>
+            <p>Сервис выдаёт номер на время заказа. В каталоге отдельно указаны физические и виртуальные номера. Код приходит в личный кабинет Hero-SMS. После закрытия заказа доступ к этому номеру для следующего SMS не гарантирован.</p>
+          </li>
+          <li>
+            <strong><a href="https://5sim.net/" target="_blank" rel="noopener">5SIM ↗</a> · Разовая активация</strong>
+            <p>В каталоге можно выбрать приложение, страну и оператора. Для ChatGPT есть отдельная позиция OpenAI/ChatGPT. Номер и входящее SMS отображаются в карточке заказа. Разовая активация рассчитана на текущую проверку.</p>
+          </li>
+          <li>
+            <strong><a href="https://mobilesms.io/" target="_blank" rel="noopener">MobileSMS.io ↗</a> · Аренда на 30 дней</strong>
+            <p>По данным сервиса, он использует SIM-карты мобильных операторов (Non-VoIP). Помимо разовых номеров есть аренда, в том числе номеров США. Если нужен повторный приём SMS на тот же номер, проверьте срок и условия продления в <a href="https://mobilesms.io/pricing/" target="_blank" rel="noopener">тарифах MobileSMS.io</a>.</p>
+          </li>
+        </ul>
+        <p>Для учебного аккаунта с платной подпиской лучше использовать свой постоянный мобильный номер: при повторной проверке у вас останется доступ к SMS.</p>
+      </div>
+    </details>
     <div class="item" data-key="chatgpt-pay"><div class="item__check"><input type="checkbox" aria-label="Оплатить ChatGPT"><span class="cm">✓</span></div><div class="item__body"><div class="item__text">Оплатить ChatGPT Plus или Pro</div><div class="item__hint"><ol><li>Нажмите на значок профиля в ChatGPT и выберите «Upgrade Plan» («Обновить план»).</li><li>Выберите <strong>Plus за $20/мес</strong> или <strong>Pro от $100/мес</strong>. Цены можно проверить на <a href="https://openai.com/chatgpt/pricing/" target="_blank" rel="noopener">официальной странице</a>.</li><li>Введите данные и биллинг-адрес карты из шага 03.</li><li>Вернитесь в настройки аккаунта ChatGPT и проверьте, что в разделе подписки указан выбранный тариф.</li></ol>Если при оплате появляется Link, попробуйте снять галочку подтверждения по телефону и оплатить только картой. Если оплата не проходит, напишите в поддержку Zarub.</div></div></div>
   </div>
 </section>
