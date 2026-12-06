@@ -9,29 +9,35 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/intensiv/preparation.css?v=20261206-progress">
-<script src="../../assets/intensiv/preparation.js" defer></script>
+<script src="../../assets/intensiv/preparation.js?v=20261206-copy" defer></script>
+<link rel="stylesheet" href="../podgotovka-claude-code/lesson.css?v=20261206-confetti">
+<script src="../podgotovka-claude-code/confetti.js" defer></script>
+<script src="../podgotovka-claude-code/gallery.js?v=20261206-gallery-center" defer></script>
 </head>
 <body class="course-checklist" data-storage-key="iivizaciya_intensiv_setup_codex_v1" data-import-from="iivizaciya_intensiv_podgotovka_v2">
+<canvas id="confetti-canvas" aria-hidden="true"></canvas>
 <div class="wrapper">
 <header class="header">
   <div class="badge">ИНТЕНСИВ ИИ-ВИЗАЦИЯ · ПОТОК 5</div>
-  <h1>Подготовка к <span>Codex</span></h1>
-  <p class="subtitle">Войдите в ChatGPT, проверьте подписку и откройте Codex с того же аккаунта.</p>
+  <h1>Подготовка рабочей среды для <span>Codex</span></h1>
+  <p class="subtitle">Установим Google Chrome, настроим стабильный VPN, подготовим зарубежную виртуальную карту и получим доступ к аккаунту ChatGPT.</p>
   <section class="goal" aria-labelledby="goal-title">
     <h2 id="goal-title">Что будет в итоге</h2>
     <ul>
-      <li>Отдельный рабочий профиль браузера</li>
-      <li>Аккаунт ChatGPT с проверенной подпиской</li>
-      <li>Доступ к Codex через тот же аккаунт</li>
+      <li>Google Chrome с отдельным рабочим профилем</li>
+      <li>Стабильный зарубежный VPN</li>
+      <li>Зарубежная виртуальная карта</li>
+      <li>Аккаунт ChatGPT с доступом по вашей почте</li>
+      <li>Подписка ChatGPT Plus или Pro для работы с Codex</li>
     </ul>
   </section>
   <ol class="route" aria-label="Маршрут подготовки">
-    <li><span>Рабочий профиль</span></li>
-    <li><span>Вход в ChatGPT</span></li>
-    <li><span>Подписка</span></li>
-    <li><span>Вход в Codex</span></li>
+    <li><span>Chrome</span></li>
+    <li><span>Sirius + Happ</span></li>
+    <li><span>Карта</span></li>
+    <li><span>ChatGPT</span></li>
   </ol>
-  <div class="time"><span aria-hidden="true">⏳</span> Время прохождения: 15–30 минут без ожидания оплаты</div>
+  <div class="time"><span aria-hidden="true">⏳</span> Время прохождения: 1–2 часа</div>
 </header>
 <div class="progress-wrap">
   <div class="progress-top"><span class="progress-label">Прогресс</span><span class="progress-count" id="progressCount" aria-live="polite">…</span></div>
@@ -39,62 +45,97 @@
 </div>
 <main id="sections">
 <section class="section">
-  <div class="section__header"><div class="section__num">01</div><h2 class="section__title">Аккаунт ChatGPT</h2></div>
+  <div class="section__header"><div class="section__num">01</div><h2 class="section__title">Google Chrome</h2></div>
   <div class="section__card">
-    <div class="item" data-key="browser-profile">
-      <div class="item__check"><input type="checkbox" aria-label="Открыть рабочий профиль браузера"><span class="cm" aria-hidden="true">✓</span></div>
-      <div class="item__body"><div class="item__text">Открыть рабочий профиль браузера</div>
-        <div class="item__hint">Если профиль для интенсива уже есть, откройте его. Чтобы создать отдельный профиль в Chrome, нажмите на значок профиля справа вверху и выберите «Добавить».</div>
-      </div>
-    </div>
-    <details class="spoiler"><summary>Если вы используете Sirius и Happ</summary>
-      <div class="spoiler__content"><p>Откройте Happ и проверьте, что профиль MAIN подключён. Если вы настраиваете его впервые, откройте <a href="https://t.me/siriusvpnbot" target="_blank" rel="noopener">бот Sirius</a>, в разделе «Настроить VPN» выберите приложение для компьютера и добавьте ссылку MAIN из подписки в Happ.</p><p>Используйте одно подключение за раз. Если серверы не появились, обратитесь в <a href="https://t.me/SiriusVPNhelpbot" target="_blank" rel="noopener">поддержку Sirius</a>.</p></div>
-    </details>
-    <div class="item" data-key="chatgpt-register">
-      <div class="item__check"><input type="checkbox" aria-label="Войти в ChatGPT"><span class="cm" aria-hidden="true">✓</span></div>
-      <div class="item__body"><div class="item__text">Войти в ChatGPT</div>
-        <div class="item__hint">Откройте <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>. Войдите в свой аккаунт или зарегистрируйтесь. Откройте меню профиля и проверьте адрес почты. Этим аккаунтом вы будете пользоваться в Codex.</div>
-      </div>
-    </div>
-    <details class="spoiler"><summary>Если сервис попросил подтвердить номер</summary>
-      <div class="spoiler__content"><p>Выберите страну своего номера и введите мобильный номер, к которому у вас есть доступ. Введите код из сообщения в открытом окне. Если код не пришёл или номер отклонён, сверьтесь с <a href="https://help.openai.com/en/articles/8983040-what-does-phone-verification-look-like" target="_blank" rel="noopener">инструкцией OpenAI по подтверждению номера</a>.</p></div>
-    </details>
+    <div class="item" data-key="chrome-install"><div class="item__check"><input type="checkbox" aria-label="Скачать и установить Google Chrome"><span class="cm">✓</span></div><div class="item__body"><div class="item__text">Установить Google Chrome</div><div class="item__hint">Если Chrome уже установлен, отметьте пункт и идите дальше.</div><a class="item__link" href="https://www.google.com/chrome/" target="_blank" rel="noopener">google.com/chrome — скачать браузер ↗</a></div></div>
+    <div class="item" data-key="chrome-default"><div class="item__check"><input type="checkbox" aria-label="Сделать Chrome браузером по умолчанию"><span class="cm">✓</span></div><div class="item__body"><div class="item__text">Сделать Chrome браузером по умолчанию</div><div class="item__hint"><strong>macOS:</strong> Системные настройки → Рабочий стол и Dock → «Веб-браузер по умолчанию» → Google Chrome.<br><strong>Windows:</strong> Параметры → Приложения → Приложения по умолчанию → Google Chrome → «Использовать по умолчанию».</div></div></div>
+    <div class="item" data-key="browser-profile"><div class="item__check"><input type="checkbox" aria-label="Создать новый профиль в Chrome"><span class="cm">✓</span></div><div class="item__body"><div class="item__text">Создать отдельный профиль для интенсива</div><div class="item__hint">Нажмите кружок профиля в правом верхнем углу Chrome → «Добавить» → введите имя → «Готово».</div></div></div>
   </div>
 </section>
 <section class="section">
-  <div class="section__header"><div class="section__num">02</div><h2 class="section__title">Подписка ChatGPT</h2></div>
+  <div class="section__header"><div class="section__num">02</div><h2 class="section__title">Sirius VPN + Happ</h2></div>
   <div class="section__card">
-    <div class="item" data-key="chatgpt-pay">
-      <div class="item__check"><input type="checkbox" aria-label="Проверить тариф для занятий"><span class="cm" aria-hidden="true">✓</span></div>
-      <div class="item__body"><div class="item__text">Проверить тариф для занятий</div>
-        <div class="item__hint">В профиле ChatGPT откройте настройки подписки. Для работы на интенсиве предусмотрены Plus или Pro. Если нужная подписка уже активна, отметьте пункт. Для оформления откройте <a href="https://chatgpt.com/pricing/" target="_blank" rel="noopener">тарифы ChatGPT</a>, сравните лимиты и проверьте сумму перед оплатой. После оплаты вернитесь в настройки и убедитесь, что там указан выбранный тариф.</div>
+    <div class="note note--info"><span class="note__icon">💡</span><span><strong>Это наш основной VPN.</strong> Сначала оплатите доступ в Telegram-боте Sirius VPN. Затем установите Happ и добавьте в него ссылку MAIN из бота.</span></div>
+    <div class="item" data-key="sirius-open"><div class="item__check"><input type="checkbox" aria-label="Открыть бота Sirius VPN"><span class="cm">✓</span></div><div class="item__body"><div class="item__text">Открыть <a class="tg" href="https://t.me/siriusvpnbot" target="_blank" rel="noopener">@siriusvpnbot</a> и оплатить доступ</div><div class="item__hint"><ol><li>Нажмите «Запустить» / Start.</li><li>Выберите и оплатите тариф в официальном боте.</li><li>Откройте «Настроить VPN».</li></ol>Если Telegram не открывается, сначала включите любой другой рабочий VPN. После настройки используйте Sirius.</div><a class="item__link" href="https://t.me/siriusvpnbot" target="_blank" rel="noopener">Открыть Sirius VPN в Telegram ↗</a></div></div>
+    <div class="item" data-key="happ-install"><div class="item__check"><input type="checkbox" aria-label="Установить Happ"><span class="cm">✓</span></div><div class="item__body"><div class="item__text">Установить Happ</div><div class="item__hint">Выберите своё устройство в списке ниже и скачайте Happ по официальной ссылке.<br><br><strong>Если скачиваете через телефон:</strong> отправьте ссылку себе в «Избранное», на почту или в другой мессенджер. Затем откройте её на компьютере.</div></div></div>
+    <details class="spoiler"><summary>📦 Скачать Happ для своего устройства</summary><div class="spoiler__content">
+      <p><strong>iPhone и iPad:</strong> <a href="https://apps.apple.com/us/app/happ-proxy-utility/id6504287215" target="_blank" rel="noopener">скачать в App Store</a>. Установите и откройте приложение.</p>
+      <p><strong>Mac:</strong> <a href="https://github.com/Happ-proxy/happ-desktop/releases/latest/download/Happ.macOS.universal.dmg" target="_blank" rel="noopener">скачать DMG для Intel и Apple Silicon</a>. Откройте файл и перенесите Happ в «Программы».</p>
+      <p><strong>Windows:</strong> <a href="https://github.com/Happ-proxy/happ-desktop/releases/latest/download/setup-Happ.x64.exe" target="_blank" rel="noopener">скачать x64 для большинства компьютеров</a> или <a href="https://github.com/Happ-proxy/happ-desktop/releases/latest/download/setup-Happ.arm64.exe" target="_blank" rel="noopener">ARM64 для ARM-компьютера</a>. Откройте EXE и следуйте установщику. Тип системы: «Параметры» → «Система» → «О системе».</p>
+      <p><strong>Android:</strong> <a href="https://play.google.com/store/apps/details?id=com.happproxy" target="_blank" rel="noopener">скачать в Google Play</a> или <a href="https://github.com/Happ-proxy/happ-android/releases/latest/download/Happ.apk" target="_blank" rel="noopener">скачать APK с официального GitHub</a>. При установке APK разрешите установку из этого источника. После установки отключите это разрешение.</p>
+      <p><strong>Официальные сайты:</strong> <a href="https://happ.info" target="_blank" rel="noopener">happ.info</a> · <a href="https://www.happ.su/main/ru" target="_blank" rel="noopener">версия на русском</a> · <a href="https://github.com/Happ-proxy/happ-desktop" target="_blank" rel="noopener">все версии и обновления на GitHub</a>.</p>
+    </div></details>
+    <div class="item" data-key="happ-main"><div class="item__check"><input type="checkbox" aria-label="Добавить MAIN в Happ"><span class="cm">✓</span></div><div class="item__body"><div class="item__text">Добавить ссылку MAIN в Happ</div><div class="item__hint"><ol><li>Вернитесь в <a class="tg" href="https://t.me/siriusvpnbot" target="_blank" rel="noopener">@siriusvpnbot</a>.</li><li>Откройте «Настроить VPN» или «Моя подписка» → «Мои конфигурации VPN».</li><li>Скопируйте ссылку <strong>MAIN</strong>.</li><li>В Happ нажмите «+» → «Добавить подписку» → «Импорт из буфера обмена».</li><li>Дождитесь списка серверов и выберите один.</li></ol>Если MAIN работает, добавлять Ultra и White List не нужно.</div></div></div>
+    <div class="item" data-key="happ-connect"><div class="item__check"><input type="checkbox" aria-label="Подключить Happ"><span class="cm">✓</span></div><div class="item__body"><div class="item__text">Включить VPN</div><div class="item__hint">Выберите сервер и нажмите кнопку подключения в Happ. Разрешите добавить VPN, если устройство попросит подтверждение. На iPhone или iPad подтвердите кодом или Face ID. На Mac введите пароль или используйте Touch ID.<br><br>Если браузер работает через Happ, а другое приложение нет, включите режим TUN, если он есть в вашей версии.</div></div></div>
+    <div class="item" id="happ-check" data-key="happ-check">
+      <div class="item__check"><input type="checkbox" aria-label="Проверить IP после подключения Happ"><span class="cm">✓</span></div>
+      <div class="item__body">
+        <div class="item__text">Проверить подключение</div>
+        <div class="item__hint">
+          <ol>
+            <li>Выключите другие VPN.</li>
+            <li>Убедитесь, что Happ подключён к выбранному серверу.</li>
+            <li>Откройте в Google Chrome один из сайтов ниже.</li>
+            <li>Проверьте, что IP-адрес изменился, а страна совпадает со страной выбранного сервера. Затем откройте нужный вам сайт.</li>
+          </ol>
+          <p><strong>Список сайтов для проверки IP:</strong></p>
+          <ul>
+            <li><a href="https://ipinfo.io/what-is-my-ip" target="_blank" rel="noopener">IPinfo</a></li>
+            <li><a href="https://whoer.net/" target="_blank" rel="noopener">Whoer</a></li>
+            <li><a href="https://2ip.io/" target="_blank" rel="noopener">2IP</a></li>
+            <li><a href="https://browserleaks.com/ip" target="_blank" rel="noopener">BrowserLeaks</a></li>
+            <li><a href="https://ipleak.net/" target="_blank" rel="noopener">IPLeak</a></li>
+          </ul>
+        </div>
       </div>
     </div>
-    <details class="spoiler"><summary>Что подготовить для оплаты картой</summary>
-      <div class="spoiler__content"><p>Понадобятся данные карты и <button type="button" class="term-trigger" aria-expanded="false" aria-controls="billing-definition" aria-describedby="billing-definition">биллинг-адрес</button><span class="term-definition" id="billing-definition" role="tooltip" hidden>Адрес, зарегистрированный у банка для этой карты. Его указывают в платёжной форме.</span> из кабинета банка. Если вы пользуетесь картой Zarub, проверьте комиссию, доступный баланс и возможность оплаты ChatGPT в <a href="https://t.me/zarub_help_bot" target="_blank" rel="noopener">поддержке Zarub</a>. Оформление и данные карты доступны в <a href="https://t.me/zarub_robot" target="_blank" rel="noopener">боте Zarub</a>.</p></div>
-    </details>
+    <div class="note note--warn"><span class="note__icon">🔑</span><span><strong>Не отправляйте ссылку MAIN другим людям.</strong> По ней могут использовать ваш доступ. Если сайты не открываются, проверьте интернет без Happ, затем ссылку MAIN и выбранный сервер. Если серверы не появились, добавьте MAIN ещё раз. Помощь: <a class="tg" href="https://t.me/SiriusVPNhelpbot" target="_blank" rel="noopener">@SiriusVPNhelpbot</a>. После обновлений названия кнопок могут немного отличаться.</span></div>
   </div>
 </section>
-<section class="section">
-  <div class="section__header"><div class="section__num">03</div><h2 class="section__title">Доступ к Codex</h2></div>
+<section class="section" id="zarub">
+  <div class="section__header"><div class="section__num">03</div><h2 class="section__title">Виртуальная карта Zarub</h2></div>
   <div class="section__card">
-    <div class="item" data-key="codex-check">
-      <div class="item__check"><input type="checkbox" aria-label="Войти в Codex с тем же аккаунтом"><span class="cm" aria-hidden="true">✓</span></div>
-      <div class="item__body"><div class="item__text">Войти в Codex с тем же аккаунтом</div>
-        <div class="item__hint">Откройте <a href="https://chatgpt.com/codex" target="_blank" rel="noopener">Codex в браузере</a> и войдите тем же способом, что в ChatGPT. Если вы уже работаете в приложении Codex, выберите «Войти с ChatGPT». Отметьте пункт, когда увидите рабочее окно Codex или приглашение настроить рабочую среду.</div>
+    <div class="note note--green"><span class="note__icon">💳</span><span><strong>Основной вариант: <a class="tg" href="https://t.me/zarub_robot" target="_blank" rel="noopener">@zarub_robot</a>.</strong> Перед выпуском уточните, подходит ли выбранная карта для оплаты ChatGPT. Баланс пополняется через СБП или криптовалютой.</span></div>
+    <div class="note note--info"><span class="note__icon">📍</span><span><strong>Биллинг-адрес (billing address)</strong> — платёжный адрес, зарегистрированный для вашей карты. Для оплаты возьмите улицу, город, страну и почтовый индекс из реквизитов карты в Zarub. Если адреса в кабинете нет, запросите его у <a class="tg" href="https://t.me/zarub_help_bot" target="_blank" rel="noopener">поддержки Zarub</a>.</span></div>
+    <div class="item" data-key="card-support"><div class="item__check"><input type="checkbox" aria-label="Уточнить условия карты"><span class="cm">✓</span></div><div class="item__body"><div class="item__text">Проверить условия перед оформлением</div><div class="item__hint">Напишите в <a class="tg" href="https://t.me/zarub_help_bot" target="_blank" rel="noopener">@zarub_help_bot</a>:<ol><li>Где в кабинете посмотреть платёжный адрес этой карты.</li><li>Можно ли сейчас оплатить ChatGPT.</li><li>Какая комиссия за выпуск, пополнение и оплату.</li></ol>Условия могут меняться.</div></div></div>
+    <div class="item" data-key="card-create"><div class="item__check"><input type="checkbox" aria-label="Оформить карту Zarub"><span class="cm">✓</span></div><div class="item__body"><div class="item__text">Оформить карту и сохранить её данные</div><div class="item__hint"><ol><li>Откройте <a class="tg" href="https://t.me/zarub_robot" target="_blank" rel="noopener">@zarub_robot</a> → «Запустить».</li><li>Пополните баланс и оформите выбранную виртуальную карту.</li><li>Сохраните номер, срок действия, CVV и биллинг-адрес в менеджере паролей.</li></ol>Если приложение в Telegram работает медленно, откройте <a href="https://zarub.io/login" target="_blank" rel="noopener">zarub.io/login</a>. Если оплата не прошла, не пробуйте много раз подряд. Напишите в поддержку.</div><a class="item__link" href="https://t.me/zarub_robot" target="_blank" rel="noopener">@zarub_robot — оформить карту ↗</a></div></div>
+    <div class="prompt-wrap">
+      <div class="item__text">Как проверить, кто выпустил карту</div>
+      <div class="item__hint">
+        <ol>
+          <li>Откройте <a href="https://binlist.net/" target="_blank" rel="noopener">Binlist</a>. В поле поиска введите только первые 6–8 цифр номера карты (BIN/IIN) и нажмите <strong>Lookup</strong>. Полный номер, срок действия и CVV для проверки не нужны.</li>
+          <li>Посмотрите поля <strong>Country</strong> (страна выпуска), <strong>Bank</strong> (эмитент) и <strong>Type</strong> (дебетовая или кредитная карта). Если у Binlist нет данных, поле может остаться пустым.</li>
+        </ol>
+        <p>В примере ниже <strong>Singapore</strong> — страна выпуска карты. Улицу и индекс владельца по BIN определить нельзя.</p>
       </div>
+      <figure class="lesson-shot">
+        <button type="button" class="shot-preview" aria-haspopup="dialog" aria-label="Увеличить пример проверки карты в Binlist"><img class="shot" src="../podgotovka-claude-code/img/binlist-example.png" alt="В результатах Binlist указаны Visa Platinum, Debit, Singapore и Xfers Pte Ltd" loading="lazy" width="1488" height="1280"></button>
+        <figcaption>Binlist: дебетовая карта Visa Platinum, страна выпуска — Сингапур, эмитент — Xfers Pte Ltd.</figcaption>
+      </figure>
     </div>
-    <details class="spoiler"><summary>Если Codex не открывается</summary>
-      <div class="spoiler__content"><p>Сверьте почту в профиле с почтой, на которой оформлена подписка. Затем откройте <a href="https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan" target="_blank" rel="noopener">справку OpenAI о доступе к Codex</a>. Если вход всё ещё не проходит, напишите в учебный чат и приложите скриншот ошибки, скрыв личные данные.</p></div>
-    </details>
+    <div class="note note--warn"><span class="note__icon">💰</span><span><strong>Пополняйте карту с запасом около 10% на комиссии.</strong> Учтите стоимость выбранной подписки ChatGPT и уточните комиссии Zarub до оплаты.</span></div>
+  </div>
+</section>
+<section class="section" id="chatgpt">
+  <div class="section__header"><div class="section__num">04</div><h2 class="section__title">Регистрация и подписка ChatGPT</h2></div>
+  <div class="section__card">
+    <div class="note note--info"><span class="note__icon">🤖</span><span><strong>ChatGPT нужен для работы наших ИИ-связок.</strong> В этом разделе вы войдёте в аккаунт и подключите Plus или Pro.</span></div>
+    <div class="item" data-key="chatgpt-register"><div class="item__check"><input type="checkbox" aria-label="Зарегистрироваться в ChatGPT"><span class="cm">✓</span></div><div class="item__body"><div class="item__text">Зарегистрироваться или войти в ChatGPT</div><div class="item__hint"><ol><li>Включите Sirius/Happ. Используйте одно VPN-подключение за раз.</li><li>В отдельном профиле Chrome откройте <a href="https://chatgpt.com/" target="_blank" rel="noopener">chatgpt.com</a>.</li><li>Войдите со своей почтой или создайте аккаунт.</li></ol>Покупать номер телефона заранее не нужно. Если ChatGPT попросит код из SMS, откройте подсказку ниже.</div><a class="item__link" href="https://chatgpt.com/" target="_blank" rel="noopener">chatgpt.com — открыть ChatGPT ↗</a></div></div>
+    <details class="spoiler"><summary>📱 Если попросили код из SMS</summary><div class="spoiler__content"><p>Если появился запрос, используйте мобильный номер, к которому у вас есть доступ. Укажите его страну. OpenAI не принимает VoIP-номера. <a href="https://help.openai.com/en/articles/8983040-what-does-phone-verification-look-like" target="_blank" rel="noopener">Какие номера поддерживаются ↗</a></p><p>Если выбираете номер США в одном из сервисов ниже, найдите в его списке OpenAI / ChatGPT. Приём SMS зависит от конкретного номера.</p><p><strong>hero-sms:</strong> <a href="https://hero-sms.com/" target="_blank" rel="noopener">hero-sms.com</a> — разовый номер.<br><strong>5sim:</strong> <a href="https://5sim.net/" target="_blank" rel="noopener">5sim.net</a> — разовый номер.<br><strong>mobilesms.io:</strong> <a href="https://mobilesms.io/" target="_blank" rel="noopener">mobilesms.io</a> — номер США на месяц, выберите Physical / Non-VoIP.</p><p>Код появится в личном кабинете выбранного сервиса. Не используйте один разовый номер для двух аккаунтов.</p></div></details>
+    <div class="item" data-key="chatgpt-pay"><div class="item__check"><input type="checkbox" aria-label="Оплатить ChatGPT"><span class="cm">✓</span></div><div class="item__body"><div class="item__text">Оплатить ChatGPT Plus или Pro</div><div class="item__hint"><ol><li>Нажмите на значок профиля в ChatGPT и выберите «Upgrade Plan» («Обновить план»).</li><li>Выберите <strong>Plus за $20/мес</strong> или <strong>Pro от $100/мес</strong>. Цены можно проверить на <a href="https://openai.com/chatgpt/pricing/" target="_blank" rel="noopener">официальной странице</a>.</li><li>Введите данные и биллинг-адрес карты из шага 03.</li><li>Вернитесь в настройки аккаунта ChatGPT и проверьте, что в разделе подписки указан выбранный тариф.</li></ol>Если при оплате появляется Link, попробуйте снять галочку подтверждения по телефону и оплатить только картой. Если оплата не проходит, напишите в поддержку Zarub.</div></div></div>
   </div>
 </section>
 </main>
 <footer class="footer">
   <div class="footer__done" id="doneBlock" hidden>
-    <div class="footer__done-text">Подготовка к Codex завершена</div>
-    <div>Вы проверили подписку и вошли в Codex с учебного аккаунта ChatGPT.</div>
+    <div class="footer__done-text">Подписка ChatGPT проверена</div>
+    <div>Вы вошли в свой аккаунт ChatGPT и проверили, что подписка активна.</div>
   </div>
+  <section class="footer__final" aria-labelledby="preparation-complete">
+    <div class="footer__final-emoji" aria-hidden="true">🧰</div>
+    <h2 id="preparation-complete">Подготовка завершена!</h2>
+    <p>У вас есть рабочий профиль в Chrome и зарубежная виртуальная карта. Вы настроили Sirius VPN в Happ, вошли в ChatGPT и проверили подписку Plus или Pro.</p>
+  </section>
   <button type="button" class="btn-reset" id="resetProgress">Сбросить прогресс</button>
   <div class="footer__contact" id="contacts">
     <p class="footer__q">Возникли вопросы?</p>
@@ -103,5 +144,14 @@
   </div>
 </footer>
 </div>
+<dialog id="shot-viewer" aria-labelledby="shot-caption">
+  <div class="viewer-stage">
+    <div class="viewer-frame">
+      <img class="viewer-image" alt="">
+      <form method="dialog"><button class="viewer-close" autofocus>Закрыть</button></form>
+    </div>
+  </div>
+  <p id="shot-caption"></p>
+</dialog>
 </body>
 </html>
