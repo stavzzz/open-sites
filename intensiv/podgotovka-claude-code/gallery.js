@@ -6,7 +6,8 @@ for (const preview of document.querySelectorAll('.shot-preview')) {
   preview.addEventListener('click', () => {
     const image = preview.querySelector('img');
     fullImage.src = image.currentSrc || image.src;
-    caption.textContent = image.alt;
+    fullImage.alt = image.alt;
+    caption.textContent = preview.closest('figure').querySelector('figcaption').textContent;
     preview.focus({preventScroll: true});
     viewer.showModal();
   });
