@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ИИ-ВИЗАЦИЯ — Связка 6: Suvvy, ИИ-менеджер по продажам</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #0a0a0f;
+    --bg-card: #12121a;
+    --bg-card-hover: #181825;
+    --border: #1e1e2e;
+    --border-accent: #2a2a3e;
+    --text-primary: #e8e6f0;
+    --text-secondary: #8b879e;
+    --text-muted: #5a5670;
+    --accent: #7c5bf5;
+    --accent-glow: #9d7cff;
+    --accent-soft: rgba(124, 91, 245, 0.12);
+    --green: #34d399;
+    --green-glow: #6ee7b7;
+    --green-soft: rgba(52, 211, 153, 0.1);
+    --amber: #fbbf24;
+    --amber-soft: rgba(251, 191, 36, 0.1);
+    --red-soft: rgba(248, 113, 113, 0.1);
+    --red: #f87171;
+    --radius: 14px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Onest', sans-serif; background: var(--bg-deep); color: var(--text-primary); line-height: 1.65; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+  body::before { content: ''; position: fixed; inset: 0; background-image: radial-gradient(circle at 20% 20%, rgba(124,91,245,0.04) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(52,211,153,0.03) 0%, transparent 50%); pointer-events: none; z-index: 0; }
+  .wrapper { position: relative; z-index: 1; max-width:850px; margin: 0 auto; padding: 40px 20px 80px; }
+
+  .header { text-align: center; margin-bottom: 26px; }
+  .header__badge { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size:14px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-glow); background: var(--accent-soft); border: 1px solid rgba(124,91,245,0.2); padding: 6px 16px; border-radius: 100px; margin-bottom: 24px; animation: fadeDown .6s ease both; }
+  .header__title { font-size:clamp(35px,6vw,50px); font-weight: 800; line-height: 1.15; letter-spacing: -0.5px; margin-bottom: 12px; animation: fadeDown .6s ease .1s both; }
+  .header__title span { background: linear-gradient(135deg, var(--accent-glow), var(--green)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .header__topics { list-style:none; display:flex; flex-direction:column; gap:7px; max-width:575px; margin:16px auto 0; animation:fadeDown .6s ease .3s both; }
+  .header__topics li { font-size:17px; color:var(--text-secondary); display:flex; align-items:flex-start; gap:8px; text-align:left; }
+  .header__topics li::before { content:'→'; color:var(--accent); flex-shrink:0; font-family:'JetBrains Mono',monospace; font-size:14px; margin-top:3px; }
+  .header__subtitle { font-size:19px; color: var(--text-secondary); max-width:625px; margin: 0 auto; animation: fadeDown .6s ease .2s both; }
+
+  .progress-wrap { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 36px; position: sticky; top: 12px; z-index: 10; backdrop-filter: blur(16px); background: rgba(18,18,26,0.92); animation: fadeDown .6s ease .3s both; }
+  .progress-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .progress-label { font-size:16px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; font-family: 'JetBrains Mono', monospace; }
+  .progress-count { font-family: 'JetBrains Mono', monospace; font-size:17.5px; font-weight: 700; color: var(--accent-glow); }
+  .progress-bar { width: 100%; height: 8px; background: var(--border); border-radius: 100px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--green)); border-radius: 100px; transition: width .5s cubic-bezier(.34,1.56,.64,1); width: 0%; }
+
+  .section { margin-bottom: 28px; }
+  .section__header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; padding-left: 2px; }
+  .section__num { font-family: 'JetBrains Mono', monospace; font-size:15px; font-weight: 700; color: var(--accent); background: var(--accent-soft); width:40px; height:40px; display: flex; align-items: center; justify-content: center; border-radius: 8px; flex-shrink: 0; }
+  .section__title { font-size:21px; font-weight: 700; letter-spacing: -0.2px; }
+  .section__card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: border-color .3s; }
+  .section__card:hover { border-color: var(--border-accent); }
+
+  .item { display: flex; align-items: flex-start; gap: 14px; padding: 16px 20px; border-bottom: 1px solid var(--border); transition: background .2s; cursor: pointer; user-select: none; }
+  .item:last-child { border-bottom: none; }
+  .item:hover { background: var(--bg-card-hover); }
+  .item.checked .item__text { color: var(--text-muted); text-decoration: line-through; }
+  .item.checked .item__link { opacity: 0.4; }
+  .item__check { position: relative; width: 22px; height: 22px; flex-shrink: 0; margin-top: 1px; }
+  .item__check input { position: absolute; opacity: 0; width: 100%; height: 100%; cursor: pointer; z-index: 2; }
+  .item__check .cm { width: 22px; height: 22px; border: 2px solid var(--border-accent); border-radius: 6px; display: flex; align-items: center; justify-content: center; transition: all .25s cubic-bezier(.34,1.56,.64,1); }
+  .item__check .cm svg { width: 12px; height: 12px; opacity: 0; transform: scale(0); transition: all .25s cubic-bezier(.34,1.56,.64,1); }
+  .item__check input:checked + .cm { background: var(--green); border-color: var(--green); }
+  .item__check input:checked + .cm svg { opacity: 1; transform: scale(1); }
+  .item__body { flex: 1; min-width: 0; }
+  .item__text { font-size:18px; font-weight: 500; color: var(--text-primary); transition: all .3s; }
+  .item__hint { font-size:16px; color: var(--text-secondary); margin-top: 4px; line-height: 1.6; }
+  .item__hint a { color: var(--accent-glow); text-decoration: none; font-weight: 600; }
+  .item__hint a:hover { text-decoration: underline; }
+  .item__hint strong { color: var(--text-primary); }
+  .item__hint code { font-family:'JetBrains Mono',monospace; font-size:15px; background:rgba(0,0,0,0.35); padding:1px 5px; border-radius:4px; color:var(--green-glow); }
+  .item__link { display: inline-flex; align-items: center; gap: 4px; font-size:16px; font-family: 'JetBrains Mono', monospace; color: var(--accent-glow); text-decoration: none; margin-top: 5px; transition: all .2s; word-break: break-all; }
+  .item__link:hover { color: #bba4ff; text-decoration: underline; }
+  .item__link svg { width: 13px; height: 13px; flex-shrink: 0; }
+  .lnk { display: inline-flex; align-items: center; gap: 4px; font-size:16px; font-family: 'JetBrains Mono', monospace; color: var(--accent-glow); text-decoration: none; word-break: break-all; }
+  .lnk:hover { color: #bba4ff; text-decoration: underline; }
+
+  .note { display: flex; align-items: flex-start; gap: 10px; padding: 14px 20px; font-size:16px; color: var(--text-secondary); line-height: 1.6; border-bottom: 1px solid var(--border); }
+  .note:last-child { border-bottom: none; }
+  .note--warn { background: var(--amber-soft); color: var(--amber); }
+  .note--info { background: var(--accent-soft); }
+  .note--alert { background: var(--red-soft); color: var(--red); }
+  .note--green { background: var(--green-soft); color: var(--green-glow); }
+  .note__icon { flex-shrink: 0; font-size:19px; }
+  .note a { color: var(--accent-glow); text-decoration: none; font-weight: 600; }
+  .note a:hover { text-decoration: underline; }
+  .note strong { color: inherit; }
+  .note code { font-family:'JetBrains Mono',monospace; font-size:15px; background:rgba(0,0,0,0.3); padding:1px 5px; border-radius:4px; }
+  .tg { color: #2dd4bf !important; font-weight: 700; text-decoration: underline; text-decoration-color: rgba(45,212,191,0.4); text-underline-offset: 2px; transition: all .2s; }
+  .tg:hover { color: #5eead4 !important; text-decoration-color: #5eead4; }
+
+  .spoiler { border-bottom: 1px solid var(--border); }
+  .spoiler:last-child { border-bottom: none; }
+  .spoiler summary { padding: 14px 20px; font-size:17px; font-weight: 600; color: var(--text-secondary); cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; transition: color .2s; }
+  .spoiler summary:hover { color: var(--text-primary); }
+  .spoiler summary::before { content: '▸'; font-size:15px; transition: transform .2s; }
+  .spoiler[open] summary::before { transform: rotate(90deg); }
+  .spoiler__content { padding: 0 20px 16px 34px; font-size:16px; color: var(--text-secondary); line-height: 1.7; }
+  .spoiler__content p { margin-bottom: 8px; }
+  .spoiler__content strong { color: var(--text-primary); font-weight: 600; }
+  .spoiler__content code { font-family:'JetBrains Mono',monospace; font-size:15px; background:rgba(0,0,0,0.35); padding:1px 5px; border-radius:4px; color:var(--green-glow); }
+
+  .os-table { width: 100%; font-size:16px; border-collapse: collapse; margin: 8px 0; }
+  .os-table th { text-align: left; font-weight: 600; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size:14px; text-transform: uppercase; letter-spacing: 1px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+  .os-table td { padding: 8px 0; border-bottom: 1px solid var(--border); color: var(--text-secondary); vertical-align: top; }
+  .os-table tr:last-child td { border-bottom: none; }
+  .os-table td:first-child { color: var(--text-primary); font-weight: 500; }
+  .data-table { width:100%; font-size:16px; border-collapse:collapse; }
+  .data-table th { text-align:left; font-weight:600; color:var(--text-muted); font-family:'JetBrains Mono',monospace; font-size:12.5px; text-transform:uppercase; letter-spacing:1.2px; padding:10px 20px; border-bottom:1px solid var(--border); background:rgba(0,0,0,0.2); }
+  .data-table td { padding:11px 20px; border-bottom:1px solid var(--border); color:var(--text-secondary); vertical-align:top; line-height:1.5; }
+  .data-table tr:last-child td { border-bottom:none; }
+  .data-table td:first-child { color:var(--text-primary); font-weight:600; }
+  .data-table code { font-family:'JetBrains Mono',monospace; font-size:15px; background:rgba(0,0,0,0.3); padding:1px 5px; border-radius:4px; color:var(--green-glow); }
+
+  .prompt-block { background:rgba(0,0,0,0.25); border:1px solid var(--border-accent); border-radius:10px; padding:18px 20px; margin:12px 16px; }
+  .prompt-block__title { font-size:16px; font-weight:700; color:var(--accent-glow); margin-bottom:10px; display:flex; align-items:center; gap:8px; font-family:'JetBrains Mono',monospace; text-transform:uppercase; letter-spacing:1px; }
+  .prompt-block__text { font-size:16px; color:var(--text-secondary); line-height:1.7; white-space:pre-wrap; margin-bottom:14px; word-break:break-word; }
+  .btn-copy { display:inline-flex; align-items:center; gap:6px; font-family:'JetBrains Mono',monospace; font-size:14px; font-weight:600; color:var(--accent-glow); background:var(--accent-soft); border:1px solid rgba(124,91,245,0.3); padding:8px 16px; border-radius:8px; cursor:pointer; transition:all .2s; text-transform:uppercase; letter-spacing:1px; }
+  .btn-copy:hover { background:rgba(124,91,245,0.2); border-color:var(--accent); }
+  .btn-copy.copied { color:var(--green); background:var(--green-soft); border-color:rgba(52,211,153,0.3); }
+
+  .code-block { background:rgba(0,0,0,0.4); border:1px solid var(--border-accent); border-radius:10px; padding:16px 20px; margin:12px 16px; font-family:'JetBrains Mono',monospace; font-size:15px; color:var(--green-glow); line-height:1.8; white-space:pre-wrap; word-break:break-all; overflow-x:auto; }
+  .code-block__label { font-size:12.5px; color:var(--text-muted); text-transform:uppercase; letter-spacing:1.5px; margin-bottom:8px; display:block; }
+  .code-block .btn-copy { margin-top:12px; }
+  .cmd-copy { background:rgba(0,0,0,0.35); border:1px solid var(--border-accent); border-radius:8px; padding:10px 14px; margin:8px 0; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .cmd-copy__text { font-family:'JetBrains Mono',monospace; font-size:15px; color:var(--green-glow); line-height:1.6; word-break:break-all; flex:1; white-space:pre-wrap; }
+  .cmd-copy .btn-copy { flex-shrink:0; padding:5px 12px; font-size:12.5px; }
+
+  .btn-dl { display:inline-flex; align-items:center; gap:7px; font-family:'Onest',sans-serif; font-size:16px; font-weight:600; color:var(--accent-glow); background:var(--accent-soft); border:1px solid rgba(124,91,245,0.35); padding:9px 18px; border-radius:10px; text-decoration:none; transition:all .2s; cursor:pointer; }
+  .btn-dl:hover { background:rgba(124,91,245,0.2); border-color:var(--accent); }
+
+  .section-divider { text-align:center; margin:48px 0 32px; padding:0 20px; }
+  .section-divider__line { height:1px; background:linear-gradient(90deg,transparent,var(--accent),transparent); margin-bottom:20px; }
+  .section-divider__title { font-family:'JetBrains Mono',monospace; font-size:14px; font-weight:700; color:var(--accent-glow); text-transform:uppercase; letter-spacing:3px; }
+
+  .footer { text-align: center; margin-top: 48px; }
+  .footer__done { display: none; background: var(--green-soft); border: 1px solid rgba(52,211,153,0.25); border-radius: var(--radius); padding: 32px 24px; margin-bottom: 24px; }
+  .footer__done.visible { display: block; animation: popIn .5s cubic-bezier(.34,1.56,.64,1) both; }
+  .footer__done-emoji { font-size:60px; margin-bottom: 10px; }
+  .footer__done-text { font-size:27.5px; font-weight: 800; color: var(--green); margin-bottom: 6px; }
+  .footer__done-sub { font-size:19px; color: var(--text-secondary); }
+  .footer__contact { font-size:17.5px; color: var(--text-secondary); margin-bottom: 20px; }
+  .footer__contact a { color: #2dd4bf; text-decoration: underline; text-decoration-color: rgba(45,212,191,0.4); font-weight: 700; }
+  .btn-reset { background: none; border: 1px solid var(--border); color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size:15px; padding: 8px 20px; border-radius: 100px; cursor: pointer; transition: all .2s; }
+  .btn-reset:hover { border-color: var(--red); color: var(--red); }
+  .footer__final-part3 { background:linear-gradient(135deg,rgba(251,191,36,0.08),rgba(219,39,119,0.08)); border:1px solid rgba(251,191,36,0.25); border-radius:var(--radius); padding:34px 24px; margin-bottom:24px; text-align:center; position:relative; overflow:hidden; }
+  .footer__final-part3::before { content:''; position:absolute; inset:0; background:radial-gradient(circle at 20% 0%, rgba(251,191,36,0.12), transparent 50%), radial-gradient(circle at 80% 100%, rgba(219,39,119,0.12), transparent 50%); pointer-events:none; }
+  .footer__final-emoji { font-size:67.5px; margin-bottom:12px; line-height:1; position:relative; }
+  .footer__final-text { font-size:30px; font-weight:800; background:linear-gradient(90deg,#fbbf24,#db2777); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:10px; letter-spacing:-0.4px; position:relative; }
+  .footer__final-sub { font-size:19px; color:var(--text-secondary); line-height:1.6; max-width:700px; margin:0 auto; position:relative; }
+
+  #confetti-canvas { position: fixed; inset: 0; z-index: 9999; pointer-events: none; }
+
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes popIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+
+  .item { cursor: default; }
+  .item__body { pointer-events: none; user-select: text; }
+  .item__body a, .item__body .item__link, .item__body .lnk, .item__body .tg,
+  .item__body .cmd-copy, .item__body .btn-copy { pointer-events: auto !important; cursor: pointer !important; }
+  .item__check { pointer-events: auto; cursor: pointer; }
+  .item__check:hover { cursor: pointer; }
+  .cm { cursor: pointer; }
+
+  @media (max-width: 480px) {
+    .wrapper { padding: 28px 14px 60px; }
+    .item { padding: 14px 16px; gap: 12px; }
+    .note { padding: 12px 16px; }
+    .spoiler summary { padding: 12px 16px; }
+    .spoiler__content { padding: 0 16px 14px 28px; }
+    .progress-wrap { padding: 16px 18px; top: 8px; }
+    .cmd-copy { padding:8px 12px; flex-direction:column; align-items:flex-start; }
+    .data-table th,.data-table td { padding:8px 14px; }
+    .prompt-block { margin:10px 12px; }
+    .code-block { margin:10px 12px; font-size:12px; }
+  }
+  .header__time{display:inline-flex;align-items:center;justify-content:center;margin-top:20px;font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:1;color:var(--text-muted);border:1px solid var(--border);padding:10px 18px;border-radius:100px;animation:fadeDown .6s ease .35s both;}
+  .reveal{opacity:0;transform:translateY(16px);}
+  .reveal.is-in{opacity:1;transform:none;transition:opacity .55s ease,transform .55s ease;}
+  @media (prefers-reduced-motion:reduce){.reveal,.reveal.is-in{opacity:1;transform:none;transition:none;}}
+  @media print{.reveal{opacity:1;transform:none;}}
+</style>
+</head>
+<body>
+<canvas id="confetti-canvas"></canvas>
+<div class="wrapper">
+  <header class="header">
+    <div class="header__badge">ИИ-ВИЗАЦИЯ · СВЯЗКА 6</div>
+    <h1 class="header__title">Suvvy: ИИ-менеджер по&nbsp;<span>продажам</span></h1>
+    <ul class="header__topics">
+      <li>Бот отвечает клиентам в&nbsp;Telegram круглосуточно — сразу, а&nbsp;не&nbsp;через час</li>
+      <li>Ведёт диалог по&nbsp;вашей базе знаний и&nbsp;скрипту продаж</li>
+      <li>Квалифицирует лида и&nbsp;зовёт живого человека, когда нужен человек</li>
+      <li>Проверить агента можно ещё до&nbsp;подключения бота — по&nbsp;демо-ссылке</li>
+      <li>Настраивать агента можно прямо из&nbsp;Claude&nbsp;Code: у&nbsp;Suvvy есть MCP</li>
+      <li>Никакого кода, своего сервера и&nbsp;VPN — всё в&nbsp;браузере</li>
+    </ul>
+  <div class="header__time">⏳ Время прохождения: 1–2 часа</div>
+  </header>
+
+  <div class="progress-wrap">
+    <div class="progress-top">
+      <span class="progress-label">Прогресс</span>
+      <span class="progress-count" id="progressCount">0 / 0</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+
+  <div id="sections">
+
+    <div class="section">
+      <div class="section__header"><div class="section__num">01</div><div class="section__title">Зачем это нужно</div></div>
+      <div class="section__card">
+        <div class="note note--info"><span class="note__icon">🎯</span><span>Первичные запросы приходят круглосуточно, а&nbsp;отвечают на&nbsp;них через часы. Лиды остывают и&nbsp;уходят к&nbsp;конкурентам. Suvvy — ИИ-сотрудник на&nbsp;базе языковой модели и&nbsp;вашей базы знаний: отвечает сразу, ведёт диалог по&nbsp;скрипту и&nbsp;квалифицирует лида.</span></div>
+
+        <div class="note"><span class="note__icon">💬</span><span><strong>Что вы делаете:</strong><br>
+        •&nbsp;Создаёте агента и&nbsp;пишете ему инструкцию — кто он&nbsp;и&nbsp;что продаёт<br>
+        •&nbsp;Складываете факты о&nbsp;продукте в&nbsp;базу знаний<br>
+        •&nbsp;Проверяете его по&nbsp;демо-ссылке, ещё до&nbsp;всякого Telegram<br>
+        •&nbsp;Подключаете своего бота и&nbsp;пишете ему как обычный клиент</span></div>
+
+        <div class="note note--green"><span class="note__icon">✅</span><span>Единственная связка курса <strong>без своего сервера, без кода и&nbsp;без VPN</strong>. Подходит тем, кто застрял на&nbsp;технической настройке в&nbsp;прошлых связках.</span></div>
+
+        <div class="note note--warn"><span class="note__icon">🧭</span><span><strong>Здесь другой принцип, чем в&nbsp;остальных связках.</strong> Раньше вы&nbsp;собирали своего бота на&nbsp;своём сервере и&nbsp;платили только за&nbsp;модель. Suvvy — <strong>чужая готовая платформа</strong>: быстро и&nbsp;без техники, но&nbsp;за&nbsp;каждый диалог платите ей, а&nbsp;данные лежат у&nbsp;неё. Это&nbsp;честный размен, и&nbsp;его полезно почувствовать руками.</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section__header"><div class="section__num">02</div><div class="section__title">Что нужно до старта</div></div>
+      <div class="section__card">
+
+        <div class="note note--green"><span class="note__icon">💳</span><span><strong>Карта на&nbsp;старте не&nbsp;нужна.</strong> При&nbsp;регистрации Suvvy кладёт на&nbsp;баланс <strong>500&nbsp;₽</strong>, и&nbsp;весь этот чек-лист проходится на&nbsp;них. Карта понадобится, только если захотите продолжить.</span></div>
+
+        <div class="item" data-key="pre-account"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Аккаунт в Suvvy</div>
+            <div class="item__hint">Регистрация — блок&nbsp;03. Российский сервис, VPN не&nbsp;нужен.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="pre-content"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Материал про ваш продукт</div>
+            <div class="item__hint">Чем занимаетесь, что продаёте, цены, частые вопросы клиентов. Хватит и&nbsp;пары абзацев — можно вообще дать <strong>ссылку на&nbsp;свой сайт</strong>, Suvvy сама вытащит оттуда текст.</div>
+          </div>
+        </div>
+
+        <div class="note note--warn"><span class="note__icon">⏳</span><span><strong>Главная ловушка связки: бонус живёт 7&nbsp;дней.</strong> Дословно из&nbsp;документации: «При регистрации мы&nbsp;даем 500&nbsp;руб. на&nbsp;баланс <strong>на&nbsp;7&nbsp;дней</strong>… Если вы&nbsp;не&nbsp;успели попробовать сервис в&nbsp;течение 7&nbsp;дней, тестовый баланс сгорает». Поэтому <strong>регистрируйтесь в&nbsp;тот&nbsp;же день, когда садитесь делать связку</strong>, а&nbsp;не&nbsp;заранее.</span></div>
+
+        <div class="note note--green"><span class="note__icon">🚫</span><span><strong>Не&nbsp;нужно:</strong> свой сервер, VPN, зарубежная карта, GitHub, знание кода.</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section__header"><div class="section__num">03</div><div class="section__title">Регистрация и создание агента</div></div>
+      <div class="section__card">
+
+        <div class="note note--info"><span class="note__icon">🧩</span><span><strong>Агент — это и&nbsp;есть ваш будущий бот.</strong> Сначала создаём и&nbsp;обучаем его&nbsp;внутри Suvvy, и&nbsp;только в&nbsp;конце цепляем к&nbsp;нему Telegram. Порядок именно такой: канал подключается к&nbsp;готовому агенту, а&nbsp;не&nbsp;наоборот.</span></div>
+
+        <div class="item" data-key="reg-signup"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Шаг 1. Зарегистрироваться в Suvvy</div>
+            <div class="item__hint">Обычная регистрация по&nbsp;почте. Сразу после неё на&nbsp;балансе появятся 500&nbsp;₽ — с&nbsp;этого момента пошли те&nbsp;самые 7&nbsp;дней.</div>
+            <a href="https://suvvy.ai/" target="_blank" class="item__link" onclick="event.stopPropagation()">suvvy.ai</a>
+          </div>
+        </div>
+
+        <div class="item" data-key="reg-newagent"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Шаг 2. Создать агента</div>
+            <div class="item__hint">Кнопка <strong>«Новый агент»</strong> вверху страницы. Задайте <strong>название агента</strong> — оно&nbsp;только для&nbsp;вас, клиент его&nbsp;не&nbsp;видит. Внутри уже будет лежать заготовка инструкции, её&nbsp;и&nbsp;будем править в&nbsp;блоке&nbsp;04.</div>
+            <a href="https://docs.suvvy.ai/ru/bystryi-start" target="_blank" class="item__link" onclick="event.stopPropagation()">Документация: быстрый старт</a>
+          </div>
+        </div>
+
+        <div class="note note--info"><span class="note__icon">🗺</span><span><strong>Официальный порядок сборки</strong> — по&nbsp;нему и&nbsp;построен этот чек-лист: создать агента&nbsp;→ написать инструкцию&nbsp;→ выставить время ожидания&nbsp;→ наполнить базу знаний&nbsp;→ подключить канал.</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section__header"><div class="section__num">04</div><div class="section__title">Инструкция агента — главный файл</div></div>
+      <div class="section__card">
+
+        <div class="note note--info"><span class="note__icon">📜</span><span>Инструкция задаёт <strong>поведение</strong>: кто агент, что делает, как разговаривает. Всё, что касается <strong>правил общения</strong>, живёт здесь. Всё, что касается <strong>фактов</strong> — цены, услуги, условия — уходит в&nbsp;базу знаний (блок&nbsp;05).</span></div>
+
+        <div class="note"><span class="note__icon">🧱</span><span><strong>Официальная структура: пять разделов, каждый начинается со&nbsp;знака&nbsp;<code>#</code></strong> — так модель понимает, где кончается один смысловой кусок и&nbsp;начинается другой.</span></div>
+
+        <table class="data-table">
+          <tr><th>Раздел</th><th>Что писать</th></tr>
+          <tr><td><code>#ОБЩИЕ СВЕДЕНИЯ</code></td><td>Чем занимается компания, где работает, что продаёт — <strong>общими фразами, без конкретики</strong>. Конкретика пойдёт в базу знаний. Плюс роль и имя самого агента</td></tr>
+          <tr><td><code>#ЦЕЛИ И ЗАДАЧИ</code></td><td>Что агент должен делать. «Чем детальнее, НО лаконичнее вы опишете данный раздел, тем лучше агент будет справляться с ответами»</td></tr>
+          <tr><td><code>#ПРИВЕТСТВИЕ</code></td><td>Как агент здоровается, текст первого сообщения</td></tr>
+          <tr><td><code>#ЯЗЫК ОТВЕТОВ</code></td><td>На каком языке общается</td></tr>
+          <tr><td><code>#СТИЛЬ ОТВЕТА</code></td><td>Манера и тон. «Меняя инструкцию в этой части можно добиться кардинально разных ответов»</td></tr>
+        </table>
+
+        <div class="item" data-key="instr-write"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Написать инструкцию по пяти разделам</div>
+            <div class="item__hint">Вкладка <strong>«Инструкция»</strong> в&nbsp;агенте. Не&nbsp;хочется писать с&nbsp;нуля — рядом есть кнопка <strong>«Сгенерировать инструкцию»</strong>: можно дать ссылку на&nbsp;свой сайт, и&nbsp;платформа сама вытащит оттуда информацию. Учтите: генерация <strong>расходует токены и&nbsp;тарифицируется</strong> как обычная работа агента.</div>
+            <a href="https://docs.suvvy.ai/ru/osnovnye-nastroiki/prompts" target="_blank" class="item__link" onclick="event.stopPropagation()">Документация: системная инструкция</a>
+          </div>
+        </div>
+
+        <details class="spoiler">
+          <summary>Три правила, на которых спотыкаются все — из официальной доки</summary>
+          <div class="spoiler__content">
+            <p><strong>1. Лаконичность.</strong> «Важно избегать большого количества описаний там, где этого можно избежать». Чем короче инструкция, тем внимательнее модель к&nbsp;каждому пункту и&nbsp;тем дешевле диалог.</p>
+            <p><strong>2. Точность.</strong> «Любая обобщенность будет снижать качество ответов». Пример из&nbsp;доки: ❌&nbsp;«Всегда здоровайся с&nbsp;клиентом» → ✅&nbsp;«Всегда здоровайся с&nbsp;клиентом <strong>при начале диалога</strong>». Иначе агент будет здороваться в&nbsp;каждом сообщении — «он понимает инструкцию буквально».</p>
+            <p><strong>3. Недвусмысленность.</strong> «Часто встречающаяся ошибка — дублирование или противоречие одной и&nbsp;той&nbsp;же инструкции в&nbsp;разных её&nbsp;частях».</p>
+            <p><strong>Пишите утверждениями, а&nbsp;не&nbsp;запретами.</strong> ❌&nbsp;«Не говори клиенту информацию о&nbsp;наших реквизитах» → ✅&nbsp;«Тебе запрещено предоставлять информацию о&nbsp;реквизитах компании».</p>
+            <p><strong>Готовые формулировки, которые советует сама Suvvy:</strong><br>
+            «<strong>Шаг за&nbsp;шагом, только после ответа собеседника</strong>» — чтобы агент не&nbsp;вываливал пять вопросов разом.<br>
+            «<strong>…если это ранее еще не&nbsp;известно из&nbsp;контекста диалога</strong>» — чтобы не&nbsp;переспрашивал то, что уже сказали.<br>
+            «<strong>Всегда</strong>» — усиливает нужный пункт.<br>
+            «<strong>Если клиент написал…</strong>» — задаёт условие срабатывания.</p>
+          </div>
+        </details>
+
+        <div class="item" data-key="instr-wait"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Выставить «Время ожидания»</div>
+            <div class="item__hint">Пауза перед ответом. Нужна из-за&nbsp;живой привычки людей писать мысль в&nbsp;три сообщения подряд: «Добрый день!» / «У&nbsp;меня вопрос» / «Сколько стоит?». Пауза <strong>склеивает их&nbsp;в&nbsp;одно</strong>, и&nbsp;агент отвечает один раз, а&nbsp;не&nbsp;трижды. Второй смысл — «дополнительная задержка в&nbsp;ответе позволяет имитировать поведение человека».</div>
+          </div>
+        </div>
+
+        <div class="note note--green"><span class="note__icon">🔍</span><span><strong>Есть встроенная проверка вашей инструкции.</strong> Кнопка <strong>«Аудит инструкции»</strong> ищет противоречия, дубли, пустые разделы и&nbsp;нечитаемые для&nbsp;модели формулировки. Занимает до&nbsp;10&nbsp;минут и&nbsp;тоже тарифицируется.</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section__header"><div class="section__num">05</div><div class="section__title">База знаний — факты о продукте</div></div>
+      <div class="section__card">
+
+        <div class="note note--info"><span class="note__icon">🧠</span><span>База знаний — «картотека агента, в&nbsp;которую он&nbsp;может обращаться, когда нужно найти ответ». Она&nbsp;<strong>разгружает инструкцию</strong>: чем короче инструкция, тем точнее агент и&nbsp;дешевле диалог.</span></div>
+
+        <table class="data-table">
+          <tr><th>Блок</th><th>Для чего</th></tr>
+          <tr><td>Быстрые ответы</td><td>Типовые вопрос-ответ: цены, адрес, доставка, оплата. Самый точный поиск. Рабочий объём — <strong>до 70–80 файлов</strong></td></tr>
+          <tr><td>Документы</td><td>Большие тексты: PDF-каталог, презентация, регламент. До <strong>10 МБ</strong> на файл</td></tr>
+          <tr><td>Таблицы</td><td>Прайсы и каталоги: CSV, Excel или <strong>Google-таблица</strong> — она подтягивается сама, по умолчанию раз в сутки</td></tr>
+        </table>
+
+        <div class="item" data-key="kb-fill"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Завести 5–10 файлов в «Быстрых ответах»</div>
+            <div class="item__hint">Раздел <strong>«База знаний»</strong>&nbsp;→ кнопка <strong>«Создать»</strong>. Для&nbsp;первого запуска этого хватает с&nbsp;головой — начните с&nbsp;вопросов, которые клиенты задают чаще всего.</div>
+            <a href="https://docs.suvvy.ai/ru/baza-znanii/baza-znanii" target="_blank" class="item__link" onclick="event.stopPropagation()">Документация: база знаний</a>
+          </div>
+        </div>
+
+        <div class="note note--warn"><span class="note__icon">🏷</span><span><strong>Самое важное про базу знаний: агент ищет файл по&nbsp;его&nbsp;названию, а&nbsp;не&nbsp;по&nbsp;тексту внутри.</strong> Поэтому названия должны быть короткими и&nbsp;без вопросительных знаков. Примеры прямо из&nbsp;доки: на&nbsp;запрос «Как к&nbsp;вам проехать?» нужен файл <strong>«Адрес офиса»</strong>; на&nbsp;«Сколько стоит?» — <strong>«Стоимость»</strong> или <strong>«Прайс-лист»</strong>; на&nbsp;«Как оплатить?» — <strong>«Оплата»</strong>.</span></div>
+
+        <div class="note"><span class="note__icon">⚖️</span><span><strong>Кто главнее.</strong> Дословно: «инструкция всегда имеет более приоритетное значение, чем база знаний, которая является скорее вспомогательным инструментом». Поэтому если агент ведёт себя не&nbsp;так — правьте <strong>инструкцию</strong>. Если путается в&nbsp;фактах — правьте <strong>базу знаний</strong>.</span></div>
+
+        <div class="note note--green"><span class="note__icon">✂️</span><span>Не&nbsp;делайте файлы-простыни: «не&nbsp;создавайте файлы с&nbsp;большим текстом, разбивайте его&nbsp;на&nbsp;более мелкие смысловые файлы». Прайс на&nbsp;сотню позиций вообще не&nbsp;место в&nbsp;тексте — для&nbsp;него есть <strong>Таблицы</strong>.</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section__header"><div class="section__num">06</div><div class="section__title">Проверка агента — ещё без Telegram</div></div>
+      <div class="section__card">
+
+        <div class="note note--green"><span class="note__icon">🧪</span><span><strong>Агента можно погонять до&nbsp;того, как заведён бот.</strong> Это&nbsp;экономит время: сначала доводим ответы до&nbsp;ума, и&nbsp;только потом подключаем Telegram.</span></div>
+
+        <div class="item" data-key="demo-test"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Открыть демо-ссылку и поговорить с агентом</div>
+            <div class="item__hint">На&nbsp;странице агента нажмите <strong>☰</strong> в&nbsp;правом верхнем углу&nbsp;→ <strong>«Демо-ссылка»</strong>&nbsp;→ включите тумблер <strong>«Публичный доступ»</strong> (пока он&nbsp;выключен, ссылка не&nbsp;работает)&nbsp;→ выберите срок&nbsp;→ <strong>«Копировать»</strong>. Ссылка вида <code>app.suvvy.ai/a/…</code> открывается без входа в&nbsp;Suvvy — можно скинуть коллеге.</div>
+            <a href="https://docs.suvvy.ai/ru/osnovnye-nastroiki/demo-ssylka" target="_blank" class="item__link" onclick="event.stopPropagation()">Документация: демо-ссылка</a>
+          </div>
+        </div>
+
+        <div class="note"><span class="note__icon">🎛</span><span>В&nbsp;демо-чате есть быстрые кнопки: <strong>«Поздоровайтесь»</strong>, <strong>«Узнайте про цены»</strong>, <strong>«Спросите про доставку»</strong>, <strong>«Попросите оператора»</strong>. Прогоните все четыре — это&nbsp;и&nbsp;есть мини-приёмка агента.</span></div>
+
+        <div class="note note--warn"><span class="note__icon">💸</span><span><strong>Демо тратит ваш баланс</strong> так&nbsp;же, как настоящие диалоги: «Сообщения и&nbsp;звонки в&nbsp;демо тратят баланс вашего аккаунта». И&nbsp;ещё: первое приветствие в&nbsp;демо-чате — часть демо-режима, в&nbsp;реальном чате клиент его&nbsp;не&nbsp;увидит.</span></div>
+
+        <div class="note note--info"><span class="note__icon">🔒</span><span>Показали демо и&nbsp;больше не&nbsp;нужно — нажмите <strong>«Отозвать и&nbsp;создать новую ссылку»</strong>: старая перестанет работать сразу.</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section__header"><div class="section__num">07</div><div class="section__title">Подключение Telegram-бота</div></div>
+      <div class="section__card">
+
+        <div class="item" data-key="tg-botfather"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Шаг 1. Завести бота в @BotFather</div>
+            <div class="item__hint">Команда <code>/newbot</code>&nbsp;→ придумать имя&nbsp;→ придумать username (обязан заканчиваться на&nbsp;<code>bot</code>). В&nbsp;ответ придёт <strong>токен</strong> — длинная строка через двоеточие. Скопируйте её&nbsp;в&nbsp;блокнот. Если бот у&nbsp;вас уже есть, токен достаётся командой <code>/token</code>.</div>
+            <a href="https://t.me/BotFather" target="_blank" class="item__link" onclick="event.stopPropagation()">t.me/BotFather</a>
+          </div>
+        </div>
+
+        <div class="item" data-key="tg-token"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Шаг 2. Вставить токен в Suvvy</div>
+            <div class="item__hint">Раздел <strong>«Каналы»</strong>&nbsp;→ <strong>Telegram</strong>&nbsp;→ поле токена&nbsp;→ <strong>«Сохранить»</strong>. Признак, что токен принят: <strong>ниже раскроется блок настроек канала</strong>, которого до&nbsp;этого не&nbsp;было.</div>
+            <a href="https://docs.suvvy.ai/ru/kanaly/messendzhery/telegram" target="_blank" class="item__link" onclick="event.stopPropagation()">Документация: канал Telegram</a>
+          </div>
+        </div>
+
+        <div class="item" data-key="tg-start"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Шаг 3. Задать приветствие и включить сброс контекста</div>
+            <div class="item__hint">Поле <strong>«Сообщение при команде /start»</strong> — это&nbsp;то, что увидит человек, впервые открывший бота. Рядом включите <strong>«Очищать контекст по&nbsp;команде /start»</strong>: тогда каждый <code>/start</code> начинает диалог с&nbsp;чистого листа — незаменимо, пока тестируете. Не&nbsp;забудьте <strong>«Сохранить»</strong>.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="tg-check"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Шаг 4. Написать боту как клиент</div>
+            <div class="item__hint">Откройте своего бота в&nbsp;Telegram, нажмите <code>/start</code>, задайте живой вопрос про продукт. Проверьте: ответ по&nbsp;теме, факты из&nbsp;базы знаний на&nbsp;месте, тон такой, как вы&nbsp;задали в&nbsp;инструкции.</div>
+          </div>
+        </div>
+
+        <details class="spoiler">
+          <summary>Полезные настройки канала, которые не видно сразу</summary>
+          <div class="spoiler__content">
+            <p><strong>Белый список.</strong> Впишите свой Telegram&nbsp;ID — и&nbsp;бот будет отвечать <strong>только вам</strong>. Идеально, пока обкатываете. Чёрный список работает наоборот: перечисленным не&nbsp;отвечает.</p>
+            <p><strong>Как узнать свой ID.</strong> Включите флаг <strong>«Обрабатывать команду /get_id»</strong>, отправьте боту <code>/get_id</code> и&nbsp;нажмите кнопку <strong>MY ID</strong>. Там&nbsp;же достаются ID&nbsp;группы, канала и&nbsp;другого пользователя.</p>
+            <p><strong>«Ответы агента».</strong> Выключатель, который глушит бота, не&nbsp;разрывая подключение. Удобно, когда надо срочно остановить его&nbsp;без демонтажа канала.</p>
+            <p><strong>Работа в&nbsp;группах.</strong> Есть флаг «Отвечать в&nbsp;группах только при&nbsp;упоминании» и&nbsp;поле ключевых слов. Учтите: чтобы бот в&nbsp;группе вообще видел обычные сообщения, в&nbsp;@BotFather нужно выключить <strong>Group Privacy</strong> (<code>/mybots</code> → ваш бот → Bot Settings → Group Privacy → Turn off). В&nbsp;документации Suvvy этот шаг не&nbsp;описан — а&nbsp;без него бот в&nbsp;группе будет молчать.</p>
+            <p><strong>Кнопки под сообщениями.</strong> Настраиваются не&nbsp;здесь, а&nbsp;во&nbsp;вкладке «Действия». Они&nbsp;динамические: «не&nbsp;отображаются в&nbsp;чате Telegram сразу после создания действия», а&nbsp;появляются, когда агент вызовет нужную функцию.</p>
+          </div>
+        </details>
+
+        <div class="note note--warn"><span class="note__icon">🔒</span><span>Токен бота — это&nbsp;пароль. Не&nbsp;выкладывайте его&nbsp;в&nbsp;общие чаты и&nbsp;репозитории: с&nbsp;ним чужой человек сможет писать от&nbsp;имени вашего бота. Засветился — в&nbsp;@BotFather командой <code>/revoke</code> выпускаете новый.</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section__header"><div class="section__num">08</div><div class="section__title">Страховка от слитого баланса</div></div>
+      <div class="section__card">
+
+        <div class="note note--alert"><span class="note__icon">🛡</span><span><strong>Не&nbsp;пропускайте этот блок.</strong> Бот отвечает всем и&nbsp;круглосуточно, а&nbsp;каждый ответ стоит денег. Документация говорит прямо: без ограничителя «есть риск «слить» бюджет».</span></div>
+
+        <div class="item" data-key="limit-cost"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Включить «Защиту от спама»</div>
+            <div class="item__hint">Доп.&nbsp;настройки&nbsp;→ вкладка <strong>«Защита от&nbsp;спама»</strong>. Два ограничителя: <strong>максимальное количество сообщений в&nbsp;диалоге</strong> и&nbsp;<strong>максимальная стоимость диалога</strong> — «при&nbsp;достижении заданной стоимости диалога, агент перестаёт отвечать». Поставьте оба, пока учитесь.</div>
+          </div>
+        </div>
+
+        <div class="note note--info"><span class="note__icon">🗄</span><span><strong>Заодно загляните во&nbsp;вкладку «Безопасность».</strong> По&nbsp;умолчанию переписки с&nbsp;клиентами хранятся на&nbsp;серверах Suvvy <strong>90&nbsp;дней</strong> — срок настраивается, а&nbsp;для&nbsp;работы с&nbsp;персональными данными есть флаг <strong>«Маскировать персональные данные»</strong>: в&nbsp;модель уходит обезличенный текст, расшифровка происходит в&nbsp;России.</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section__header"><div class="section__num">09</div><div class="section__title">Когда нужен живой человек</div></div>
+      <div class="section__card">
+
+        <div class="note note--info"><span class="note__icon">🙋</span><span>Отдельной кнопки «перевести на&nbsp;оператора» в&nbsp;Suvvy нет — сценарий собирается из&nbsp;двух настроек, и&nbsp;вторую все забывают.</span></div>
+
+        <div class="item" data-key="manager-file"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Сделать файл «Позвать менеджера»</div>
+            <div class="item__hint">Заведите в&nbsp;<strong>Быстрых ответах</strong> файл с&nbsp;таким названием и&nbsp;включите в&nbsp;нём два тумблера: <strong>«Уведомление в&nbsp;Telegram»</strong> — чтобы вам прилетело сообщение, и&nbsp;<strong>«Прерывать диалог»</strong> — чтобы агент замолчал. Без второго «агент продолжит отвечать и&nbsp;дальше», и&nbsp;вы&nbsp;будете говорить с&nbsp;клиентом хором.</div>
+          </div>
+        </div>
+
+        <div class="note"><span class="note__icon">🔔</span><span><strong>Чтобы уведомления приходили,</strong> подпишитесь на&nbsp;бота оповещений: раздел <strong>«Интеграции»</strong>&nbsp;→ <strong>«Оповещения в&nbsp;Telegram»</strong>&nbsp;→ кнопка <strong>«START BOT»</strong>. В&nbsp;уведомление можно вложить краткий пересказ диалога — переменная <code>summary</code>.</span></div>
+
+        <div class="note note--green"><span class="note__icon">↩️</span><span>Обратно агента можно вернуть автоматически: в&nbsp;доп.&nbsp;настройках есть «время возвращения управления агенту в&nbsp;минутах». А&nbsp;флаг «Не&nbsp;отвечать при&nbsp;прерывании диалога человеком» заставляет бота умолкать всякий раз, когда в&nbsp;переписку вмешался живой сотрудник.</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section__header"><div class="section__num">10</div><div class="section__title">Сколько это стоит на самом деле</div></div>
+      <div class="section__card">
+
+        <div class="note note--info"><span class="note__icon">💰</span><span>Оплата по&nbsp;модели <strong>pay-as-you-go</strong>: пополняете баланс, он&nbsp;тратится за&nbsp;ответы. «Баланс не&nbsp;расходуется, если Савви не&nbsp;используется» — абонентской платы нет.</span></div>
+
+        <table class="data-table">
+          <tr><th>Что</th><th>Сколько по документации</th></tr>
+          <tr><td>Простой диалог</td><td><strong>7–15 ₽</strong> за диалог (один ответ — 1–3 ₽)</td></tr>
+          <tr><td>Сложный диалог</td><td><strong>15–30 ₽</strong> за диалог (один ответ — 3–7 ₽)</td></tr>
+          <tr><td>В среднем по платформе</td><td>10–20 ₽ за диалог</td></tr>
+          <tr><td>Пример месяца</td><td>20 диалогов в день × 30 дней × 10 ₽ = <strong>6 000 ₽/мес</strong></td></tr>
+        </table>
+
+        <div class="note note--warn"><span class="note__icon">🧮</span><span><strong>Диалог — это не&nbsp;одно сообщение.</strong> Клиент может написать вам десять раз подряд — это&nbsp;по-прежнему один диалог. Считается вся переписка целиком, поэтому длинные ветки дороже коротких: каждый новый ответ тащит за&nbsp;собой всю историю.</span></div>
+
+        <div class="note note--green"><span class="note__icon">🎁</span><span><strong>Про 500&nbsp;₽ ещё раз, потому что это&nbsp;важно.</strong> Успеете пополнить баланс <strong>в&nbsp;течение 7&nbsp;дней</strong> — бонус сохранится и&nbsp;прибавится к&nbsp;вашим деньгам. Не&nbsp;успеете — сгорит. На&nbsp;прохождение чек-листа его&nbsp;хватает с&nbsp;запасом: это&nbsp;примерно 30–50&nbsp;тестовых диалогов.</span></div>
+
+        <details class="spoiler">
+          <summary>Как платить меньше — советы из документации</summary>
+          <div class="spoiler__content">
+            <p><strong>Короткая инструкция дешевле.</strong> Она&nbsp;отправляется в&nbsp;модель при&nbsp;каждом сообщении, поэтому лишний абзац в&nbsp;промпте — это&nbsp;налог на&nbsp;каждый ответ. Факты держите в&nbsp;базе знаний.</p>
+            <p><strong>Не&nbsp;тащите прайс текстом.</strong> Большой файл, один раз сработав, оседает в&nbsp;истории и&nbsp;удорожает все последующие сообщения. Для&nbsp;прайсов есть Таблицы.</p>
+            <p><strong>Ограничьте историю.</strong> В&nbsp;доп.&nbsp;настройках можно передавать не&nbsp;всю переписку, а&nbsp;последние N&nbsp;сообщений: «когда вся переписка идет в&nbsp;рамках одного диалога и&nbsp;если он&nbsp;очень длинный, каждое сообщение становится очень дорогим».</p>
+            <p><strong>Тесты дороже боя.</strong> Дока честно предупреждает: «Средняя стоимость диалога при&nbsp;тестировании обычно выше» — на&nbsp;тестах вы&nbsp;гоняете самые длинные сценарии.</p>
+            <p><strong>Про выбор модели.</strong> Suvvy даёт список моделей от&nbsp;OpenAI, Anthropic, Google, Yandex и&nbsp;других, и&nbsp;сама рекомендует OpenAI: «они показывают наилучшие результаты». Но&nbsp;учтите — <strong>смена модели доступна с&nbsp;тарифа PRO</strong>, на&nbsp;старте работаете с&nbsp;тем, что стоит по&nbsp;умолчанию.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section__header"><div class="section__num">11</div><div class="section__title">Suvvy прямо из Claude Code — по желанию</div></div>
+      <div class="section__card">
+
+        <div class="note note--green"><span class="note__icon">🔌</span><span><strong>Приятная новость для&nbsp;тех, кто прошёл курс:</strong> у&nbsp;Suvvy есть <strong>MCP-сервер</strong>. Это&nbsp;значит, что агента можно собирать и&nbsp;чинить <strong>разговором в&nbsp;Claude&nbsp;Code</strong>, а&nbsp;не&nbsp;кликами в&nbsp;интерфейсе.</span></div>
+
+        <div class="note"><span class="note__icon">🤖</span><span><strong>Что он&nbsp;умеет:</strong> создавать агентов с&nbsp;нуля по&nbsp;описанию задачи, писать и&nbsp;улучшать инструкцию, вести базу знаний (в&nbsp;том числе импортировать PDF, DOCX и&nbsp;Excel), настраивать действия и&nbsp;триггеры, <strong>гонять тестовые диалоги от&nbsp;лица клиента</strong> и&nbsp;разбирать реальные переписки — искать, где агент ломается.</span></div>
+
+        <div class="prompt-block">
+          <div class="prompt-block__title">⌨️ Установка в Claude Code</div>
+          <div class="cmd-copy"><span class="cmd-copy__text" id="mcp1">/plugin marketplace add suvvyai/agent-skill</span><button class="btn-copy" onclick="copyBlock('mcp1', this)">копировать</button></div>
+          <div class="cmd-copy"><span class="cmd-copy__text" id="mcp2">/plugin install suvvy-mcp@suvvy-plugins</span><button class="btn-copy" onclick="copyBlock('mcp2', this)">копировать</button></div>
+          <div class="prompt-block__text" style="margin-top:12px;margin-bottom:0">Две команды подряд прямо в Claude Code — поставится и MCP-сервер, и навык работы с ним. Дальше введите /mcp, выберите сервер suvvy и нажмите Authenticate.</div>
+        </div>
+
+        <div class="note note--warn"><span class="note__icon">⚠️</span><span><strong>Каналы через MCP не&nbsp;настраиваются.</strong> Дословно: «Каналы (Telegram, WhatsApp, amoCRM и&nbsp;другие) и&nbsp;интеграции агент не&nbsp;настраивает — это&nbsp;делается вручную в&nbsp;личном кабинете». То&nbsp;есть блок&nbsp;07 всё равно руками. И&nbsp;если увидите ошибку <code>Tool call failed: 403</code> — попробуйте включить или сменить VPN.</span></div>
+
+        <a href="https://docs.suvvy.ai/ru/mcp/rabota-cherez-ii-agentov" target="_blank" class="lnk" style="margin:0 20px 16px;display:inline-flex">Документация: работа через ИИ-агентов</a>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section__header"><div class="section__num">12</div><div class="section__title">Куда расти дальше — обзорно</div></div>
+      <div class="section__card">
+
+        <div class="note note--green"><span class="note__icon">🤷</span><span><strong>Этот блок целиком можно пропустить.</strong> Ничего из&nbsp;него для&nbsp;сдачи связки настраивать не&nbsp;нужно — просто знайте, что оно&nbsp;есть.</span></div>
+
+        <table class="data-table">
+          <tr><th>Возможность</th><th>Что даёт</th></tr>
+          <tr><td>CRM</td><td>amoCRM, Битрикс24, Kommo, RetailCRM. Агент двигает сделку по воронке, заполняет поля из диалога, ставит задачи и пишет саммари в заметки</td></tr>
+          <tr><td>Другие каналы</td><td>WhatsApp, Max, VK, чат на сайт, почта, Wildberries, OZON, Яндекс.Маркет, Авито, helpdesk-системы</td></tr>
+          <tr><td>Вебхуки</td><td>Агент дёргает любой внешний адрес: своя база, 1С, сторонний сервис. GET/POST, свои заголовки, JSON</td></tr>
+          <tr><td>Персональный канал API</td><td>Подключить Suvvy к своей системе, для которой готового канала нет</td></tr>
+          <tr><td>Мультиагентность</td><td>Агент-секретарь принимает обращение и передаёт его профильному агенту — как в живом отделе</td></tr>
+        </table>
+
+        <div class="note note--info"><span class="note__icon">🧭</span><span>Вендор сам считает подключение через CRM основным способом, а&nbsp;прямое подключение мессенджера — упрощённым. Для&nbsp;этой связки нам достаточно прямого: цель — понять принцип, а&nbsp;не&nbsp;построить отдел продаж за&nbsp;вечер.</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section__header"><div class="section__num">13</div><div class="section__title">Если что-то пошло не так</div></div>
+      <div class="section__card">
+
+        <table class="data-table">
+          <tr><th>Что видите</th><th>Что делать</th></tr>
+          <tr><td>Бот вообще не отвечает</td><td>Проверьте флаг <strong>«Ответы агента»</strong> в настройках канала и что токен сохранён — после верного токена ниже раскрывается блок настроек</td></tr>
+          <tr><td>Бот отвечает не вам, но молчит другим (или наоборот)</td><td>Загляните в белый и чёрный списки: если белый заполнен, агент отвечает <strong>только</strong> перечисленным ID</td></tr>
+          <tr><td>Ведёт себя не так: тон, порядок вопросов, лишние приветствия</td><td>Это инструкция, а не база знаний. Ищите обобщённые формулировки и противоречия, прогоните <strong>«Аудит инструкции»</strong></td></tr>
+          <tr><td>Путает факты, цены, условия</td><td>Это база знаний. Проверьте <strong>название файла</strong> — агент ищет по нему, а не по тексту внутри</td></tr>
+          <tr><td>Не находит нужный файл базы знаний</td><td>Переименуйте коротко и без вопросительного знака: «Стоимость», «Оплата», «Адрес офиса»</td></tr>
+          <tr><td>Отвечает несколько раз подряд на одну мысль</td><td>Увеличьте <strong>«Время ожидания»</strong> — оно склеивает сообщения клиента в одно</td></tr>
+          <tr><td>Баланс тает быстрее ожидаемого</td><td>Включите «Защиту от спама», сократите инструкцию, ограничьте передаваемую историю. Тесты всегда дороже боевых диалогов</td></tr>
+          <tr><td>Бонус исчез</td><td>Он живёт 7 дней с регистрации. Если за это время не пополнить баланс — сгорает, это штатное поведение</td></tr>
+          <tr><td>В группе бот молчит на обычные сообщения</td><td>В @BotFather выключите <strong>Group Privacy</strong>: <code>/mybots</code> → бот → Bot Settings → Group Privacy → Turn off</td></tr>
+          <tr><td>Позвали менеджера, а бот продолжает писать</td><td>В файле «Позвать менеджера» не включён тумблер <strong>«Прерывать диалог»</strong></td></tr>
+        </table>
+
+        <div class="note note--info"><span class="note__icon">🔎</span><span><strong>Где смотреть, что случилось.</strong> Раздел <strong>«Чаты»</strong> хранит все диалоги, а&nbsp;переключатель <strong>«Продвинутый режим»</strong> показывает между строками, какие функции агент вызывал и&nbsp;с&nbsp;какими аргументами. Это&nbsp;лучший способ понять, почему он&nbsp;ответил именно так.</span></div>
+
+        <div class="note note--green"><span class="note__icon">💡</span><span><strong>На&nbsp;будущее:</strong> это&nbsp;шестой сотрудник вашего AI-офиса. Секретарь ведёт календарь, менеджер — задачи, финансист — деньги, консультант помнит документы, транскрибатор превращает разговоры в&nbsp;текст, а&nbsp;продажник встречает клиента в&nbsp;ту&nbsp;самую минуту, когда тот написал.</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <div class="footer__done" id="doneBlock">
+      <div class="footer__done-emoji">🎉</div>
+      <div class="footer__done-text">Продажник на связи!</div>
+      <div class="footer__done-sub">Все пункты закрыты. Клиенты получают ответ сразу, а не через час.</div>
+    </div>
+    <div class="footer__final-part3">
+      <div class="footer__final-emoji">🤝</div>
+      <div class="footer__final-text">Связка 6 собрана!</div>
+      <div class="footer__final-sub">Бот-продажник отвечает клиентам круглосуточно по&nbsp;вашей базе знаний, квалифицирует лида и&nbsp;зовёт вас, когда нужен живой человек. Без единой строчки кода и&nbsp;без своего сервера.</div>
+    </div>
+    <div class="footer__contact">Возникли вопросы? Напишите <a href="https://t.me/stavzzz" target="_blank" class="tg">@stavzzz</a> в&nbsp;Telegram</div>
+    <button class="btn-reset" onclick="resetProgress()">Сбросить прогресс</button>
+  </div>
+
+</div>
+<script>
+// ====== CONFETTI ======
+const C = document.getElementById('confetti-canvas');
+const ctx = C.getContext('2d');
+let particles = [];
+let confettiActive = false;
+function resizeCanvas() { C.width = window.innerWidth; C.height = window.innerHeight; }
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+const COLORS = ['#7c5bf5','#9d7cff','#34d399','#6ee7b7','#fbbf24','#f87171','#fb7185','#38bdf8','#facc15','#a78bfa','#f472b6','#4ade80'];
+function rand(a,b){ return Math.random()*(b-a)+a; }
+function createBurst(x, y, count) {
+  for(let i=0;i<count;i++){
+    const angle=rand(0,Math.PI*2),speed=rand(4,14),size=rand(4,10);
+    particles.push({x,y,vx:Math.cos(angle)*speed+rand(-2,2),vy:Math.sin(angle)*speed*-0.8-rand(2,6),size,color:COLORS[Math.floor(Math.random()*COLORS.length)],rotation:rand(0,Math.PI*2),rotSpeed:rand(-0.2,0.2),gravity:rand(0.12,0.25),friction:rand(0.97,0.995),opacity:1,fadeSpeed:rand(0.005,0.015),shape:Math.random()>0.4?'rect':'circle'});
+  }
+}
+function launchConfetti(){
+  if(confettiActive)return;confettiActive=true;particles=[];
+  const W=C.width,H=C.height;
+  [[W*0.5,H*0.3,120],[W*0.15,H*0.2,80],[W*0.85,H*0.2,80],[W*0.5,H*0.1,100],[W*0.3,H*0.5,60],[W*0.7,H*0.5,60],[0,H*0.6,50],[W,H*0.6,50],[W*0.5,H*0.6,80]].forEach(([x,y,c],i)=>{setTimeout(()=>createBurst(x,y,c),i*150)});
+  setTimeout(()=>{createBurst(W*0.2,H*0.15,90);createBurst(W*0.8,H*0.15,90);createBurst(W*0.5,H*0.05,100)},1500);
+  setTimeout(()=>{createBurst(W*0.5,H*0.25,120);createBurst(W*0.1,H*0.4,60);createBurst(W*0.9,H*0.4,60)},2500);
+  animate();setTimeout(()=>{confettiActive=false},8000);
+}
+function animate(){
+  ctx.clearRect(0,0,C.width,C.height);
+  for(let i=particles.length-1;i>=0;i--){
+    const p=particles[i];p.vx*=p.friction;p.vy*=p.friction;p.vy+=p.gravity;p.x+=p.vx;p.y+=p.vy;p.rotation+=p.rotSpeed;p.opacity-=p.fadeSpeed;
+    if(p.opacity<=0){particles.splice(i,1);continue}
+    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rotation);ctx.globalAlpha=p.opacity;ctx.fillStyle=p.color;
+    if(p.shape==='rect'){ctx.fillRect(-p.size/2,-p.size/4,p.size,p.size/2)}else{ctx.beginPath();ctx.arc(0,0,p.size/2,0,Math.PI*2);ctx.fill()}
+    ctx.restore();
+  }
+  if(particles.length>0||confettiActive){requestAnimationFrame(animate)}else{ctx.clearRect(0,0,C.width,C.height)}
+}
+
+// ====== CHECKLIST ======
+const STORAGE_KEY='iivizaciya_checklist_svyazka6_v2';
+const items=document.querySelectorAll('.item[data-key]');
+const totalCount=items.length;
+let wasComplete=false;
+function loadState(){
+  try{const s=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');let c=0;items.forEach(item=>{const cb=item.querySelector('input[type="checkbox"]');if(s[item.dataset.key]){cb.checked=true;item.classList.add('checked');c++}});wasComplete=c===totalCount}catch(e){}
+  updateProgress(false);
+}
+function saveState(){const s={};items.forEach(item=>{s[item.dataset.key]=item.querySelector('input[type="checkbox"]').checked});try{localStorage.setItem(STORAGE_KEY,JSON.stringify(s))}catch(e){}}
+function updateProgress(canCelebrate=true){
+  let c=0;items.forEach(item=>{if(item.querySelector('input[type="checkbox"]').checked)c++});
+  document.getElementById('progressCount').textContent=`${c} / ${totalCount}`;
+  document.getElementById('progressFill').style.width=(totalCount>0?(c/totalCount)*100:0)+'%';
+  const done=document.getElementById('doneBlock');
+  if(c===totalCount){done.classList.add('visible');if(canCelebrate&&!wasComplete){launchConfetti()}wasComplete=true}else{done.classList.remove('visible');wasComplete=false}
+}
+items.forEach(item=>{
+  const cb=item.querySelector('input[type="checkbox"]');
+  item.addEventListener('click',function(e){
+    if(e.target.closest('a'))return;
+    if(e.target!==cb){cb.checked=!cb.checked;cb.dispatchEvent(new Event('change'))}
+  });
+  cb.addEventListener('change',function(){item.classList.toggle('checked',this.checked);saveState();updateProgress(true)});
+});
+function resetProgress(){if(!confirm('Сбросить весь прогресс?'))return;items.forEach(item=>{const cb=item.querySelector('input[type="checkbox"]');cb.checked=false;item.classList.remove('checked')});wasComplete=false;saveState();updateProgress(false)}
+loadState();
+
+// ====== COPY ======
+function copyBlock(id, btn){
+  const text=document.getElementById(id).textContent;
+  navigator.clipboard.writeText(text).then(()=>{
+    const orig=btn.innerHTML;
+    btn.classList.add('copied');
+    btn.innerHTML='✅ Готово';
+    setTimeout(()=>{btn.classList.remove('copied');btn.innerHTML=orig;},2000);
+  });
+}
+</script>
+
+<script>
+(function() {
+  document.querySelectorAll('.item').forEach(function(item) {
+    var check = item.querySelector('.item__check');
+    if (!check) return;
+    item.addEventListener('click', function(e) {
+      if (e.target.closest('a')) return;
+      if (check.contains(e.target)) return;
+      e.preventDefault();
+      e.stopPropagation();
+    }, true);
+  });
+})();
+</script>
+
+<script>
+// Плавное появление блоков по мере скролла. Класс вешает сам скрипт:
+// если JS отключён, страница обычная — прятать контент стилями нельзя.
+// Проверяем положение блока, а не события пересечения: при прыжке в конец
+// страницы (Cmd+End, ссылка-якорь) наблюдатель пропускал бы блоки, и они
+// остались бы невидимыми.
+(function(){
+  var sel='.section,.module,.event,.stage,.card,.footer';
+  var els=Array.prototype.slice.call(document.querySelectorAll(sel)).filter(function(el){
+    if(el.parentElement && el.parentElement.closest('.reveal')) return false;  // вложенные не прячем дважды
+    if(getComputedStyle(el).position!=='static') return false;                 // липкий прогресс-бар не трогаем
+    el.classList.add('reveal'); return true;
+  });
+  if(!els.length) return;
+  var ticking=false;
+  function sweep(){
+    ticking=false;
+    var edge=window.innerHeight-60;
+    for(var i=els.length-1;i>=0;i--){
+      if(els[i].getBoundingClientRect().top<edge){ els[i].classList.add('is-in'); els.splice(i,1); }
+    }
+    if(!els.length){ window.removeEventListener('scroll',onMove); window.removeEventListener('resize',onMove); }
+  }
+  function onMove(){ if(!ticking){ ticking=true; requestAnimationFrame(sweep); } }
+  window.addEventListener('scroll',onMove,{passive:true});
+  window.addEventListener('resize',onMove);
+  requestAnimationFrame(sweep);   // первый экран проявляется тоже плавно
+})();
+</script>
+</body>
+</html>

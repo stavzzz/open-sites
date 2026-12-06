@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ИИ-ВИЗАЦИЯ — Связка 1: Личный ИИ-секретарь в Telegram</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #0a0a0f;
+    --bg-card: #12121a;
+    --bg-card-hover: #181825;
+    --border: #1e1e2e;
+    --border-accent: #2a2a3e;
+    --text-primary: #e8e6f0;
+    --text-secondary: #8b879e;
+    --text-muted: #5a5670;
+    --accent: #7c5bf5;
+    --accent-glow: #9d7cff;
+    --accent-soft: rgba(124, 91, 245, 0.12);
+    --green: #34d399;
+    --green-glow: #6ee7b7;
+    --green-soft: rgba(52, 211, 153, 0.1);
+    --amber: #fbbf24;
+    --amber-soft: rgba(251, 191, 36, 0.1);
+    --red-soft: rgba(248, 113, 113, 0.1);
+    --red: #f87171;
+    --radius: 14px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Onest', sans-serif; background: var(--bg-deep); color: var(--text-primary); line-height: 1.65; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+  body::before { content: ''; position: fixed; inset: 0; background-image: radial-gradient(circle at 20% 20%, rgba(124,91,245,0.04) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(52,211,153,0.03) 0%, transparent 50%); pointer-events: none; z-index: 0; }
+  .wrapper { position: relative; z-index: 1; max-width:850px; margin: 0 auto; padding: 40px 20px 80px; }
+
+  /* Шапка */
+  .header { text-align: center; margin-bottom: 26px; }
+  .header__badge { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size:14px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-glow); background: var(--accent-soft); border: 1px solid rgba(124,91,245,0.2); padding: 6px 16px; border-radius: 100px; margin-bottom: 24px; animation: fadeDown .6s ease both; }
+  .header__title { font-size:clamp(35px,6vw,50px); font-weight: 800; line-height: 1.15; letter-spacing: -0.5px; margin-bottom: 12px; animation: fadeDown .6s ease .1s both; }
+  .header__title span { background: linear-gradient(135deg, var(--accent-glow), var(--green)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .header__topics { list-style:none; display:flex; flex-direction:column; gap:7px; max-width:575px; margin:16px auto 0; animation:fadeDown .6s ease .3s both; }
+  .header__topics li { font-size:17px; color:var(--text-secondary); display:flex; align-items:flex-start; gap:8px; text-align:left; }
+  .header__topics li::before { content:'→'; color:var(--accent); flex-shrink:0; font-family:'JetBrains Mono',monospace; font-size:14px; margin-top:3px; }
+  .header__subtitle { font-size:19px; color: var(--text-secondary); max-width:625px; margin: 0 auto; animation: fadeDown .6s ease .2s both; }
+
+  /* Прогресс-бар (sticky) */
+  .progress-wrap { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 36px; position: sticky; top: 12px; z-index: 10; backdrop-filter: blur(16px); background: rgba(18,18,26,0.92); animation: fadeDown .6s ease .3s both; }
+  .progress-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .progress-label { font-size:16px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; font-family: 'JetBrains Mono', monospace; }
+  .progress-count { font-family: 'JetBrains Mono', monospace; font-size:17.5px; font-weight: 700; color: var(--accent-glow); }
+  .progress-bar { width: 100%; height: 8px; background: var(--border); border-radius: 100px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--green)); border-radius: 100px; transition: width .5s cubic-bezier(.34,1.56,.64,1); width: 0%; }
+
+  /* Секции */
+  .section { margin-bottom: 28px; }
+  .section__header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; padding-left: 2px; }
+  .section__num { font-family: 'JetBrains Mono', monospace; font-size:15px; font-weight: 700; color: var(--accent); background: var(--accent-soft); width:40px; height:40px; display: flex; align-items: center; justify-content: center; border-radius: 8px; flex-shrink: 0; }
+  .section__title { font-size:21px; font-weight: 700; letter-spacing: -0.2px; }
+  .section__card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: border-color .3s; }
+  .section__card:hover { border-color: var(--border-accent); }
+
+  /* Пункт чек-листа */
+  .item { display: flex; align-items: flex-start; gap: 14px; padding: 16px 20px; border-bottom: 1px solid var(--border); transition: background .2s; cursor: pointer; user-select: none; }
+  .item:last-child { border-bottom: none; }
+  .item:hover { background: var(--bg-card-hover); }
+  .item.checked .item__text { color: var(--text-muted); text-decoration: line-through; }
+  .item.checked .item__link { opacity: 0.4; }
+  .item__check { position: relative; width: 22px; height: 22px; flex-shrink: 0; margin-top: 1px; }
+  .item__check input { position: absolute; opacity: 0; width: 100%; height: 100%; cursor: pointer; z-index: 2; }
+  .item__check .cm { width: 22px; height: 22px; border: 2px solid var(--border-accent); border-radius: 6px; display: flex; align-items: center; justify-content: center; transition: all .25s cubic-bezier(.34,1.56,.64,1); }
+  .item__check .cm svg { width: 12px; height: 12px; opacity: 0; transform: scale(0); transition: all .25s cubic-bezier(.34,1.56,.64,1); }
+  .item__check input:checked + .cm { background: var(--green); border-color: var(--green); }
+  .item__check input:checked + .cm svg { opacity: 1; transform: scale(1); }
+  .item__body { flex: 1; min-width: 0; }
+  .item__text { font-size:18px; font-weight: 500; color: var(--text-primary); transition: all .3s; }
+  .item__hint { font-size:16px; color: var(--text-secondary); margin-top: 4px; line-height: 1.6; }
+  .item__hint a { color: var(--accent-glow); text-decoration: none; font-weight: 600; }
+  .item__hint a:hover { text-decoration: underline; }
+  .item__hint strong { color: var(--text-primary); }
+  .item__link { display: inline-flex; align-items: center; gap: 4px; font-size:16px; font-family: 'JetBrains Mono', monospace; color: var(--accent-glow); text-decoration: none; margin-top: 5px; transition: all .2s; word-break: break-all; }
+  .item__link:hover { color: #bba4ff; text-decoration: underline; }
+  .item__link svg { width: 13px; height: 13px; flex-shrink: 0; }
+  .lnk { display: inline-flex; align-items: center; gap: 4px; font-size:16px; font-family: 'JetBrains Mono', monospace; color: var(--accent-glow); text-decoration: none; word-break: break-all; }
+  .lnk:hover { color: #bba4ff; text-decoration: underline; }
+
+  /* Заметки */
+  .note { display: flex; align-items: flex-start; gap: 10px; padding: 14px 20px; font-size:16px; color: var(--text-secondary); line-height: 1.6; border-bottom: 1px solid var(--border); }
+  .note:last-child { border-bottom: none; }
+  .note--warn { background: var(--amber-soft); color: var(--amber); }
+  .note--info { background: var(--accent-soft); }
+  .note--alert { background: var(--red-soft); color: var(--red); }
+  .note--green { background: var(--green-soft); color: var(--green-glow); }
+  .note__icon { flex-shrink: 0; font-size:19px; }
+  .note a { color: var(--accent-glow); text-decoration: none; font-weight: 600; }
+  .note a:hover { text-decoration: underline; }
+  .note strong { color: inherit; }
+  .tg { color: #2dd4bf !important; font-weight: 700; text-decoration: underline; text-decoration-color: rgba(45,212,191,0.4); text-underline-offset: 2px; transition: all .2s; }
+  .tg:hover { color: #5eead4 !important; text-decoration-color: #5eead4; }
+
+  /* Спойлер */
+  .spoiler { border-bottom: 1px solid var(--border); }
+  .spoiler:last-child { border-bottom: none; }
+  .spoiler summary { padding: 14px 20px; font-size:17px; font-weight: 600; color: var(--text-secondary); cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; transition: color .2s; }
+  .spoiler summary:hover { color: var(--text-primary); }
+  .spoiler summary::before { content: '▸'; font-size:15px; transition: transform .2s; }
+  .spoiler[open] summary::before { transform: rotate(90deg); }
+  .spoiler__content { padding: 0 20px 16px 34px; font-size:16px; color: var(--text-secondary); line-height: 1.7; }
+  .spoiler__content p { margin-bottom: 8px; }
+  .spoiler__content strong { color: var(--text-primary); font-weight: 600; }
+
+  /* Таблицы */
+  .os-table { width: 100%; font-size:16px; border-collapse: collapse; margin: 8px 0; }
+  .os-table th { text-align: left; font-weight: 600; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size:14px; text-transform: uppercase; letter-spacing: 1px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+  .os-table td { padding: 8px 0; border-bottom: 1px solid var(--border); color: var(--text-secondary); vertical-align: top; }
+  .os-table tr:last-child td { border-bottom: none; }
+  .os-table td:first-child { color: var(--text-primary); font-weight: 500; }
+  .data-table { width:100%; font-size:16px; border-collapse:collapse; }
+  .data-table th { text-align:left; font-weight:600; color:var(--text-muted); font-family:'JetBrains Mono',monospace; font-size:12.5px; text-transform:uppercase; letter-spacing:1.2px; padding:10px 20px; border-bottom:1px solid var(--border); background:rgba(0,0,0,0.2); }
+  .data-table td { padding:11px 20px; border-bottom:1px solid var(--border); color:var(--text-secondary); vertical-align:top; line-height:1.5; }
+  .data-table tr:last-child td { border-bottom:none; }
+  .data-table td:first-child { color:var(--text-primary); font-weight:600; }
+
+  /* Промпт (копировать → в Claude Code) */
+  .prompt-block { background:rgba(0,0,0,0.25); border:1px solid var(--border-accent); border-radius:10px; padding:18px 20px; margin:12px 16px; }
+  .prompt-block__title { font-size:16px; font-weight:700; color:var(--accent-glow); margin-bottom:10px; display:flex; align-items:center; gap:8px; font-family:'JetBrains Mono',monospace; text-transform:uppercase; letter-spacing:1px; }
+  .prompt-block__text { font-size:16px; color:var(--text-secondary); line-height:1.7; white-space:pre-wrap; margin-bottom:14px; word-break:break-word; }
+  .btn-copy { display:inline-flex; align-items:center; gap:6px; font-family:'JetBrains Mono',monospace; font-size:14px; font-weight:600; color:var(--accent-glow); background:var(--accent-soft); border:1px solid rgba(124,91,245,0.3); padding:8px 16px; border-radius:8px; cursor:pointer; transition:all .2s; text-transform:uppercase; letter-spacing:1px; }
+  .btn-copy:hover { background:rgba(124,91,245,0.2); border-color:var(--accent); }
+  .btn-copy.copied { color:var(--green); background:var(--green-soft); border-color:rgba(52,211,153,0.3); }
+
+  /* Команды */
+  .code-block { background:rgba(0,0,0,0.4); border:1px solid var(--border-accent); border-radius:10px; padding:16px 20px; margin:12px 16px; font-family:'JetBrains Mono',monospace; font-size:15px; color:var(--green-glow); line-height:1.8; white-space:pre-wrap; word-break:break-all; overflow-x:auto; }
+  .code-block__label { font-size:12.5px; color:var(--text-muted); text-transform:uppercase; letter-spacing:1.5px; margin-bottom:8px; display:block; }
+  .code-block .btn-copy { margin-top:12px; }
+  .cmd-copy { background:rgba(0,0,0,0.35); border:1px solid var(--border-accent); border-radius:8px; padding:10px 14px; margin:8px 0; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .cmd-copy__text { font-family:'JetBrains Mono',monospace; font-size:15px; color:var(--green-glow); line-height:1.6; word-break:break-all; flex:1; white-space:pre-wrap; }
+  .cmd-copy .btn-copy { flex-shrink:0; padding:5px 12px; font-size:12.5px; }
+
+  /* Кнопка скачивания */
+  .btn-dl { display:inline-flex; align-items:center; gap:7px; font-family:'Onest',sans-serif; font-size:16px; font-weight:600; color:var(--accent-glow); background:var(--accent-soft); border:1px solid rgba(124,91,245,0.35); padding:9px 18px; border-radius:10px; text-decoration:none; transition:all .2s; cursor:pointer; }
+  .btn-dl:hover { background:rgba(124,91,245,0.2); border-color:var(--accent); }
+
+  /* Разделитель */
+  .section-divider { text-align:center; margin:48px 0 32px; padding:0 20px; }
+  .section-divider__line { height:1px; background:linear-gradient(90deg,transparent,var(--accent),transparent); margin-bottom:20px; }
+  .section-divider__title { font-family:'JetBrains Mono',monospace; font-size:14px; font-weight:700; color:var(--accent-glow); text-transform:uppercase; letter-spacing:3px; }
+
+  /* Футер */
+  .footer { text-align: center; margin-top: 48px; }
+  .footer__done { display: none; background: var(--green-soft); border: 1px solid rgba(52,211,153,0.25); border-radius: var(--radius); padding: 32px 24px; margin-bottom: 24px; }
+  .footer__done.visible { display: block; animation: popIn .5s cubic-bezier(.34,1.56,.64,1) both; }
+  .footer__done-emoji { font-size:60px; margin-bottom: 10px; }
+  .footer__done-text { font-size:27.5px; font-weight: 800; color: var(--green); margin-bottom: 6px; }
+  .footer__done-sub { font-size:19px; color: var(--text-secondary); }
+  .footer__contact { font-size:17.5px; color: var(--text-secondary); margin-bottom: 20px; }
+  .footer__contact a { color: #2dd4bf; text-decoration: underline; text-decoration-color: rgba(45,212,191,0.4); font-weight: 700; }
+  .btn-reset { background: none; border: 1px solid var(--border); color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size:15px; padding: 8px 20px; border-radius: 100px; cursor: pointer; transition: all .2s; }
+  .btn-reset:hover { border-color: var(--red); color: var(--red); }
+  .footer__final-part3 { background:linear-gradient(135deg,rgba(251,191,36,0.08),rgba(219,39,119,0.08)); border:1px solid rgba(251,191,36,0.25); border-radius:var(--radius); padding:34px 24px; margin-bottom:24px; text-align:center; position:relative; overflow:hidden; }
+  .footer__final-part3::before { content:''; position:absolute; inset:0; background:radial-gradient(circle at 20% 0%, rgba(251,191,36,0.12), transparent 50%), radial-gradient(circle at 80% 100%, rgba(219,39,119,0.12), transparent 50%); pointer-events:none; }
+  .footer__final-emoji { font-size:67.5px; margin-bottom:12px; line-height:1; position:relative; }
+  .footer__final-text { font-size:30px; font-weight:800; background:linear-gradient(90deg,#fbbf24,#db2777); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:10px; letter-spacing:-0.4px; position:relative; }
+  .footer__final-sub { font-size:19px; color:var(--text-secondary); line-height:1.6; max-width:700px; margin:0 auto; position:relative; }
+
+  #confetti-canvas { position: fixed; inset: 0; z-index: 9999; pointer-events: none; }
+
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes popIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+
+  /* Клик по .item переключает только чекбокс; ссылки/кнопки кликабельны */
+  .item { cursor: default; }
+  .item__body { pointer-events: none; user-select: text; }
+  .item__body a, .item__body .item__link, .item__body .lnk, .item__body .tg,
+  .item__body .cmd-copy, .item__body .btn-copy { pointer-events: auto !important; cursor: pointer !important; }
+  .item__check { pointer-events: auto; cursor: pointer; }
+  .item__check:hover { cursor: pointer; }
+  .cm { cursor: pointer; }
+
+  @media (max-width: 480px) {
+    .wrapper { padding: 28px 14px 60px; }
+    .item { padding: 14px 16px; gap: 12px; }
+    .note { padding: 12px 16px; }
+    .spoiler summary { padding: 12px 16px; }
+    .spoiler__content { padding: 0 16px 14px 28px; }
+    .progress-wrap { padding: 16px 18px; top: 8px; }
+    .cmd-copy { padding:8px 12px; flex-direction:column; align-items:flex-start; }
+    .data-table th,.data-table td { padding:8px 14px; }
+    .prompt-block { margin:10px 12px; }
+    .code-block { margin:10px 12px; font-size:12px; }
+  }
+  .header__time{display:inline-flex;align-items:center;justify-content:center;margin-top:20px;font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:1;color:var(--text-muted);border:1px solid var(--border);padding:10px 18px;border-radius:100px;animation:fadeDown .6s ease .35s both;}
+  .reveal{opacity:0;transform:translateY(16px);}
+  .reveal.is-in{opacity:1;transform:none;transition:opacity .55s ease,transform .55s ease;}
+  @media (prefers-reduced-motion:reduce){.reveal,.reveal.is-in{opacity:1;transform:none;transition:none;}}
+  @media print{.reveal{opacity:1;transform:none;}}
+</style>
+</head>
+<body>
+<canvas id="confetti-canvas"></canvas>
+<div class="wrapper">
+
+  <header class="header">
+    <div class="header__badge">ИИ-ВИЗАЦИЯ · СВЯЗКА 1</div>
+    <h1 class="header__title">Личный <span>ИИ-секретарь</span> в&nbsp;Telegram</h1>
+    <ul class="header__topics">
+      <li>Ведёт Google Календарь голосом и&nbsp;текстом: ставит, переносит, отменяет</li>
+      <li>Вшивает в&nbsp;каждую встречу ссылку Google&nbsp;Meet (Zoom — по&nbsp;желанию, если дадите его ключи), приглашает участников по&nbsp;email</li>
+      <li>Понимает повторяющиеся серии: «йога каждый ПН и&nbsp;ПТ на&nbsp;8&nbsp;недель»</li>
+      <li>Считает часовые пояса, ловит накладки и&nbsp;сразу предлагает свободные окна</li>
+      <li>Напоминает перед встречей, утром присылает план дня, в&nbsp;понедельник — план недели</li>
+      <li>Массовые команды одной фразой, всё опасное — только после подтверждения кнопками</li>
+    </ul>
+  <div class="header__time">⏳ Время прохождения: 3–4 часа</div>
+  </header>
+
+  <div class="progress-wrap">
+    <div class="progress-top">
+      <span class="progress-label">Прогресс</span>
+      <span class="progress-count" id="progressCount">0 / 0</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+
+  <div id="sections">
+
+    <div class="section">
+      <div class="section__header"><div class="section__num">01</div><div class="section__title">Зачем это нужно</div></div>
+      <div class="section__card">
+
+        <div class="note note--alert"><span class="note__icon">🚫</span><span><strong>Планирование съедает внимание каждый день.</strong><br>Переписка «когда вам удобно», забытые встречи, перенос одной встречи тянет за&nbsp;собой три. У&nbsp;кого был живой помощник, тот платил ему в&nbsp;основном за&nbsp;ведение календаря.</span></div>
+
+        <div class="note note--info"><span class="note__icon">💡</span><span><strong>ИИ-секретарь живёт в&nbsp;вашем Telegram и&nbsp;ведёт Google Календарь.</strong><br><br>
+        •&nbsp;Понимает голос и&nbsp;текст. Сказали «встреча с&nbsp;Иваном завтра в&nbsp;15:00 по&nbsp;Москве», встреча в&nbsp;календаре.<br>
+        •&nbsp;Ставит, переносит и&nbsp;отменяет встречи.<br>
+        •&nbsp;Меняет у&nbsp;встречи длительность, описание, место и&nbsp;участников.<br>
+        •&nbsp;Добавляет ссылку на&nbsp;видеовстречу: Google&nbsp;Meet — всегда, Zoom — если настроен.<br>
+        •&nbsp;Приглашает участников по&nbsp;email, приглашение уходит им&nbsp;на&nbsp;почту.<br>
+        •&nbsp;Показывает расписание на&nbsp;сегодня, завтра, неделю или конкретную дату.<br>
+        •&nbsp;Считает часовые пояса и&nbsp;показывает обе зоны, когда встреча в&nbsp;другом городе.<br>
+        •&nbsp;Переключает вашу зону, когда вы&nbsp;переехали или улетели.<br>
+        •&nbsp;Ловит накладку на&nbsp;занятое время, предлагает три варианта (поставить всё&nbsp;равно, перенести, отменить) и&nbsp;сразу показывает свободные окна дня, куда встреча влезает.<br>
+        •&nbsp;Показывает свободные окна: на&nbsp;сегодня, на&nbsp;эту неделю и&nbsp;на&nbsp;следующую.<br>
+        •&nbsp;Удаляет только после подтверждения кнопками «Да» и&nbsp;«Нет» — случайно ничего не&nbsp;снесёт.<br>
+        •&nbsp;Если встреч с&nbsp;одним названием несколько, даёт выбрать кнопкой с&nbsp;номером.<br>
+        •&nbsp;Понимает массовые команды: «удали все встречи сегодня», «перенеси все встречи на&nbsp;неделю вперёд».<br>
+        •&nbsp;Ведёт повторяющиеся встречи: «йога каждый ПН и&nbsp;ПТ с&nbsp;11:00 на&nbsp;8&nbsp;недель» — серия одной фразой; чего не&nbsp;хватает (как часто, во&nbsp;сколько, докуда) — доспросит по&nbsp;одному.<br>
+        •&nbsp;При удалении и&nbsp;переносе серии спрашивает объём кнопками: только эту, эту и&nbsp;все следующие или всю серию.<br>
+        •&nbsp;Конфликты серии видит по&nbsp;датам и&nbsp;умеет «Пропустить эти дни» — серия встаёт, занятые даты остаются пустыми.<br>
+        •&nbsp;Переспрашивает время, если вы&nbsp;его не&nbsp;назвали, вместо того чтобы придумать своё.<br>
+        •&nbsp;Обычную встречу ставит и&nbsp;переносит сразу, карточка приходит уже как результат. Подтверждения спрашивает там, где цена ошибки высока: удаление, накладка по&nbsp;времени, время в&nbsp;прошлом.<br>
+        •&nbsp;Напоминает перед встречей прямо в&nbsp;личку: за&nbsp;сутки, за&nbsp;час, за&nbsp;30, 10&nbsp;или 5&nbsp;минут — какие включите в&nbsp;настройках.<br>
+        •&nbsp;Утром присылает план дня, в&nbsp;понедельник план недели. Дни и&nbsp;время меняются кнопками в&nbsp;настройках.</span></div>
+
+        <table class="data-table">
+          <tr><th>Что вы говорите</th><th>Что делает ИИ-секретарь</th></tr>
+          <tr><td>«Встреча с&nbsp;Иваном завтра в&nbsp;15:00 по&nbsp;Москве»</td><td>Сразу создаёт событие, добавляет ссылку на&nbsp;созвон и&nbsp;присылает карточку — уже как результат</td></tr>
+          <tr><td>«Перенеси встречу с&nbsp;Иваном на&nbsp;пятницу на&nbsp;20:00 по&nbsp;времени Москвы»</td><td>Двигает встречу, длительность сохраняет</td></tr>
+          <tr><td>«Отмени встречу с&nbsp;Петей в&nbsp;четверг»</td><td>Удаляет после подтверждения</td></tr>
+          <tr><td>«Какие встречи у&nbsp;меня на&nbsp;неделе?»</td><td>Присылает список по&nbsp;дням</td></tr>
+          <tr><td>«Увеличь встречу с&nbsp;Иваном до&nbsp;двух часов»</td><td>Меняет длительность</td></tr>
+          <tr><td>«Добавь во&nbsp;встречу описание и&nbsp;позови petya@example.com»</td><td>Дописывает описание и&nbsp;отправляет приглашение на&nbsp;почту</td></tr>
+          <tr><td>«Переключи мой часовой пояс на&nbsp;Тбилиси»</td><td>Меняет зону календаря, дальше считает всё в&nbsp;ней</td></tr>
+          <tr><td>«Какая у&nbsp;меня сейчас зона?»</td><td>Показывает зону и&nbsp;текущее время</td></tr>
+          <tr><td>«Йога каждый ПН и&nbsp;ПТ с&nbsp;11:00 до&nbsp;12:30 на&nbsp;8&nbsp;недель»</td><td>Ставит серию: карточка «еженедельно по&nbsp;ПН и&nbsp;ПТ · до&nbsp;… (16&nbsp;занятий)» с&nbsp;подтверждением</td></tr>
+          <tr><td>«Удали йогу»</td><td>Спрашивает объём: только эту / эту и&nbsp;все следующие / всю серию</td></tr>
+        </table>
+
+        <div class="note note--info"><span class="note__icon">📱</span><span><strong>А&nbsp;ещё у&nbsp;бота есть меню.</strong><br>Слева внизу в&nbsp;чате — синяя кнопка «Меню». Эти команды отрабатывают мгновенно, программным кодом, без обращения к&nbsp;модели — токены не&nbsp;тратятся.</span></div>
+
+        <table class="data-table">
+          <tr><th>Кнопка в&nbsp;меню</th><th>Что делает</th></tr>
+          <tr><td>/today · /tomorrow · /week · /next_week</td><td>Расписание на&nbsp;сегодня, на&nbsp;завтра, на&nbsp;эту и&nbsp;следующую неделю</td></tr>
+          <tr><td>/next</td><td>Ближайшая встреча со&nbsp;ссылками на&nbsp;созвон</td></tr>
+          <tr><td>/add</td><td>Добавить встречу: бот сам спросит, что и&nbsp;когда</td></tr>
+          <tr><td>/free · /free_week · /free_next</td><td>Свободные окна: сегодня, на&nbsp;этой неделе, на&nbsp;следующей</td></tr>
+          <tr><td>/reminders</td><td>Настройки напоминаний кнопками: дни, время, за&nbsp;сколько предупреждать</td></tr>
+          <tr><td>/tz</td><td>Показать текущую часовую зону</td></tr>
+          <tr><td>/help</td><td>Напомнить, что умеет бот</td></tr>
+          <tr><td>/new</td><td>Сброс: начать с&nbsp;чистого листа</td></tr>
+        </table>
+
+        <div class="note note--green"><span class="note__icon">✅</span><span>Программный код руками писать не&nbsp;нужно. Вы&nbsp;отдаёте ссылку и&nbsp;промпт в&nbsp;Claude&nbsp;Code, дальше он&nbsp;всё делает сам и&nbsp;ведёт вас по&nbsp;шагам.</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section__header"><div class="section__num">02</div><div class="section__title">Что нужно иметь до старта</div></div>
+      <div class="section__card">
+
+        <div class="note note--info"><span class="note__icon">💡</span><span>Всё из&nbsp;этого списка вы&nbsp;уже настраивали на&nbsp;курсе. Пробегитесь и&nbsp;отметьте, что живо. Если чего-то нет, сначала закройте этот пункт, иначе сборка встанет посередине.</span></div>
+        <div class="item" data-key="pre-vpn"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">VPN</div>
+            <div class="item__hint">Нужен для&nbsp;доступа к&nbsp;зарубежным сервисам.</div>
+          </div>
+        </div>
+        <div class="item" data-key="pre-cc"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Claude Code</div>
+            <div class="item__hint">Установлен и&nbsp;запускается на&nbsp;вашем компьютере. Для&nbsp;регистрации нужны почта, зарубежный номер для&nbsp;СМС и&nbsp;зарубежная карта — вы&nbsp;это уже проходили на&nbsp;курсе.</div>
+          </div>
+        </div>
+        <div class="item" data-key="pre-vps"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Сервер VPS с&nbsp;установленным OpenClaw</div>
+            <div class="item__hint">OpenClaw обязателен: через него бот подключается к&nbsp;вашей подписке ChatGPT.</div>
+          </div>
+        </div>
+        <div class="item" data-key="pre-gpt"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Подписка ChatGPT</div>
+            <div class="item__hint">Подключается к&nbsp;боту через OpenClaw, отдельно за&nbsp;токены не&nbsp;платите.</div>
+          </div>
+        </div>
+        <div class="item" data-key="pre-voice"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Ключ Groq для распознавания голосовых</div>
+            <div class="item__hint">Тот&nbsp;же ключ, что делали на&nbsp;курсе (console.groq.com). Держите под&nbsp;рукой: Claude&nbsp;Code сам попросит его, когда будет собирать секретаря. Без&nbsp;него секретарь не&nbsp;поймёт голосовые.</div>
+          </div>
+        </div>
+
+        <div class="note note--green"><span class="note__icon">✅</span><span><strong>Это настроим дальше по&nbsp;чек-листу, заранее ничего делать не&nbsp;нужно:</strong><br>
+        •&nbsp;<strong>Telegram-бот</strong> — заводим нового у&nbsp;@BotFather, отдельно под&nbsp;секретаря <span style="opacity:.6">(блок&nbsp;03, по&nbsp;промпту)</span><br>
+        •&nbsp;<strong>Google&nbsp;OAuth и&nbsp;Calendar&nbsp;API</strong> <span style="opacity:.6">(блок&nbsp;04, руками)</span><br>
+        •&nbsp;<strong>Ключи API от&nbsp;Zoom</strong> — по&nbsp;желанию <span style="opacity:.6">(блок&nbsp;06)</span></span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section__header"><div class="section__num">03</div><div class="section__title">Репозиторий и главный промпт</div></div>
+      <div class="section__card">
+
+        <div class="note note--info"><span class="note__icon">📦</span><span>Все файлы и&nbsp;инструкция лежат в&nbsp;репозитории. Вы&nbsp;отдаёте ссылку и&nbsp;промпт в&nbsp;Claude&nbsp;Code, он&nbsp;делает всё по&nbsp;инструкции и&nbsp;ведёт вас за&nbsp;руку.</span></div>
+        <div class="item" data-key="repo-open"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Открыть репозиторий связки</div>
+            <div class="item__hint">Ссылка понадобится в&nbsp;промпте ниже.</div>
+            <a href="https://github.com/stavzzz/svyazka-1" target="_blank" class="item__link" onclick="event.stopPropagation()">Репозиторий связки 1</a>
+          </div>
+        </div>
+
+        <div class="note note--info"><span class="note__icon">🧠</span><span><strong>Как устроен секретарь внутри.</strong><br><br>Сам агент — <strong>самописный код</strong> в&nbsp;докер-контейнере на&nbsp;вашем VPS. Модель (LLM) нужна, чтобы понять вашу фразу и&nbsp;превратить её&nbsp;в&nbsp;команду. Если фраза не&nbsp;про календарь, бот отдаёт её&nbsp;модели и&nbsp;присылает свободный ответ — эти ответы каждый раз свои. А&nbsp;вот все календарные сценарии считает код: там одна и&nbsp;та&nbsp;же фраза даёт побайтово одинаковый ответ.<br><br>Всё остальное делает программный код: считает часовые пояса, проверяет накладки, собирает ответы по&nbsp;готовым шаблонам. Поэтому секретарь отвечает всегда одинаково и&nbsp;не&nbsp;фантазирует.<br><br><strong>Модель — подписка ChatGPT (Codex) через OpenClaw.</strong> У&nbsp;подписки нет своего API, поэтому мостом работает OpenClaw: он&nbsp;авторизуется в&nbsp;вашу подписку и&nbsp;выдаёт боту обычный API-эндпоинт. OpenClaw на&nbsp;сервере обязателен, зато за&nbsp;токены отдельно платить не&nbsp;нужно.</span></div>
+
+        <div class="note note--warn"><span class="note__icon">⚠</span><span>Сначала пройдите блок&nbsp;04 и&nbsp;настройте доступ к&nbsp;Google. Без этого промпт остановится на&nbsp;втором шаге.</span></div>
+
+        <div class="prompt-block">
+          <div class="prompt-block__title">📋 Промпт: собрать ИИ-секретаря (в Claude Code)</div>
+          <div class="prompt-block__text" id="promptMain">Ты разворачиваешь мне личного ИИ-секретаря в Telegram. Готовый код, тесты и документация лежат здесь: https://github.com/stavzzz/svyazka-1 — с нуля ничего не пиши, работай с этим репозиторием.
+
+ВАЖНО: при любой работе с OpenClaw используй скилл openclaw-docs. Команды и ключи конфигурации не выдумывай из памяти, сверяй по документации.
+
+АРХИТЕКТУРА (не нарушать): модель превращает мою фразу в строгий JSON с командой, а если фраза не про календарь — отвечает свободным текстом (freeAnswer). Всё календарное делает программный код из репозитория: часовые пояса, конфликты, шаблоны сообщений, кнопки, напоминания. Проверка: одна и та же КАЛЕНДАРНАЯ фраза, отправленная несколько раз, даёт побайтово одинаковый ответ.
+
+Веди меня по шагам. После каждого шага показывай результат и жди моего «дальше».
+
+Шаг 1. Модель-классификатор — подписка ChatGPT (Codex) через OpenClaw. OpenClaw на сервере ОБЯЗАТЕЛЕН (он — мост к подписке, отдельно за токены платить не нужно). Проверь, что OpenClaw на сервере установлен и gateway работает.
+
+Шаг 2. Проверь, что сервер жив и Docker установлен. Склонируй репозиторий, поставь зависимости и прогони тесты: npm install и npm test. Все 191 тест должны быть зелёными.
+
+Шаг 3. Настрой модель через OpenClaw (образец — .env.example, подробности — README репозитория, раздел «Модель-классификатор»): (а) подключи мою подписку командой openclaw models auth login --provider openai — я залогинюсь в браузере; (б) в ~/.openclaw/openclaw.json включи gateway.http.endpoints.chatCompletions.enabled: true и добавь лёгкого агента-классификатора secretary-clf по готовому образцу из README; (в) скопируй docs/SOUL-classifier.md из репозитория в воркспейс этого агента как SOUL.md; (г) перезапусти gateway: openclaw gateway restart; (д) в .env: MODEL_FORMAT=openai, MODEL_BASE_URL=http://127.0.0.1:18789/v1 (контейнер работает в host-сети, это уже настроено в docker-compose.yml), MODEL_API_KEY=gateway-токен (gateway.auth.token из ~/.openclaw/openclaw.json), MODEL_NAME=openclaw/secretary-clf. Проверь мост тестовым запросом: в ответ должен прийти строгий JSON.
+
+Шаг 4. Заведи Telegram-бота и распознавание голоса, веди меня по шагам:
+— Бот: нужен НОВЫЙ бот отдельно под секретаря, даже если у меня уже есть другие боты. Продиктуй, что нажимать в @BotFather (/newbot, имя, username). Токен в чат не проси — скажи, в какую строку .env его вписать, я сделаю это сам.
+— Мой Telegram id: подскажи написать @userinfobot и пришли мне, что оттуда скопировать (OWNER_CHAT_ID).
+— Голосовые: ключ Groq у меня уже есть с курса — попроси его и впиши. Если я его потерял, проведи меня по шагам на console.groq.com (вход, раздел API Keys, создать ключ) — он бесплатный.
+Затем впиши всё это в .env.
+
+Шаг 5. Подключи Google Календарь: возьми креды (client_id, client_secret, refresh_token) — например, из файла кредов Google Workspace MCP — и пропиши путь к этому файлу в docker-compose.yml. OAuth Client ID я уже создал и Calendar API включил (блок 04).
+
+Шаг 6. Zoom (опционально): скажи, какие строки .env заполнить (ZOOM_ACCOUNT_ID, ZOOM_CLIENT_ID, ZOOM_CLIENT_SECRET) — значения от Server-to-Server приложения я впишу сам, в чат их не присылаю. Если пропускаем — во встречах будет только Google Meet, он ставится всегда.
+
+Шаг 7. Запусти бота: docker compose up -d --build. В логах должно появиться «calendar tz: …» и «menu registered». Учти: содержания переписки в логах нет — только технические события вида «msg len=42», «intent today», «done today». Если для отладки понадобится сам текст фраз, поставь LOG_DIALOG=1 в .env и верни обратно, когда закончишь. Затем прогони живую проверку: docker compose run --rm secretary-bot node scripts/live-smoke.js — все пункты зелёные. Кстати, в docker logs secretary-bot виден ход работы без содержания переписки: msg len=… → intent <название> → done — этого хватает, чтобы дебажить.
+
+Шаг 8. Я нажимаю Start у бота. Покажи мне, что проверить руками: меню из 13 кнопок, создание встречи голосом, вопрос «Как назвать встречу?» если название не сказано, поиск «найди встречу …», конфликт с тремя кнопками и свободными окнами, настройки /reminders, день недели в каждой карточке.
+
+Шаг 9. Прогони со мной чек-лист приёмки docs/ТЕСТЫ-ПРИЁМКИ.md из репозитория и покажи результат по каждому блоку.</div>
+          <button class="btn-copy" onclick="copyBlock('promptMain', this)">📋 Скопировать промпт</button>
+        </div>
+        <div class="item" data-key="prompt-main-done"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Отправить промпт в Claude Code</div>
+            <div class="item__hint">Он начнёт с&nbsp;проверки и&nbsp;будет останавливаться после каждого шага.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section__header"><div class="section__num">04</div><div class="section__title">Доступ к Google: делаем руками</div></div>
+      <div class="section__card">
+
+        <div class="note note--warn"><span class="note__icon">⚠</span><span>Единственная часть, которую нельзя поручить Claude&nbsp;Code: он&nbsp;не&nbsp;может зайти в&nbsp;вашу консоль Google. Дальше каждый шаг со&nbsp;ссылкой, которая открывает сразу нужный экран. Займёт минут пятнадцать.</span></div>
+
+        <div class="note note--green"><span class="note__icon">💰</span><span><strong>Платить не&nbsp;нужно.</strong> Google&nbsp;Calendar&nbsp;API бесплатен, карту в&nbsp;консоли привязывать не&nbsp;требуется, платный Google&nbsp;Workspace тоже не&nbsp;нужен. Обычного Gmail достаточно.<br><br>Лимиты: 600&nbsp;запросов в&nbsp;минуту на&nbsp;пользователя и&nbsp;миллион в&nbsp;сутки на&nbsp;проект. Секретарь делает несколько десятков запросов в&nbsp;день, упереться невозможно.</span></div>
+
+        <div class="note note--info"><span class="note__icon">💡</span><span>Google периодически переносит эти экраны и&nbsp;переименовывает разделы. Если увидите другое название, ориентируйтесь по&nbsp;смыслу: нужен доступ к&nbsp;календарю, согласие приложения и&nbsp;пара ключей.</span></div>
+        <div class="item" data-key="g-project"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Шаг 1. Открыть консоль и выбрать проект</div>
+            <div class="item__hint">Слева сверху выпадающий список проектов. Если проект уже заводили в&nbsp;уроке&nbsp;5, выберите его и&nbsp;ничего не&nbsp;создавайте. Если проекта нет, нажмите «Создать проект», имя любое, например&nbsp;secretary.</div>
+            <a href="https://console.cloud.google.com/" target="_blank" class="item__link" onclick="event.stopPropagation()">console.cloud.google.com</a>
+          </div>
+        </div>
+        <div class="item" data-key="g-api"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Шаг 2. Включить Google Calendar API</div>
+            <div class="item__hint">Ссылка открывает сразу карточку нужного API. Нажмите синюю кнопку «Включить». Если вместо неё написано «Управлять», значит API уже включён, идите дальше.</div>
+            <a href="https://console.cloud.google.com/apis/library/calendar-json.googleapis.com" target="_blank" class="item__link" onclick="event.stopPropagation()">Открыть Google Calendar API</a>
+          </div>
+        </div>
+        <div class="item" data-key="g-consent"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Шаг 3. Заполнить экран согласия</div>
+            <div class="item__hint">Тип пользователя выберите «Внешний» и&nbsp;нажмите «Создать». Заполните три поля: название приложения, ваша почта для&nbsp;поддержки, ваша почта разработчика. Название увидите только вы, можно написать «Мой секретарь».</div>
+            <a href="https://console.cloud.google.com/apis/credentials/consent" target="_blank" class="item__link" onclick="event.stopPropagation()">Экран согласия OAuth</a>
+          </div>
+        </div>
+        <div class="item" data-key="g-scopes"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Шаг 4. Выдать права на календарь</div>
+            <div class="item__hint">На&nbsp;шаге «Области доступа» нажмите «Добавить или удалить области». В&nbsp;поиске наберите calendar и&nbsp;отметьте две строки: <strong>.../auth/calendar</strong> и&nbsp;<strong>.../auth/calendar.events</strong>. Нажмите «Обновить», затем «Сохранить и&nbsp;продолжить».</div>
+          </div>
+        </div>
+        <div class="item" data-key="g-publish"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Шаг 5. Опубликовать приложение</div>
+            <div class="item__hint">Вернитесь на&nbsp;экран согласия. В&nbsp;блоке «Статус публикации» нажмите «Опубликовать приложение» и&nbsp;подтвердите. Статус должен смениться с&nbsp;«Тестирование» на&nbsp;«В&nbsp;эксплуатации».</div>
+            <a href="https://console.cloud.google.com/apis/credentials/consent" target="_blank" class="item__link" onclick="event.stopPropagation()">Статус публикации</a>
+          </div>
+        </div>
+        <div class="item" data-key="g-client"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Шаг 6. Создать OAuth Client ID</div>
+            <div class="item__hint">Нажмите «Создать учётные данные», выберите «Идентификатор клиента OAuth». Тип приложения: <strong>Веб-приложение</strong>. В&nbsp;разделе «Разрешённые URI перенаправления» добавьте адрес, который даст Claude&nbsp;Code на&nbsp;втором шаге промпта. Нажмите «Создать».</div>
+            <a href="https://console.cloud.google.com/apis/credentials" target="_blank" class="item__link" onclick="event.stopPropagation()">Учётные данные</a>
+          </div>
+        </div>
+        <div class="item" data-key="g-keys"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Шаг 7. Сохранить два ключа</div>
+            <div class="item__hint">После создания появится окно с&nbsp;двумя строками: «Идентификатор клиента» и&nbsp;«Секрет клиента». Скопируйте обе в&nbsp;надёжное место. Позже их&nbsp;можно посмотреть там&nbsp;же, в&nbsp;списке учётных данных.</div>
+          </div>
+        </div>
+
+        <div class="note note--alert"><span class="note__icon">🚫</span><span>Не&nbsp;пропускайте шаг&nbsp;5. Если приложение останется в&nbsp;режиме тестирования, доступ к&nbsp;календарю отвалится ровно через семь дней, и&nbsp;секретарь замолчит. Это самая частая причина поломки.</span></div>
+
+        <div class="note note--warn"><span class="note__icon">⚠</span><span>Секрет клиента это пароль от&nbsp;доступа к&nbsp;вашему календарю. Не&nbsp;выкладывайте его в&nbsp;открытый репозиторий и&nbsp;не&nbsp;пересылайте в&nbsp;общие чаты.</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section__header"><div class="section__num">05</div><div class="section__title">Настройка секретаря</div></div>
+      <div class="section__card">
+
+        <div class="note note--info"><span class="note__icon">💡</span><span>Всё в&nbsp;этом блоке делает Claude&nbsp;Code по&nbsp;промпту из&nbsp;блока&nbsp;03. Ваша задача: подтверждать шаги и&nbsp;проверять результат.</span></div>
+        <div class="item" data-key="setup-mcp"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Подключить Google Календарь</div>
+            <div class="item__hint">Claude&nbsp;Code берёт из&nbsp;Google&nbsp;Workspace&nbsp;MCP только файл с&nbsp;доступами к&nbsp;Календарю — дальше боту сам MCP не&nbsp;нужен.</div>
+          </div>
+        </div>
+        <div class="item" data-key="setup-auth"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Войти в свой Google-аккаунт по ссылке</div>
+            <div class="item__hint">Секретарь пришлёт ссылку. Открываете, входите, разрешаете доступ. Больше ничего вводить не&nbsp;нужно.</div>
+          </div>
+        </div>
+        <div class="item" data-key="setup-rules"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Задать правила секретаря</div>
+            <div class="item__hint">Часовой пояс, рабочие часы, длительность по&nbsp;умолчанию, подтверждение на&nbsp;опасных действиях.</div>
+          </div>
+        </div>
+        <div class="item" data-key="setup-conflict"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Включить проверку накладок</div>
+            <div class="item__hint">Если новая встреча пересекается с&nbsp;существующей, секретарь предложит три варианта вместо того, чтобы молча поставить.</div>
+          </div>
+        </div>
+        <div class="item" data-key="setup-tz"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Включить работу с часовыми поясами</div>
+            <div class="item__hint">Секретарь считает время по&nbsp;названному городу и&nbsp;показывает обе зоны, когда они различаются.</div>
+          </div>
+        </div>
+        <div class="item" data-key="setup-meet"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Включить ссылку Google Meet</div>
+            <div class="item__hint">Добавляется к&nbsp;новым событиям автоматически.</div>
+          </div>
+        </div>
+        <div class="item" data-key="setup-reminders"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Настроить напоминания</div>
+            <div class="item__hint">За&nbsp;сутки, за&nbsp;час и&nbsp;за&nbsp;пять минут до&nbsp;встречи, в&nbsp;личку.</div>
+          </div>
+        </div>
+        <div class="item" data-key="setup-daily"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Настроить план дня и план недели</div>
+            <div class="item__hint">План дня в&nbsp;08:00, план недели по&nbsp;понедельникам в&nbsp;09:00.</div>
+          </div>
+        </div>
+
+        <div class="note note--green"><span class="note__icon">✅</span><span>Подтверждения стоят там, где цена ошибки высока: удаление, накладка по&nbsp;времени, время в&nbsp;прошлом и&nbsp;операции с&nbsp;сериями. Обычное создание и&nbsp;перенос идут сразу — иначе бот превращается в&nbsp;бесконечное «вы&nbsp;уверены?».</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section__header"><div class="section__num">06</div><div class="section__title">Zoom дополнительно к Google Meet</div></div>
+      <div class="section__card">
+
+        <div class="note note--info"><span class="note__icon">💡</span><span>Google&nbsp;Meet подключается сам и&nbsp;работает сразу. Этот блок нужен, только если вы&nbsp;проводите встречи в&nbsp;Zoom. Можно пропустить и&nbsp;вернуться позже.</span></div>
+
+        <div class="note note--warn"><span class="note__icon">💰</span><span><strong>Бесплатного тарифа Zoom хватает для&nbsp;этой связки.</strong> Приложение создаётся бесплатно, агент создаёт встречи и&nbsp;получает ссылку, ссылка вшивается в&nbsp;календарь.<br><br>Деньги нужны не&nbsp;за&nbsp;доступ к&nbsp;API, а&nbsp;за&nbsp;саму встречу: на&nbsp;бесплатном тарифе групповой созвон выключается на&nbsp;40-й&nbsp;минуте, и&nbsp;одновременно вести две встречи нельзя.</span></div>
+
+        <div class="note note--info"><span class="note__icon">⏱</span><span>У&nbsp;Google&nbsp;Meet на&nbsp;бесплатном личном аккаунте свои лимиты: встреча один на&nbsp;один держится до&nbsp;24&nbsp;часов, а&nbsp;встреча с&nbsp;тремя и&nbsp;более участниками обрывается через час.</span></div>
+        <div class="note note--info"><span class="note__icon">👤</span><span><strong>Входите владельцем аккаунта Zoom.</strong> Создать такое приложение может только пользователь с&nbsp;правами на&nbsp;приложения Server-to-Server&nbsp;OAuth. На&nbsp;личном аккаунте это вы&nbsp;сами. Если вы&nbsp;участник чужого рабочего аккаунта, права выдаёт его администратор.</span></div>
+
+        <div class="item" data-key="zoom-app"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Создать приложение в&nbsp;Zoom</div>
+            <div class="item__hint">1. Откройте Zoom App Marketplace и&nbsp;войдите своим аккаунтом Zoom.<br>2. Откройте раздел для разработчиков, нажмите <strong>Develop</strong> и&nbsp;выберите <strong>Build App</strong>.<br>3. Выберите <strong>Server-to-Server OAuth App</strong> и&nbsp;нажмите <strong>Create</strong>.<br>4. Введите название, например «Секретарь». Его видите только вы.<br><br>Этот тип приложения работает без окна входа: бот сам получает доступ по&nbsp;ключам, вам не&nbsp;нужно ничего подтверждать.</div>
+            <a href="https://marketplace.zoom.us/" target="_blank" class="item__link" onclick="event.stopPropagation()">Zoom App Marketplace</a>
+            <a href="https://developers.zoom.us/docs/internal-apps/create/" target="_blank" class="item__link" onclick="event.stopPropagation()">Официальная инструкция Zoom по&nbsp;созданию приложения</a>
+          </div>
+        </div>
+        <div class="item" data-key="zoom-info"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Заполнить вкладку Information</div>
+            <div class="item__hint">Впишите название компании, своё имя и&nbsp;почту в&nbsp;разделе с&nbsp;контактами разработчика. Без имени и&nbsp;почты Zoom не&nbsp;даст активировать приложение. Описание можно оставить коротким.</div>
+          </div>
+        </div>
+        <div class="item" data-key="zoom-scopes"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Выдать право на&nbsp;создание встреч</div>
+            <div class="item__hint">Вкладка <strong>Scopes</strong> → <strong>Add Scopes</strong>. В&nbsp;поиске наберите <strong>meeting:write</strong> и&nbsp;отметьте право <strong>meeting:write:meeting:admin</strong> и&nbsp;сохраните.<br><br>Боту нужно только это право: он&nbsp;создаёт встречу и&nbsp;забирает ссылку на&nbsp;неё. Лишних прав не&nbsp;добавляйте.</div>
+          </div>
+        </div>
+        <div class="item" data-key="zoom-activate"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Активировать приложение</div>
+            <div class="item__hint">Вкладка <strong>Activation</strong>, нажмите кнопку активации. Пока приложение не&nbsp;активировано, ключи не&nbsp;работают и&nbsp;бот получит отказ.<br>Если кнопка неактивна, Zoom покажет, какое поле ещё не&nbsp;заполнено. Чаще всего это имя или почта на&nbsp;вкладке Information.</div>
+          </div>
+        </div>
+        <div class="item" data-key="zoom-keys"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Скопировать три ключа</div>
+            <div class="item__hint">Вкладка <strong>App Credentials</strong>. Там лежат <strong>Account&nbsp;ID</strong>, <strong>Client&nbsp;ID</strong> и&nbsp;<strong>Client&nbsp;Secret</strong>. Сохраните все три в&nbsp;менеджер паролей.</div>
+          </div>
+        </div>
+
+        <div class="note note--warn"><span class="note__icon">⚠</span><span><strong>Client&nbsp;Secret работает как пароль от&nbsp;вашего Zoom.</strong> Не&nbsp;вставляйте ключи в&nbsp;чат, не&nbsp;выкладывайте в&nbsp;репозиторий и&nbsp;не&nbsp;пересылайте в&nbsp;общие чаты. Вписывайте их&nbsp;в&nbsp;файл настроек сами.</span></div>
+
+        <div class="prompt-block">
+          <div class="prompt-block__title">📋 Промпт: подключить Zoom к&nbsp;секретарю (в&nbsp;Claude Code)</div>
+          <div class="prompt-block__text" id="promptZoom">Подключи Zoom к моему ИИ-секретарю из связки 1. Сервер: ssh my-server.
+
+1. Ключи Zoom в чат не проси. Открой .env секретаря и скажи, в какие строки я впишу их сам: ZOOM_ACCOUNT_ID, ZOOM_CLIENT_ID, ZOOM_CLIENT_SECRET.
+2. Когда я напишу «вписал», перезапусти контейнер секретаря.
+3. Попроси меня поставить в боте тестовую встречу. После этого проверь логи секретаря: строки «zoom create failed» быть не должно.
+4. Если строка есть, объясни простыми словами, что не так: приложение не активировано, не хватает права meeting:write:meeting:admin или неверный ключ.
+
+Ключи никуда не выводи.</div>
+          <button class="btn-copy" onclick="copyBlock('promptZoom', this)">📋 Скопировать промпт</button>
+        </div>
+
+        <div class="item" data-key="zoom-connect"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Подключить Zoom к&nbsp;секретарю</div>
+            <div class="item__hint">Отправьте промпт выше в&nbsp;Claude&nbsp;Code. Он&nbsp;покажет, куда вписать ключи, перезапустит бота и&nbsp;после тестовой встречи проверит, что Zoom не&nbsp;вернул ошибку.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="zoom-check"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Проверить ссылку на&nbsp;Zoom во&nbsp;встрече</div>
+            <div class="item__hint">Попросите бота: «Поставь встречу завтра в&nbsp;15:00». Когда Zoom настроен, бот сам добавляет ссылку на&nbsp;встречу в&nbsp;Zoom. Проверьте, что она есть в&nbsp;карточке встречи и&nbsp;в&nbsp;Google Календаре.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section__header"><div class="section__num">07</div><div class="section__title">Проверьте, что всё работает</div></div>
+      <div class="section__card">
+
+        <div class="note note--info"><span class="note__icon">🎯</span><span>Отправляйте фразы боту одну за&nbsp;другой и&nbsp;отмечайте, что получилось. Голосом и&nbsp;текстом результат должен быть одинаковый.</span></div>
+        <div class="item" data-key="t-create"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">«Поставь встречу с Иваном завтра в 15:00 по Москве»</div>
+            <div class="item__hint">Секретарь создаёт встречу сразу и&nbsp;присылает карточку — событие уже в&nbsp;Google Календаре. Спрашивать он&nbsp;будет только там, где цена ошибки высока.</div>
+          </div>
+        </div>
+        <div class="item" data-key="t-link"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Проверить ссылку на созвон</div>
+            <div class="item__hint">Откройте созданное событие: в&nbsp;нём должна быть ссылка на&nbsp;видеовстречу.</div>
+          </div>
+        </div>
+        <div class="item" data-key="t-notime"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">«Поставь встречу с Петей в четверг»</div>
+            <div class="item__hint">Время не&nbsp;названо. Секретарь обязан переспросить, а&nbsp;не&nbsp;выдумать время сам.</div>
+          </div>
+        </div>
+        <div class="item" data-key="t-notitle"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">«Поставь встречу завтра на 23:00» — без названия</div>
+            <div class="item__hint">Название не&nbsp;прозвучало. Секретарь обязан спросить «Как назвать встречу?», а&nbsp;не&nbsp;создать безликую «Встречу». Ответьте названием — оно попадёт в&nbsp;календарь.</div>
+          </div>
+        </div>
+        <div class="item" data-key="t-find"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">«Найди встречу &lt;название&gt;»</div>
+            <div class="item__hint">Секретарь показывает карточку найденной встречи. Падежи не&nbsp;мешают: «найди встречУ тест» найдёт «Тест».</div>
+          </div>
+        </div>
+        <div class="item" data-key="t-weekday"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">День недели в каждой карточке</div>
+            <div class="item__hint">Во&nbsp;всех сообщениях с&nbsp;датой она пишется с&nbsp;днём недели: «ЧТ, 23&nbsp;июля 2026» — в&nbsp;карточках создания, напоминаниях, плане дня и&nbsp;списках.</div>
+          </div>
+        </div>
+        <div class="item" data-key="t-conflict"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Поставить вторую встречу на то же время</div>
+            <div class="item__hint">Секретарь предупреждает о&nbsp;накладке и&nbsp;предлагает три варианта: поставить всё&nbsp;равно, перенести, отменить.</div>
+          </div>
+        </div>
+        <div class="item" data-key="t-move"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">«Перенеси встречу с Иваном на пятницу на 20:00 по времени Москвы»</div>
+            <div class="item__hint">Встреча переезжает, длительность сохраняется.</div>
+          </div>
+        </div>
+        <div class="item" data-key="t-duration"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">«Увеличь встречу с Иваном до двух часов»</div>
+            <div class="item__hint">Меняется только длительность, остальное остаётся.</div>
+          </div>
+        </div>
+        <div class="item" data-key="t-edit"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">«Добавь во встречу с Иваном описание и позови petya@example.com»</div>
+            <div class="item__hint">Появляется описание, участнику уходит приглашение на&nbsp;почту.</div>
+          </div>
+        </div>
+        <div class="item" data-key="t-week"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">«Какие встречи у меня на неделе?»</div>
+            <div class="item__hint">Приходит список, сгруппированный по&nbsp;дням.</div>
+          </div>
+        </div>
+        <div class="item" data-key="t-tz-get"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">«Какая у меня сейчас часовая зона?»</div>
+            <div class="item__hint">Секретарь называет зону и&nbsp;текущее время в&nbsp;ней.</div>
+          </div>
+        </div>
+        <div class="item" data-key="t-tz-set"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">«Переключи мой часовой пояс на Тбилиси»</div>
+            <div class="item__hint">Зона меняется. Следующее расписание приходит уже в&nbsp;новой зоне.</div>
+          </div>
+        </div>
+        <div class="item" data-key="t-tz-two"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Поставить встречу в другом городе</div>
+            <div class="item__hint">Например «встреча в&nbsp;Дубае в&nbsp;10:00». В&nbsp;карточке должны быть обе зоны: ваша и&nbsp;города встречи.</div>
+          </div>
+        </div>
+        <div class="item" data-key="t-cancel"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">«Отмени встречу с Петей в четверг»</div>
+            <div class="item__hint">Секретарь показывает карточку с&nbsp;кнопками «Да, удалить» и&nbsp;«Нет». Удаляет только после «Да». После нажатия кнопки исчезают, в&nbsp;карточке остаётся выбранный статус.</div>
+          </div>
+        </div>
+        <div class="item" data-key="t-reminder"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Проверить напоминание</div>
+            <div class="item__hint">Поставьте встречу через десять минут и&nbsp;дождитесь напоминания за&nbsp;пять минут.</div>
+          </div>
+        </div>
+        <div class="item" data-key="t-daily"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Проверить план дня</div>
+            <div class="item__hint">Не&nbsp;ждите утра: попросите Claude&nbsp;Code запустить рассылку вручную и&nbsp;убедитесь, что сообщение пришло.</div>
+          </div>
+        </div>
+        <div class="item" data-key="t-menu"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Открыть меню и нажать /free</div>
+            <div class="item__hint">Синяя кнопка «Меню» слева внизу. Приходят свободные окна на&nbsp;сегодня с&nbsp;длительностью каждого. Заодно проверьте /next и&nbsp;/week.</div>
+          </div>
+        </div>
+        <div class="item" data-key="t-pick"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Создать две встречи с одинаковым названием и попросить удалить</div>
+            <div class="item__hint">Секретарь спрашивает «какую именно?» и&nbsp;даёт кнопки с&nbsp;номерами. Есть и&nbsp;кнопка «Удалить все».</div>
+          </div>
+        </div>
+        <div class="item" data-key="t-bulk"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">«Удали все встречи сегодня»</div>
+            <div class="item__hint">Секретарь показывает список всего за&nbsp;день и&nbsp;спрашивает подтверждение. Нажмите «Нет» — ничего не&nbsp;удалится. Так&nbsp;же работает «перенеси все встречи на&nbsp;неделю вперёд».</div>
+          </div>
+        </div>
+        <div class="item" data-key="t-recur-create"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">«Поставь йогу каждый ПН и ПТ с 11:00 до 12:30 на 8 недель»</div>
+            <div class="item__hint">Секретарь показывает карточку серии: «Первая встреча в&nbsp;…», «еженедельно по&nbsp;ПН и&nbsp;ПТ · до&nbsp;… (16&nbsp;занятий)». После подтверждения серия появляется в&nbsp;Google Календаре.</div>
+          </div>
+        </div>
+        <div class="item" data-key="t-recur-ask"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">«Поставь повторяющуюся встречу Ретро» — без деталей</div>
+            <div class="item__hint">Секретарь доспрашивает по&nbsp;одному: как часто → во&nbsp;сколько → докуда повторять («до&nbsp;конца августа», «10&nbsp;раз» или «бессрочно»).</div>
+          </div>
+        </div>
+        <div class="item" data-key="t-recur-scope"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">«Удали йогу» (серия) — потом то же с переносом: «перенеси йогу на 12:00»</div>
+            <div class="item__hint">Секретарь спрашивает объём кнопками: только эту / эту и&nbsp;все следующие / всю серию. «Удали серию йоги» — сработает сразу, без вопроса.</div>
+          </div>
+        </div>
+        <div class="item" data-key="t-recur-conflict"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Поставить серию поверх занятых дней</div>
+            <div class="item__hint">Секретарь перечисляет конфликтные даты и&nbsp;предлагает: поставить всё&nbsp;равно / пропустить эти дни (серия встаёт, занятые даты остаются пустыми) / отменить.</div>
+          </div>
+        </div>
+        <div class="item" data-key="t-details"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Ответить на вопрос о времени голосом с деталями</div>
+            <div class="item__hint">Например: «на&nbsp;22:00, на&nbsp;полтора часа, место — офис». Время, длительность и&nbsp;место должны попасть в&nbsp;одну встречу, ничего не&nbsp;теряется.</div>
+          </div>
+        </div>
+        <div class="item" data-key="t-reminders-menu"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Открыть /reminders и выключить субботу</div>
+            <div class="item__hint">Настройки меняются кнопками прямо в&nbsp;карточке: дни и&nbsp;время плана дня, план недели, за&nbsp;сколько напоминать. Нажали — карточка обновилась.</div>
+          </div>
+        </div>
+        <div class="item" data-key="t-deterministic"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Отправить одну и ту же фразу несколько раз</div>
+            <div class="item__hint">Календарный ответ должен приходить слово в&nbsp;слово одинаковый. Если плавают формулировки карточек и&nbsp;списков, значит их&nbsp;сочиняет модель, а&nbsp;не&nbsp;код, — это надо чинить. Свободные ответы на&nbsp;вопросы не&nbsp;про календарь каждый раз свои, так&nbsp;и&nbsp;задумано.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section__header"><div class="section__num">08</div><div class="section__title">Если что-то пошло не так</div></div>
+      <div class="section__card">
+
+        <table class="data-table">
+          <tr><th>Что видите</th><th>Что делать</th></tr>
+          <tr><td>Секретарь не&nbsp;видит календарь</td><td>Попросите Claude&nbsp;Code проверить подключение календаря и&nbsp;переподключить его</td></tr>
+          <tr><td>Работал неделю и&nbsp;перестал</td><td>Приложение осталось в&nbsp;режиме Testing. Переведите в&nbsp;Production и&nbsp;войдите в&nbsp;Google заново</td></tr>
+          <tr><td>Голосовые не&nbsp;понимает</td><td>Проверьте, что ключ Groq вписан в&nbsp;.env</td></tr>
+          <tr><td>Встречи встают не&nbsp;в&nbsp;то&nbsp;время</td><td>Не&nbsp;задан часовой пояс. Попросите дописать его в&nbsp;правила секретаря</td></tr>
+          <tr><td>Удаляет или двигает поверх занятого времени, ничего не&nbsp;спросив</td><td>Потерялись подтверждения на&nbsp;опасных действиях. Обычное создание без вопроса — это норма</td></tr>
+          <tr><td>Zoom не&nbsp;создаёт конференции</td><td>Проверьте, что приложение активировано и&nbsp;выданы права на&nbsp;встречи</td></tr>
+          <tr><td>Напоминания не&nbsp;приходят</td><td>Попросите Claude&nbsp;Code показать расписания и&nbsp;проверить, куда настроена доставка</td></tr>
+        </table>
+
+        <div class="note note--info"><span class="note__icon">💬</span><span>Любую ошибку отправляйте в&nbsp;Claude&nbsp;Code целиком, вместе с&nbsp;текстом из&nbsp;терминала. Он&nbsp;разберёт и&nbsp;починит.</span></div>
+
+        <div class="note note--green"><span class="note__icon">💡</span><span><strong>На будущее:</strong> секретарь это первый сотрудник вашего AI-офиса. Тот&nbsp;же приём работает для задач, финансов и&nbsp;почты: один агент, понятные правила, расписание.</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ФУТЕР: заполнить под урок. @stavzzz — только здесь, один раз на странице -->
+  <div class="footer">
+    <div class="footer__done" id="doneBlock">
+      <div class="footer__done-emoji">🎉</div>
+      <div class="footer__done-text">Секретарь на посту!</div>
+      <div class="footer__done-sub">Все пункты закрыты. Календарь теперь ведёт агент.</div>
+    </div>
+    <div class="footer__final-part3">
+      <div class="footer__final-emoji">🗓</div>
+      <div class="footer__final-text">Связка 1 собрана!</div>
+      <div class="footer__final-sub">У&nbsp;вас работает личный секретарь: ведёт календарь голосом, считает часовые пояса, ловит накладки, напоминает и&nbsp;присылает план дня. Календарь больше не&nbsp;нужно держать в&nbsp;голове.</div>
+    </div>
+    <div class="footer__contact">Возникли вопросы? Напишите <a href="https://t.me/stavzzz" target="_blank" class="tg">@stavzzz</a> в&nbsp;Telegram</div>
+    <button class="btn-reset" onclick="resetProgress()">Сбросить прогресс</button>
+  </div>
+
+</div>
+
+<script>
+// ====== CONFETTI ======
+const C = document.getElementById('confetti-canvas');
+const ctx = C.getContext('2d');
+let particles = [];
+let confettiActive = false;
+function resizeCanvas() { C.width = window.innerWidth; C.height = window.innerHeight; }
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+const COLORS = ['#7c5bf5','#9d7cff','#34d399','#6ee7b7','#fbbf24','#f87171','#fb7185','#38bdf8','#facc15','#a78bfa','#f472b6','#4ade80'];
+function rand(a,b){ return Math.random()*(b-a)+a; }
+function createBurst(x, y, count) {
+  for(let i=0;i<count;i++){
+    const angle=rand(0,Math.PI*2),speed=rand(4,14),size=rand(4,10);
+    particles.push({x,y,vx:Math.cos(angle)*speed+rand(-2,2),vy:Math.sin(angle)*speed*-0.8-rand(2,6),size,color:COLORS[Math.floor(Math.random()*COLORS.length)],rotation:rand(0,Math.PI*2),rotSpeed:rand(-0.2,0.2),gravity:rand(0.12,0.25),friction:rand(0.97,0.995),opacity:1,fadeSpeed:rand(0.005,0.015),shape:Math.random()>0.4?'rect':'circle'});
+  }
+}
+function launchConfetti(){
+  if(confettiActive)return;confettiActive=true;particles=[];
+  const W=C.width,H=C.height;
+  [[W*0.5,H*0.3,120],[W*0.15,H*0.2,80],[W*0.85,H*0.2,80],[W*0.5,H*0.1,100],[W*0.3,H*0.5,60],[W*0.7,H*0.5,60],[0,H*0.6,50],[W,H*0.6,50],[W*0.5,H*0.6,80]].forEach(([x,y,c],i)=>{setTimeout(()=>createBurst(x,y,c),i*150)});
+  setTimeout(()=>{createBurst(W*0.2,H*0.15,90);createBurst(W*0.8,H*0.15,90);createBurst(W*0.5,H*0.05,100)},1500);
+  setTimeout(()=>{createBurst(W*0.5,H*0.25,120);createBurst(W*0.1,H*0.4,60);createBurst(W*0.9,H*0.4,60)},2500);
+  animate();setTimeout(()=>{confettiActive=false},8000);
+}
+function animate(){
+  ctx.clearRect(0,0,C.width,C.height);
+  for(let i=particles.length-1;i>=0;i--){
+    const p=particles[i];p.vx*=p.friction;p.vy*=p.friction;p.vy+=p.gravity;p.x+=p.vx;p.y+=p.vy;p.rotation+=p.rotSpeed;p.opacity-=p.fadeSpeed;
+    if(p.opacity<=0){particles.splice(i,1);continue}
+    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rotation);ctx.globalAlpha=p.opacity;ctx.fillStyle=p.color;
+    if(p.shape==='rect'){ctx.fillRect(-p.size/2,-p.size/4,p.size,p.size/2)}else{ctx.beginPath();ctx.arc(0,0,p.size/2,0,Math.PI*2);ctx.fill()}
+    ctx.restore();
+  }
+  if(particles.length>0||confettiActive){requestAnimationFrame(animate)}else{ctx.clearRect(0,0,C.width,C.height)}
+}
+
+// ====== CHECKLIST ======
+const STORAGE_KEY='iivizaciya_checklist_svyazka1_v1';
+const items=document.querySelectorAll('.item[data-key]');
+const totalCount=items.length;
+let wasComplete=false;
+function loadState(){
+  try{const s=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');let c=0;items.forEach(item=>{const cb=item.querySelector('input[type="checkbox"]');if(s[item.dataset.key]){cb.checked=true;item.classList.add('checked');c++}});wasComplete=c===totalCount}catch(e){}
+  updateProgress(false);
+}
+function saveState(){const s={};items.forEach(item=>{s[item.dataset.key]=item.querySelector('input[type="checkbox"]').checked});try{localStorage.setItem(STORAGE_KEY,JSON.stringify(s))}catch(e){}}
+function updateProgress(canCelebrate=true){
+  let c=0;items.forEach(item=>{if(item.querySelector('input[type="checkbox"]').checked)c++});
+  document.getElementById('progressCount').textContent=`${c} / ${totalCount}`;
+  document.getElementById('progressFill').style.width=(totalCount>0?(c/totalCount)*100:0)+'%';
+  const done=document.getElementById('doneBlock');
+  if(c===totalCount){done.classList.add('visible');if(canCelebrate&&!wasComplete){launchConfetti()}wasComplete=true}else{done.classList.remove('visible');wasComplete=false}
+}
+items.forEach(item=>{
+  const cb=item.querySelector('input[type="checkbox"]');
+  item.addEventListener('click',function(e){
+    if(e.target.closest('a'))return;
+    if(e.target!==cb){cb.checked=!cb.checked;cb.dispatchEvent(new Event('change'))}
+  });
+  cb.addEventListener('change',function(){item.classList.toggle('checked',this.checked);saveState();updateProgress(true)});
+});
+function resetProgress(){if(!confirm('Сбросить весь прогресс?'))return;items.forEach(item=>{const cb=item.querySelector('input[type="checkbox"]');cb.checked=false;item.classList.remove('checked')});wasComplete=false;saveState();updateProgress(false)}
+loadState();
+
+// ====== COPY (промпты и команды) ======
+function copyBlock(id, btn){
+  const text=document.getElementById(id).textContent;
+  navigator.clipboard.writeText(text).then(()=>{
+    const orig=btn.innerHTML;
+    btn.classList.add('copied');
+    btn.innerHTML='✅ Скопировано!';
+    setTimeout(()=>{btn.classList.remove('copied');btn.innerHTML=orig;},2000);
+  });
+}
+</script>
+
+<script>
+// клик по .item не срабатывает на вложенных ссылках
+(function() {
+  document.querySelectorAll('.item').forEach(function(item) {
+    var check = item.querySelector('.item__check');
+    if (!check) return;
+    item.addEventListener('click', function(e) {
+      if (e.target.closest('a')) return;
+      if (check.contains(e.target)) return;
+      e.preventDefault();
+      e.stopPropagation();
+    }, true);
+  });
+})();
+</script>
+
+<script>
+// Плавное появление блоков по мере скролла. Класс вешает сам скрипт:
+// если JS отключён, страница обычная — прятать контент стилями нельзя.
+// Проверяем положение блока, а не события пересечения: при прыжке в конец
+// страницы (Cmd+End, ссылка-якорь) наблюдатель пропускал бы блоки, и они
+// остались бы невидимыми.
+(function(){
+  var sel='.section,.module,.event,.stage,.card,.footer';
+  var els=Array.prototype.slice.call(document.querySelectorAll(sel)).filter(function(el){
+    if(el.parentElement && el.parentElement.closest('.reveal')) return false;  // вложенные не прячем дважды
+    if(getComputedStyle(el).position!=='static') return false;                 // липкий прогресс-бар не трогаем
+    el.classList.add('reveal'); return true;
+  });
+  if(!els.length) return;
+  var ticking=false;
+  function sweep(){
+    ticking=false;
+    var edge=window.innerHeight-60;
+    for(var i=els.length-1;i>=0;i--){
+      if(els[i].getBoundingClientRect().top<edge){ els[i].classList.add('is-in'); els.splice(i,1); }
+    }
+    if(!els.length){ window.removeEventListener('scroll',onMove); window.removeEventListener('resize',onMove); }
+  }
+  function onMove(){ if(!ticking){ ticking=true; requestAnimationFrame(sweep); } }
+  window.addEventListener('scroll',onMove,{passive:true});
+  window.addEventListener('resize',onMove);
+  requestAnimationFrame(sweep);   // первый экран проявляется тоже плавно
+})();
+</script>
+</body>
+</html>

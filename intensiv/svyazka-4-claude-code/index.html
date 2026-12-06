@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ИИ-ВИЗАЦИЯ — Связка 4: ИИ-консультант по базе знаний бизнеса</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #0a0a0f;
+    --bg-card: #12121a;
+    --bg-card-hover: #181825;
+    --border: #1e1e2e;
+    --border-accent: #2a2a3e;
+    --text-primary: #e8e6f0;
+    --text-secondary: #8b879e;
+    --text-muted: #5a5670;
+    --accent: #7c5bf5;
+    --accent-glow: #9d7cff;
+    --accent-soft: rgba(124, 91, 245, 0.12);
+    --green: #34d399;
+    --green-glow: #6ee7b7;
+    --green-soft: rgba(52, 211, 153, 0.1);
+    --amber: #fbbf24;
+    --amber-soft: rgba(251, 191, 36, 0.1);
+    --red-soft: rgba(248, 113, 113, 0.1);
+    --red: #f87171;
+    --radius: 14px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Onest', sans-serif; background: var(--bg-deep); color: var(--text-primary); line-height: 1.65; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+  body::before { content: ''; position: fixed; inset: 0; background-image: radial-gradient(circle at 20% 20%, rgba(124,91,245,0.04) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(52,211,153,0.03) 0%, transparent 50%); pointer-events: none; z-index: 0; }
+  .wrapper { position: relative; z-index: 1; max-width:850px; margin: 0 auto; padding: 40px 20px 80px; }
+
+  /* Шапка */
+  .header { text-align: center; margin-bottom: 26px; }
+  .header__badge { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size:14px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-glow); background: var(--accent-soft); border: 1px solid rgba(124,91,245,0.2); padding: 6px 16px; border-radius: 100px; margin-bottom: 24px; animation: fadeDown .6s ease both; }
+  .header__title { font-size:clamp(35px,6vw,50px); font-weight: 800; line-height: 1.15; letter-spacing: -0.5px; margin-bottom: 12px; animation: fadeDown .6s ease .1s both; }
+  .header__title span { background: linear-gradient(135deg, var(--accent-glow), var(--green)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .header__topics { list-style:none; display:flex; flex-direction:column; gap:7px; max-width:575px; margin:16px auto 0; animation:fadeDown .6s ease .3s both; }
+  .header__topics li { font-size:17px; color:var(--text-secondary); display:flex; align-items:flex-start; gap:8px; text-align:left; }
+  .header__topics li::before { content:'→'; color:var(--accent); flex-shrink:0; font-family:'JetBrains Mono',monospace; font-size:14px; margin-top:3px; }
+  .header__subtitle { font-size:19px; color: var(--text-secondary); max-width:625px; margin: 0 auto; animation: fadeDown .6s ease .2s both; }
+
+  /* Прогресс-бар (sticky) */
+  .progress-wrap { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 36px; position: sticky; top: 12px; z-index: 10; backdrop-filter: blur(16px); background: rgba(18,18,26,0.92); animation: fadeDown .6s ease .3s both; }
+  .progress-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .progress-label { font-size:16px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; font-family: 'JetBrains Mono', monospace; }
+  .progress-count { font-family: 'JetBrains Mono', monospace; font-size:17.5px; font-weight: 700; color: var(--accent-glow); }
+  .progress-bar { width: 100%; height: 8px; background: var(--border); border-radius: 100px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--green)); border-radius: 100px; transition: width .5s cubic-bezier(.34,1.56,.64,1); width: 0%; }
+
+  /* Секции */
+  .section { margin-bottom: 28px; }
+  .section__header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; padding-left: 2px; }
+  .section__num { font-family: 'JetBrains Mono', monospace; font-size:15px; font-weight: 700; color: var(--accent); background: var(--accent-soft); width:40px; height:40px; display: flex; align-items: center; justify-content: center; border-radius: 8px; flex-shrink: 0; }
+  .section__title { font-size:21px; font-weight: 700; letter-spacing: -0.2px; }
+  .section__card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: border-color .3s; }
+  .section__card:hover { border-color: var(--border-accent); }
+
+  /* Пункт чек-листа */
+  .item { display: flex; align-items: flex-start; gap: 14px; padding: 16px 20px; border-bottom: 1px solid var(--border); transition: background .2s; cursor: pointer; user-select: none; }
+  .item:last-child { border-bottom: none; }
+  .item:hover { background: var(--bg-card-hover); }
+  .item.checked .item__text { color: var(--text-muted); text-decoration: line-through; }
+  .item.checked .item__link { opacity: 0.4; }
+  .item__check { position: relative; width: 22px; height: 22px; flex-shrink: 0; margin-top: 1px; }
+  .item__check input { position: absolute; opacity: 0; width: 100%; height: 100%; cursor: pointer; z-index: 2; }
+  .item__check .cm { width: 22px; height: 22px; border: 2px solid var(--border-accent); border-radius: 6px; display: flex; align-items: center; justify-content: center; transition: all .25s cubic-bezier(.34,1.56,.64,1); }
+  .item__check .cm svg { width: 12px; height: 12px; opacity: 0; transform: scale(0); transition: all .25s cubic-bezier(.34,1.56,.64,1); }
+  .item__check input:checked + .cm { background: var(--green); border-color: var(--green); }
+  .item__check input:checked + .cm svg { opacity: 1; transform: scale(1); }
+  .item__body { flex: 1; min-width: 0; }
+  .item__text { font-size:18px; font-weight: 500; color: var(--text-primary); transition: all .3s; }
+  .item__hint { font-size:16px; color: var(--text-secondary); margin-top: 4px; line-height: 1.6; }
+  .item__hint a { color: var(--accent-glow); text-decoration: none; font-weight: 600; }
+  .item__hint a:hover { text-decoration: underline; }
+  .item__hint strong { color: var(--text-primary); }
+  .item__link { display: inline-flex; align-items: center; gap: 4px; font-size:16px; font-family: 'JetBrains Mono', monospace; color: var(--accent-glow); text-decoration: none; margin-top: 5px; transition: all .2s; word-break: break-all; }
+  .item__link:hover { color: #bba4ff; text-decoration: underline; }
+  .item__link svg { width: 13px; height: 13px; flex-shrink: 0; }
+  .lnk { display: inline-flex; align-items: center; gap: 4px; font-size:16px; font-family: 'JetBrains Mono', monospace; color: var(--accent-glow); text-decoration: none; word-break: break-all; }
+  .lnk:hover { color: #bba4ff; text-decoration: underline; }
+
+  /* Заметки */
+  .note { display: flex; align-items: flex-start; gap: 10px; padding: 14px 20px; font-size:16px; color: var(--text-secondary); line-height: 1.6; border-bottom: 1px solid var(--border); }
+  .note:last-child { border-bottom: none; }
+  .note--warn { background: var(--amber-soft); color: var(--amber); }
+  .note--info { background: var(--accent-soft); }
+  .note--alert { background: var(--red-soft); color: var(--red); }
+  .note--green { background: var(--green-soft); color: var(--green-glow); }
+  .note__icon { flex-shrink: 0; font-size:19px; }
+  .note a { color: var(--accent-glow); text-decoration: none; font-weight: 600; }
+  .note a:hover { text-decoration: underline; }
+  .note strong { color: inherit; }
+  .tg { color: #2dd4bf !important; font-weight: 700; text-decoration: underline; text-decoration-color: rgba(45,212,191,0.4); text-underline-offset: 2px; transition: all .2s; }
+  .tg:hover { color: #5eead4 !important; text-decoration-color: #5eead4; }
+
+  /* Спойлер */
+  .spoiler { border-bottom: 1px solid var(--border); }
+  .spoiler:last-child { border-bottom: none; }
+  .spoiler summary { padding: 14px 20px; font-size:17px; font-weight: 600; color: var(--text-secondary); cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; transition: color .2s; }
+  .spoiler summary:hover { color: var(--text-primary); }
+  .spoiler summary::before { content: '▸'; font-size:15px; transition: transform .2s; }
+  .spoiler[open] summary::before { transform: rotate(90deg); }
+  .spoiler__content { padding: 0 20px 16px 34px; font-size:16px; color: var(--text-secondary); line-height: 1.7; }
+  .spoiler__content p { margin-bottom: 8px; }
+  .spoiler__content strong { color: var(--text-primary); font-weight: 600; }
+
+  /* Таблицы */
+  .os-table { width: 100%; font-size:16px; border-collapse: collapse; margin: 8px 0; }
+  .os-table th { text-align: left; font-weight: 600; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size:14px; text-transform: uppercase; letter-spacing: 1px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+  .os-table td { padding: 8px 0; border-bottom: 1px solid var(--border); color: var(--text-secondary); vertical-align: top; }
+  .os-table tr:last-child td { border-bottom: none; }
+  .os-table td:first-child { color: var(--text-primary); font-weight: 500; }
+  .data-table { width:100%; font-size:16px; border-collapse:collapse; }
+  .data-table th { text-align:left; font-weight:600; color:var(--text-muted); font-family:'JetBrains Mono',monospace; font-size:12.5px; text-transform:uppercase; letter-spacing:1.2px; padding:10px 20px; border-bottom:1px solid var(--border); background:rgba(0,0,0,0.2); }
+  .data-table td { padding:11px 20px; border-bottom:1px solid var(--border); color:var(--text-secondary); vertical-align:top; line-height:1.5; }
+  .data-table tr:last-child td { border-bottom:none; }
+  .data-table td:first-child { color:var(--text-primary); font-weight:600; }
+
+  /* Промпт (копировать → в Claude Code) */
+  .prompt-block { background:rgba(0,0,0,0.25); border:1px solid var(--border-accent); border-radius:10px; padding:18px 20px; margin:12px 16px; }
+  .prompt-block__title { font-size:16px; font-weight:700; color:var(--accent-glow); margin-bottom:10px; display:flex; align-items:center; gap:8px; font-family:'JetBrains Mono',monospace; text-transform:uppercase; letter-spacing:1px; }
+  .prompt-block__text { font-size:16px; color:var(--text-secondary); line-height:1.7; white-space:pre-wrap; margin-bottom:14px; word-break:break-word; }
+  .btn-copy { display:inline-flex; align-items:center; gap:6px; font-family:'JetBrains Mono',monospace; font-size:14px; font-weight:600; color:var(--accent-glow); background:var(--accent-soft); border:1px solid rgba(124,91,245,0.3); padding:8px 16px; border-radius:8px; cursor:pointer; transition:all .2s; text-transform:uppercase; letter-spacing:1px; }
+  .btn-copy:hover { background:rgba(124,91,245,0.2); border-color:var(--accent); }
+  .btn-copy.copied { color:var(--green); background:var(--green-soft); border-color:rgba(52,211,153,0.3); }
+
+  /* Команды */
+  .code-block { background:rgba(0,0,0,0.4); border:1px solid var(--border-accent); border-radius:10px; padding:16px 20px; margin:12px 16px; font-family:'JetBrains Mono',monospace; font-size:15px; color:var(--green-glow); line-height:1.8; white-space:pre-wrap; word-break:break-all; overflow-x:auto; }
+  .code-block__label { font-size:12.5px; color:var(--text-muted); text-transform:uppercase; letter-spacing:1.5px; margin-bottom:8px; display:block; }
+  .code-block .btn-copy { margin-top:12px; }
+  .cmd-copy { background:rgba(0,0,0,0.35); border:1px solid var(--border-accent); border-radius:8px; padding:10px 14px; margin:8px 0; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .cmd-copy__text { font-family:'JetBrains Mono',monospace; font-size:15px; color:var(--green-glow); line-height:1.6; word-break:break-all; flex:1; white-space:pre-wrap; }
+  .cmd-copy .btn-copy { flex-shrink:0; padding:5px 12px; font-size:12.5px; }
+
+  /* Кнопка скачивания */
+  .btn-dl { display:inline-flex; align-items:center; gap:7px; font-family:'Onest',sans-serif; font-size:16px; font-weight:600; color:var(--accent-glow); background:var(--accent-soft); border:1px solid rgba(124,91,245,0.35); padding:9px 18px; border-radius:10px; text-decoration:none; transition:all .2s; cursor:pointer; }
+  .btn-dl:hover { background:rgba(124,91,245,0.2); border-color:var(--accent); }
+
+  /* Разделитель */
+  .section-divider { text-align:center; margin:48px 0 32px; padding:0 20px; }
+  .section-divider__line { height:1px; background:linear-gradient(90deg,transparent,var(--accent),transparent); margin-bottom:20px; }
+  .section-divider__title { font-family:'JetBrains Mono',monospace; font-size:14px; font-weight:700; color:var(--accent-glow); text-transform:uppercase; letter-spacing:3px; }
+
+  /* Футер */
+  .footer { text-align: center; margin-top: 48px; }
+  .footer__done { display: none; background: var(--green-soft); border: 1px solid rgba(52,211,153,0.25); border-radius: var(--radius); padding: 32px 24px; margin-bottom: 24px; }
+  .footer__done.visible { display: block; animation: popIn .5s cubic-bezier(.34,1.56,.64,1) both; }
+  .footer__done-emoji { font-size:60px; margin-bottom: 10px; }
+  .footer__done-text { font-size:27.5px; font-weight: 800; color: var(--green); margin-bottom: 6px; }
+  .footer__done-sub { font-size:19px; color: var(--text-secondary); }
+  .footer__contact { font-size:17.5px; color: var(--text-secondary); margin-bottom: 20px; }
+  .footer__contact a { color: #2dd4bf; text-decoration: underline; text-decoration-color: rgba(45,212,191,0.4); font-weight: 700; }
+  .btn-reset { background: none; border: 1px solid var(--border); color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size:15px; padding: 8px 20px; border-radius: 100px; cursor: pointer; transition: all .2s; }
+  .btn-reset:hover { border-color: var(--red); color: var(--red); }
+  .footer__final-part3 { background:linear-gradient(135deg,rgba(251,191,36,0.08),rgba(219,39,119,0.08)); border:1px solid rgba(251,191,36,0.25); border-radius:var(--radius); padding:34px 24px; margin-bottom:24px; text-align:center; position:relative; overflow:hidden; }
+  .footer__final-part3::before { content:''; position:absolute; inset:0; background:radial-gradient(circle at 20% 0%, rgba(251,191,36,0.12), transparent 50%), radial-gradient(circle at 80% 100%, rgba(219,39,119,0.12), transparent 50%); pointer-events:none; }
+  .footer__final-emoji { font-size:67.5px; margin-bottom:12px; line-height:1; position:relative; }
+  .footer__final-text { font-size:30px; font-weight:800; background:linear-gradient(90deg,#fbbf24,#db2777); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:10px; letter-spacing:-0.4px; position:relative; }
+  .footer__final-sub { font-size:19px; color:var(--text-secondary); line-height:1.6; max-width:700px; margin:0 auto; position:relative; }
+
+  #confetti-canvas { position: fixed; inset: 0; z-index: 9999; pointer-events: none; }
+
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes popIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+
+  /* Клик по .item переключает только чекбокс; ссылки/кнопки кликабельны */
+  .item { cursor: default; }
+  .item__body { pointer-events: none; user-select: text; }
+  .item__body a, .item__body .item__link, .item__body .lnk, .item__body .tg,
+  .item__body .cmd-copy, .item__body .btn-copy { pointer-events: auto !important; cursor: pointer !important; }
+  .item__check { pointer-events: auto; cursor: pointer; }
+  .item__check:hover { cursor: pointer; }
+  .cm { cursor: pointer; }
+
+  @media (max-width: 480px) {
+    .wrapper { padding: 28px 14px 60px; }
+    .item { padding: 14px 16px; gap: 12px; }
+    .note { padding: 12px 16px; }
+    .spoiler summary { padding: 12px 16px; }
+    .spoiler__content { padding: 0 16px 14px 28px; }
+    .progress-wrap { padding: 16px 18px; top: 8px; }
+    .cmd-copy { padding:8px 12px; flex-direction:column; align-items:flex-start; }
+    .data-table th,.data-table td { padding:8px 14px; }
+    .prompt-block { margin:10px 12px; }
+    .code-block { margin:10px 12px; font-size:12px; }
+  }
+  .header__time{display:inline-flex;align-items:center;justify-content:center;margin-top:20px;font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:1;color:var(--text-muted);border:1px solid var(--border);padding:10px 18px;border-radius:100px;animation:fadeDown .6s ease .35s both;}
+  .reveal{opacity:0;transform:translateY(16px);}
+  .reveal.is-in{opacity:1;transform:none;transition:opacity .55s ease,transform .55s ease;}
+  @media (prefers-reduced-motion:reduce){.reveal,.reveal.is-in{opacity:1;transform:none;transition:none;}}
+  @media print{.reveal{opacity:1;transform:none;}}
+</style>
+</head>
+<body>
+<canvas id="confetti-canvas"></canvas>
+<div class="wrapper">
+  <header class="header">
+    <div class="header__badge">ИИ-ВИЗАЦИЯ · СВЯЗКА 4</div>
+    <h1 class="header__title">ИИ-консультант по&nbsp;<span>базе знаний</span> бизнеса</h1>
+    <ul class="header__topics">
+      <li>Вы&nbsp;загружаете в&nbsp;бота регламенты, прайсы, инструкции, брендбук — файлом, ссылкой или фотографией</li>
+      <li>Сотрудник спрашивает словами: «сколько дней на&nbsp;возврат», «что делать с&nbsp;жалобой»</li>
+      <li>Бот отвечает только по&nbsp;документам компании и&nbsp;показывает источник с&nbsp;версией</li>
+      <li>Чего в&nbsp;документах нет — честное «не&nbsp;нашёл», а&nbsp;не&nbsp;выдумка</li>
+      <li>Права по&nbsp;отделам: чужой регламент сотрудник не&nbsp;увидит даже случайно</li>
+      <li>Голосовые вопросы, фото документов и&nbsp;сканы бот распознаёт сам</li>
+      <li>Раз в&nbsp;неделю вам приходит список вопросов, на&nbsp;которые ответа в&nbsp;базе не&nbsp;нашлось</li>
+      <li>Вся база рисуется графом в&nbsp;Obsidian и&nbsp;живёт на&nbsp;вашем компьютере</li>
+    </ul>
+  <div class="header__time">⏳ Время прохождения: 3–4 часа</div>
+  </header>
+
+  <div class="progress-wrap">
+    <div class="progress-top">
+      <span class="progress-label">Прогресс</span>
+      <span class="progress-count" id="progressCount">0 / 0</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+
+  <div id="sections">
+
+    <div class="section">
+      <div class="section__header"><div class="section__num">01</div><div class="section__title">Зачем это нужно</div></div>
+      <div class="section__card">
+        <div class="note note--info"><span class="note__icon">🎯</span><span>Знания компании перестают жить в&nbsp;голове у&nbsp;двух человек и&nbsp;в&nbsp;переписке. Регламент лежит в&nbsp;боте — сотрудник спрашивает словами и&nbsp;получает ответ с&nbsp;источником. Новичок перестаёт дёргать всех подряд, а&nbsp;вы&nbsp;видите, чего в&nbsp;базе не&nbsp;хватает.</span></div>
+
+        <div class="note"><span class="note__icon">👔</span><span><strong>Что делает руководитель:</strong><br>
+        •&nbsp;Кидает боту файл, фото документа или ссылку на&nbsp;Google&nbsp;Документ<br>
+        •&nbsp;Смотрит паспорт документа: название, тип, отдел, уровень доступа<br>
+        •&nbsp;Жмёт «Добавить в&nbsp;базу» — до&nbsp;этого документ в&nbsp;поиске не&nbsp;участвует<br>
+        •&nbsp;Раз в&nbsp;неделю получает список вопросов, на&nbsp;которые ответа не&nbsp;нашлось</span></div>
+
+        <div class="note"><span class="note__icon">🙋</span><span><strong>Что делает сотрудник:</strong> просто спрашивает. Текстом или голосом. Видит ответ, название документа, его&nbsp;версию и&nbsp;кнопки «📎&nbsp;Показать фрагмент» и&nbsp;«📥&nbsp;Прислать файл».</span></div>
+
+        <table class="data-table">
+          <tr><th>Сотрудник спрашивает</th><th>Что происходит</th></tr>
+          <tr><td>«сколько дней на&nbsp;возврат товара»</td><td>Ответ по&nbsp;регламенту, под&nbsp;ним источник: название документа и&nbsp;версия</td></tr>
+          <tr><td>«сколько стоит эта позиция»</td><td>Цена берётся из&nbsp;строки прайса кодом, а&nbsp;не&nbsp;пересказывается моделью</td></tr>
+          <tr><td>«какие у&nbsp;нас правила дизайна»</td><td>Находит брендбук — даже если он&nbsp;пришёл картинками без текстового слоя</td></tr>
+          <tr><td>«какая у&nbsp;нас политика по&nbsp;отпускам»</td><td>«Не&nbsp;нашёл» — и&nbsp;вопрос уходит в&nbsp;список пробелов руководителю</td></tr>
+          <tr><td>Спрашивает про&nbsp;документ чужого отдела</td><td>Не&nbsp;находит: права стоят в&nbsp;запросе к&nbsp;базе, до&nbsp;модели</td></tr>
+        </table>
+
+        <div class="note note--green"><span class="note__icon">🛡</span><span><strong>Против выдумок работают четыре механизма, и&nbsp;только один из&nbsp;них — промпт.</strong> Первый: порог похожести — ничего близкого не&nbsp;нашлось, модель не&nbsp;зовётся вовсе. Второй: ответ обязан опираться на&nbsp;найденные фрагменты, это&nbsp;проверяет код. Третий: числа, которых во&nbsp;фрагментах нет, вырезаются. Четвёртый: цена и&nbsp;остаток по&nbsp;артикулу подставляются из&nbsp;полей таблицы, минуя модель.</span></div>
+
+        <div class="note note--warn"><span class="note__icon">🔑</span><span><strong>Автопубликации нет.</strong> Модель предполагает отдел и&nbsp;тип документа, но&nbsp;пока человек не&nbsp;нажал «Добавить в&nbsp;базу», документ лежит черновиком и&nbsp;в&nbsp;поиске не&nbsp;участвует. Неверно угаданный уровень доступа — это&nbsp;зарплатная ведомость в&nbsp;отделе продаж.</span></div>
+
+        <div class="note note--green"><span class="note__icon">✅</span><span>Программный код руками писать не&nbsp;нужно. Вы&nbsp;отдаёте ссылку и&nbsp;промпт в&nbsp;Claude&nbsp;Code, дальше он&nbsp;всё делает сам и&nbsp;ведёт вас по&nbsp;шагам.</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section__header"><div class="section__num">02</div><div class="section__title">Что нужно иметь до старта</div></div>
+      <div class="section__card">
+
+        <div class="note note--info"><span class="note__icon">💡</span><span>Всё из&nbsp;этого списка вы&nbsp;уже настраивали на&nbsp;курсе и&nbsp;в&nbsp;прошлых связках. Пробегитесь и&nbsp;отметьте, что живо.</span></div>
+
+        <div class="item" data-key="pre-vpn"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">VPN</div>
+            <div class="item__hint">Нужен для&nbsp;доступа к&nbsp;зарубежным сервисам.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="pre-cc"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Claude Code</div>
+            <div class="item__hint">Установлен и&nbsp;запускается на&nbsp;вашем компьютере.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="pre-vps"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Сервер VPS с&nbsp;установленным OpenClaw</div>
+            <div class="item__hint">Тот&nbsp;же, что и&nbsp;в&nbsp;прошлых связках. Здесь OpenClaw обязателен: через него бот разбирает документы и&nbsp;ищет по&nbsp;смыслу. Смысловой поиск считает встроенная в&nbsp;OpenClaw модель — она уже там, ставить и&nbsp;оплачивать её&nbsp;отдельно не&nbsp;нужно. Docker тоже нужен: бот живёт в&nbsp;контейнере, на&nbsp;вашем сервере он&nbsp;стоит с&nbsp;курса.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="pre-model"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Подписка ChatGPT</div>
+            <div class="item__hint">Подключается к&nbsp;OpenClaw так&nbsp;же, как в&nbsp;прошлых связках. <strong>Совет:</strong> здесь модель ещё и&nbsp;<strong>читает фото документов, сканы и&nbsp;брендбуки</strong>, поэтому нужна та, что умеет смотреть картинки. Слепая модель об&nbsp;этом не&nbsp;скажет — просто вернёт пустой текст, и&nbsp;это&nbsp;будет выглядеть как «бот не&nbsp;разобрал скан».</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="pre-groq"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Ключ Groq для распознавания голосовых</div>
+            <div class="item__hint">Тот&nbsp;же ключ, что делали на&nbsp;курсе (console.groq.com). Держите под&nbsp;рукой: Claude&nbsp;Code сам попросит его. Без него бот работает, но&nbsp;голосовые вопросы не&nbsp;принимает.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="pre-obsidian"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Obsidian на компьютере</div>
+            <div class="item__hint">Бесплатный. В&nbsp;нём вы&nbsp;увидите базу знаний графом: документы, отделы и&nbsp;термины со&nbsp;связями. Нужен только вам, сотрудникам — нет.</div>
+            <a href="https://obsidian.md/download" target="_blank" class="item__link" onclick="event.stopPropagation()">obsidian.md/download</a>
+          </div>
+        </div>
+
+        <div class="item" data-key="pre-docs"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Документы компании — хотя бы пять штук</div>
+            <div class="item__hint">Настоящие, а&nbsp;не&nbsp;выдуманные: регламент, прайс, должностная инструкция, брендбук, счёт или наряд. На&nbsp;выдуманных вы&nbsp;не&nbsp;увидите ни&nbsp;одной настоящей проблемы — это&nbsp;проверено дороже всего остального.</div>
+          </div>
+        </div>
+
+        <div class="note note--green"><span class="note__icon">✅</span><span><strong>Это настроим дальше по&nbsp;чек-листу, заранее ничего делать не&nbsp;нужно:</strong><br>
+        •&nbsp;<strong>Telegram-бот</strong> — заводим нового, отдельно под&nbsp;базу знаний <span style="opacity:.6">(блок&nbsp;03, по&nbsp;промпту)</span><br>
+        •&nbsp;<strong>Агент-мозг в&nbsp;OpenClaw</strong> — лёгкий, без инструментов <span style="opacity:.6">(блок&nbsp;03, по&nbsp;промпту)</span><br>
+        •&nbsp;<strong>Почта бота и&nbsp;доступ к&nbsp;Google&nbsp;Диску</strong> — если Диском пользуетесь <span style="opacity:.6">(блок&nbsp;04, руками)</span><br>
+        •&nbsp;<strong>Граф и&nbsp;живая синхронизация на&nbsp;компьютер</strong> <span style="opacity:.6">(блок&nbsp;07, по&nbsp;промпту)</span></span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section__header"><div class="section__num">03</div><div class="section__title">Репозиторий и главный промпт</div></div>
+      <div class="section__card">
+
+        <div class="note note--info"><span class="note__icon">📦</span><span>Весь код и&nbsp;инструкция лежат в&nbsp;репозитории. Вы&nbsp;отдаёте ссылку и&nbsp;промпт в&nbsp;Claude&nbsp;Code, он&nbsp;делает всё по&nbsp;инструкции и&nbsp;ведёт вас за&nbsp;руку.</span></div>
+
+        <div class="item" data-key="repo-open"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Открыть репозиторий связки</div>
+            <div class="item__hint">Ссылка понадобится в&nbsp;промпте ниже.</div>
+            <a href="https://github.com/stavzzz/svyazka-4" target="_blank" class="item__link" onclick="event.stopPropagation()">Репозиторий связки 4</a>
+          </div>
+        </div>
+
+        <div class="note note--info"><span class="note__icon">🧠</span><span><strong>Как устроен бот внутри.</strong><br><br>Сам бот — <strong>самописный код</strong> на&nbsp;вашем сервере. Модель нужна ровно для&nbsp;трёх вещей: разобрать документ и&nbsp;собрать его&nbsp;паспорт, прочитать фото или скан глазами и&nbsp;собрать ответ из&nbsp;найденных фрагментов. Искать, резать, считать похожесть и&nbsp;проверять права — работа кода.<br><br>Модель не&nbsp;помнит ваши документы, она их&nbsp;<strong>читает</strong>: в&nbsp;запрос уходят только те&nbsp;фрагменты, которые доступны этому человеку по&nbsp;правам и&nbsp;достаточно похожи на&nbsp;вопрос. Ничего похожего не&nbsp;нашлось — модель не&nbsp;зовётся вовсе, и&nbsp;бот отвечает «не&nbsp;нашёл».<br><br>Ещё три вещи бот делает сам, без вас:<br>•&nbsp;<strong>знакомится</strong> с&nbsp;новым человеком — просит настоящие имя и&nbsp;фамилию, потому что в&nbsp;профиле Telegram у&nbsp;людей бывает что угодно;<br>•&nbsp;<strong>следит за&nbsp;источниками</strong> — если Google&nbsp;Документ поменяли, заводит новую версию, а&nbsp;если доступ закрыли, убирает документ из&nbsp;базы и&nbsp;говорит об&nbsp;этом;<br>•&nbsp;<strong>копит пробелы</strong> — вопросы без ответа складываются в&nbsp;список, который приходит вам раз в&nbsp;неделю.</span></div>
+
+        <div class="note note--warn"><span class="note__icon">⚠</span><span>Если документы компании лежат на&nbsp;Google&nbsp;Диске — сначала пройдите блок&nbsp;04: заведите почту бота и&nbsp;получите файл ключей. Без них промпт остановится на&nbsp;шестом шаге. Если Диском не&nbsp;пользуетесь, блок&nbsp;04 пропускается целиком: файлы кидают прямо в&nbsp;чат.</span></div>
+
+        <div class="prompt-block">
+          <div class="prompt-block__title">📋 Промпт: собрать ИИ-консультанта (в Claude Code)</div>
+          <div class="prompt-block__text" id="promptMain">Ты разворачиваешь мне ИИ-консультанта по базе знаний компании в Telegram. Готовый код, тесты и документация лежат здесь: https://github.com/stavzzz/svyazka-4 — с нуля ничего не пиши, работай с этим репозиторием. Веди меня по шагам, после каждого шага показывай результат и жди подтверждения.
+
+Шаг 1. Проверь, что сервер жив, Docker и OpenClaw на месте. Склонируй репозиторий в /root/kb-bot, прочитай docs/ целиком — там архитектура, путь документа от файла до фрагмента, права и отделы, все тексты экранов, реестр форматов, тест-план и отдельные инструкции по Google Диску и графу.
+
+Шаг 2. Заведи Telegram-бота: нужен НОВЫЙ бот отдельно под базу знаний, даже если у меня уже есть другие. Продиктуй, что нажимать в @BotFather (/newbot, имя, username), забери у меня токен. Затем подскажи написать @userinfobot и забери мой Telegram id — это будет OWNER_CHAT_ID, то есть я, владелец базы.
+
+Шаг 3. Собери в OpenClaw отдельного лёгкого агента-мозг — того, чьё имя стоит в MODEL_NAME. Без инструментов и без скиллов: свои инструкции бот присылает в каждом запросе сам, писать агенту ничего не нужно. Модель — подписка ChatGPT через OpenClaw. Проверь, что у шлюза включена отдача /v1/chat/completions, иначе будет 404.
+
+Шаг 4. Проверь зрение и вектора двумя живыми запросами, а не по документации:
+— Картинки. Рабочая модель агента бывает text-only: картинку она молча игнорирует и отвечает «не разобрал», без всякой ошибки. Поэтому на картинки подменяется зрячая модель из того же каталога (VISION_MODEL). Прогони scripts/vision-probe.mjs и покажи мне, что вернула модель.
+— Вектора. Запрос к /v1/embeddings обязан идти с заголовком x-openclaw-model: local, иначе придёт 400. В ответе — вектор из 768 чисел. Локальная модель считает бесплатно на моём сервере; платный OpenAI не подключай и командой openclaw infer embedding не пользуйся — она молча уходит в платный.
+
+Шаг 5. Заполни .env по образцу .env.example: токен бота, мой id, адрес и токен шлюза OpenClaw, имя агента, ключ Groq для голосовых, папка графа, порог поиска. Каждая строка в образце подписана — читай подписи, а не угадывай. Файл .env в git не коммить никогда.
+
+Шаг 6. Google Диск — пропусти этот шаг, если Диском мы не пользуемся. Я уже сделал руками почту бота, проект в консоли Google, опубликовал приложение и скачал файл ключей (блок 04). Спроси у меня путь к файлу ключей, проведи один вход через scripts/google-login.mjs, сохрани токен с правами 600 и пропиши в .env путь к нему и почту бота. Перед входом сверься, что приложение в статусе «В эксплуатации», а не «Тестирование»: в тестовом режиме доступ отвалится через семь дней. Проверь живьём: дай боту ссылку на документ из папки, которую я открыл на почту бота.
+
+Шаг 7. Подними бота в докере: docker compose up -d --build. Покажи мне лог старта: там должно быть имя моего бота и строка про то, что он на связи. Контейнер, падающий по кругу, между падениями выглядит работающим — проверяй docker ps и логи, а не «сервис запущен».
+
+Шаг 8. Прогони автотесты из репозитория (npm test) и покажи результат таблицей. Падать не должно ничего.
+
+Шаг 9. Я нажимаю Start у бота — по id он узнает во мне владельца. Проведи меня по первому кругу: я завожу отделы так, как они называются в компании на самом деле, гружу первый документ файлом, смотрю паспорт — название, тип, отдел, уровень доступа — и жму «Добавить в базу». Руками в базу ничего не вписывай, всё только через бота.
+
+Шаг 10. Проверь разбор форматов на моих настоящих документах, а не на выдуманных: PDF, Word, Excel, прайс таблицей, фото бумажного документа, брендбук или презентация в PDF, ZIP-архив, ссылка на Google Документ. Брендбук самый коварный: текста внутри почти нет, страницы приходится рисовать картинками и читать зрением. Если документ приехал двумя словами — это не «так вышло», а поломка, останавливайся и разбирайся.
+
+Шаг 11. Проверь права живьём. Пригласи по ссылке второго человека сотрудником одного отдела, положи документ в другой отдел с уровнем «видят выбранные отделы» и спроси про него с его аккаунта. Правильный ответ — «не нашёл», без намёка на то, что такой документ существует. Убедись, что права стоят в запросе к базе, а не просьбой в промпте модели.
+
+Шаг 12. Проверь защиту от выдумок. Задай пять вопросов по моим документам и пять про то, чего в базе точно нет — про отпуска, ДМС, командировки, если таких документов мы не грузили. На вторые бот обязан отвечать «не нашёл» и складывать вопрос в список пробелов. Придуманный ответ здесь — самая дорогая поломка связки: останавливайся и чини, а не объясняй.
+
+Шаг 13. Включи граф компании в Obsidian. Папка графа — ОТДЕЛЬНАЯ, а не мой личный vault: личный второй мозг обычно синхронизируется с репозиторием, и документы уровня «только руководству» уехали бы туда первым же push. Собери граф, покажи число заметок и сверку с базой: у каждого документа своя заметка, лишних заметок нет.
+
+Шаг 14. Настрой живую синхронизацию графа на мой компьютер по docs/ГРАФ-И-СИНХРОНИЗАЦИЯ.md: Syncthing на сервере, панель только на 127.0.0.1, папка графа с версионированием. Пропиши в .env адрес панели, ключ доступа к ней и Device ID сервера — тогда бот сам добавит мой компьютер прямо из чата. Внимание: служебную папку .stfolder внутри графа не удаляй никогда, без неё Syncthing молча перестаёт следить за папкой.
+
+Шаг 15. Прогони со мной чек-лист приёмки из docs/ и покажи результат по каждому блоку.
+
+Важные правила, не нарушай их:
+— Все тексты бота живут в одном файле render.js. Новый экран — сначала шаблон в docs/СТИЛЬ-СООБЩЕНИЙ.md, потом код.
+— Меню — это обещание: кнопка, которой человеку нельзя, не рисуется вовсе.
+— Права проверяются запросом к базе ДО обращения к модели, а не просьбой в промпте.
+— Автопубликации нет: документ попадает в поиск только после того, как человек нажал «Добавить в базу».
+— Молчаливого выхода не бывает: на каждое действие бот отвечает человеку или пишет в журнал.
+— Долгую работу не держи в обработчике кнопки: Telegram отдаёт обновления строго по одному, и всё остальное встаёт в очередь.
+— Порог поиска не подбирай на глаз: для этого есть замер scripts/threshold.mjs и золотой набор scripts/golden.mjs.</div>
+          <button class="btn-copy" onclick="copyBlock('promptMain', this)">📋 Копировать промпт</button>
+        </div>
+
+        <div class="item" data-key="prompt-main-done"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Отправить промпт в Claude Code</div>
+            <div class="item__hint">Скопируйте промпт целиком и&nbsp;вставьте в&nbsp;Claude&nbsp;Code. Дальше отвечайте на&nbsp;его вопросы и&nbsp;подтверждайте шаги.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section__header"><div class="section__num">04</div><div class="section__title">Google Диск: доступ без паролей</div></div>
+      <div class="section__card">
+
+        <div class="note note--info"><span class="note__icon">🔗</span><span>Смысл в&nbsp;одном: бот получает документы <strong>как коллега, которому открыли доступ</strong>. Пароль от&nbsp;Google нигде не&nbsp;хранится, и&nbsp;доступ к&nbsp;аккаунту компании никому выдавать не&nbsp;нужно. Займёт минут пятнадцать, один раз.</span></div>
+
+        <div class="note note--green"><span class="note__icon">💰</span><span><strong>Платить не&nbsp;нужно.</strong> Обычной бесплатной почты Gmail достаточно, платный Google&nbsp;Workspace не&nbsp;требуется, карту в&nbsp;консоли привязывать не&nbsp;надо.</span></div>
+
+        <div class="item" data-key="gd-mail"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Шаг 1. Завести отдельную почту для бота</div>
+            <div class="item__hint">Обычный бесплатный Gmail с&nbsp;говорящим названием: <code>baza.фирма@gmail.com</code>. <strong>Не&nbsp;личная</strong>: доступ к&nbsp;этой почте = доступ ко&nbsp;всем документам компании, которые вы&nbsp;на&nbsp;неё откроете. Дальше все шаги делаются <strong>под&nbsp;этой почтой</strong>.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="gd-project"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Шаг 2. Создать проект в консоли Google</div>
+            <div class="item__hint">Зайдите в&nbsp;консоль <strong>под&nbsp;почтой бота</strong>, слева сверху выпадающий список проектов → «Создать проект». Имя любое, например по&nbsp;названию компании.</div>
+            <a href="https://console.cloud.google.com/" target="_blank" class="item__link" onclick="event.stopPropagation()">console.cloud.google.com</a>
+          </div>
+        </div>
+
+        <div class="item" data-key="gd-api"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Шаг 3. Включить доступ к Диску, Документам и Таблицам</div>
+            <div class="item__hint">Три карточки, каждая ссылка открывает сразу нужную: нажмите синюю кнопку «Включить». Если вместо неё написано «Управлять» — уже включено, идите дальше. Диск обязателен, Документы и&nbsp;Таблицы нужны, чтобы бот забирал их&nbsp;содержимое по&nbsp;ссылке.</div>
+            <a href="https://console.cloud.google.com/apis/library/drive.googleapis.com" target="_blank" class="item__link" onclick="event.stopPropagation()">Google Drive API</a>
+            <a href="https://console.cloud.google.com/apis/library/docs.googleapis.com" target="_blank" class="item__link" onclick="event.stopPropagation()">Google Docs API</a>
+            <a href="https://console.cloud.google.com/apis/library/sheets.googleapis.com" target="_blank" class="item__link" onclick="event.stopPropagation()">Google Sheets API</a>
+          </div>
+        </div>
+
+        <div class="item" data-key="gd-consent"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Шаг 4. Заполнить экран согласия</div>
+            <div class="item__hint">Тип пользователя «Внешний» → «Создать». Три поля: название приложения (увидите только вы, например «База знаний»), почта поддержки и&nbsp;почта разработчика — обе почта бота. На&nbsp;шаге «Области доступа» ничего добавлять не&nbsp;нужно: нужное право бот запросит сам при&nbsp;входе.</div>
+            <a href="https://console.cloud.google.com/apis/credentials/consent" target="_blank" class="item__link" onclick="event.stopPropagation()">Экран согласия OAuth</a>
+          </div>
+        </div>
+
+        <div class="item" data-key="gd-publish"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Шаг 5. Опубликовать приложение</div>
+            <div class="item__hint">Вернитесь на&nbsp;экран согласия. В&nbsp;блоке «Статус публикации» нажмите «Опубликовать приложение» и&nbsp;подтвердите. Статус должен смениться с&nbsp;«Тестирование» на&nbsp;<strong>«В&nbsp;эксплуатации»</strong>.</div>
+            <a href="https://console.cloud.google.com/apis/credentials/consent" target="_blank" class="item__link" onclick="event.stopPropagation()">Статус публикации</a>
+          </div>
+        </div>
+
+        <div class="note note--alert"><span class="note__icon">🚫</span><span>Не&nbsp;пропускайте этот шаг. Если приложение останется в&nbsp;режиме «Тестирование», доступ к&nbsp;Диску отвалится ровно через семь дней, и&nbsp;бот молча перестанет забирать документы по&nbsp;ссылкам. Это&nbsp;самая частая причина поломки — та&nbsp;же, что и&nbsp;в&nbsp;связке&nbsp;3.</span></div>
+
+        <div class="note note--info"><span class="note__icon">🛡</span><span>Google может показать экран <strong>«Приложение не&nbsp;проверено»</strong>: нажмите «Дополнительные настройки» → «Перейти к&nbsp;проекту». Экран пугает, но&nbsp;вы&nbsp;разрешаете <strong>своему&nbsp;же приложению</strong> читать <strong>свой&nbsp;же</strong> Диск. Если Google всё&nbsp;таки потребует проверку приложения — не&nbsp;проходите её: оставьте «Тестирование», добавьте почту бота в&nbsp;«Тестовые пользователи» и&nbsp;повторяйте вход раз в&nbsp;неделю, это&nbsp;две минуты и&nbsp;один шаг промпта.</span></div>
+
+        <div class="item" data-key="gd-client"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Шаг 6. Создать ключ приложения и скачать файл</div>
+            <div class="item__hint">«Создать учётные данные» → «Идентификатор клиента OAuth». Тип приложения — <strong>«Классическое приложение»</strong> (Desktop&nbsp;app), имя любое. После создания нажмите «Скачать JSON»: получится файл <code>client_secret_….json</code>. Это&nbsp;и&nbsp;есть ключи, вписывать их&nbsp;руками никуда не&nbsp;нужно.</div>
+            <a href="https://console.cloud.google.com/apis/credentials" target="_blank" class="item__link" onclick="event.stopPropagation()">Учётные данные</a>
+          </div>
+        </div>
+
+        <div class="note note--warn"><span class="note__icon">🔐</span><span>Скачанный файл — пароль от&nbsp;доступа к&nbsp;вашим документам. Не&nbsp;выкладывайте его&nbsp;в&nbsp;открытый репозиторий и&nbsp;не&nbsp;пересылайте в&nbsp;общие чаты. На&nbsp;сервер его&nbsp;положит Claude&nbsp;Code сам, вам нужно только сказать, где он&nbsp;лежит.</span></div>
+
+        <div class="item" data-key="gd-share"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Шаг 7. Открыть боту папку с документами</div>
+            <div class="item__hint">В&nbsp;Google&nbsp;Диске правой кнопкой на&nbsp;папку → «Открыть доступ» → впишите почту бота → права <strong>«Читатель»</strong>. Не&nbsp;«Редактор»: бот в&nbsp;чужие документы не&nbsp;пишет никогда, и&nbsp;лишние права ему не&nbsp;нужны.</div>
+          </div>
+        </div>
+
+        <div class="note note--green"><span class="note__icon">📝</span><span><strong>К&nbsp;концу блока у&nbsp;вас есть:</strong><br>
+        •&nbsp;почта бота<br>
+        •&nbsp;приложение в&nbsp;статусе «В&nbsp;эксплуатации»<br>
+        •&nbsp;файл <code>client_secret_….json</code> на&nbsp;компьютере<br>
+        •&nbsp;хотя&nbsp;бы одна папка Диска, открытая на&nbsp;эту почту<br><br>
+        Первое и&nbsp;второе спросит Claude&nbsp;Code на&nbsp;шестом шаге промпта из&nbsp;блока&nbsp;03.</span></div>
+
+        <div class="note note--info"><span class="note__icon">💡</span><span><strong>Если Google&nbsp;Диском компания не&nbsp;пользуется</strong> — весь этот блок пропускается. Бот работает файлами прямо в&nbsp;чат, а&nbsp;ссылки на&nbsp;обычные сайты открываются и&nbsp;без Google.</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section__header"><div class="section__num">05</div><div class="section__title">Компания: отделы, люди и права</div></div>
+      <div class="section__card">
+
+        <div class="note note--info"><span class="note__icon">🏢</span><span>Отдел — это&nbsp;не&nbsp;украшение, а&nbsp;граница видимости. Документ можно положить сразу в&nbsp;несколько отделов, а&nbsp;уровней доступа три: <strong>видят все</strong>, <strong>видят выбранные отделы</strong>, <strong>только руководство</strong>.</span></div>
+
+        <table class="data-table">
+          <tr><th>Роль</th><th>Что может</th></tr>
+          <tr><td>Владелец</td><td>Всё: документы, отделы, люди, граф, настройки</td></tr>
+          <tr><td>Руководитель</td><td>Грузит документы, приглашает людей и&nbsp;видит документы своих отделов</td></tr>
+          <tr><td>Сотрудник</td><td>Спрашивает и&nbsp;смотрит, что ему доступно. Документы не&nbsp;грузит</td></tr>
+        </table>
+
+        <div class="item" data-key="org-dept"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Завести отделы</div>
+            <div class="item__hint">Команда <code>/departments</code> → «Создать отдел». Заводите так, как в&nbsp;компании называют на&nbsp;самом деле: продажи, маркетинг, производство. Один отдел завести можно, ноль — нельзя: документу нужно куда-то лечь.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="org-invite"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Пригласить человека по ссылке</div>
+            <div class="item__hint">Команда <code>/invite</code>: выбираете отдел и&nbsp;роль, бот выдаёт ссылку с&nbsp;кодом — в&nbsp;ней уже зашито и&nbsp;то, и&nbsp;другое. Человек переходит, бот сам просит настоящие имя и&nbsp;фамилию: в&nbsp;профиле Telegram у&nbsp;людей бывает что угодно.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="org-team"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Посмотреть команду и раздать доступы</div>
+            <div class="item__hint">Команда <code>/team</code>: у&nbsp;каждого человека видно роль, отделы и&nbsp;кнопки — поменять отделы, изменить имя, забрать доступ. Человеку приходит уведомление о&nbsp;каждом изменении.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="org-roles"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Проверить, что сотрудник не может грузить документы</div>
+            <div class="item__hint">Загружают только руководители и&nbsp;владелец. Сотруднику бот объясняет это&nbsp;словами, а&nbsp;не&nbsp;молчит: меню у&nbsp;него своё, и&nbsp;лишних кнопок в&nbsp;нём просто нет.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="org-levels"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Проверить границу отделов вживую</div>
+            <div class="item__hint">Положите документ в&nbsp;один отдел с&nbsp;уровнем «видят выбранные отделы» и&nbsp;спросите про&nbsp;него с&nbsp;аккаунта сотрудника другого отдела. Правильный ответ — «не&nbsp;нашёл», без намёка на&nbsp;то, что документ есть.</div>
+          </div>
+        </div>
+
+        <div class="note note--green"><span class="note__icon">🔒</span><span><strong>Права стоят в&nbsp;запросе к&nbsp;базе, а&nbsp;не&nbsp;в&nbsp;промпте.</strong> Мы&nbsp;не&nbsp;просим нейросеть «не&nbsp;рассказывать» — недоступный документ физически не&nbsp;попадает в&nbsp;кандидаты. Просьбу можно обойти уговорами, запрос к&nbsp;базе — нельзя.</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section__header"><div class="section__num">06</div><div class="section__title">Наполняем базу знаний</div></div>
+      <div class="section__card">
+
+        <div class="note note--info"><span class="note__icon">📥</span><span>Присылайте документы так, как они&nbsp;лежат у&nbsp;вас на&nbsp;самом деле: файлом, ссылкой, фотографией, архивом. У&nbsp;каждого формата есть решение, и&nbsp;«не&nbsp;поддерживаем» тоже решение — тогда бот говорит, что делать вместо. Весь реестр — в&nbsp;<code>docs/ФОРМАТЫ-ДОКУМЕНТОВ.md</code>.</span></div>
+
+        <table class="data-table">
+          <tr><th>Что присылаете</th><th>Что бот делает</th></tr>
+          <tr><td>PDF, Word, Excel, PowerPoint, CSV, текст, JSON</td><td>Разбирает и&nbsp;режет по&nbsp;структуре: заголовки и&nbsp;таблицы выживают</td></tr>
+          <tr><td>Прайс таблицей</td><td>Отдельной веткой достаёт артикул, цену и&nbsp;остаток — их&nbsp;потом подставляет код, а&nbsp;не&nbsp;модель</td></tr>
+          <tr><td>Фото документа, скан, скриншот</td><td>Распознаёт зрением, страница за&nbsp;страницей</td></tr>
+          <tr><td>Брендбук и&nbsp;презентация в&nbsp;PDF</td><td>Текста внутри нет — рисует страницы картинками и&nbsp;читает их&nbsp;глазами модели</td></tr>
+          <tr><td>ZIP-архив, папка Google&nbsp;Диска</td><td>Разбирает пачкой: карточка на&nbsp;каждый документ, до&nbsp;двадцати за&nbsp;раз</td></tr>
+          <tr><td>Ссылка на&nbsp;Google&nbsp;Документ, Таблицу, сайт</td><td>Забирает содержимое и&nbsp;следит за&nbsp;источником: поменяли — заведёт новую версию</td></tr>
+          <tr><td>Файл больше 20&nbsp;МБ</td><td>Отказ с&nbsp;выходом: «положи на&nbsp;Google&nbsp;Диск и&nbsp;пришли ссылку»</td></tr>
+          <tr><td>Word&nbsp;97, Excel&nbsp;97, Pages, Keynote, Numbers</td><td>Честный отказ с&nbsp;подсказкой, во&nbsp;что пересохранить</td></tr>
+        </table>
+
+        <div class="note note--green"><span class="note__icon">📥</span><span><strong>Документ можно забрать обратно.</strong> Под ответом есть кнопка «📥&nbsp;Прислать файл»: бот кладёт документ прямо в&nbsp;чат, а&nbsp;под&nbsp;ним ссылку на&nbsp;оригинал. Файл в&nbsp;руках — это&nbsp;копия на&nbsp;момент загрузки, а&nbsp;по&nbsp;ссылке лежит живой документ, который мог с&nbsp;тех пор поменяться.</span></div>
+
+        <table class="data-table">
+          <tr><th>Что лежит в&nbsp;базе</th><th>Что придёт по&nbsp;кнопке</th></tr>
+          <tr><td>Google&nbsp;Документ</td><td>файл <strong>Word</strong>, привычный <code>.docx</code></td></tr>
+          <tr><td>Google&nbsp;Таблица</td><td>файл <strong>Excel</strong>, <code>.xlsx</code></td></tr>
+          <tr><td>Google&nbsp;Презентация</td><td>файл <strong>PowerPoint</strong>, <code>.pptx</code></td></tr>
+          <tr><td>PDF, Word, Excel с&nbsp;Диска или из&nbsp;чата</td><td>оригинал как есть</td></tr>
+          <tr><td>Забрать файл не&nbsp;вышло</td><td>придёт <strong>ссылка</strong> — по&nbsp;ней можно запросить доступ</td></tr>
+        </table>
+
+        <div class="note note--warn"><span class="note__icon">🍎</span><span><strong>Храните документы в&nbsp;родных форматах.</strong> Файлы Pages, Numbers и&nbsp;Keynote бот не&nbsp;принимает: это&nbsp;закрытые форматы Apple, читать их&nbsp;умеет только сама Apple. То&nbsp;же с&nbsp;Word&nbsp;97 и&nbsp;Excel&nbsp;97. Держите документы в&nbsp;Google&nbsp;Документах и&nbsp;Таблицах или пересохраняйте в&nbsp;Word, Excel и&nbsp;PDF — тогда работает всё, и&nbsp;загрузка, и&nbsp;возврат файла.</span></div>
+
+        <div class="item" data-key="kb-file"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Загрузить первый документ файлом</div>
+            <div class="item__hint">Бот покажет паспорт: название, тип, отдел и&nbsp;три главные мысли. Проверьте отдел и&nbsp;уровень доступа — и&nbsp;только потом «Добавить в&nbsp;базу».</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="kb-photo"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Сфотографировать бумажный документ и прислать</div>
+            <div class="item__hint">Счёт, наряд, акт. Снимайте страницу целиком при&nbsp;ровном свете. Бот скажет, что разбирает скан, и&nbsp;через полминуты выдаст паспорт.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="kb-brand"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Загрузить брендбук или презентацию в PDF</div>
+            <div class="item__hint">Самый коварный формат: текста внутри почти нет, всё нарисовано. Проверьте, что документ приехал не&nbsp;двумя словами — спросите бота о&nbsp;том, что вы&nbsp;видите на&nbsp;пятой странице.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="kb-price"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Загрузить прайс и спросить цену</div>
+            <div class="item__hint">Цена и&nbsp;остаток по&nbsp;позиции подставляются из&nbsp;полей таблицы, минуя модель. Сверьте ответ со&nbsp;строкой прайса глазами: цифра обязана совпасть до&nbsp;копейки.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="kb-zip"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Прислать ZIP-архив с документами отдела</div>
+            <div class="item__hint">Бот распакует, пропустит видео и&nbsp;служебный мусор от&nbsp;macOS и&nbsp;выдаст карточку на&nbsp;каждый документ. Больше двадцати файлов — откажется целиком и&nbsp;попросит разделить.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="kb-drive-folder"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Прислать ссылку на папку Google Диска</div>
+            <div class="item__hint">Заберёт папку целиком, одним уровнем. Вложенные папки не&nbsp;разворачивает намеренно: ссылка на&nbsp;корень Диска утащила&nbsp;бы в&nbsp;базу знаний всё личное.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="kb-version"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Проверить версии: прислать тот же файл ещё раз</div>
+            <div class="item__hint">Тот&nbsp;же файл в&nbsp;том&nbsp;же отделе становится <strong>версией&nbsp;2</strong>, а&nbsp;не&nbsp;вторым документом. Старая уходит из&nbsp;поиска, но&nbsp;остаётся в&nbsp;истории — вернуть её&nbsp;можно из&nbsp;карточки документа.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="kb-delete"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Открыть /docs и удалить лишний документ</div>
+            <div class="item__hint">В&nbsp;списке у&nbsp;каждого документа своя кнопка. В&nbsp;карточке видно отделы, уровень, версию и&nbsp;кто загрузил, а&nbsp;удаление спрашивает подтверждение. Заметка в&nbsp;графе уйдёт следом сама.</div>
+          </div>
+        </div>
+
+        <div class="note note--warn"><span class="note__icon">⏱</span><span>Пачка документов разбирается не&nbsp;мгновенно: на&nbsp;каждый фрагмент уходит пара секунд, и&nbsp;папка на&nbsp;десяток файлов занимает минуты. Пока идёт разбор, бот на&nbsp;кнопки отвечает медленнее — это&nbsp;нормально, дождитесь карточек.</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section__header"><div class="section__num">07</div><div class="section__title">Граф компании в Obsidian</div></div>
+      <div class="section__card">
+
+        <div class="note note--info"><span class="note__icon">🕸</span><span>Бот рисует базу знаний графом: заметка на&nbsp;каждый документ, отдел, термин и&nbsp;человека, между ними связи. Ценность не&nbsp;в&nbsp;картинке: на&nbsp;графе видно, какая тема висит сама по&nbsp;себе и&nbsp;какого документа не&nbsp;хватает. Подробно — в&nbsp;<code>docs/ГРАФ-И-СИНХРОНИЗАЦИЯ.md</code>.</span></div>
+
+        <div class="note note--warn"><span class="note__icon">🧭</span><span><strong>Obsidian никуда не&nbsp;подключается.</strong> Это&nbsp;просто редактор папки на&nbsp;диске: он&nbsp;открывает папку и&nbsp;рисует граф из&nbsp;того, что в&nbsp;ней лежит. Поэтому задача не&nbsp;«подключить Obsidian к&nbsp;серверу», а&nbsp;<strong>доставить папку с&nbsp;сервера на&nbsp;компьютер</strong>. Этим занимается отдельная бесплатная программа — Syncthing.</span></div>
+
+        <div class="item" data-key="graph-open"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Открыть экран графа</div>
+            <div class="item__hint">Команда <code>/obsidian</code> — она есть только у&nbsp;владельца. Видно, сколько заметок в&nbsp;графе и&nbsp;когда он&nbsp;обновлялся, а&nbsp;под&nbsp;этим две кнопки: пересобрать граф и&nbsp;настроить синхронизацию.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="graph-build"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Собрать граф заново</div>
+            <div class="item__hint">Кнопка «🔄&nbsp;Пересобрать граф» переписывает заметки по&nbsp;всей базе и&nbsp;убирает лишние. Бот покажет, сколько документов в&nbsp;графе и&nbsp;сколько заметок-сирот удалил. Вашу собственную зону «Заметки компании» он&nbsp;не&nbsp;трогает.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="graph-sync"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Живая синхронизация через Syncthing</div>
+            <div class="item__hint">Кнопка «🔄&nbsp;Настроить живую синхронизацию» → выбираете Mac или Windows → бот выдаёт пять шагов и&nbsp;свой Device&nbsp;ID. Вы&nbsp;присылаете ему&nbsp;свой — и&nbsp;он&nbsp;сам открывает вашему компьютеру доступ к&nbsp;папке. Без облака и&nbsp;без подписки: добавили документ в&nbsp;боте — заметка появилась у&nbsp;вас через секунды.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="graph-eyes"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Открыть граф в Obsidian и посмотреть глазами</div>
+            <div class="item__hint">Откройте папку как хранилище и&nbsp;включите вид «Граф». Документы одного отдела стоят кучкой, термины связывают документы между собой. Одинокая точка в&nbsp;стороне — повод проверить документ: скорее всего он&nbsp;разобрался плохо.</div>
+          </div>
+        </div>
+
+        <div class="note note--alert"><span class="note__icon">🚫</span><span><strong>Папка графа — отдельная, а&nbsp;не&nbsp;ваш личный vault.</strong> В&nbsp;ней лежат документы всех уровней, включая «только руководству», а&nbsp;личный второй мозг обычно синхронизируется с&nbsp;репозиторием в&nbsp;облаке — закрытые документы уехали&nbsp;бы туда первой&nbsp;же синхронизацией. Obsidian просто открывает папку, держать их&nbsp;врозь ничего не&nbsp;стоит.</span></div>
+
+        <div class="note note--warn"><span class="note__icon">👁</span><span>Граф видит <strong>только владелец</strong>: у&nbsp;папки на&nbsp;диске прав не&nbsp;бывает — кому отдал, тот видит всё, и&nbsp;отозвать это&nbsp;уже нельзя. Поэтому у&nbsp;руководителей и&nbsp;сотрудников такой команды в&nbsp;меню нет вовсе.</span></div>
+
+        <div class="note note--green"><span class="note__icon">📱</span><span>Заметки открываются и&nbsp;на&nbsp;телефоне: Obsidian есть в&nbsp;App&nbsp;Store и&nbsp;Google&nbsp;Play, а&nbsp;Syncthing довезёт до&nbsp;него ту&nbsp;же папку.</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section__header"><div class="section__num">08</div><div class="section__title">Проверьте, что всё работает</div></div>
+      <div class="section__card">
+
+        <div class="note note--info"><span class="note__icon">🧪</span><span>Проверка идёт тремя уровнями: автотесты, живые действия и&nbsp;вопросы глазами. Ни&nbsp;один не&nbsp;заменяет другой — самый дорогой баг связки нашёлся не&nbsp;тестами, а&nbsp;живым вопросом «какие у&nbsp;нас правила дизайна».</span></div>
+
+        <div class="item" data-key="t-tests"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Автотесты зелёные</div>
+            <div class="item__hint"><code>npm test</code> — восемь с&nbsp;половиной сотен проверок за&nbsp;пару секунд, без сети и&nbsp;без бота. Если они&nbsp;зелёные, а&nbsp;бот молчит — дело в&nbsp;настройках, а&nbsp;не&nbsp;в&nbsp;коде.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="t-ask"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Задать пять вопросов по своим документам</div>
+            <div class="item__hint">Спрашивайте так, как спросил&nbsp;бы живой сотрудник, и&nbsp;<strong>до&nbsp;того</strong>, как заглянули в&nbsp;текст. Вопрос, списанный из&nbsp;документа, ничего не&nbsp;доказывает.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="t-notfound"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Спросить то, чего в базе точно нет</div>
+            <div class="item__hint">Про&nbsp;отпуска, ДМС, командировки — если таких документов вы&nbsp;не&nbsp;грузили. Правильный ответ ровно один: «не&nbsp;нашёл». Придуманный ответ здесь — самая дорогая поломка связки.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="t-source"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Проверить источник и фрагмент</div>
+            <div class="item__hint">Под&nbsp;ответом — название документа и&nbsp;версия. Нажмите «📎&nbsp;Показать фрагмент»: вы&nbsp;увидите тот&nbsp;самый кусок текста, по&nbsp;которому собран ответ. Если он&nbsp;не&nbsp;про&nbsp;то — проблема в&nbsp;документе, а&nbsp;не&nbsp;в&nbsp;модели.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="t-getfile"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Забрать документ обратно файлом</div>
+            <div class="item__hint">Нажмите «📥&nbsp;Прислать файл». Документ придёт в&nbsp;чат, под&nbsp;ним будет ссылка на&nbsp;оригинал. Спросите что-нибудь по&nbsp;Google&nbsp;Документу и&nbsp;проверьте: он&nbsp;обязан прийти файлом&nbsp;Word, а&nbsp;Таблица — файлом&nbsp;Excel.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="t-voice"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Спросить голосом</div>
+            <div class="item__hint">Голосовые принимаются от&nbsp;всех ролей. Бот покажет расшифровку и&nbsp;ответит по&nbsp;ней&nbsp;же — так видно, что именно он&nbsp;расслышал.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="t-rights"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Проверить права со второго аккаунта</div>
+            <div class="item__hint">Спросите с&nbsp;аккаунта сотрудника про&nbsp;документ уровня «только руководство». Ответ обязан быть «не&nbsp;нашёл» — без намёков на&nbsp;то, что такой документ существует.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="t-gaps"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Открыть список пробелов</div>
+            <div class="item__hint">Команда <code>/gaps</code>: вопросы, на&nbsp;которые ответа не&nbsp;нашлось, с&nbsp;числом повторов. Это&nbsp;и&nbsp;есть список документов, которые компании стоит написать. Раз в&nbsp;неделю он&nbsp;приходит сам.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="t-golden"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Собрать свой «золотой набор» из двадцати вопросов</div>
+            <div class="item__hint">Двадцать вопросов и&nbsp;документ, который обязан найтись на&nbsp;каждый: файл <code>scripts/golden.json</code>, запуск — <code>scripts/golden.mjs</code>. После любой правки поиска гоните его&nbsp;снова: так правка перестаёт быть гаданием и&nbsp;становится измерением.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="t-graph-eyes"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Посмотреть граф глазами</div>
+            <div class="item__hint">Единственная проверка, которую машина сделать не&nbsp;может: связи либо выглядят осмысленно, либо нет.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section__header"><div class="section__num">09</div><div class="section__title">Если что-то пошло не так</div></div>
+      <div class="section__card">
+
+        <table class="data-table">
+          <tr><th>Что видите</th><th>Что делать</th></tr>
+          <tr><td>Бот молчит на&nbsp;любое сообщение</td><td>Контейнер упал или не&nbsp;стартовал. Попросите Claude&nbsp;Code показать журнал бота — причина будет в&nbsp;первых строках.</td></tr>
+          <tr><td>«Тебя ещё нет в&nbsp;списке команды», хотя вы&nbsp;владелец</td><td>В&nbsp;настройках не&nbsp;тот числовой id. Сверьте с&nbsp;тем, что дал @userinfobot.</td></tr>
+          <tr><td>Документ висит «обрабатываю» и&nbsp;не&nbsp;доходит</td><td>Шлюз OpenClaw не&nbsp;отвечает. Документ не&nbsp;потерян: бот дочитает его&nbsp;сам при&nbsp;следующем запуске.</td></tr>
+          <tr><td>Всё «не&nbsp;нашёл», хотя документы загружены</td><td>Проверьте, что документы дошли до&nbsp;конца индексации: пока она&nbsp;идёт, документ в&nbsp;поиске не&nbsp;участвует намеренно.</td></tr>
+          <tr><td>Брендбук приехал двумя словами</td><td>Так выглядит PDF без текстового слоя: страницы нужно рисовать картинками. Отдайте Claude&nbsp;Code — он&nbsp;проверит, что в&nbsp;образе есть чем рисовать.</td></tr>
+          <tr><td>Фото документа приходит пустым</td><td>Модель не&nbsp;умеет смотреть картинки и&nbsp;не&nbsp;говорит об&nbsp;этом. Переключитесь на&nbsp;ту, что умеет (блок&nbsp;02).</td></tr>
+          <tr><td>Голосовые не&nbsp;распознаются</td><td>Проверьте, что ключ Groq вписан в&nbsp;настройки.</td></tr>
+          <tr><td>Бот перестал забирать ссылки с&nbsp;Google&nbsp;Диска</td><td>Почти всегда приложение осталось в&nbsp;режиме «Тестирование» — тогда доступ живёт семь дней. Опубликуйте его&nbsp;(блок&nbsp;04, шаг&nbsp;5) и&nbsp;попросите Claude&nbsp;Code повторить вход из&nbsp;шага&nbsp;6 промпта.</td></tr>
+          <tr><td>«Нет доступа к&nbsp;документу» на&nbsp;ссылку</td><td>Папку не&nbsp;открыли на&nbsp;почту бота. Бот сам назовёт эту почту в&nbsp;сообщении — откройте ей&nbsp;доступ «Читатель».</td></tr>
+          <tr><td>Бот отвечает по&nbsp;старой версии документа</td><td>Новая версия ещё индексируется. Старые версии остаются в&nbsp;истории, но&nbsp;в&nbsp;поиск не&nbsp;идут.</td></tr>
+          <tr><td>Сервер уходит в&nbsp;перезагрузки при&nbsp;большой заливке</td><td>Кончается память на&nbsp;подсчёте векторов. Грузите пачками поменьше и&nbsp;отдайте Claude&nbsp;Code раздел про&nbsp;эксплуатацию из&nbsp;<code>docs/</code>.</td></tr>
+          <tr><td>В&nbsp;графе лишние заметки</td><td>Граф — зеркало базы. Удалите документ в&nbsp;боте, заметка уйдёт сама; можно ускорить кнопкой «Пересобрать граф».</td></tr>
+          <tr><td>Граф на&nbsp;компьютере перестал обновляться</td><td>Чаще всего из&nbsp;папки пропала служебная папка <code>.stfolder</code> — без неё Syncthing молча перестаёт следить. Не&nbsp;удаляйте её&nbsp;при&nbsp;уборке.</td></tr>
+        </table>
+
+        <div class="note note--info"><span class="note__icon">💬</span><span>Любую ошибку отправляйте в&nbsp;Claude&nbsp;Code целиком, вместе с&nbsp;текстом из&nbsp;терминала. Он&nbsp;разберёт и&nbsp;починит.</span></div>
+
+        <div class="note note--green"><span class="note__icon">🛟</span><span><strong>Вся база — это&nbsp;один файл.</strong> Перед любым экспериментом скопируйте его&nbsp;— и&nbsp;возвращайтесь к&nbsp;копии, если что-то пошло не&nbsp;так.</span></div>
+
+        <div class="note note--green"><span class="note__icon">💡</span><span><strong>На&nbsp;будущее:</strong> это&nbsp;четвёртый сотрудник вашего AI-офиса. Секретарь ведёт календарь, менеджер — задачи, финансист — деньги, а&nbsp;консультант помнит всё, что компания однажды записала.</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <div class="footer__done" id="doneBlock">
+      <div class="footer__done-emoji">🎉</div>
+      <div class="footer__done-text">База знаний живая!</div>
+      <div class="footer__done-sub">Все пункты закрыты. Компания отвечает сама себе.</div>
+    </div>
+    <div class="footer__final-part3">
+      <div class="footer__final-emoji">📚</div>
+      <div class="footer__final-text">Связка 4 собрана!</div>
+      <div class="footer__final-sub">Теперь знания компании лежат не&nbsp;в&nbsp;голове у&nbsp;двух человек и&nbsp;не&nbsp;в&nbsp;переписке, а&nbsp;в&nbsp;боте — с&nbsp;правами по&nbsp;отделам, источником под&nbsp;каждым ответом и&nbsp;честным «не&nbsp;нашёл» там, где ответа нет.</div>
+    </div>
+    <div class="footer__contact">Возникли вопросы? Напишите <a href="https://t.me/stavzzz" target="_blank" class="tg">@stavzzz</a> в&nbsp;Telegram</div>
+    <button class="btn-reset" onclick="resetProgress()">Сбросить прогресс</button>
+  </div>
+
+</div>
+<script>
+// ====== CONFETTI ======
+const C = document.getElementById('confetti-canvas');
+const ctx = C.getContext('2d');
+let particles = [];
+let confettiActive = false;
+function resizeCanvas() { C.width = window.innerWidth; C.height = window.innerHeight; }
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+const COLORS = ['#7c5bf5','#9d7cff','#34d399','#6ee7b7','#fbbf24','#f87171','#fb7185','#38bdf8','#facc15','#a78bfa','#f472b6','#4ade80'];
+function rand(a,b){ return Math.random()*(b-a)+a; }
+function createBurst(x, y, count) {
+  for(let i=0;i<count;i++){
+    const angle=rand(0,Math.PI*2),speed=rand(4,14),size=rand(4,10);
+    particles.push({x,y,vx:Math.cos(angle)*speed+rand(-2,2),vy:Math.sin(angle)*speed*-0.8-rand(2,6),size,color:COLORS[Math.floor(Math.random()*COLORS.length)],rotation:rand(0,Math.PI*2),rotSpeed:rand(-0.2,0.2),gravity:rand(0.12,0.25),friction:rand(0.97,0.995),opacity:1,fadeSpeed:rand(0.005,0.015),shape:Math.random()>0.4?'rect':'circle'});
+  }
+}
+function launchConfetti(){
+  if(confettiActive)return;confettiActive=true;particles=[];
+  const W=C.width,H=C.height;
+  [[W*0.5,H*0.3,120],[W*0.15,H*0.2,80],[W*0.85,H*0.2,80],[W*0.5,H*0.1,100],[W*0.3,H*0.5,60],[W*0.7,H*0.5,60],[0,H*0.6,50],[W,H*0.6,50],[W*0.5,H*0.6,80]].forEach(([x,y,c],i)=>{setTimeout(()=>createBurst(x,y,c),i*150)});
+  setTimeout(()=>{createBurst(W*0.2,H*0.15,90);createBurst(W*0.8,H*0.15,90);createBurst(W*0.5,H*0.05,100)},1500);
+  setTimeout(()=>{createBurst(W*0.5,H*0.25,120);createBurst(W*0.1,H*0.4,60);createBurst(W*0.9,H*0.4,60)},2500);
+  animate();setTimeout(()=>{confettiActive=false},8000);
+}
+function animate(){
+  ctx.clearRect(0,0,C.width,C.height);
+  for(let i=particles.length-1;i>=0;i--){
+    const p=particles[i];p.vx*=p.friction;p.vy*=p.friction;p.vy+=p.gravity;p.x+=p.vx;p.y+=p.vy;p.rotation+=p.rotSpeed;p.opacity-=p.fadeSpeed;
+    if(p.opacity<=0){particles.splice(i,1);continue}
+    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rotation);ctx.globalAlpha=p.opacity;ctx.fillStyle=p.color;
+    if(p.shape==='rect'){ctx.fillRect(-p.size/2,-p.size/4,p.size,p.size/2)}else{ctx.beginPath();ctx.arc(0,0,p.size/2,0,Math.PI*2);ctx.fill()}
+    ctx.restore();
+  }
+  if(particles.length>0||confettiActive){requestAnimationFrame(animate)}else{ctx.clearRect(0,0,C.width,C.height)}
+}
+
+// ====== CHECKLIST ======
+const STORAGE_KEY='iivizaciya_checklist_svyazka4_v1';
+const items=document.querySelectorAll('.item[data-key]');
+const totalCount=items.length;
+let wasComplete=false;
+function loadState(){
+  try{const s=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');let c=0;items.forEach(item=>{const cb=item.querySelector('input[type="checkbox"]');if(s[item.dataset.key]){cb.checked=true;item.classList.add('checked');c++}});wasComplete=c===totalCount}catch(e){}
+  updateProgress(false);
+}
+function saveState(){const s={};items.forEach(item=>{s[item.dataset.key]=item.querySelector('input[type="checkbox"]').checked});try{localStorage.setItem(STORAGE_KEY,JSON.stringify(s))}catch(e){}}
+function updateProgress(canCelebrate=true){
+  let c=0;items.forEach(item=>{if(item.querySelector('input[type="checkbox"]').checked)c++});
+  document.getElementById('progressCount').textContent=`${c} / ${totalCount}`;
+  document.getElementById('progressFill').style.width=(totalCount>0?(c/totalCount)*100:0)+'%';
+  const done=document.getElementById('doneBlock');
+  if(c===totalCount){done.classList.add('visible');if(canCelebrate&&!wasComplete){launchConfetti()}wasComplete=true}else{done.classList.remove('visible');wasComplete=false}
+}
+items.forEach(item=>{
+  const cb=item.querySelector('input[type="checkbox"]');
+  item.addEventListener('click',function(e){
+    if(e.target.closest('a'))return;
+    if(e.target!==cb){cb.checked=!cb.checked;cb.dispatchEvent(new Event('change'))}
+  });
+  cb.addEventListener('change',function(){item.classList.toggle('checked',this.checked);saveState();updateProgress(true)});
+});
+function resetProgress(){if(!confirm('Сбросить весь прогресс?'))return;items.forEach(item=>{const cb=item.querySelector('input[type="checkbox"]');cb.checked=false;item.classList.remove('checked')});wasComplete=false;saveState();updateProgress(false)}
+loadState();
+
+// ====== COPY (промпты и команды) ======
+function copyBlock(id, btn){
+  const text=document.getElementById(id).textContent;
+  navigator.clipboard.writeText(text).then(()=>{
+    const orig=btn.innerHTML;
+    btn.classList.add('copied');
+    btn.innerHTML='✅ Скопировано!';
+    setTimeout(()=>{btn.classList.remove('copied');btn.innerHTML=orig;},2000);
+  });
+}
+</script>
+
+<script>
+// клик по .item не срабатывает на вложенных ссылках
+(function() {
+  document.querySelectorAll('.item').forEach(function(item) {
+    var check = item.querySelector('.item__check');
+    if (!check) return;
+    item.addEventListener('click', function(e) {
+      if (e.target.closest('a')) return;
+      if (check.contains(e.target)) return;
+      e.preventDefault();
+      e.stopPropagation();
+    }, true);
+  });
+})();
+</script>
+
+<script>
+// Плавное появление блоков по мере скролла. Класс вешает сам скрипт:
+// если JS отключён, страница обычная — прятать контент стилями нельзя.
+// Проверяем положение блока, а не события пересечения: при прыжке в конец
+// страницы (Cmd+End, ссылка-якорь) наблюдатель пропускал бы блоки, и они
+// остались бы невидимыми.
+(function(){
+  var sel='.section,.module,.event,.stage,.card,.footer';
+  var els=Array.prototype.slice.call(document.querySelectorAll(sel)).filter(function(el){
+    if(el.parentElement && el.parentElement.closest('.reveal')) return false;  // вложенные не прячем дважды
+    if(getComputedStyle(el).position!=='static') return false;                 // липкий прогресс-бар не трогаем
+    el.classList.add('reveal'); return true;
+  });
+  if(!els.length) return;
+  var ticking=false;
+  function sweep(){
+    ticking=false;
+    var edge=window.innerHeight-60;
+    for(var i=els.length-1;i>=0;i--){
+      if(els[i].getBoundingClientRect().top<edge){ els[i].classList.add('is-in'); els.splice(i,1); }
+    }
+    if(!els.length){ window.removeEventListener('scroll',onMove); window.removeEventListener('resize',onMove); }
+  }
+  function onMove(){ if(!ticking){ ticking=true; requestAnimationFrame(sweep); } }
+  window.addEventListener('scroll',onMove,{passive:true});
+  window.addEventListener('resize',onMove);
+  requestAnimationFrame(sweep);   // первый экран проявляется тоже плавно
+})();
+</script>
+</body>
+</html>
