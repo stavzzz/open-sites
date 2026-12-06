@@ -54,21 +54,29 @@ document.getElementById('resetProgress').addEventListener('click', () => {
 });
 
 for (const button of document.querySelectorAll('[data-copy-target]')) {
+  const label = button.textContent;
+  let restoreLabel;
   button.addEventListener('click', async () => {
     const source = document.getElementById(button.dataset.copyTarget);
-    const label = button.textContent;
+    let copied;
     try {
       await navigator.clipboard.writeText(source.textContent);
-      button.textContent = 'Скопировано ✓';
+      copied = true;
     } catch {
       const range = document.createRange();
       range.selectNodeContents(source);
       const selection = window.getSelection();
       selection.removeAllRanges();
       selection.addRange(range);
-      button.textContent = document.execCommand('copy') ? 'Скопировано ✓' : 'Текст выделен. Нажмите Ctrl/Cmd+C';
+      copied = document.execCommand('copy');
     }
-    setTimeout(() => { button.textContent = label; }, 2500);
+    clearTimeout(restoreLabel);
+    button.classList.toggle('is-copied', copied);
+    button.textContent = copied ? 'Скопировано' : 'Текст выделен. Нажмите Ctrl/Cmd+C';
+    restoreLabel = setTimeout(() => {
+      button.classList.remove('is-copied');
+      button.textContent = label;
+    }, 2500);
   });
 }
 
