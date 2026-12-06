@@ -72,11 +72,11 @@ for (const button of document.querySelectorAll('[data-copy-target]')) {
     }
     clearTimeout(restoreLabel);
     button.classList.toggle('is-copied', copied);
-    button.textContent = copied ? 'Скопировано' : 'Текст выделен. Нажмите Ctrl/Cmd+C';
+    button.textContent = copied ? '✅ Скопировано!' : 'Текст выделен. Нажмите Ctrl/Cmd+C';
     restoreLabel = setTimeout(() => {
       button.classList.remove('is-copied');
       button.textContent = label;
-    }, 2500);
+    }, 2000);
   });
 }
 

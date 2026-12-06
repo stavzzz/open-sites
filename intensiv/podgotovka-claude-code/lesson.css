@@ -1,11 +1,15 @@
 .item__body { flex: 1; }
 
-.copy-btn { transition: background-color .16s, border-color .16s, color .16s; }
-.copy-btn:hover, .copy-btn:focus-visible { background: var(--hover); color: var(--text); border-color: var(--link); }
-.copy-btn.is-copied { color: var(--green); border-color: var(--green); background: var(--green-tint); }
-.copy-btn.is-copied::before { content: '✓' / ''; display: inline-block; margin-right: .45em; animation: tick-in .25s ease-out; }
-@keyframes tick-in { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: scale(1); } }
-@media (prefers-reduced-motion: reduce) { .copy-btn, .copy-btn.is-copied::before { animation: none; transition: none; } }
+.copy-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  font: 600 14px/normal var(--mono); letter-spacing: 1px; text-transform: uppercase;
+  padding: 8px 16px; border-radius: 8px; cursor: pointer;
+  color: #9d7cff; background: var(--violet-tint); border: 1px solid rgba(124,91,245,.3);
+  transition: all .2s;
+}
+.copy-btn:hover, .copy-btn:focus-visible { background: rgba(124,91,245,.2); border-color: var(--accent); }
+.copy-btn.is-copied { color: var(--green); background: var(--green-tint); border-color: rgba(52,211,153,.3); }
+@media (prefers-reduced-motion: reduce) { .copy-btn { transition: none; } }
 
 .shot-preview {
   display: block; width: min(100%, 520px); margin: 12px 0 6px; padding: 0;
