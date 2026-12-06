@@ -12,9 +12,4 @@ for (const preview of document.querySelectorAll('.shot-preview')) {
   });
 }
 
-viewer.addEventListener('click', event => {
-  if (event.target !== viewer) return;
-  const rect = viewer.getBoundingClientRect();
-  if (event.clientX < rect.left || event.clientX > rect.right ||
-      event.clientY < rect.top || event.clientY > rect.bottom) viewer.close();
-});
+fullImage.addEventListener('click', () => viewer.close());
