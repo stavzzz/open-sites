@@ -106,7 +106,9 @@
   .os-table th { text-align: left; font-weight: 600; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size:14px; text-transform: uppercase; letter-spacing: 1px; padding: 6px 0; border-bottom: 1px solid var(--border); }
   .os-table td { padding: 8px 0; border-bottom: 1px solid var(--border); color: var(--text-secondary); vertical-align: top; }
   .os-table tr:last-child td { border-bottom: none; }
-  .os-table td:first-child { color: var(--text-primary); font-weight: 500; }
+  .os-table td:first-child { color: var(--text-primary); font-weight: 500; padding-right: 16px; }
+  .spoiler__content a { color: #aa90ff; text-underline-offset: .19em; }
+  .spoiler__content a:hover { color: var(--text-primary); }
   .footer { text-align: center; margin-top: 48px; }
   .footer__done { display: none; background: var(--green-soft); border: 1px solid rgba(52,211,153,0.25); border-radius: var(--radius); padding: 32px 24px; margin-bottom: 24px; }
   .footer__done.visible { display: block; animation: popIn .5s cubic-bezier(.34,1.56,.64,1) both; }
@@ -315,7 +317,7 @@
       <div class="spoiler__content">
         <p><strong>Codex</strong> — такой же агент, только от OpenAI и по подписке ChatGPT. Ставится рядом и Claude Code не мешает.</p>
         <p>Берите его, если основная подписка у вас ChatGPT. Команды и логика работы совпадают.</p>
-        <p>Основная линия интенсива идёт через Claude Code: промпты в связках написаны под него.</p>
+        <p>Для него есть отдельный чек-лист этого урока: <a href="https://stavzzz.github.io/open-sites/intensiv/setup-codex/" target="_blank" rel="noopener">«Инфраструктура и вайб-кодинг на Codex»</a>.</p>
       </div>
     </details>
 
