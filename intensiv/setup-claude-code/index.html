@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ИНТЕНСИВ ИИ-ВИЗАЦИЯ | ИНФРАСТРУКТУРА И ВАЙБ-КОДИНГ</title>
+<title>ИНТЕНСИВ ИИ-ВИЗАЦИЯ | ИНФРАСТРУКТУРА И ВАЙБ-КОДИНГ НА CLAUDE CODE</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -117,8 +117,14 @@
   .footer__schedule-title { font-weight: 700; margin-bottom: 8px; font-size:19px; }
   .footer__schedule-row { display: flex; justify-content: space-between; padding: 4px 0; color: var(--text-secondary); }
   .footer__schedule-row span:first-child { color: var(--text-primary); font-weight: 500; }
-  .footer__contact { font-size:17.5px; color: var(--text-secondary); margin-bottom: 20px; }
-  .footer__contact a { color: #2dd4bf; text-decoration: underline; text-decoration-color: rgba(45,212,191,0.4); font-weight: 700; }
+  .footer__contact { font-size:17.5px; color: var(--text-secondary); margin-bottom: 24px; }
+  .footer__contact p { margin: 0 auto 12px; max-width: 640px; line-height: 1.6; text-wrap: balance; }
+  .footer__contact .footer__q { color: var(--text-primary); font-weight: 700; font-size: 20px; }
+  .footer__contact .footer__bye { margin-bottom: 0; }
+  .footer__tg { white-space: nowrap; }
+  @media (max-width: 360px) { .footer__tg { white-space: normal; } }
+  .footer__contact a { color: #2dd4bf; text-decoration: underline; text-decoration-color: rgba(45,212,191,0.4); text-underline-offset: 2px; font-weight: 700; transition: color .2s, text-decoration-color .2s; }
+  .footer__contact a:hover, .footer__contact a:focus-visible { color: #5eead4; text-decoration-color: #5eead4; }
   .btn-reset { background: none; border: 1px solid var(--border); color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size:15px; padding: 8px 20px; border-radius: 100px; cursor: pointer; transition: all .2s; }
   .btn-reset:hover { border-color: var(--red); color: var(--red); }
   #confetti-canvas { position: fixed; inset: 0; z-index: 9999; pointer-events: none; }
@@ -171,14 +177,19 @@
   .footer__final-part3 { background:linear-gradient(135deg,rgba(251,191,36,0.08),rgba(219,39,119,0.08)); border:1px solid rgba(251,191,36,0.25); border-radius:var(--radius); padding:34px 24px; margin-bottom:24px; text-align:center; position:relative; overflow:hidden; }
   .footer__final-part3::before { content:''; position:absolute; inset:0; background:radial-gradient(circle at 20% 0%, rgba(251,191,36,0.12), transparent 50%), radial-gradient(circle at 80% 100%, rgba(219,39,119,0.12), transparent 50%); pointer-events:none; }
   .footer__final-emoji { font-size:67.5px; margin-bottom:12px; line-height:1; position:relative; }
-  .footer__final-text { font-size:30px; font-weight:800; background:linear-gradient(90deg,#fbbf24,#db2777); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:10px; letter-spacing:-0.4px; position:relative; }
+  .footer__final-text { font-size:30px; font-weight:800; background:linear-gradient(90deg,#fbbf24,#db2777); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:10px; letter-spacing:-0.4px; line-height:1.2; position:relative; }
   .footer__final-sub { font-size:19px; color:var(--text-secondary); line-height:1.6; max-width:700px; margin:0 auto; position:relative; }
   .header__goal{max-width:640px;margin:20px auto 0;padding:18px 24px;background:var(--green-soft);border:1px solid rgba(52,211,153,0.25);border-radius:var(--radius);text-align:left;animation:fadeDown .6s ease .25s both;}
   .header__goal-label{display:block;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);margin-bottom:10px;}
   .header__goal-list{list-style:none;display:flex;flex-direction:column;gap:7px;}
   .header__goal-list li{font-size:17px;color:var(--text-primary);line-height:1.5;display:flex;align-items:flex-start;gap:9px;}
   .header__goal-list li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0;line-height:1.5;}
-  .header__time{display:inline-flex;align-items:center;justify-content:center;margin-top:20px;font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:1;color:var(--text-muted);border:1px solid var(--border);padding:10px 18px;border-radius:100px;animation:fadeDown .6s ease .35s both;}
+  .header__time{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:24px;font:500 14px/1.5 'Onest',sans-serif;color:#aaa5bb;animation:fadeDown .6s ease .35s both;}
+  .route{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:24px 0 0;padding:0;animation:fadeDown .6s ease .3s both;}
+  .route li{display:inline-flex;align-items:center;gap:8px;color:#aaa5bb;font:500 13px/1.5 'JetBrains Mono',monospace;}
+  .route li span{padding:6px 12px;border-radius:8px;border:1px solid var(--border-accent);background:var(--bg-card);}
+  .route li + li::before{content:'➜';color:#aa90ff;}
+  @media (prefers-reduced-motion:reduce){.route,.header__time{animation:none;}}
   .reveal{opacity:0;transform:translateY(16px);}
   .reveal.is-in{opacity:1;transform:none;transition:opacity .55s ease,transform .55s ease;}
   @media (prefers-reduced-motion:reduce){.reveal,.reveal.is-in{opacity:1;transform:none;transition:none;}}
@@ -206,8 +217,8 @@
 <div class="wrapper">
 
   <header class="header">
-    <div class="header__badge">ИНТЕНСИВ ИИ-ВИЗАЦИЯ</div>
-    <h1 class="header__title">Инфраструктура <span>и вайб-кодинг</span></h1>
+    <div class="header__badge">ИНТЕНСИВ ИИ-ВИЗАЦИЯ · ПОТОК 5</div>
+    <h1 class="header__title">Инфраструктура и вайб-кодинг на&nbsp;<span>Claude&nbsp;Code</span></h1>
     <div class="header__goal">
       <span class="header__goal-label">Что получите в итоге</span>
       <ul class="header__goal-list">
@@ -218,7 +229,16 @@
         <li>Telegram-бота, который понимает текст и&nbsp;голосовые</li>
       </ul>
     </div>
-    <div class="header__time">⏳ Время прохождения: 4–6 часов · 10 коротких видео</div>
+    <ol class="route" aria-label="Маршрут урока">
+      <li><span>Claude Code</span></li>
+      <li><span>DCG</span></li>
+      <li><span>GitHub + MCP</span></li>
+      <li><span>Сервер</span></li>
+      <li><span>OpenClaw</span></li>
+      <li><span>ChatGPT</span></li>
+      <li><span>Telegram</span></li>
+    </ol>
+    <div class="header__time"><span aria-hidden="true">⏳</span> Время прохождения: 4–6 часов</div>
   </header>
 
   <div class="progress-wrap">
@@ -1080,10 +1100,19 @@ ssh -L 18789:127.0.0.1:18789 my-server, затем http://127.0.0.1:18789/
   <div class="footer">
     <div class="footer__done" id="doneBlock">
       <div class="footer__done-emoji">🎉</div>
-      <div class="footer__done-text">Инфраструктура готова!</div>
-      <div class="footer__done-sub">Контур собран целиком: редактор, защита, сервер, OpenClaw и бот в Telegram. Можно браться за связки.</div>
+      <div class="footer__done-text">Контур проверен</div>
+      <div class="footer__done-sub">Все пункты отмечены: редактор, защита, сервер, OpenClaw и бот в Telegram работают.</div>
     </div>
-    <div class="footer__contact">Возникли вопросы? Напишите <a href="https://t.me/stavzzz" target="_blank" class="tg">@stavzzz</a> в&nbsp;Telegram</div>
+    <section class="footer__final-part3" aria-labelledby="setup-complete">
+      <div class="footer__final-emoji" aria-hidden="true">🛠️</div>
+      <h2 class="footer__final-text" id="setup-complete">Инфраструктура готова!</h2>
+      <p class="footer__final-sub">У вас настроен Claude Code с&nbsp;защитой DCG, подключены GitHub и&nbsp;MCP, на сервере работает OpenClaw, а&nbsp;бот в&nbsp;Telegram отвечает на текст и&nbsp;голосовые. Можно браться за связки.</p>
+    </section>
+    <div class="footer__contact" id="contacts">
+      <p class="footer__q">Возникли вопросы?</p>
+      <p>Напишите в&nbsp;учебный чат потока или в&nbsp;личные сообщения<br><span class="footer__tg"><a href="https://t.me/stavzzz" target="_blank" rel="noopener">@stavzzz</a> или <a href="https://t.me/mariya_eliseeva_v" target="_blank" rel="noopener">@mariya_eliseeva_v</a></span> в&nbsp;Telegram</p>
+      <p class="footer__bye">Спасибо и&nbsp;на&nbsp;связи!</p>
+    </div>
     <button class="btn-reset" onclick="resetProgress()">Сбросить прогресс</button>
   </div>
 
@@ -1152,7 +1181,7 @@ function animate(){
 }
 
 // ====== CHECKLIST ======
-const STORAGE_KEY='iivizaciya_intensiv_setup_v1';
+const STORAGE_KEY='iivizaciya_intensiv_setup_claude_code_v1';
 const items=document.querySelectorAll('.item[data-key]');
 const totalCount=items.length;
 let wasComplete=false;
