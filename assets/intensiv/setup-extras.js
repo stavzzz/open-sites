@@ -68,6 +68,19 @@
     wrap.querySelector('.progress-top')?.append(reset);
   }
 
+  // Fast jump (250 ms) to a part, landing just below the sticky progress bar
+  const jumpTo = section => {
+    const target = Math.max(0, scrollY + section.getBoundingClientRect().top - wrap.offsetHeight - 16);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { scrollTo(0, target); return; }
+    const from = scrollY, dist = target - from, t0 = performance.now(), dur = 250;
+    const step = now => {
+      const k = Math.min(1, (now - t0) / dur), ease = 1 - Math.pow(1 - k, 3);
+      scrollTo(0, from + dist * ease);
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
   const parts = sections.map((section, i) => {
     const num = section.querySelector('.section__num')?.textContent.trim() || String(i + 1);
     const title = section.querySelector('.section__title')?.textContent.trim() || '';
@@ -80,7 +93,7 @@
     bar.className = 'progress-step__bar';
     bar.append(document.createElement('i'));
     seg.append(bar);
-    seg.addEventListener('click', () => section.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }));
+    seg.addEventListener('click', () => jumpTo(section));
     steps.append(seg);
     const card = section.querySelector('.section__card');
     const doneNote = [...card.querySelectorAll(':scope > .note--green')].find(n => n.querySelector('.note__icon')?.textContent.includes('✅'));

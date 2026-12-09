@@ -30,7 +30,7 @@ body:has(#shot-viewer[open]) { overflow: hidden; }
 .viewer-close:hover, .viewer-close:focus-visible { border-color: #aa90ff; }
 
 /* Staged progress: one clickable segment per part; amber = current, green = done */
-.progress-wrap { top: 0 !important; border-radius: 0 0 var(--radius) var(--radius) !important; background: #171728 !important; border: 1px solid rgba(124,91,245,.4) !important; border-top: 0 !important; box-shadow: 0 10px 28px rgba(0,0,0,.55), 0 1px 0 rgba(157,124,255,.15) inset; backdrop-filter: none !important; }
+.progress-wrap { top: 0 !important; border-radius: var(--radius) !important; background: #171728 !important; border: 1px solid rgba(124,91,245,.4) !important; box-shadow: 0 10px 28px rgba(0,0,0,.55), 0 1px 0 rgba(157,124,255,.15) inset; backdrop-filter: none !important; }
 .progress-wrap .progress-bar { display: none; }
 .progress-steps { display: flex; gap: 4px; }
 .progress-step { position: relative; flex: 1; padding: 6px 0; border: 0; background: none; cursor: pointer; }
