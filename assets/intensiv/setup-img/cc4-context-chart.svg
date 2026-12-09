@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="660" viewBox="0 0 570 330">
+  <!-- Schematic, not a measurement: model quality vs how full the context window is (Stas 09.12.2026) -->
+  <rect width="570" height="330" rx="10" fill="#0a0a0f"/>
+  <rect x="70" y="40" width="282" height="220" fill="#34d399" fill-opacity=".08"/>
+  <rect x="352" y="40" width="94" height="220" fill="#fbbf24" fill-opacity=".12"/>
+  <rect x="446" y="40" width="94" height="220" fill="#f87171" fill-opacity=".14"/>
+  <g font-family="Onest, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="600" text-anchor="middle">
+    <text x="211" y="30" font-size="17" fill="#34d399">в полную силу</text>
+    <text x="399" y="30" font-size="15" fill="#fbbf24">осторожно</text>
+    <text x="493" y="68" font-size="15" fill="#f87171">новая</text>
+    <text x="493" y="86" font-size="15" fill="#f87171">сессия</text>
+  </g>
+  <g stroke="#8b879e" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M70 260 H552"/><path d="M544 254 L553 260 L544 266"/>
+    <path d="M70 260 V22"/><path d="M64 30 L70 21 L76 30"/>
+  </g>
+  <path d="M70,51 L330,53 C370,55 390,58 399,62 C420,72 435,90 446,106 C465,140 480,185 493,205 C510,232 525,246 540,251" fill="none" stroke="#9d7cff" stroke-width="4" stroke-linecap="round"/>
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15" fill="#8b879e" text-anchor="middle">
+    <text x="70" y="282">0%</text><text x="164" y="282">20</text><text x="258" y="282">40</text>
+    <text x="352" y="282">60</text><text x="446" y="282">80</text><text x="528" y="282">100%</text>
+  </g>
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" fill="#8b879e" text-anchor="end">
+    <text x="62" y="56">max</text><text x="62" y="260">0</text>
+  </g>
+  <g font-family="Onest, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#c9c5d8">
+    <text x="552" y="310" text-anchor="end">сколько контекста занято →</text>
+    <text transform="translate(34 40) rotate(-90)" text-anchor="end">«IQ» модели →</text>
+  </g>
+</svg>

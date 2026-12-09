@@ -129,7 +129,5 @@ body:has(#shot-viewer[open]) { overflow: hidden; }
 .pop-btn.has-tip[data-tip]::after { right: auto; left: 0; }
 .btn-reset.has-tip[data-tip]::after { top: auto; bottom: calc(100% + 8px); left: 50%; right: auto; transform: translateX(-50%); }
 
-/* Context chart in part 4: schematic quality vs context fill (Stas 09.12.2026) */
-.ctx-chart { margin: 16px 0 8px; }
-.ctx-chart svg { display: block; width: 100%; max-width: 600px; margin: 0 auto; height: auto; background: var(--bg-deep); border: 1px solid var(--border-accent); border-radius: 10px; }
-.ctx-chart figcaption { margin-top: 8px; color: var(--text-secondary); font-size: 15px; line-height: 1.45; text-align: center; }
+/* No fade-in while jumping to a part: blocks appear at once instead of flashing */
+html.is-jumping .reveal { transition: none !important; }

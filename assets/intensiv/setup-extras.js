@@ -91,6 +91,13 @@
   const docTop = el => { let y = 0; for (; el; el = el.offsetParent) y += el.offsetTop; return y; };
   const jumpTo = section => {
     const targetOf = () => Math.max(0, docTop(section) - wrap.offsetHeight - 16);
+    // Blocks fade in as you scroll; after a jump they would all fade in at once and the screen flashes dark.
+    // Show every block up to the target at once, without the fade.
+    const root = document.documentElement;
+    root.classList.add('is-jumping');
+    const limit = docTop(section) + innerHeight;
+    for (const el of document.querySelectorAll('.reveal:not(.is-in)')) if (docTop(el) < limit) el.classList.add('is-in');
+    setTimeout(() => root.classList.remove('is-jumping'), 600);
     let userMoved = false;
     const stop = () => { userMoved = true; };
     for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, stop, { once: true, passive: true });
