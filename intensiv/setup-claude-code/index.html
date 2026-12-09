@@ -488,95 +488,283 @@
     <span class="part-tag">видео 3</span>
   </div>
   <div class="section__card">
-    <div class="note note--green"><span class="note__icon">🎯</span><span><strong>Что получите в этой части:</strong> команды, которыми вы управляете агентом каждый день, разобранный интерфейс и файл с правилами, который агент читает перед работой.</span></div>
-
-    <div class="note note--info"><span class="note__icon">⌨️</span><span>Команды — короткие указания для Claude Code. Пишутся в чате и начинаются со слэша <strong>/</strong>. Наберёте слэш — Claude покажет меню со списком.</span></div>
-
-    <div class="item" data-key="cmd-basic"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <div class="note note--green"><span class="note__icon">🎯</span><span><strong>Что получите в этой части:</strong> модель и режим под задачу, настроенное расширение, понятное окно чата, контроль лимитов, главные команды и общий файл правил CLAUDE.md.</span></div>
+    <div class="note note--info"><span class="note__icon">🧠</span><span><strong>Модели и режимы.</strong> От модели зависят качество ответа, скорость и расход лимита. Режим решает, что агент делает сам, а о чём спрашивает вас.</span></div>
+    <div class="item" data-key="model-pick"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
-        <div class="item__text">Разобрать команды и попробовать каждую</div>
-        <div class="item__hint">
-          <table class="os-table">
-            <tr><th>Команда</th><th>Зачем нужна</th></tr>
-            <tr><td>/context</td><td>Показывает, сколько памяти диалога занято и сколько осталось</td></tr>
-            <tr><td>/compact</td><td>Сжимает диалог, когда память кончается: работа продолжается, начало не теряется</td></tr>
-            <tr><td>/clear</td><td>Очищает диалог и начинает с чистого листа</td></tr>
-            <tr><td>/model</td><td>Выбор модели: Opus — для сложного, Haiku — для простого и быстрого</td></tr>
-            <tr><td>/effort</td><td>Насколько глубоко Claude думает: глубже — точнее, но дольше и дороже</td></tr>
-            <tr><td>/doctor</td><td>Проверяет, что Claude Code установлен правильно; показывает, что сломано</td></tr>
-            <tr><td>/rewind</td><td>Откат на шаг назад, если что-то пошло не так</td></tr>
-          </table>
-        </div>
+        <div class="item__text">Выбрать модель под задачу</div>
+        <div class="item__hint">Нажмите на название модели внизу поля ввода (на скрине <strong>Opus 5.5 High</strong>) или наберите <strong>/model</strong>. Откроется список моделей.<table class="os-table"><tr><th>Модель</th><th>Для чего</th></tr><tr><td>Default (recommended)</td><td>Рекомендуемый вариант. Сейчас это Opus 5.5</td></tr><tr><td>Opus 5.5</td><td>Основная модель: сложные задачи, повседневная работа и долгие задачи агента</td></tr><tr><td>Fable 5.2</td><td>Самая сильная: трудные рассуждения и длинные многошаговые задачи. У неё отдельный недельный лимит</td></tr><tr><td>Sonnet 5.5</td><td>Быстрая и умная: простые повседневные задачи</td></tr><tr><td>Haiku 5.5</td><td>Самая быстрая: короткие ответы, разбор и сортировка текста</td></tr><tr><td>Fable 5.1</td><td>Прошлая версия Fable. Выбирайте Fable 5.2</td></tr><tr><td>Haiku 4.5</td><td>Прошлая версия Haiku. Выбирайте Haiku 5.5</td></tr></table>Не знаете, какую выбрать? Оставьте <strong>Default</strong>.</div>
+        <figure class="lesson-shot"><button type="button" class="shot-preview" aria-haspopup="dialog" aria-label="Увеличить скриншот: Список моделей Claude Code, снизу Effort и Ultracode"><img src="../../assets/intensiv/setup-img/cc3-model-picker.png" alt="Список моделей Claude Code, снизу Effort и Ultracode" loading="lazy"></button><figcaption>Стрелка: кнопка выбора модели. В рамке снизу Effort и Ultracode</figcaption></figure>
       </div>
     </div>
-
-    <div class="note note--warn"><span class="note__icon">💬</span><span><strong>Одна задача — один диалог.</strong> Память диалога ограничена. Чем длиннее переписка, тем дороже каждый следующий ответ и тем чаще агент теряет начало. Закончили задачу — <strong>/clear</strong> и начинайте следующую заново.</span></div>
-
-    <div class="item" data-key="ui-tour"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <div class="item" data-key="effort"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
-        <div class="item__text">Разобраться в интерфейсе: шесть мест, куда вы будете смотреть</div>
-        <div class="item__hint">
-          • <strong>Открыть другой проект</strong> — File → Open Folder, выбираете нужную папку внутри «VIBE CODING»<br>
-          • <strong>Выбор модели</strong> — переключается в интерфейсе или командой /model<br>
-          • <strong>Режим размышления</strong> — Thinking и /effort: чем глубже, тем дольше и дороже ответ<br>
-          • <strong>Остаток памяти диалога</strong> — виден в интерфейсе и по команде /context<br>
-          • <strong>Список сессий</strong> — панель слева: прошлые диалоги по этой папке, к любому можно вернуться<br>
-          • <strong>Аккаунт и лимиты</strong> — сколько запросов израсходовано по подписке
-        </div>
+        <div class="item__text">Выбрать Effort: насколько глубоко Claude думает</div>
+        <div class="item__hint"><strong>Effort</strong> — глубина размышлений перед ответом. Меняется ползунком в том же списке моделей или командой <strong>/effort</strong>.<ul class="hint-list"><li><strong>low, medium:</strong> быстрее и экономнее, для простых задач.</li><li><strong>high, xhigh:</strong> глубже, для сложных задач. Точнее, но дольше и тратит больше лимита.</li><li><strong>max:</strong> предел, для самых трудных задач. Действует только в текущей сессии. На простой задаче будет думать дольше, чем нужно.</li></ul>Выбранный уровень, кроме max, Claude запоминает для этой модели. Для начала поставьте <strong>high</strong> и проверьте, что он виден рядом с надписью Effort.</div>
       </div>
     </div>
-
+    <div class="item" data-key="ultracode"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Понять, что делает Ultracode</div>
+        <div class="item__hint">Посмотрите под Effort: там переключатель <strong>Ultracode</strong>. Если строки нет, ваша модель его не поддерживает, переходите дальше. Когда он включён, Claude перед каждой большой задачей сам составляет план работ и раздаёт части нескольким агентам-помощникам. С крупными задачами так справляется лучше, но тратит больше лимита. Для обычной работы держите его выключенным.</div>
+      </div>
+    </div>
+    <div class="item" data-key="perm-modes"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Разобрать режимы разрешений</div>
+        <div class="item__hint">Кнопка справа внизу поля ввода (на скрине <strong>Bypass permissions</strong>) открывает список режимов. Переключать по кругу можно клавишами <strong>Shift + Tab</strong>.<table class="os-table"><tr><th>Режим</th><th>Что делает агент</th></tr><tr><td>Manual</td><td>Спрашивает разрешение перед правкой файлов и большинством команд</td></tr><tr><td>Accept edits</td><td>Правит и удаляет файлы проекта без вопросов</td></tr><tr><td>Plan</td><td>Изучает проект и показывает план, ничего не меняя</td></tr><tr><td>Auto</td><td>Сам решает, что безопасно, опасное блокирует, спрашивает редко</td></tr><tr><td>Bypass permissions</td><td>Выполняет любые команды без вопросов, даже опасные. Работайте в нём только с защитой DCG из части 2</td></tr></table>Effort и Ultracode есть и в этом меню: они те же, что в списке моделей.</div>
+        <figure class="lesson-shot"><button type="button" class="shot-preview shot-preview--narrow" aria-haspopup="dialog" aria-label="Увеличить скриншот: Меню режимов разрешений Claude Code"><img src="../../assets/intensiv/setup-img/cc3-mode-picker.png" alt="Меню режимов разрешений Claude Code" loading="lazy"></button><figcaption>Меню режимов. Сверху подсказка: Shift + Tab переключает режим</figcaption></figure>
+      </div>
+    </div>
+    <div class="item" data-key="plan-mode"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Попробовать режим Plan</div>
+        <div class="item__hint">Plan нужен, когда задача большая и вы хотите сначала увидеть, что агент собирается делать.<ol class="hint-list"><li>Выберите <strong>Plan</strong> в меню режимов или клавишами Shift + Tab.</li><li>Отправьте промпт ниже и ответьте на три вопроса Claude о бизнесе.</li><li>Claude напишет план. Пока вы его не одобрите, файлы он не меняет.</li><li>Прочитайте план: попросите поправить или одобрите.</li><li>После выполнения откройте README.md в списке файлов слева и проверьте описание бизнеса.</li></ol></div>
+      </div>
+    </div>
+    <div class="cmd-copy">
+      <span class="cmd-copy__text" id="promptPlanTry">Составь план, как оформить в этой папке файл README.md с описанием моего бизнеса. Сначала задай мне 3 вопроса о бизнесе.</span>
+      <button class="btn-copy" onclick="copyBlock('promptPlanTry',this)">📋 Копировать промпт</button>
+    </div>
+    <div class="note note--info"><span class="note__icon">⚙️</span><span><strong>Настройки расширения.</strong> Делаются один раз. Дальше Claude Code открывается сразу в нужном режиме и с удобными клавишами.</span></div>
+    <div class="item" data-key="open-settings"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Открыть настройки Claude Code</div>
+        <div class="item__hint"><ol class="hint-list"><li>Нажмите шестерёнку слева внизу окна VS Code.</li><li>В меню выберите <strong>Settings</strong>. Быстрее: <strong>Cmd + запятая</strong> на macOS или <strong>Ctrl + запятая</strong> на Windows.</li><li>В строке поиска сверху наберите <strong>claude code</strong>: останутся только настройки Claude Code.</li></ol></div>
+        <figure class="lesson-shot"><button type="button" class="shot-preview shot-preview--narrow" aria-haspopup="dialog" aria-label="Увеличить скриншот: Шестерёнка настроек в левом нижнем углу VS Code"><img src="../../assets/intensiv/setup-img/cc3-gear.png" alt="Шестерёнка настроек в левом нижнем углу VS Code" loading="lazy"></button><figcaption>Шестерёнка слева внизу</figcaption></figure>
+        <figure class="lesson-shot"><button type="button" class="shot-preview shot-preview--narrow" aria-haspopup="dialog" aria-label="Увеличить скриншот: Меню шестерёнки, пункт Settings"><img src="../../assets/intensiv/setup-img/cc3-settings-menu.png" alt="Меню шестерёнки, пункт Settings" loading="lazy"></button><figcaption>В меню выберите Settings</figcaption></figure>
+      </div>
+    </div>
+    <div class="note note--warn"><span class="note__icon">🛡️</span><span><strong>Bypass permissions — только после части 2.</strong> Включайте его, когда DCG уже заблокировал пробное удаление. DCG останавливает опасные команды, но не проверяет прямую правку файлов и команды внутри скриптов. Файл, который агент испортил прямой правкой, можно вернуть командой /rewind, о ней ниже.</span></div>
+    <div class="item" data-key="permissions-mode"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Сделать Bypass permissions режимом по умолчанию</div>
+        <div class="item__hint"><ol class="hint-list"><li>Поставьте галочку <strong>Allow Dangerously Skip Permissions</strong>: без неё режим Bypass permissions недоступен.</li><li>Найдите <strong>Initial Permission Mode</strong> и выберите <strong>bypassPermissions</strong>.</li></ol>Каждая новая сессия будет стартовать в этом режиме, и агент перестанет спрашивать разрешение на каждый шаг.</div>
+        <figure class="lesson-shot"><button type="button" class="shot-preview shot-preview--wide" aria-haspopup="dialog" aria-label="Увеличить скриншот: Настройки VS Code: поиск claude code и Initial Permission Mode со значением bypassPermissions"><img src="../../assets/intensiv/setup-img/cc3-settings-bypass.png" alt="Настройки VS Code: поиск claude code и Initial Permission Mode со значением bypassPermissions" loading="lazy"></button><figcaption>Наберите claude code в поиске и выберите bypassPermissions</figcaption></figure>
+      </div>
+    </div>
+    <div class="item" data-key="new-look"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Включить новый вид Claude Code</div>
+        <div class="item__hint">Найдите <strong>New Look</strong>. Галочка уже стоит — переходите к следующему пункту. Если нет, поставьте её: справа внизу появится окно, нажмите <strong>Reload window</strong>. VS Code перезагрузит окно, а текущая работа Claude прервётся, поэтому делайте это, когда агент ничего не делает.</div>
+        <figure class="lesson-shot"><button type="button" class="shot-preview shot-preview--wide" aria-haspopup="dialog" aria-label="Увеличить скриншот: Настройка New Look с галочкой"><img src="../../assets/intensiv/setup-img/cc3-new-look.png" alt="Настройка New Look с галочкой" loading="lazy"></button><figcaption>Галочка New Look</figcaption></figure>
+        <figure class="lesson-shot"><button type="button" class="shot-preview" aria-haspopup="dialog" aria-label="Увеличить скриншот: Окно с кнопкой Reload window"><img src="../../assets/intensiv/setup-img/cc3-reload.png" alt="Окно с кнопкой Reload window" loading="lazy"></button><figcaption>Нажмите Reload window</figcaption></figure>
+      </div>
+    </div>
+    <div class="item" data-key="send-keys"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Настроить Enter: новая строка, Cmd + Enter: отправить</div>
+        <div class="item__hint">Поставьте галочку <strong>Use Ctrl Enter To Send</strong>. Теперь <strong>Enter</strong> переносит строку, а сообщение уходит по <strong>Cmd + Enter</strong> (на Windows <strong>Ctrl + Enter</strong>). Длинную задачу можно писать с абзацами: она не уйдёт раньше времени.</div>
+        <figure class="lesson-shot"><button type="button" class="shot-preview shot-preview--wide" aria-haspopup="dialog" aria-label="Увеличить скриншот: Настройка Use Ctrl Enter To Send с галочкой"><img src="../../assets/intensiv/setup-img/cc3-ctrl-enter.png" alt="Настройка Use Ctrl Enter To Send с галочкой" loading="lazy"></button><figcaption>Галочка Use Ctrl Enter To Send</figcaption></figure>
+      </div>
+    </div>
+    <div class="item" data-key="new-session-key"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Включить Cmd + N для новой сессии</div>
+        <div class="item__hint">Поставьте галочку <strong>Enable New Conversation Shortcut</strong>. Теперь щёлкните в окне Claude Code и нажмите <strong>Cmd + N</strong> (на Windows <strong>Ctrl + N</strong>): откроется новая сессия. Если курсор стоит в файле, это сочетание создаст новый файл, а не сессию.</div>
+        <figure class="lesson-shot"><button type="button" class="shot-preview shot-preview--wide" aria-haspopup="dialog" aria-label="Увеличить скриншот: Настройка Enable New Conversation Shortcut с галочкой"><img src="../../assets/intensiv/setup-img/cc3-new-session-key.png" alt="Настройка Enable New Conversation Shortcut с галочкой" loading="lazy"></button><figcaption>Галочка Enable New Conversation Shortcut</figcaption></figure>
+      </div>
+    </div>
+    <div class="item" data-key="archive-days"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Выбрать, когда старые сессии уходят в архив</div>
+        <div class="item__hint"><strong>Archive Inactive Sessions</strong> убирает в архив сессии, в которых давно ничего не происходило. По умолчанию через 14 дней. Можно выбрать 1, 2 или 7 дней, а <strong>Never</strong> выключает архив. Открытые, работающие и непрочитанные сессии в архив не уходят. Архив лежит в панели сессий, в группе <strong>Archived sessions</strong>.</div>
+        <figure class="lesson-shot"><button type="button" class="shot-preview shot-preview--wide" aria-haspopup="dialog" aria-label="Увеличить скриншот: Настройка Archive Inactive Sessions со списком сроков"><img src="../../assets/intensiv/setup-img/cc3-archive.png" alt="Настройка Archive Inactive Sessions со списком сроков" loading="lazy"></button><figcaption>Срок архивации: по умолчанию 14 дней</figcaption></figure>
+      </div>
+    </div>
+    <details class="spoiler">
+      <summary>Что значат остальные настройки Claude Code</summary>
+      <div class="spoiler__content">
+        <p>Трогать их не обязательно: значения по умолчанию подходят. Короткая расшифровка, если станет интересно.</p>
+        <table class="os-table"><tr><th>Настройка</th><th>Что делает</th></tr><tr><td>Preferred Location</td><td>Где открывается Claude Code: вкладкой редактора или в боковой панели</td></tr><tr><td>Attach Open File</td><td>Добавляет в сообщение путь к файлу, открытому в редакторе</td></tr><tr><td>Attach Selection</td><td>Добавляет в сообщение текст, который вы выделили в редакторе</td></tr><tr><td>Prompt Suggestions</td><td>После ответа подсказывает следующее сообщение. Немного тратит лимит</td></tr><tr><td>Context Usage Threshold</td><td>С какого процента занятой памяти показывать счётчик в поле ввода. 0 — с первого ответа</td></tr><tr><td>Focus View</td><td>Сворачивает действия агента в строки, на виду остаётся только переписка</td></tr><tr><td>Hide Onboarding</td><td>Прячет обучающий список Learn Claude Code</td></tr><tr><td>Continue After Reload</td><td>Продолжает прерванный шаг после перезагрузки окна, если прошло меньше часа</td></tr><tr><td>Lock Editor Groups</td><td>Файлы открываются отдельно, а не рядом с вкладкой Claude Code</td></tr><tr><td>Autosave</td><td>Сохраняет файл перед тем, как Claude его прочитает или изменит</td></tr><tr><td>Show Fix Actions</td><td>Показывает кнопку «Fix with Claude Code» у ошибок и упавших тестов</td></tr><tr><td>Respect Git Ignore</td><td>Не предлагает через @ файлы, скрытые в .gitignore</td></tr><tr><td>Escape Stops Claude</td><td>Клавиша Esc останавливает Claude во время работы</td></tr><tr><td>Enable Reopen Closed Session Shortcut</td><td>Cmd + Shift + T (Ctrl + Shift + T) открывает заново закрытую вкладку сессии</td></tr><tr><td>Use Terminal</td><td>Открывает Claude Code в терминале вместо панели</td></tr><tr><td>Use Python Environment</td><td>Команды агента запускаются в Python-окружении проекта</td></tr><tr><td>Environment Variables</td><td>Переменные окружения для сессий</td></tr></table>
+      </div>
+    </details>
+    <div class="note note--info"><span class="note__icon">💬</span><span><strong>Окно чата.</strong> Кнопки поля ввода и шапки сессии, которыми вы пользуетесь каждый день.</span></div>
+    <div class="item" data-key="plus-menu"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Разобрать кнопку «+» в поле ввода</div>
+        <div class="item__hint"><table class="os-table"><tr><th>Пункт</th><th>Что делает</th></tr><tr><td>Attach file</td><td>Прикрепляет файл с компьютера: картинку, PDF, документ</td></tr><tr><td>Mention file</td><td>Выбирает файл из папки проекта. То же, что набрать @</td></tr><tr><td>Browse the web</td><td>Даёт Claude браузер, чтобы он открывал сайты. Нужно расширение Claude in Chrome</td></tr></table>Картинку или скриншот можно вставить прямо в чат: <strong>Cmd + V</strong> (на Windows <strong>Ctrl + V</strong>).</div>
+        <figure class="lesson-shot"><button type="button" class="shot-preview shot-preview--narrow" aria-haspopup="dialog" aria-label="Увеличить скриншот: Меню кнопки плюс: Attach file, Mention file, Browse the web"><img src="../../assets/intensiv/setup-img/cc3-plus.png" alt="Меню кнопки плюс: Attach file, Mention file, Browse the web" loading="lazy"></button><figcaption>Кнопка «+» слева внизу поля ввода</figcaption></figure>
+      </div>
+    </div>
     <div class="item" data-key="tag-file"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
-        <div class="item__text">Указать агенту конкретный файл через собаку</div>
+        <div class="item__text">Указать агенту конкретный файл через @</div>
         <div class="item__hint">Наберите в чате <strong>@</strong> — появится список файлов проекта. Выберите нужный, и агент будет работать именно с ним, а не искать по всей папке.<br>Так же добавляют картинки и документы: <strong>@отчёт.pdf</strong>, <strong>@скриншот.png</strong>.</div>
       </div>
     </div>
-
-    <div class="item" data-key="permissions-mode"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <div class="item" data-key="voice"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
-        <div class="item__text">Найти режимы разрешений и включить Bypass Permissions</div>
-        <div class="item__hint">По умолчанию Claude Code спрашивает разрешение перед каждым действием. В режиме <strong>Bypass Permissions</strong> он перестаёт спрашивать и работает без остановок.<br>Режим экономит время на длинных задачах. Включайте его после части 2: DCG уже проверяет команды.</div>
+        <div class="item__text">Надиктовать задачу голосом</div>
+        <div class="item__hint">Нажмите микрофон справа в поле ввода или <strong>Cmd + D</strong> (на Windows <strong>Ctrl + D</strong>) и говорите. Текст появляется в поле, отправляете его вы. Русский язык Claude понимает.<ul class="hint-list"><li>Запись останавливается через 10 минут или после минуты тишины.</li><li>Если окно Claude Code скрыто — через 2 минуты или после 15 секунд тишины.</li><li>Расшифровка голоса лимит подписки не тратит.</li></ul></div>
+        <figure class="lesson-shot"><button type="button" class="shot-preview" aria-haspopup="dialog" aria-label="Увеличить скриншот: Поле ввода с включённым микрофоном и надиктованным текстом"><img src="../../assets/intensiv/setup-img/cc3-voice.png" alt="Поле ввода с включённым микрофоном и надиктованным текстом" loading="lazy"></button><figcaption>Микрофон справа в поле ввода</figcaption></figure>
       </div>
     </div>
-
-    <div class="note note--info"><span class="note__icon">📄</span><span><strong>CLAUDE.md</strong> — файл с постоянными правилами. Claude Code читает его первым и держит в памяти всё время работы. Лежит в корне папки проекта.<br>Ниже — образец. Скопируйте, замените текст под себя и сохраните как <strong>CLAUDE.md</strong>.</span></div>
-
-    <div class="code-block">
-      <span class="code-block__label">образец CLAUDE.md</span>
-      <div class="code-block__scroll" id="claudeMdSample"># Кто я
-Владелец студии интерьерного дизайна, в команде 6 человек. Не программист.
-
-# Что за проект
-Внутренние ИИ-помощники студии: бот-секретарь, учёт расходов, база знаний по услугам.
-
-# Как отвечать
-- По-русски, коротко, без лишней теории.
-- Сначала результат, потом объяснение.
-- Незнакомый термин объяснять одной строкой при первом упоминании.
-- Перед изменением файлов показывать план и ждать моего подтверждения.
-
-# Что не трогать
-- Файл .env и любые ключи, токены, пароли.
-- Папку archive.
-- Ничего за пределами этой папки.
-
-# Где что лежит
-- docs/ — инструкции и регламенты студии
-- bots/ — код ботов
-- README.md — общее описание проекта</div>
-      <button class="btn-copy" onclick="copyBlock('claudeMdSample',this)">📋 Копировать образец</button>
+    <div class="item" data-key="session-header"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Разобраться с шапкой сессии</div>
+        <div class="item__hint">Сверху окна Claude Code слева название сессии, справа три значка.<ul class="hint-list"><li><strong>Название:</strong> нажмите, чтобы переименовать. Понятные имена вроде «Бот отзывов» помогут найти сессию потом.</li><li><strong>Закладка:</strong> сохранённые ответы, о них ниже.</li><li><strong>Часы:</strong> история сессий.</li><li><strong>Облачко с плюсом:</strong> новая сессия. То же делает Cmd + N.</li></ul>Все три значка видны на скрине в следующем пункте.</div>
+      </div>
     </div>
+    <div class="item" data-key="bookmarks"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Сохранять важные ответы в закладки</div>
+        <div class="item__hint">Наведите мышь на ответ Claude и нажмите значок закладки под ним. Ответ попадёт в список закладок: он открывается значком закладки в шапке или командой <strong>/bookmarks</strong>. Так вы быстро вернётесь к важному плану, инструкции или команде, не листая весь диалог.</div>
+        <figure class="lesson-shot"><button type="button" class="shot-preview shot-preview--narrow" aria-haspopup="dialog" aria-label="Увеличить скриншот: Панель Bookmarks в Claude Code"><img src="../../assets/intensiv/setup-img/cc3-bookmarks.png" alt="Панель Bookmarks в Claude Code" loading="lazy"></button><figcaption>Значок закладки в шапке открывает сохранённые ответы</figcaption></figure>
+      </div>
+    </div>
+    <div class="item" data-key="sessions"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Переключаться между сессиями, переименовывать и архивировать</div>
+        <div class="item__hint"><ul class="hint-list"><li><strong>Значок часов</strong> в шапке открывает историю сессий.</li><li><strong>Local</strong> — сессии на этом компьютере. <strong>Cloud</strong> — сессии, запущенные на сайте claude.ai.</li><li><strong>Search sessions</strong> находит сессию по словам.</li><li>Наведите мышь на сессию: <strong>карандаш</strong> переименовывает её, <strong>коробка</strong> отправляет в архив.</li></ul></div>
+        <figure class="lesson-shot"><button type="button" class="shot-preview" aria-haspopup="dialog" aria-label="Увеличить скриншот: История сессий: вкладки Local и Cloud, поиск, список сессий"><img src="../../assets/intensiv/setup-img/cc3-history.png" alt="История сессий: вкладки Local и Cloud, поиск, список сессий" loading="lazy"></button><figcaption>История: вкладки Local и Cloud и поиск</figcaption></figure>
+        <figure class="lesson-shot"><button type="button" class="shot-preview" aria-haspopup="dialog" aria-label="Увеличить скриншот: Сессия в списке со значками карандаша и архива"><img src="../../assets/intensiv/setup-img/cc3-rename-archive.png" alt="Сессия в списке со значками карандаша и архива" loading="lazy"></button><figcaption>Карандаш переименовывает, коробка архивирует</figcaption></figure>
+      </div>
+    </div>
+    <div class="note note--info"><span class="note__icon">📊</span><span><strong>Проекты, аккаунт и лимиты.</strong> Подписка Claude даёт ограниченный объём работы. Лимиты лучше видеть заранее, чем упереться в них посреди задачи.</span></div>
+    <div class="item" data-key="new-window"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Открыть другой проект в новом окне</div>
+        <div class="item__hint">Каждый проект открывайте в своём окне VS Code: у каждого окна свои сессии и свои файлы. Проект пока один — просто запомните, как это делается.<ol class="hint-list"><li>Меню <strong>File → New Window</strong>.</li><li>В новом окне <strong>File → Open Folder</strong>.</li><li>Выберите папку проекта внутри VIBE CODING и нажмите <strong>Open</strong>.</li></ol></div>
+      </div>
+    </div>
+    <div class="item" data-key="usage"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Найти аккаунт и лимиты</div>
+        <div class="item__hint">Слева на панели VS Code нажмите значок Claude Code (оранжевая звёздочка). Сверху откроется блок <strong>Account &amp; Usage</strong>.<ul class="hint-list"><li><strong>Session (5hr):</strong> пятичасовой лимит. Отсчёт начинается с первого сообщения, через 5 часов лимит обновляется полностью. Время обновления написано под полосой.</li><li><strong>Weekly (7 day):</strong> недельный лимит на все модели. Обновляется раз в неделю в одно и то же время.</li><li><strong>Fable limit:</strong> отдельный недельный лимит на модели Fable. Кончился — переключитесь на Opus.</li></ul>Полоса дошла до 100%? Если это Fable limit, переключитесь на Opus и продолжайте. Если Session или Weekly, ждите времени, написанного под полосой.</div>
+        <figure class="lesson-shot"><button type="button" class="shot-preview shot-preview--narrow" aria-haspopup="dialog" aria-label="Увеличить скриншот: Панель Claude Code: Sessions с блоком Account и Usage"><img src="../../assets/intensiv/setup-img/cc3-usage.png" alt="Панель Claude Code: Sessions с блоком Account и Usage" loading="lazy"></button><figcaption>Account &amp; Usage: пятичасовой, недельный и лимит Fable</figcaption></figure>
+      </div>
+    </div>
+    <div class="item" data-key="usage-web"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Проверить лимиты на сайте Claude</div>
+        <div class="item__hint">На сайте те же полосы и даты обновления. Загляните сюда перед большой задачей.</div>
+        <a href="https://claude.ai/new#settings/usage" target="_blank" rel="noopener" class="item__link" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v2.69a.75.75 0 0 0 1.5 0V3a.75.75 0 0 0-.75-.75H9a.75.75 0 0 0 0 1.5h2.69L6.22 8.72Z"/><path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z"/></svg> claude.ai — лимиты подписки</a>
+      </div>
+    </div>
+    <div class="item" data-key="limit-resets"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Понять, как работают Limit resets</div>
+        <div class="item__hint">На той же странице есть блок <strong>Limit resets</strong>: бесплатные сбросы лимита, которые Anthropic иногда выдаёт подписчикам.<ul class="hint-list"><li>Бывают три вида: сброс пятичасового лимита, недельного и лимита Fable.</li><li><strong>Fable reset</strong> обновляет пятичасовой лимит и лимит Fable и возвращает недельный лимит, потраченный на Fable. Всю неделю он не обнуляет.</li><li>У сброса есть срок: неиспользованный сгорает в дату, указанную рядом.</li><li>Кнопка <strong>Reset for free</strong> тратит сброс сразу, отменить нельзя. Она есть только на сайте и в приложении Claude, не в VS Code, но обновлённый лимит работает и в Claude Code.</li></ul>Сейчас только найдите блок и посмотрите, есть ли у вас сбросы и до какого числа. Нажимайте, когда лимит помешает закончить важную задачу.</div>
+        <figure class="lesson-shot"><button type="button" class="shot-preview" aria-haspopup="dialog" aria-label="Увеличить скриншот: Блок Limit resets на странице лимитов Claude"><img src="../../assets/intensiv/setup-img/cc3-limit-resets.png" alt="Блок Limit resets на странице лимитов Claude" loading="lazy"></button><figcaption>Limit resets: кнопка Reset for free</figcaption></figure>
+      </div>
+    </div>
+    <div class="note note--info"><span class="note__icon">⌨️</span><span><strong>Команды</strong> — короткие указания для Claude Code. Пишутся в чате и начинаются со слэша <strong>/</strong>. Наберёте слэш — Claude покажет меню со списком. Попробуйте команды ниже по порядку. Для /rewind и /clear откройте отдельную учебную сессию (облачко с плюсом), чтобы не стереть диалог с наставником из части 2. Потом вернитесь к нему через значок часов.</span></div>
+    <div class="item" data-key="cmd-context"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">/context: сколько памяти диалога занято</div>
+        <div class="item__hint">Показывает цветной сеткой, сколько памяти диалога занято и чем: сообщениями, файлами, инструкциями. Ниже советы, как освободить место.</div>
+      </div>
+    </div>
+    <div class="item" data-key="cmd-status"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">/status: версия, модель и аккаунт</div>
+        <div class="item__hint">Показывает версию Claude Code, модель, аккаунт и подключение. Пригодится, когда пишете в чат потока с вопросом.</div>
+      </div>
+    </div>
+    <div class="item" data-key="cmd-doctor"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">/doctor: проверить, что всё установлено правильно</div>
+        <div class="item__hint">Проверяет установку, настройки, расширение и файлы CLAUDE.md и показывает, что сломано. Запускайте, когда Claude ведёт себя странно.</div>
+      </div>
+    </div>
+    <div class="item" data-key="cmd-insights"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">/insights: отчёт о вашей работе</div>
+        <div class="item__hint">Собирает отчёт по вашим последним сессиям на этом компьютере: над чем работали, что получалось, где застревали.</div>
+      </div>
+    </div>
+    <div class="item" data-key="cmd-rewind"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">/rewind: откатиться назад</div>
+        <div class="item__hint">Возвращает диалог и файлы к прошлому сообщению. Выручает, когда агент ушёл не туда: откатили и попросили иначе. Файлы, изменённые командами в терминале, так не вернуть.</div>
+      </div>
+    </div>
+    <div class="item" data-key="cmd-goal"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">/goal: работать до результата</div>
+        <div class="item__hint">Задаёте условие, которое можно проверить, например <strong>/goal в README.md есть описание моего бизнеса и список услуг</strong>. Claude работает шаг за шагом сам, пока условие не выполнится.</div>
+      </div>
+    </div>
+    <div class="item" data-key="cmd-clear"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">/clear: начать с чистого листа</div>
+        <div class="item__hint">Очищает диалог: Claude забывает переписку и начинает заново. То же делают <strong>/new</strong> и <strong>/reset</strong>. Попробуйте последней: после неё прошлые сообщения этого диалога пропадут.</div>
+      </div>
+    </div>
+    <div class="note note--warn"><span class="note__icon">💬</span><span><strong>Одна задача — один диалог.</strong> Память диалога ограничена. Чем длиннее переписка, тем дороже каждый следующий ответ и тем чаще агент теряет начало. Закончили задачу — <strong>/clear</strong> или новая сессия.</span></div>
+    <div class="note note--info"><span class="note__icon">📄</span><span><strong>CLAUDE.md</strong> — файл-инструкция: постоянные правила для Claude. Он читает его в начале каждой сессии, и вам не нужно повторять одно и то же.<br>Файлов два вида. <strong>Общий</strong> лежит в папке <strong>.claude</strong> в вашей домашней папке и действует во всех проектах. <strong>Проектный</strong> лежит в корне папки проекта и добавляет правила этого проекта. Claude читает оба: сначала общий, потом проектный.</span></div>
+    <details class="spoiler">
+      <summary>Как устроен CLAUDE.md ведущего</summary>
+      <div class="spoiler__content">
+        <p>Общий CLAUDE.md ведущего задаёт три вещи:</p>
+        <ul class="hint-list"><li><strong>Формат ответов:</strong> первая строка — результат, шаги списком до 5 пунктов, конкретное время, в конце одно следующее действие.</li><li><strong>Осторожность:</strong> не уверен — спроси, ничего сверх задачи, каждый шаг проверить, «готово» только с доказательством.</li><li><strong>Безопасность:</strong> ключи только в .env, удаление и массовые правки только после подтверждения.</li></ul>
+        <p>Часть правил подключают скиллы, они срабатывают сами:</p>
+        <ul class="hint-list"><li><strong>i-have-adhd</strong> — формат ответов. Его подключает к каждому сообщению хук, автоматическое действие Claude Code.</li><li><strong>ub-mode</strong> — правила для правок кода.</li><li><strong>humanizer</strong> — живой текст без канцелярита.</li><li><strong>superpowers</strong> — обсудить идею перед работой и проверить результат после.</li></ul>
+        <p>Версия для вас ниже: те же правила без личных путей ведущего. Формат ответов прописан прямо в файле, а из скиллов используются Superpowers, их поставите в части 4.</p>
+      </div>
+    </details>
+    <div class="item" data-key="claude-md-global"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Поставить общий CLAUDE.md</div>
+        <div class="item__hint"><ol class="hint-list"><li>Нажмите <strong>Скачать CLAUDE.md</strong> ниже. Файл попадёт в папку «Загрузки».</li><li>Скопируйте промпт ниже и отправьте его в Claude Code: агент положит файл куда нужно.</li><li>Начните новую сессию (облачко с плюсом в шапке, Cmd + N или Ctrl + N) и спросите: «Покажи полный путь к общему CLAUDE.md и перечисли правила из него».</li></ol></div>
+        <a href="https://drive.google.com/uc?export=download&id=1qJyHC-mNMf5qOQG9xio_UWPU8BzXSEjt" target="_blank" rel="noopener" class="item__link" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v2.69a.75.75 0 0 0 1.5 0V3a.75.75 0 0 0-.75-.75H9a.75.75 0 0 0 0 1.5h2.69L6.22 8.72Z"/><path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z"/></svg> Скачать CLAUDE.md</a>
+      </div>
+    </div>
+    <div class="cmd-copy">
+      <span class="cmd-copy__text" id="promptClaudeMdGlobal">Возьми файл CLAUDE.md из папки «Загрузки» (имя может быть CLAUDE (1).md) и положи его в папку .claude в моей домашней папке под именем CLAUDE.md. Если папки нет, создай её. Если там уже есть CLAUDE.md, покажи его мне и спроси, заменить или дописать. Перед изменением сохрани копию старого файла с датой в имени. В конце покажи пути к файлам.</span>
+      <button class="btn-copy" onclick="copyBlock('promptClaudeMdGlobal',this)">📋 Копировать промпт</button>
+    </div>
+    <details class="spoiler">
+      <summary>Посмотреть правила общего CLAUDE.md</summary>
+      <div class="spoiler__content">
+    <div class="code-block">
+      <span class="code-block__label">общий CLAUDE.md для студентов</span>
+      <div class="code-block__scroll" id="claudeMdGlobal"># Как со мной работать
 
+Отвечай по-русски. Я не программист: объясняй простыми словами, незнакомый термин поясняй одной строкой при первом упоминании.
+
+## Формат ответа
+- Первая строка — результат или следующий шаг. Без вступлений, пересказа и вежливых концовок.
+- Шаги — нумерованным списком, не больше 5 пунктов. Длиннее — раздели на «сейчас» и «потом».
+- Называй время конкретно: «5 минут», «час», а не «немного».
+- В конце — одно действие, которое я могу сделать прямо сейчас.
+
+## Как работать
+1. Не уверен — остановись и спроси. Если возможны два разных результата, задай один короткий вопрос. Мелочи решай сам.
+2. Делай только то, о чём я попросил. Не трогай соседние файлы и код, не делай «заодно». Заметил постороннюю проблему — скажи мне, но не чини без спроса.
+3. Задачу из нескольких шагов сначала покажи планом. Попросил план — жди моего «делай».
+4. Каждый шаг проверяй: запусти, открой, посмотри результат.
+5. Не пиши «готово», «проверил», «запустил» без доказательства из этой сессии. Непроверенное так и помечай.
+
+## Проекты
+- Все проекты лежат в папке VIBE CODING, каждый в своей папке: «1. Мой бизнес», «2. Бот для отзывов».
+- Работай в той папке, о которой я говорю.
+- У проекта может быть свой CLAUDE.md в корне папки — читай его и следуй ему.
+
+## Безопасность
+- Ключи, токены и пароли храни только в файле .env и не добавляй его в git. Никогда не показывай ключи в чате.
+- Не проси прислать ключ в чат: дай мне команду, которую я сам вставлю в терминал.
+- Перед удалением или массовой правкой файлов покажи список и дождись моего «да».
+- Нужной программы нет — спроси, прежде чем ставить.
+- Перед правкой чужих настроек (не нашего проекта) сделай копию с датой в имени.
+
+## Скиллы
+- Есть скилл под задачу — используй его.
+- Новая функция, сайт или бот: сначала обсуди идею (superpowers:brainstorming), перед словом «готово» проверь результат (superpowers:verification-before-completion).
+- Скилла нет — работай по этим правилам без него.</div>
+      <button class="btn-copy" onclick="copyBlock('claudeMdGlobal',this)">📋 Копировать CLAUDE.md</button>
+    </div>
+      </div>
+    </details>
     <div class="item" data-key="claude-md"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
-        <div class="item__text">Создать свой CLAUDE.md в папке проекта</div>
-        <div class="item__hint">Можно править образец руками, а можно собрать файл разговором — вставьте промпт ниже.</div>
+        <div class="item__text">Создать CLAUDE.md проекта</div>
+        <div class="item__hint">Общий файл — про то, как работать. Проектный — про этот проект: что за бизнес, где что лежит, что не трогать. Посмотрите на список файлов слева: должна быть открыта папка из части 2, «1. Мой бизнес» или «1. Моя работа». Отправьте промпт ниже и ответьте на вопросы Claude. Потом откройте CLAUDE.md в этой папке и проверьте, что там есть ваши правила.</div>
       </div>
     </div>
-
     <div class="cmd-copy">
-      <span class="cmd-copy__text" id="promptClaudeMd">Собери мне файл CLAUDE.md для этого проекта. Задай мне по одному вопросу за раз: кто я, чем занимается мой бизнес, как ты должен со мной разговаривать, что тебе запрещено трогать, где что лежит в папке. Из моих ответов составь файл и сохрани его в корне проекта.</span>
+      <span class="cmd-copy__text" id="promptClaudeMd">Собери мне файл CLAUDE.md для этого проекта. Задай мне по одному вопросу за раз: кто я, чем занимается мой бизнес, что тебе запрещено трогать, где что лежит в папке. Из моих ответов составь файл и сохрани его в корне проекта.</span>
       <button class="btn-copy" onclick="copyBlock('promptClaudeMd',this)">📋 Копировать промпт</button>
     </div>
 
