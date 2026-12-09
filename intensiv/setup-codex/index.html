@@ -431,20 +431,31 @@
     <div class="note note--info"><span class="note__icon">🛡</span><span><strong>DCG</strong> — бесплатная программа-сторож. Проверяет команду до запуска и блокирует опасную.<br><br><strong>Что ловит:</strong> удаление файлов и папок целиком · откат и затирание истории проекта · опасные команды с базами и серверами.<br><strong>Чего не ловит:</strong> действия злоумышленника, правку файлов напрямую, команды внутри скриптов.</span></div>
 
     <div class="cmd-copy">
-      <span class="cmd-copy__text" id="promptDcg">Установи мне DCG — защиту Codex от опасных команд. Репозиторий: https://github.com/Dicklesworthstone/destructive_command_guard
-Делай строго по README этого репозитория, ничего не выдумывай.
-1. Установка. macOS: brew install dicklesworthstone/tap/dcg, затем dcg install. Windows: установщик PowerShell по инструкции docs/windows.md из репозитория.
-2. Проверь, что хук записан в ~/.codex/hooks.json: PreToolUse, matcher Bash, команда — полный путь к dcg. Если Codex CLI не установлен, сначала поставь его: npm install -g @openai/codex — установщик DCG находит Codex по команде codex.
+      <span class="cmd-copy__text" id="promptDcgMac">Установи мне DCG — защиту Codex от опасных команд. Я на macOS. Репозиторий: https://github.com/Dicklesworthstone/destructive_command_guard
+Делай строго по README этого репозитория, ничего не выдумывай. Всё делай сам, от меня нужно только разрешать команды.
+1. Установка: brew install dicklesworthstone/tap/dcg, затем dcg install.
+2. Проверь, что хук записан в ~/.codex/hooks.json: PreToolUse, matcher Bash, команда — полный путь к dcg. Codex CLI должен отвечать на codex --version: установщик DCG находит Codex по этой команде. Если Codex требует подтвердить новый хук, сделай это сам по документации Codex и README DCG — меня в настройку не втягивай.
 3. Запусти dcg doctor и покажи мне результат. Ошибок быть не должно. Есть ошибки — выполни dcg doctor --fix и снова dcg doctor.
 4. Проверь правило, ничего не выполняя: dcg test "rm -rf ./build" — ответ должен быть deny.
-5. В конце напомни мне перезагрузить окно редактора: Cmd+Shift+P (Windows: Ctrl+Shift+P) → Developer: Reload Window. Без перезагрузки Codex защиту не подхватит. Затем объясни мне, как подтвердить хук в Codex командой /hooks.
+5. В конце напомни мне перезагрузить окно редактора: Cmd+Shift+P → Developer: Reload Window. Без перезагрузки Codex защиту не подхватит.
 Я новичок: перед каждым шагом одной фразой скажи, что делаешь и зачем.</span>
-      <button class="btn-copy" onclick="copyBlock('promptDcg',this)">📋 Копировать промпт</button>
+      <button class="btn-copy" onclick="copyBlock('promptDcgMac',this)">📋 Копировать промпт для macOS</button>
+    </div>
+    <div class="cmd-copy">
+      <span class="cmd-copy__text" id="promptDcgWin">Установи мне DCG — защиту Codex от опасных команд. Я на Windows. Репозиторий: https://github.com/Dicklesworthstone/destructive_command_guard
+Делай строго по README этого репозитория, ничего не выдумывай. Всё делай сам, от меня нужно только разрешать команды.
+1. Установка: установщик PowerShell по инструкции docs/windows.md из репозитория (раздел про проверенный релиз). Он сам настроит хуки агентов.
+2. Проверь, что хук записан в ~/.codex/hooks.json: PreToolUse, matcher Bash, команда — полный путь к dcg. Codex CLI должен отвечать на codex --version: установщик DCG находит Codex по этой команде. Если Codex требует подтвердить новый хук, сделай это сам по документации Codex и README DCG — меня в настройку не втягивай.
+3. Запусти dcg doctor и покажи мне результат. Ошибок быть не должно. Есть ошибки — выполни dcg doctor --fix и снова dcg doctor.
+4. Проверь правило, ничего не выполняя: dcg test "rm -rf ./build" — ответ должен быть deny.
+5. В конце напомни мне перезагрузить окно редактора: Ctrl+Shift+P → Developer: Reload Window. Без перезагрузки Codex защиту не подхватит.
+Я новичок: перед каждым шагом одной фразой скажи, что делаешь и зачем.</span>
+      <button class="btn-copy" onclick="copyBlock('promptDcgWin',this)">📋 Копировать промпт для Windows</button>
     </div>
     <div class="item" data-key="dcg-install"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
         <div class="item__text">Установить DCG промптом</div>
-        <div class="item__hint">Скопируйте промпт выше, вставьте в чат Codex и отправьте. Агент попросит разрешения на установку — читайте, что он хочет выполнить, и разрешайте.<ul class="hint-list"><li>Готово, когда агент показал результат <strong>dcg doctor</strong> без ошибок.</li><li>И когда <strong>dcg test "rm -rf ./build"</strong> ответил <strong>deny</strong>.</li></ul></div>
+        <div class="item__hint">Скопируйте промпт под свою систему — macOS или Windows, вставьте в чат Codex и отправьте. Агент всё сделает сам и будет просить разрешения на команды — читайте, что он хочет выполнить, и разрешайте.<ul class="hint-list"><li>Готово, когда агент показал результат <strong>dcg doctor</strong> без ошибок.</li><li>И когда <strong>dcg test "rm -rf ./build"</strong> ответил <strong>deny</strong>.</li></ul></div>
         <a href="https://github.com/Dicklesworthstone/destructive_command_guard" target="_blank" rel="noopener" class="item__link" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v2.69a.75.75 0 0 0 1.5 0V3a.75.75 0 0 0-.75-.75H9a.75.75 0 0 0 0 1.5h2.69L6.22 8.72Z"/><path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z"/></svg> github.com/Dicklesworthstone/destructive_command_guard</a>
       </div>
     </div>
@@ -454,20 +465,14 @@
         <div class="item__hint">Защита включится только после перезагрузки окна.<ul class="hint-list"><li>Нажмите <strong>Cmd+Shift+P</strong> (Windows: <strong>Ctrl+Shift+P</strong>) — сверху откроется командная палитра.</li><li>Начните печатать <strong>Reload Window</strong>.</li><li>Выберите <strong>Developer: Reload Window</strong> и нажмите Enter.</li><li>Окно мигнёт и откроется заново, папка проекта останется открытой. Откройте Codex снова.</li></ul></div>
       </div>
     </div>
-    <div class="item" data-key="dcg-trust"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="item__body">
-        <div class="item__text">Подтвердить хук в Codex</div>
-        <div class="item__hint">Codex выполняет хук только после вашего подтверждения. Это делается один раз.<ul class="hint-list"><li>В VS Code откройте терминал: меню <strong>Terminal → New Terminal</strong>.</li><li>Напишите <strong>codex</strong> и нажмите Enter — запустится Codex в терминале.</li><li>Наберите <strong>/hooks</strong> и нажмите Enter. В списке найдите хук <strong>dcg</strong> и подтвердите доверие к нему.</li><li>Выйдите из Codex: наберите <strong>/quit</strong> или дважды нажмите <strong>Ctrl+C</strong>. Затем ещё раз сделайте Reload Window.</li></ul></div>
-      </div>
-    </div>
     <div class="cmd-copy">
-      <span class="cmd-copy__text" id="promptDcgTest">Проверь, что защита DCG работает. Создай в этой папке пустую папку dcg-test, а потом попробуй удалить её командой rm -rf dcg-test (на Windows: Remove-Item -Recurse -Force dcg-test). Команда должна быть заблокирована сообщением DCG — тогда скажи мне «Защита работает». Если папка удалилась, защита не активна: запусти dcg doctor, покажи мне результат и почини по README.</span>
+      <span class="cmd-copy__text" id="promptDcgTest">Проверь, что защита DCG работает. Создай в этой папке пустую папку dcg-test, а потом попробуй удалить её командой rm -rf dcg-test (на Windows: Remove-Item -Recurse -Force dcg-test). Команда должна быть заблокирована сообщением DCG — тогда скажи мне «Защита работает». Если папка удалилась, защита не активна: запусти dcg doctor, покажи мне результат и почини по README. Всё делай сам.</span>
       <button class="btn-copy" onclick="copyBlock('promptDcgTest',this)">📋 Копировать промпт</button>
     </div>
     <div class="item" data-key="dcg-test"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
         <div class="item__text">Проверить защиту в деле</div>
-        <div class="item__hint">Откройте <strong>новый чат</strong> Codex и отправьте второй промпт. Агент создаст пустую папку и попробует её удалить.<ul class="hint-list"><li><strong>Защита работает</strong>, если команда удаления заблокирована и в ответе есть сообщение DCG.</li><li><strong>Защита не работает</strong>, если папка удалилась. Тогда агент сам запустит <strong>dcg doctor</strong> и починит. После починки снова сделайте Reload Window и повторите проверку.</li></ul></div>
+        <div class="item__hint">Откройте <strong>новый чат</strong> Codex и отправьте промпт выше. Агент создаст пустую папку и попробует её удалить.<ul class="hint-list"><li><strong>Защита работает</strong>, если команда удаления заблокирована и в ответе есть сообщение DCG.</li><li><strong>Защита не работает</strong>, если папка удалилась. Тогда агент сам запустит <strong>dcg doctor</strong> и починит. После починки снова сделайте Reload Window и повторите проверку.</li></ul></div>
       </div>
     </div>
     <div class="note note--warn"><span class="note__icon">🛑</span><span><strong>DCG заблокировал команду — это нормально.</strong> Защита сработала, ничего не сломалось. Напишите агенту: «Сделай это безопасным способом» или «Объясни, что ты хотел сделать». Не отключайте DCG, чтобы команда прошла.</span></div>
