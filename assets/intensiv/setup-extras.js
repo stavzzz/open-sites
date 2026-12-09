@@ -81,7 +81,6 @@
     reset.type = 'button';
     reset.className = 'progress-reset';
     reset.textContent = 'Сбросить';
-    reset.title = 'Сбросить весь прогресс: все галочки на этой странице снимутся';
     reset.addEventListener('click', () => window.resetProgress());
     wrap.querySelector('.progress-top')?.append(reset);
   }
@@ -123,6 +122,20 @@
     return { seg, section, items: [...section.querySelectorAll('.item[data-key]')], doneNote, plaque, num: Number(num), title, done: null };
   });
 
+  // Inactive buttons stay hoverable and show why they are inactive (a disabled button gets no hover)
+  const setOff = (btn, off, tip) => {
+    btn.classList.add('has-tip');
+    btn.setAttribute('aria-disabled', String(off));
+    if (off) btn.dataset.tip = tip; else { delete btn.dataset.tip; btn.classList.remove('show-tip'); }
+  };
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('.has-tip[aria-disabled="true"]');
+    if (!btn) return;
+    e.preventDefault(); e.stopPropagation(); // capture phase: the button's own handlers never run
+    btn.classList.add('show-tip'); // taps have no hover: show the hint for a moment
+    clearTimeout(btn.tipTimer); btn.tipTimer = setTimeout(() => btn.classList.remove('show-tip'), 2000);
+  }, true);
+
   // Part popover: hover a segment (tap on phones) → mark the whole part or reset it
   const pop = document.createElement('div');
   pop.className = 'part-pop';
@@ -136,14 +149,15 @@
     const checked = popPart.items.filter(it => it.classList.contains('checked')).length;
     pop.querySelector('.part-pop__title').textContent = `Часть ${popPart.num} · ${popPart.title}`;
     pop.querySelector('.part-pop__meta').textContent = `Отмечено ${checked} из ${popPart.items.length}`;
-    pop.querySelector('[data-act="all"]').disabled = checked === popPart.items.length;
-    pop.querySelector('[data-act="reset"]').disabled = checked === 0;
+    setOff(pop.querySelector('[data-act="all"]'), checked === popPart.items.length, 'Все пункты этой части уже отмечены');
+    setOff(pop.querySelector('[data-act="reset"]'), checked === 0, 'В этой части пока нет отмеченных пунктов');
   };
   const showPop = (part, byTouch = false) => {
     clearTimeout(hideTimer); clearTimeout(switchTimer);
     popPart = part;
     part.seg.after(pop);
     pop.querySelector('[data-act="go"]').hidden = !byTouch;
+    if (pop.hidden) pop.classList.add('is-enter'); // fade in only when the card appears, not when it moves to another part
     pop.hidden = false;
     fillPop();
     // Below the segment; above it when the bar has not stuck yet and the card would leave the screen
@@ -185,6 +199,7 @@
     });
   }
   pop.addEventListener('pointerenter', () => { clearTimeout(hideTimer); clearTimeout(switchTimer); });
+  pop.addEventListener('animationend', () => pop.classList.remove('is-enter'));
   pop.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideSoon(); });
   steps.addEventListener('focusout', e => { if (!steps.contains(e.relatedTarget)) hidePop(); });
   document.addEventListener('pointerdown', e => { if (!steps.contains(e.target)) hidePop(); });
@@ -317,6 +332,8 @@
     stage.innerHTML = current ? 'Сейчас: <b></b>' : '<b>Все части пройдены</b>';
     if (current) stage.querySelector('b').textContent = `часть ${current.num} · ${current.title}`;
     if (popPart) fillPop();
+    const any = parts.some(p => p.items.some(it => it.classList.contains('checked')));
+    for (const b of document.querySelectorAll('.progress-reset, .btn-reset')) setOff(b, !any, 'Пока нечего сбрасывать: ни одна галочка не отмечена');
     first = false;
   };
   render();
