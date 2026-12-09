@@ -213,8 +213,8 @@
   .code-block .btn-copy{margin-top:12px;}
   @media (max-width:480px){ .part-tag{display:none;} .cmd-copy{margin:12px 16px;} .code-block{margin:12px 16px;padding:14px 16px;} }
 </style>
-<link rel="stylesheet" href="../../assets/intensiv/setup-extras.css?v=20261209b">
-<script src="../../assets/intensiv/setup-extras.js?v=20261209b" defer></script>
+<link rel="stylesheet" href="../../assets/intensiv/setup-extras.css?v=20261209c">
+<script src="../../assets/intensiv/setup-extras.js?v=20261209c" defer></script>
 
 
 <body>
@@ -334,11 +334,15 @@
         <p>Иногда из некоторых стран магазин расширений не отдаёт Codex напрямую. Тогда расширение ставят файлом.</p>
         <p><strong>VSIX</strong> — установочный файл расширения VS Code с окончанием <strong>.vsix</strong>. Внутри — сам код расширения и его описание.</p>
         <ol class="hint-list">
-          <li>Откройте страницу расширения в каталоге <a href="https://open-vsx.org/extension/openai/chatgpt" target="_blank" rel="noopener">Open VSX</a> — открытом каталоге расширений, где издатель отмечен как проверенный. Нажмите <strong>Download</strong> и выберите свою систему: <strong>macOS Apple Silicon</strong> (M1 и новее) — darwin-arm64, <strong>macOS Intel</strong> — darwin-x64, <strong>Windows</strong> — win32-x64.</li>
-          <li>Если файл скачался с другим окончанием, переименуйте его: в конце имени должно стоять <strong>.vsix</strong>.</li>
-          <li>Откройте командную палитру: <strong>Cmd+Shift+P</strong> на macOS, <strong>Ctrl+Shift+P</strong> на Windows.</li>
-          <li>Выберите <strong>Extensions: Install from VSIX…</strong>, укажите скачанный файл и подтвердите установку.</li>
+          <li>Откройте страницу расширения в каталоге <a href="https://open-vsx.org/extension/openai/chatgpt" target="_blank" rel="noopener">Open VSX</a>. Это открытый каталог расширений для VS Code; у этого расширения издатель отмечен как проверенный.</li>
+          <li>Справа, в блоке <strong>Resources</strong>, найдите фиолетовую кнопку <strong>Download</strong>. Не видно — прокрутите страницу вниз или разверните окно браузера шире.</li>
+          <li>Нажмите <strong>Download</strong> — откроется список систем. Выберите свою:<ul class="hint-list"><li><strong>macOS Apple Silicon</strong> — Mac на чипе M1, M2, M3, M4 и новее;</li><li><strong>macOS Intel</strong> — Mac на процессоре Intel;</li><li><strong>Windows x64</strong> — обычный компьютер на Windows.</li></ul>Не знаете, какой у вас Mac: меню  → «Об этом Mac». Написано «Чип Apple M…» — это Apple Silicon.</li>
+          <li>Файл скачается в папку «Загрузки». Его имя должно заканчиваться на <strong>.vsix</strong>. Если окончание другое, переименуйте файл: поставьте в конце <strong>.vsix</strong>.</li>
+          <li>В VS Code откройте командную палитру: <strong>Cmd+Shift+P</strong> на macOS, <strong>Ctrl+Shift+P</strong> на Windows.</li>
+          <li>Начните печатать <strong>Install from VSIX</strong> и выберите <strong>Extensions: Install from VSIX…</strong>.</li>
+          <li>Укажите скачанный файл в «Загрузках» и нажмите <strong>Install</strong>. Когда установка закончится, перезапустите редактор.</li>
         </ol>
+        <figure class="lesson-shot"><button type="button" class="shot-preview shot-preview--narrow" aria-haspopup="dialog" aria-label="Увеличить скриншот: Open VSX: кнопка Download и список систем"><img src="../../assets/intensiv/setup-img/open-vsx-download.png" alt="Open VSX: кнопка Download и список систем" loading="lazy"></button><figcaption>Open VSX: справа нажмите Download и выберите свою систему</figcaption></figure>
       </div>
     </details>
     <div class="item" data-key="codex-login"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
@@ -367,12 +371,20 @@
   <div class="section__card">
     <div class="note note--info"><span class="note__icon">🤝</span><span><strong>Дальше вам помогает сам агент.</strong> Codex уже работает в редакторе. Скопируйте промпт, отправьте его в новый чат — и агент проведёт вас по этому чек-листу шаг за шагом.</span></div>
     <div class="cmd-copy">
-      <span class="cmd-copy__text" id="promptMentor">Ты мой наставник по интенсиву «ИИ-ВИЗАЦИЯ». Я прохожу урок «Инфраструктура и вайб-кодинг на Codex». Открой чек-лист урока: https://stavzzz.github.io/open-sites/intensiv/setup-codex/#part-2 — и веди меня по нему, начиная с части 2 «Окружение и защита». Если открыть ссылку не получится, попроси меня вставить текст части.
+      <span class="cmd-copy__text" id="promptMentor">Ты мой наставник по интенсиву «ИИ-ВИЗАЦИЯ». Я прохожу урок «Инфраструктура и вайб-кодинг на Codex». Чек-лист урока: https://stavzzz.github.io/open-sites/intensiv/setup-codex/ — открой его и прочитай целиком. Если открыть ссылку не получится, попроси меня вставить текст чек-листа.
+
+Часть 1 «Visual Studio Code и Codex» я уже прошёл: редактор установлен, и ты отвечаешь мне в нём. Веди меня дальше, начиная с части 2 «Окружение и защита».
 
 Спроси, у меня macOS или Windows. Давай по одному небольшому действию: что сделать и по какому признаку я пойму, что всё получилось. Объясняй простыми словами и жди моего «готово».
 
 Перед командой, которая что-то устанавливает или меняет за пределами папки проекта, одной фразой скажи, что она делает. Если я застряну, спроси, что видно на экране, и разбирайся с одной причиной за раз. Пароли, токены и ключи не проси показывать в чате, кроме шагов, где чек-лист прямо говорит отдать их тебе.</span>
       <button class="btn-copy" onclick="copyBlock('promptMentor',this)">📋 Копировать промпт</button>
+    </div>
+    <div class="item" data-key="mentor-prompt"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Отправить промпт агенту и получить первый шаг</div>
+        <div class="item__hint">Откройте новый чат Codex, вставьте промпт и отправьте. Агент прочитает чек-лист, спросит про вашу систему и предложит первое действие части 2.</div>
+      </div>
     </div>
     <div class="note note--green"><span class="note__icon">🎯</span><span><strong>Что получите в этой части:</strong> рабочую папку под проект, установленное окружение и защиту DCG, которая не даёт агенту выполнить опасную команду.</span></div>
 

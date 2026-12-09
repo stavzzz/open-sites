@@ -78,24 +78,94 @@
     return { seg, items: [...section.querySelectorAll('.item[data-key]')], doneNote, plaque, num: Number(num), title, done: null };
   });
 
-  // Micro salute across the whole screen
-  const burst = () => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const colors = ['#fbbf24', '#db2777', '#34d399', '#9d7cff'];
-    for (let k = 0; k < 70; k++) {
-      const p = document.createElement('span');
-      p.className = 'mini-burst';
-      p.style.left = Math.random() * innerWidth + 'px';
-      p.style.top = innerHeight * (0.15 + Math.random() * 0.5) + 'px';
-      p.style.background = colors[k % colors.length];
-      p.style.setProperty('--dx', (Math.random() - 0.5) * 240 + 'px');
-      p.style.setProperty('--dy', 120 + Math.random() * 260 + 'px');
-      p.style.setProperty('--rot', Math.random() * 720 + 'deg');
-      p.style.animationDelay = Math.random() * 0.25 + 's';
-      document.body.append(p);
-      setTimeout(() => p.remove(), 1600);
-    }
-  };
+  // Full-screen salute: fireworks bursts plus a confetti shower. Same show for every part and for the finish.
+  const celebrate = (() => {
+    let canvas, ctx, parts = [], rockets = [], running = false, dpr = 1;
+    const colors = ['#fbbf24', '#fcd34d', '#db2777', '#f472b6', '#34d399', '#6ee7b7', '#9d7cff', '#7c5bf5', '#ffffff'];
+    const pick = a => a[Math.floor(Math.random() * a.length)];
+    const size = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    const ensure = () => {
+      if (canvas) return;
+      canvas = document.createElement('canvas');
+      canvas.setAttribute('aria-hidden', 'true');
+      canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9998';
+      document.body.append(canvas);
+      ctx = canvas.getContext('2d');
+      size();
+      addEventListener('resize', size);
+    };
+    const explode = (x, y) => {
+      const hue = pick(colors), n = 110 + Math.floor(Math.random() * 50);
+      for (let i = 0; i < n; i++) {
+        const a = (Math.PI * 2 * i) / n + Math.random() * 0.2, v = 3 + Math.random() * 7;
+        parts.push({ kind: 'spark', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, decay: 0.009 + Math.random() * 0.01,
+                     color: Math.random() < 0.75 ? hue : pick(colors), r: 2.2 + Math.random() * 2.4 });
+      }
+      parts.push({ kind: 'flash', x, y, life: 1, decay: 0.06, r: 110 });
+    };
+    const confetti = n => {
+      for (let i = 0; i < n; i++) {
+        parts.push({ kind: 'paper', x: Math.random() * innerWidth, y: -20 - Math.random() * innerHeight * 0.6,
+                     vx: (Math.random() - 0.5) * 2, vy: 2 + Math.random() * 3.5, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.3,
+                     w: 6 + Math.random() * 6, h: 8 + Math.random() * 10, color: pick(colors), life: 1, sway: Math.random() * 6.28 });
+      }
+    };
+    const frame = () => {
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      for (const r of rockets) {
+        r.y += r.vy; r.vy += 0.12; r.trail.push([r.x, r.y]); if (r.trail.length > 4) r.trail.shift();
+        ctx.strokeStyle = r.color; ctx.lineWidth = 2; ctx.beginPath();
+        r.trail.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke();
+        if (r.vy >= -1 || r.y <= r.targetY) { r.done = true; explode(r.x, r.y); }
+      }
+      rockets = rockets.filter(r => !r.done);
+      ctx.globalCompositeOperation = 'lighter';
+      for (const p of parts) {
+        if (p.kind === 'spark') {
+          p.x += p.vx; p.y += p.vy; p.vx *= 0.985; p.vy = p.vy * 0.985 + 0.06; p.life -= p.decay;
+          ctx.globalAlpha = Math.max(p.life, 0); ctx.fillStyle = p.color;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.29); ctx.fill();
+        } else if (p.kind === 'flash') {
+          p.life -= p.decay;
+          const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+          g.addColorStop(0, `rgba(255,255,255,${Math.max(p.life, 0) * 0.6})`); g.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.29); ctx.fill();
+        }
+      }
+      ctx.globalCompositeOperation = 'source-over';
+      for (const p of parts) {
+        if (p.kind !== 'paper') continue;
+        p.sway += 0.05; p.x += p.vx + Math.sin(p.sway) * 0.8; p.y += p.vy; p.rot += p.vr;
+        if (p.y > innerHeight + 30) p.life = 0;
+        ctx.globalAlpha = 1; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+        ctx.fillStyle = p.color; ctx.fillRect(-p.w / 2, -p.h / 2 * Math.abs(Math.cos(p.sway)), p.w, p.h * Math.abs(Math.cos(p.sway)) + 1);
+        ctx.restore();
+      }
+      ctx.globalAlpha = 1;
+      parts = parts.filter(p => p.life > 0);
+      if (parts.length || rockets.length) requestAnimationFrame(frame);
+      else { running = false; ctx.clearRect(0, 0, innerWidth, innerHeight); }
+    };
+    return () => {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      ensure();
+      const launches = 14;
+      for (let i = 0; i < launches; i++) {
+        setTimeout(() => {
+          rockets.push({ x: innerWidth * (0.1 + Math.random() * 0.8), y: innerHeight + 10, vy: -(17 + Math.random() * 5),
+                         targetY: innerHeight * (0.12 + Math.random() * 0.35), color: pick(colors), trail: [] });
+          if (!running) { running = true; requestAnimationFrame(frame); }
+        }, i * 180 + Math.random() * 120);
+      }
+      confetti(Math.round(Math.min(260, innerWidth / 4)));
+      if (!running) { running = true; requestAnimationFrame(frame); }
+    };
+  })();
+  window.launchConfetti = celebrate;
 
   let first = true;
   const render = () => {
@@ -111,7 +181,7 @@
         if (part.doneNote) part.doneNote.hidden = done;
         if (done && !first) {
           part.plaque.classList.remove('is-new'); void part.plaque.offsetWidth; part.plaque.classList.add('is-new');
-          burst();
+          celebrate();
         }
         part.done = done;
       }
