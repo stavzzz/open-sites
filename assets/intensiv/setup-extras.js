@@ -86,14 +86,28 @@
   }
 
   // Fast jump (250 ms) to a part, landing just below the sticky progress bar
+  // offsetTop ignores fade-in transforms; lazy screenshots above the target grow the page while we travel,
+  // so the target is re-measured every frame and corrected for a moment after arrival.
+  const docTop = el => { let y = 0; for (; el; el = el.offsetParent) y += el.offsetTop; return y; };
   const jumpTo = section => {
-    const target = Math.max(0, scrollY + section.getBoundingClientRect().top - wrap.offsetHeight - 16);
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { scrollTo(0, target); return; }
-    const from = scrollY, dist = target - from, t0 = performance.now(), dur = 250;
+    const targetOf = () => Math.max(0, docTop(section) - wrap.offsetHeight - 16);
+    let userMoved = false;
+    const stop = () => { userMoved = true; };
+    for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, stop, { once: true, passive: true });
+    let tries = 0;
+    const settle = () => {
+      if (userMoved) return;
+      const t = targetOf();
+      if (Math.abs(scrollY - t) > 2) scrollTo(0, t);
+      if (++tries < 15) setTimeout(settle, 100);
+    };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { settle(); return; }
+    const from = scrollY, t0 = performance.now(), dur = 250;
     const step = now => {
+      if (userMoved) return;
       const k = Math.min(1, (now - t0) / dur), ease = 1 - Math.pow(1 - k, 3);
-      scrollTo(0, from + dist * ease);
-      if (k < 1) requestAnimationFrame(step);
+      scrollTo(0, from + (targetOf() - from) * ease);
+      if (k < 1) requestAnimationFrame(step); else settle();
     };
     requestAnimationFrame(step);
   };
@@ -308,6 +322,31 @@
   })();
   window.launchConfetti = celebrate;
 
+  // Status line follows the part on screen: green «Пройдено», amber «Сейчас» / «В процессе», red «Не пройдено» (Stas 09.12.2026)
+  const STAGE = { done: ['s-done', '✅ Пройдено'], current: ['s-now', '⏳ Сейчас'], progress: ['s-now', '⏳ В процессе'], todo: ['s-todo', '🔴 Не пройдено'] };
+  let currentPart = null, viewedPart = null;
+  const showStage = () => {
+    const part = viewedPart || currentPart;
+    for (const p of parts) {
+      p.seg.classList.toggle('is-viewed', p === part);
+      p.seg.dataset.status = p.status;
+    }
+    stage.className = 'progress-stage';
+    if (!part) { stage.classList.add('s-done'); stage.textContent = '✅ Все части пройдены'; return; }
+    const [cls, label] = STAGE[part.status];
+    stage.classList.add(cls);
+    stage.textContent = `${label}: часть ${part.num} · ${part.title}`;
+  };
+  let spyQueued = false;
+  const spy = () => {
+    spyQueued = false;
+    const line = scrollY + wrap.getBoundingClientRect().bottom + 24;
+    let seen = null;
+    for (const p of parts) if (docTop(p.section) <= line) seen = p;
+    if (seen !== viewedPart) { viewedPart = seen; showStage(); }
+  };
+  addEventListener('scroll', () => { if (!spyQueued) { spyQueued = true; requestAnimationFrame(spy); } }, { passive: true });
+
   let first = true;
   const render = () => {
     let current = null;
@@ -327,15 +366,20 @@
         part.done = done;
       }
     }
-    for (const part of parts) part.seg.classList.toggle('is-current', part === current);
-    stage.classList.toggle('is-all-done', !current);
-    stage.innerHTML = current ? 'Сейчас: <b></b>' : '<b>Все части пройдены</b>';
-    if (current) stage.querySelector('b').textContent = `часть ${current.num} · ${current.title}`;
+    for (const part of parts) {
+      const checked = part.items.filter(it => it.classList.contains('checked')).length;
+      part.status = part.done ? 'done' : part === current ? 'current' : checked ? 'progress' : 'todo';
+      part.seg.classList.toggle('is-current', part === current);
+      part.seg.classList.toggle('is-todo', part.status === 'todo');
+    }
+    currentPart = current;
+    showStage();
     if (popPart) fillPop();
     const any = parts.some(p => p.items.some(it => it.classList.contains('checked')));
     for (const b of document.querySelectorAll('.progress-reset, .btn-reset')) setOff(b, !any, 'Пока нечего сбрасывать: ни одна галочка не отмечена');
     first = false;
   };
   render();
+  spy();
   new MutationObserver(render).observe(document.getElementById('sections'), { subtree: true, attributes: true, attributeFilter: ['class'] });
 })();

@@ -42,8 +42,15 @@ body:has(#shot-viewer[open]) { overflow: hidden; }
 .progress-step.is-done:hover .progress-step__bar { box-shadow: 0 0 12px rgba(52,211,153,.6); }
 .progress-step:focus-visible { outline: none; }
 .progress-stage { margin-top: 4px; color: var(--text-secondary); font: 500 14px/1.5 'JetBrains Mono', monospace; }
-.progress-stage b { color: var(--amber); font-weight: 600; }
-.progress-stage.is-all-done b { color: var(--green); }
+.progress-stage { font-weight: 600; }
+.progress-stage.s-done { color: var(--green); }
+.progress-stage.s-now { color: var(--amber); }
+.progress-stage.s-todo { color: var(--red); }
+/* Untouched parts are red; the part on screen gets an outline in its status colour */
+.progress-step.is-todo .progress-step__bar { background: rgba(248,113,113,.3); }
+.progress-step.is-viewed .progress-step__bar { box-shadow: 0 0 0 2px var(--amber); }
+.progress-step.is-viewed[data-status="done"] .progress-step__bar { box-shadow: 0 0 0 2px var(--green-glow); }
+.progress-step.is-viewed[data-status="todo"] .progress-step__bar { box-shadow: 0 0 0 2px var(--red); }
 
 /* Mini plaque when a part is complete (replaces the «Часть N пройдена, если» note) */
 .stage-done { position: relative; margin: 16px 24px; padding: 16px 24px; text-align: center; border: 1px solid rgba(251,191,36,.25); border-radius: var(--radius); overflow: hidden;
@@ -121,3 +128,8 @@ body:has(#shot-viewer[open]) { overflow: hidden; }
   border: 1px solid #aa90ff; border-radius: 8px; background: #1d1d2b; color: var(--text-primary); font: 500 13px/1.4 'Onest', sans-serif; letter-spacing: 0; text-align: left; white-space: normal; pointer-events: none; }
 .pop-btn.has-tip[data-tip]::after { right: auto; left: 0; }
 .btn-reset.has-tip[data-tip]::after { top: auto; bottom: calc(100% + 8px); left: 50%; right: auto; transform: translateX(-50%); }
+
+/* Context chart in part 4: schematic quality vs context fill (Stas 09.12.2026) */
+.ctx-chart { margin: 16px 0 8px; }
+.ctx-chart svg { display: block; width: 100%; max-width: 600px; margin: 0 auto; height: auto; background: var(--bg-deep); border: 1px solid var(--border-accent); border-radius: 10px; }
+.ctx-chart figcaption { margin-top: 8px; color: var(--text-secondary); font-size: 15px; line-height: 1.45; text-align: center; }

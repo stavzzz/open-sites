@@ -213,8 +213,8 @@
   .code-block .btn-copy{margin-top:12px;}
   @media (max-width:480px){ .part-tag{display:none;} .cmd-copy{margin:12px 16px;} .code-block{margin:12px 16px;padding:14px 16px;} }
 </style>
-<link rel="stylesheet" href="../../assets/intensiv/setup-extras.css?v=20261209h">
-<script src="../../assets/intensiv/setup-extras.js?v=20261209h" defer></script>
+<link rel="stylesheet" href="../../assets/intensiv/setup-extras.css?v=20261209i">
+<script src="../../assets/intensiv/setup-extras.js?v=20261209i" defer></script>
 
 
 <body>
@@ -816,11 +816,41 @@ Before editing settings of other programs (not the project's own): make a dated 
 <div class="section" id="part-4">
   <div class="section__header">
     <div class="section__num">04</div>
-    <div class="section__title">Скиллы, GitHub и Playwright</div>
+    <div class="section__title">Контекст, скиллы, GitHub и Playwright</div>
     <span class="part-tag">видео 4</span>
   </div>
   <div class="section__card">
-    <div class="note note--green"><span class="note__icon">🎯</span><span><strong>Что получите в этой части:</strong> аккаунт GitHub с токеном доступа, набор скиллов Superpowers и два подключённых сервиса — GitHub и браузер. Через GitHub вы забираете код связок, браузером агент открывает сайты и делает скриншоты.</span></div>
+    <div class="note note--green"><span class="note__icon">🎯</span><span><strong>Что получите в этой части:</strong> понимание контекста и того, когда начинать новую сессию, аккаунт GitHub с токеном доступа, набор скиллов Superpowers и два подключённых сервиса — GitHub и браузер. Через GitHub вы забираете код связок, браузером агент открывает сайты и делает скриншоты.</span></div>
+
+    <div class="note note--info"><span class="note__icon">🧠</span><span><strong>Контекст</strong> — память диалога: всё, что Claude держит в голове в этой сессии. Ваши сообщения и его ответы, прочитанные файлы, CLAUDE.md, инструкции скиллов и подключённых сервисов. Её размер называют <strong>окном контекста</strong>, и оно ограничено.</span></div>
+    <div class="item" data-key="context-watch"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Понять, как контекст влияет на качество</div>
+        <div class="item__hint">Пока окно заполнено меньше чем на 70–80%, модель держит всё в голове и отвечает в полную силу. Дальше она начинает терять начало диалога, путаться в деталях и ошибаться, и качество падает почти до нуля.<figure class="ctx-chart" aria-label="Схема: качество ответов держится до 70–80% заполненности контекста, потом резко падает">
+<svg viewBox="0 0 560 330" role="img">
+  <rect x="70" y="40" width="282" height="220" style="fill:rgba(52,211,153,.08)"/>
+  <rect x="352" y="40" width="94" height="220" style="fill:rgba(251,191,36,.12)"/>
+  <rect x="446" y="40" width="94" height="220" style="fill:rgba(248,113,113,.14)"/>
+  <text x="211" y="30" text-anchor="middle" style="fill:var(--green);font:600 17px Onest,sans-serif">в полную силу</text>
+  <text x="399" y="30" text-anchor="middle" style="fill:var(--amber);font:600 15px Onest,sans-serif">осторожно</text>
+  <text x="493" y="68" text-anchor="middle" style="fill:var(--red);font:600 15px Onest,sans-serif">новая</text>
+  <text x="493" y="86" text-anchor="middle" style="fill:var(--red);font:600 15px Onest,sans-serif">сессия</text>
+  <line x1="70" y1="260" x2="540" y2="260" style="stroke:#5a5670;stroke-width:1.5"/>
+  <line x1="70" y1="40" x2="70" y2="260" style="stroke:#5a5670;stroke-width:1.5"/>
+  <path d="M70,51 L330,53 C370,55 390,58 399,62 C420,72 435,90 446,106 C465,140 480,185 493,205 C510,232 525,246 540,251" style="fill:none;stroke:var(--accent-glow);stroke-width:4;stroke-linecap:round"/>
+  <g style="fill:#8b879e;font:500 15px 'JetBrains Mono',monospace" text-anchor="middle">
+    <text x="70" y="282">0%</text><text x="164" y="282">20</text><text x="258" y="282">40</text><text x="352" y="282">60</text><text x="446" y="282">80</text><text x="528" y="282">100%</text>
+  </g>
+  <text x="305" y="314" text-anchor="middle" style="fill:#aaa5bb;font:500 17px Onest,sans-serif">сколько контекста занято</text>
+  <text x="62" y="56" text-anchor="end" style="fill:#8b879e;font:500 14px 'JetBrains Mono',monospace">max</text>
+  <text x="62" y="260" text-anchor="end" style="fill:#8b879e;font:500 14px 'JetBrains Mono',monospace">0</text>
+  <text transform="translate(22 150) rotate(-90)" text-anchor="middle" style="fill:#aaa5bb;font:500 17px Onest,sans-serif">«IQ» модели</text>
+</svg>
+<figcaption>Схема, а не замер: до 70–80% заполненности модель работает ровно, дальше качество ответов резко падает</figcaption>
+</figure><ul class="hint-list"><li><strong>Кольцо в поле ввода</strong> показывает, сколько контекста осталось до автосжатия. Наведите мышь — увидите процент, нажмите — подробности.</li><li><strong>Автосжатие (auto-compact):</strong> когда окно почти заполнено, Claude сам пересказывает старую часть диалога коротким резюме. Работа продолжается, но детали теряются.</li><li><strong>Что делать:</strong> одна задача — одна сессия. Кольцо дошло до красной зоны — попросите Claude записать итог в файл и начните новую сессию (плюс в шапке или /clear).</li><li>Подключённые сервисы (MCP) и скиллы тоже занимают контекст: держите включённым только нужное.</li></ul></div>
+        <figure class="lesson-shot"><button type="button" class="shot-preview" aria-haspopup="dialog" aria-label="Увеличить скриншот: Кольцо заполненности контекста в поле ввода и подсказка про auto-compact"><img src="../../assets/intensiv/setup-img/cc4-context-ring.png" alt="Кольцо заполненности контекста в поле ввода и подсказка про auto-compact" loading="lazy"></button><figcaption>Кольцо в поле ввода: «49% of context remaining until auto-compact»</figcaption></figure>
+      </div>
+    </div>
 
     <div class="item" data-key="gh-account"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
