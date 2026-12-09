@@ -485,98 +485,319 @@
   <div class="section__header">
     <div class="section__num">03</div>
     <div class="section__title">Управление агентом Codex</div>
-    <span class="part-tag">видео 3</span>
+    <span class="part-tag">видео 3 · часть 2</span>
   </div>
   <div class="section__card">
-    <div class="note note--green"><span class="note__icon">🎯</span><span><strong>Что получите в этой части:</strong> команды, которыми вы управляете агентом каждый день, разобранный интерфейс и файл с правилами, который агент читает перед работой.</span></div>
-
-    <div class="note note--info"><span class="note__icon">⌨️</span><span>Команды — короткие указания для Codex. Пишутся в чате и начинаются со слэша <strong>/</strong>. Наберёте слэш — Codex покажет меню со списком.</span></div>
-
-    <div class="item" data-key="cmd-basic"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <div class="note note--green"><span class="note__icon">🎯</span><span><strong>Что получите в этой части:</strong> контроль лимитов подписки, модель и режим под задачу, настроенное расширение, понятное окно чата, главные команды, общий AGENTS.md и файлы своего проекта: PROJECT.md и AGENTS.md.</span></div>
+    <div class="note note--info"><span class="note__icon">📊</span><span><strong>Аккаунт и лимиты.</strong> Подписка ChatGPT даёт ограниченный объём работы в Codex. Лимиты лучше видеть заранее, чем упереться в них посреди задачи.</span></div>
+    <div class="item" data-key="usage"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
-        <div class="item__text">Разобрать команды и попробовать каждую</div>
-        <div class="item__hint">
-          <table class="os-table">
-            <tr><th>Команда</th><th>Зачем нужна</th></tr>
-            <tr><td>/status</td><td>Показывает, сколько памяти диалога занято и сколько осталось лимитов подписки</td></tr>
-            <tr><td>/compact</td><td>Сжимает диалог, когда память кончается: работа продолжается, начало не теряется</td></tr>
-            <tr><td>/model</td><td>Выбор модели: самая сильная — для сложного, лёгкая — для простого и быстрого</td></tr>
-            <tr><td>/reasoning</td><td>Насколько глубоко Codex думает: глубже — точнее, но дольше и быстрее тратит лимит</td></tr>
-            <tr><td>/plan</td><td>Сначала план, потом работа. Берите для больших и непонятных задач</td></tr>
-            <tr><td>/review</td><td>Codex проверяет свои несохранённые изменения и ищет ошибки</td></tr>
-            <tr><td>/mcp</td><td>Какие внешние сервисы подключены. Пригодится в части 4</td></tr>
-          </table>
-        </div>
+        <div class="item__text">Посмотреть лимиты командой /status</div>
+        <div class="item__hint">Наберите в чате Codex <strong>/status</strong> и отправьте. Codex покажет:<ul class="hint-list"><li><strong>Context:</strong> сколько памяти диалога уже занято.</li><li><strong>Лимиты подписки:</strong> сколько осталось и когда лимит обновится.</li></ul>Как устроены лимиты:<ul class="hint-list"><li><strong>Plus:</strong> лимит считается за 5 часов, сверху может быть недельный.</li><li><strong>Pro:</strong> пятичасового лимита сейчас нет.</li><li>Сколько сообщений влезет, зависит от модели: лёгкая тратит лимит медленнее сильной. Задачи в облаке тратят больше, чем на компьютере.</li></ul>Лимит кончился посреди ответа — текущий шаг Codex доделает. Дальше ждите обновления или докупите кредиты на странице лимитов.</div>
+        <figure class="lesson-shot"><button type="button" class="shot-preview" aria-haspopup="dialog" aria-label="Увеличить скриншот: Ответ Codex на команду /status: память диалога и лимиты"><img src="../../assets/intensiv/setup-img/cx3-placeholder.svg" data-shot="cx3-status.png" alt="Ответ Codex на команду /status: память диалога и лимиты" loading="lazy"></button><figcaption>Ответ на /status: память диалога и лимиты</figcaption></figure>
       </div>
     </div>
-
-    <div class="note note--warn"><span class="note__icon">💬</span><span><strong>Одна задача — один диалог.</strong> Память диалога ограничена. Чем длиннее переписка, тем дороже каждый следующий ответ и тем чаще агент теряет начало. Закончили задачу — откройте новый чат кнопкой в панели Codex и начинайте следующую заново.</span></div>
-
-    <div class="item" data-key="ui-tour"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <div class="item" data-key="usage-web"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
-        <div class="item__text">Разобраться в интерфейсе: шесть мест, куда вы будете смотреть</div>
-        <div class="item__hint">
-          • <strong>Открыть другой проект</strong> — File → Open Folder, выбираете нужную папку внутри «VIBE CODING»<br>
-          • <strong>Выбор модели</strong> — переключатель под полем ввода или команда /model<br>
-          • <strong>Режим размышления</strong> — там же, рядом с моделью: Light, Medium, High, Extra High. Чем глубже, тем дольше ответ и быстрее тратится лимит<br>
-          • <strong>Остаток памяти диалога</strong> — по команде /status<br>
-          • <strong>История чатов</strong> — прошлые диалоги в панели Codex, к любому можно вернуться<br>
-          • <strong>Лимиты подписки</strong> — тоже в /status: сколько осталось до сброса
-        </div>
+        <div class="item__text">Проверить лимиты на сайте ChatGPT</div>
+        <div class="item__hint">На странице лимитов видно, сколько потрачено и когда лимит обновится. Здесь же докупают кредиты. Загляните сюда перед большой задачей.</div>
+        <a href="https://chatgpt.com/codex/settings/usage" target="_blank" rel="noopener" class="item__link" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v2.69a.75.75 0 0 0 1.5 0V3a.75.75 0 0 0-.75-.75H9a.75.75 0 0 0 0 1.5h2.69L6.22 8.72Z"/><path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z"/></svg> chatgpt.com — лимиты Codex</a>
       </div>
     </div>
-
-    <div class="item" data-key="tag-file"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <div class="note note--info"><span class="note__icon">🧠</span><span><strong>Модели и режимы.</strong> От модели зависят качество ответа, скорость и расход лимита. Режим решает, что агент делает сам, а о чём спрашивает вас.</span></div>
+    <div class="item" data-key="model-pick"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
-        <div class="item__text">Указать агенту конкретный файл</div>
-        <div class="item__hint">Codex сам видит файл, открытый в редакторе, и выделенный в нём текст. Откройте нужный файл — и агент будет работать именно с ним, а не искать по всей папке.<br>Нужен другой файл — наберите в чате <strong>@</strong> и выберите его из списка.</div>
+        <div class="item__text">Выбрать модель под задачу</div>
+        <div class="item__hint">Нажмите на название модели под полем ввода или наберите <strong>/model</strong>. Откроется список моделей.<table class="os-table"><tr><th>Модель</th><th>Для чего</th></tr><tr><td>GPT-6.2 Sol</td><td>Основная рабочая модель, с неё OpenAI советует начинать. Повседневные задачи: правки кода, тексты, план по заметкам</td></tr><tr><td>GPT-6.2 Astra</td><td>Самая сильная. Трудные задачи, например найти ошибку, которая тянется через несколько сервисов. Тратит лимит быстрее Sol</td></tr><tr><td>GPT-6.1 Terra</td><td>Быстрая и экономная. Тексты, разбор картинок и скриншотов</td></tr><tr><td>GPT-6 Luna</td><td>Самая экономная. Много однотипных задач: пересказ, извлечение данных, небольшие правки кода</td></tr></table>Не знаете, какую выбрать? Берите <strong>GPT-6.2 Sol</strong>.</div>
+        <figure class="lesson-shot"><button type="button" class="shot-preview" aria-haspopup="dialog" aria-label="Увеличить скриншот: Список моделей Codex под полем ввода"><img src="../../assets/intensiv/setup-img/cx3-placeholder.svg" data-shot="cx3-model-picker.png" alt="Список моделей Codex под полем ввода" loading="lazy"></button><figcaption>Кнопка выбора модели под полем ввода</figcaption></figure>
       </div>
     </div>
-
+    <div class="item" data-key="effort"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Выбрать Reasoning: насколько глубоко Codex думает</div>
+        <div class="item__hint"><strong>Reasoning</strong> — глубина размышлений перед ответом. Меняется рядом с моделью под полем ввода или командой <strong>/reasoning</strong>.<ul class="hint-list"><li><strong>Light, Medium:</strong> быстрее и экономнее, для простых задач.</li><li><strong>High, Extra High:</strong> глубже, для сложных задач. Точнее, но дольше и тратит больше лимита.</li><li><strong>Max:</strong> предел, для самых трудных задач, когда глубина важнее скорости и лимита. Большинству задач он не нужен.</li></ul>Для начала поставьте <strong>High</strong> и проверьте, что он виден рядом с названием модели.</div>
+        <figure class="lesson-shot"><button type="button" class="shot-preview" aria-haspopup="dialog" aria-label="Увеличить скриншот: Выбор уровня Reasoning рядом с моделью"><img src="../../assets/intensiv/setup-img/cx3-placeholder.svg" data-shot="cx3-reasoning.png" alt="Выбор уровня Reasoning рядом с моделью" loading="lazy"></button><figcaption>Уровни Reasoning рядом с моделью</figcaption></figure>
+      </div>
+    </div>
+    <div class="item" data-key="ultracode"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Понять, когда включать Ultra</div>
+        <div class="item__hint">Самый верхний уровень Reasoning — <strong>Ultra</strong>. Если его нет в списке, ваша модель его не поддерживает (например, GPT-6 Luna), переходите дальше. С Ultra Codex делит большую задачу на части и раздаёт их агентам-помощникам, они работают одновременно.<ul class="hint-list"><li><strong>Включайте</strong> на большую задачу из многих частей, которые можно делать параллельно: собрать сайт целиком, перенести проект, разобрать сотню документов.</li><li><strong>Не включайте</strong> для вопросов, правок текста и небольших доработок: обычный уровень справится быстрее.</li><li><strong>Расход:</strong> работают сразу несколько агентов, поэтому лимит тратится заметно быстрее.</li></ul></div>
+      </div>
+    </div>
+    <div class="item" data-key="perm-modes"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Разобрать режимы разрешений</div>
+        <div class="item__hint">Переключатель режимов — под полем ввода.<table class="os-table"><tr><th>Режим</th><th>Что делает агент</th></tr><tr><td>Ask for approval</td><td>Работает в папке проекта. Спрашивает разрешение, прежде чем менять файлы за её пределами или выходить в интернет</td></tr><tr><td>Approve for me</td><td>Та же папка проекта, но вместо вас такие запросы проверяет и одобряет автоматическая проверка</td></tr><tr><td>Full access</td><td>Без ограничений: любые файлы на компьютере и интернет, без вопросов. Работайте в нём только с защитой DCG из части 2</td></tr><tr><td>Custom</td><td>Свои правила из файла config.toml. Новичку не нужен</td></tr></table></div>
+        <figure class="lesson-shot"><button type="button" class="shot-preview" aria-haspopup="dialog" aria-label="Увеличить скриншот: Меню режимов разрешений Codex"><img src="../../assets/intensiv/setup-img/cx3-placeholder.svg" data-shot="cx3-mode-picker.png" alt="Меню режимов разрешений Codex" loading="lazy"></button><figcaption>Меню режимов под полем ввода</figcaption></figure>
+      </div>
+    </div>
+    <div class="item" data-key="plan-mode"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Попробовать режим плана: /plan</div>
+        <div class="item__hint">Режим плана нужен, когда задача большая и вы хотите сначала увидеть, что агент собирается делать.<ol class="hint-list"><li>Наберите <strong>/plan</strong> и выберите команду: режим плана включится.</li><li>Отправьте промпт ниже и ответьте на три вопроса Codex о бизнесе.</li><li>Codex напишет план. Пока вы его не одобрите, файлы он не меняет.</li><li>Прочитайте план: попросите поправить или одобрите.</li><li>После выполнения откройте README.md в списке файлов слева и проверьте описание бизнеса.</li></ol></div>
+      </div>
+    </div>
+    <div class="cmd-copy">
+      <span class="cmd-copy__text" id="promptPlanTry">Задай мне три вопроса о бизнесе. По моим ответам предложи план файла README.md и дождись моего одобрения. Когда я одобрю план, создай файл в открытой папке и запиши в него описание бизнеса.</span>
+      <button class="btn-copy" onclick="copyBlock('promptPlanTry',this)">📋 Копировать промпт</button>
+    </div>
+    <div class="note note--info"><span class="note__icon">⚙️</span><span><strong>Настройки расширения.</strong> Делаются один раз. Дальше Codex работает в нужном режиме и с удобными клавишами.</span></div>
+    <div class="item" data-key="open-settings"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Открыть настройки Codex</div>
+        <div class="item__hint"><ol class="hint-list"><li>Нажмите шестерёнку слева внизу окна VS Code.</li><li>В меню выберите <strong>Settings</strong>. Быстрее: <strong>Cmd + запятая</strong> на macOS или <strong>Ctrl + запятая</strong> на Windows.</li><li>В строке поиска сверху наберите <strong>chatgpt</strong>: останутся только настройки расширения Codex. Расширение сделала OpenAI, поэтому настройки называются ChatGPT.</li></ol></div>
+        <figure class="lesson-shot"><button type="button" class="shot-preview shot-preview--narrow" aria-haspopup="dialog" aria-label="Увеличить скриншот: Шестерёнка настроек в левом нижнем углу VS Code"><img src="../../assets/intensiv/setup-img/cx3-placeholder.svg" data-shot="cx3-gear.png" alt="Шестерёнка настроек в левом нижнем углу VS Code" loading="lazy"></button><figcaption>Шестерёнка слева внизу</figcaption></figure>
+        <figure class="lesson-shot"><button type="button" class="shot-preview shot-preview--wide" aria-haspopup="dialog" aria-label="Увеличить скриншот: Настройки VS Code, поиск chatgpt"><img src="../../assets/intensiv/setup-img/cx3-placeholder.svg" data-shot="cx3-settings.png" alt="Настройки VS Code, поиск chatgpt" loading="lazy"></button><figcaption>Поиск chatgpt в настройках</figcaption></figure>
+      </div>
+    </div>
+    <div class="note note--warn"><span class="note__icon">🛡️</span><span><strong>Full access — только после части 2.</strong> Включайте его, когда DCG уже заблокировал пробное удаление. DCG останавливает опасные команды, но не проверяет прямую правку файлов и команды внутри скриптов. Важный файл перед большой правкой попросите агента скопировать с датой в имени.</span></div>
     <div class="item" data-key="permissions-mode"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
-        <div class="item__text">Найти режимы разрешений</div>
-        <div class="item__hint">Переключатель режимов — под полем ввода.<br>• <strong>Ask for approval</strong> — обычный режим. Codex работает внутри папки проекта и спрашивает, прежде чем выйти за неё или в интернет. С ним проходите части 1–5.<br>• <strong>Full access</strong> — без песочницы и без вопросов. Включайте только на частях 6–10, где агент работает с сервером, и возвращайте обычный режим после.<br>OpenAI советует начинать со стандартных настроек и ослаблять их, только когда это нужно.</div>
+        <div class="item__text">Работать в режиме Full access</div>
+        <div class="item__hint"><ol class="hint-list"><li>Нажмите переключатель режимов под полем ввода.</li><li>Выберите <strong>Full access</strong>.</li><li>Отправьте агенту любой вопрос: он должен работать без окон с просьбой о разрешении.</li></ol>В начале новой сессии проверяйте, что внизу стоит Full access. Если там другой режим, переключите.</div>
+        <figure class="lesson-shot"><button type="button" class="shot-preview" aria-haspopup="dialog" aria-label="Увеличить скриншот: Режим Full access выбран под полем ввода"><img src="../../assets/intensiv/setup-img/cx3-placeholder.svg" data-shot="cx3-full-access.png" alt="Режим Full access выбран под полем ввода" loading="lazy"></button><figcaption>Full access под полем ввода</figcaption></figure>
       </div>
     </div>
-
-    <div class="note note--info"><span class="note__icon">📄</span><span><strong>AGENTS.md</strong> — файл с постоянными правилами. Codex читает его перед любой работой. Лежит в корне папки проекта.<br>Ниже — образец. Скопируйте, замените текст под себя и сохраните как <strong>AGENTS.md</strong>.</span></div>
-
-    <div class="code-block">
-      <span class="code-block__label">образец AGENTS.md</span>
-      <div class="code-block__scroll" id="agentsMdSample"># Кто я
-Владелец студии интерьерного дизайна, в команде 6 человек. Не программист.
-
-# Что за проект
-Внутренние ИИ-помощники студии: бот-секретарь, учёт расходов, база знаний по услугам.
-
-# Как отвечать
-- По-русски, коротко, без лишней теории.
-- Сначала результат, потом объяснение.
-- Незнакомый термин объяснять одной строкой при первом упоминании.
-- Перед изменением файлов показывать план и ждать моего подтверждения.
-
-# Что не трогать
-- Файл .env и любые ключи, токены, пароли.
-- Папку archive.
-- Ничего за пределами этой папки.
-
-# Где что лежит
-- docs/ — инструкции и регламенты студии
-- bots/ — код ботов
-- README.md — общее описание проекта</div>
-      <button class="btn-copy" onclick="copyBlock('agentsMdSample',this)">📋 Копировать образец</button>
+    <div class="item" data-key="send-keys"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Настроить Enter: новая строка, Cmd + Enter: отправить</div>
+        <div class="item__hint">Найдите настройку <strong>Composer Enter Behavior</strong> и выберите <strong>cmdAlways</strong>. Теперь <strong>Enter</strong> переносит строку, а сообщение уходит по <strong>Cmd + Enter</strong> (на Windows <strong>Ctrl + Enter</strong>). Длинную задачу можно писать с абзацами: она не уйдёт раньше времени.</div>
+        <figure class="lesson-shot"><button type="button" class="shot-preview shot-preview--wide" aria-haspopup="dialog" aria-label="Увеличить скриншот: Настройка Composer Enter Behavior со значением cmdAlways"><img src="../../assets/intensiv/setup-img/cx3-placeholder.svg" data-shot="cx3-enter.png" alt="Настройка Composer Enter Behavior со значением cmdAlways" loading="lazy"></button><figcaption>Composer Enter Behavior: cmdAlways</figcaption></figure>
+      </div>
     </div>
+    <div class="item" data-key="follow-up"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Выбрать, что делает сообщение, отправленное во время работы</div>
+        <div class="item__hint">Агент ещё работает, а вы уже пишете следующее сообщение. Что с ним будет, решает настройка <strong>Follow Up Queue Mode</strong>:<ul class="hint-list"><li><strong>queue:</strong> сообщение ждёт в очереди и уходит, когда агент закончит. Подходит, чтобы заранее набросать следующую задачу.</li><li><strong>steer:</strong> сообщение сразу попадает к агенту и меняет курс текущей работы. Подходит, чтобы поправить агента на ходу.</li></ul>Не знаете, что выбрать, — оставьте <strong>queue</strong>. Нужно один раз сделать наоборот — отправьте сообщение клавишами <strong>Cmd + Shift + Enter</strong> (на Windows <strong>Ctrl + Shift + Enter</strong>).</div>
+        <figure class="lesson-shot"><button type="button" class="shot-preview shot-preview--wide" aria-haspopup="dialog" aria-label="Увеличить скриншот: Настройка Follow Up Queue Mode"><img src="../../assets/intensiv/setup-img/cx3-placeholder.svg" data-shot="cx3-queue.png" alt="Настройка Follow Up Queue Mode" loading="lazy"></button><figcaption>Follow Up Queue Mode: queue или steer</figcaption></figure>
+      </div>
+    </div>
+    <details class="spoiler">
+      <summary>Что значат остальные настройки Codex</summary>
+      <div class="spoiler__content">
+        <p>Трогать их не обязательно: значения по умолчанию подходят. Короткая расшифровка, если станет интересно.</p>
+        <table class="os-table"><tr><th>Настройка</th><th>Что делает</th></tr><tr><td>Open On Startup</td><td>Открывает панель Codex при запуске VS Code</td></tr><tr><td>Comment Code Lens</td><td>Показывает над комментариями TODO кнопку, которая отдаёт задачу Codex</td></tr><tr><td>Review Delivery</td><td>Где показывать замечания /review: прямо в файлах или отдельным списком</td></tr><tr><td>Locale Override</td><td>Язык интерфейса расширения</td></tr><tr><td>Run Codex In Windows Subsystem For Linux</td><td>Только для Windows: запускает Codex внутри WSL</td></tr></table>
+        <p>Модель, Reasoning и режим разрешений по умолчанию хранятся в файле <strong>config.toml</strong> в скрытой папке <strong>.codex</strong> в вашей домашней папке. Открыть его: шестерёнка в панели Codex → <strong>Codex Settings</strong> → <strong>Open config.toml</strong>. Без нужды файл не правьте.</p>
+      </div>
+    </details>
+    <div class="note note--info"><span class="note__icon">💬</span><span><strong>Окно чата.</strong> Как дать агенту нужные файлы и как переходить между сессиями.</span></div>
+    <div class="item" data-key="ide-context"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Понять, что Codex видит сам</div>
+        <div class="item__hint">Codex сам подхватывает файлы, открытые в редакторе, и текст, который вы в них выделили. Откройте нужный файл — и агент будет работать именно с ним, а не искать по всей папке.<ul class="hint-list"><li>Мешает, что агент цепляется к открытым файлам? Команда <strong>/ide-context</strong> выключает и включает это.</li><li>Картинку или скриншот перетащите в поле ввода с зажатой клавишей <strong>Shift</strong>.</li></ul></div>
+      </div>
+    </div>
+    <div class="item" data-key="tag-file"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Указать агенту другой файл через @</div>
+        <div class="item__hint">Нужен файл, который сейчас не открыт? Наберите в чате <strong>@</strong> — появится список файлов проекта. Выберите нужный, и агент будет работать с ним.<br>Так же добавляют документы: <strong>@отчёт.pdf</strong>.</div>
+      </div>
+    </div>
+    <div class="item" data-key="sessions"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Начинать новый чат и возвращаться к прошлым</div>
+        <div class="item__hint"><ul class="hint-list"><li><strong>Новый чат:</strong> <strong>Cmd + N</strong> (на Windows <strong>Ctrl + N</strong>), когда курсор стоит в панели Codex. Если курсор в файле, сочетание создаст новый файл.</li><li><strong>Прошлые чаты:</strong> список недавних чатов в панели Codex. Нажмите на чат, чтобы продолжить его.</li><li><strong>/fork</strong> копирует текущий чат в новый: можно попробовать другой путь и не испортить исходный.</li><li><strong>/side</strong> открывает временный боковой чат для короткого вопроса, основной продолжает работать.</li><li><strong>/local</strong> и <strong>/cloud</strong>: работать на этом компьютере или в облаке OpenAI. На интенсиве работаем локально.</li></ul></div>
+        <figure class="lesson-shot"><button type="button" class="shot-preview" aria-haspopup="dialog" aria-label="Увеличить скриншот: Список прошлых чатов в панели Codex"><img src="../../assets/intensiv/setup-img/cx3-placeholder.svg" data-shot="cx3-history.png" alt="Список прошлых чатов в панели Codex" loading="lazy"></button><figcaption>Прошлые чаты в панели Codex</figcaption></figure>
+      </div>
+    </div>
+    <div class="item" data-key="new-window"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Открыть другой проект в новом окне</div>
+        <div class="item__hint">Каждый проект открывайте в своём окне VS Code: у каждого окна свои чаты и свои файлы. Проект пока один — просто запомните, как это делается.<ol class="hint-list"><li>Меню <strong>File → New Window</strong>.</li><li>В новом окне <strong>File → Open Folder</strong>.</li><li>Выберите папку проекта внутри VIBE CODING и нажмите <strong>Open</strong>.</li></ol></div>
+      </div>
+    </div>
+    <div class="note note--info"><span class="note__icon">⌨️</span><span><strong>Команды</strong> — короткие указания для Codex. Пишутся в чате и начинаются со слэша <strong>/</strong>. Наберёте слэш — Codex покажет меню со списком. Попробуйте команды ниже по порядку. Для /goal откройте отдельную учебную сессию (Cmd + N), чтобы не уйти из диалога с наставником из части 2. Потом вернитесь к нему через список прошлых чатов.</span></div>
+    <div class="item" data-key="slash-menu"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Открыть меню команд</div>
+        <div class="item__hint">Наберите <strong>/</strong> в поле ввода. Откроется список команд, по первым буквам он сужается: наберите <strong>/re</strong> — останутся /reasoning и /review.</div>
+        <figure class="lesson-shot"><button type="button" class="shot-preview" aria-haspopup="dialog" aria-label="Увеличить скриншот: Меню команд Codex после слэша"><img src="../../assets/intensiv/setup-img/cx3-placeholder.svg" data-shot="cx3-slash.png" alt="Меню команд Codex после слэша" loading="lazy"></button><figcaption>Меню команд после слэша</figcaption></figure>
+      </div>
+    </div>
+    <div class="item" data-key="cmd-status"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">/status: память диалога и лимиты</div>
+        <div class="item__hint">Показывает номер чата, сколько памяти диалога занято и сколько осталось лимитов. Пригодится, когда пишете в чат потока с вопросом.</div>
+      </div>
+    </div>
+    <div class="item" data-key="cmd-compact"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">/compact: сжать диалог</div>
+        <div class="item__hint">Когда память диалога почти кончилась, Codex пересказывает переписку коротко и продолжает работу. Начало задачи не теряется, но мелкие детали могут уйти. Лучше закончить задачу и начать новый чат.</div>
+      </div>
+    </div>
+    <div class="item" data-key="cmd-review"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">/review: проверить сделанное</div>
+        <div class="item__hint">Codex просматривает свои последние изменения и ищет ошибки. Запускайте после большой правки, перед тем как сказать «готово».</div>
+      </div>
+    </div>
+    <div class="item" data-key="cmd-init"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">/init: заготовка AGENTS.md</div>
+        <div class="item__hint">Создаёт черновик AGENTS.md по файлам проекта. Для пустой папки удобнее промпт из конца этой части.</div>
+      </div>
+    </div>
+    <div class="item" data-key="cmd-goal"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">/goal: работать до результата</div>
+        <div class="item__hint">Задаёте условие, которое можно проверить, например <strong>/goal в README.md есть описание моего бизнеса и список услуг</strong>. Codex работает шаг за шагом сам, пока условие не выполнится.<ul class="hint-list"><li>Codex сообщил, что цель невыполнима, — уточните условие и задайте её заново.</li><li>Передумали — остановите агента и начните новый чат.</li></ul></div>
+      </div>
+    </div>
+    <div class="item" data-key="cmd-mcp"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">/mcp: подключённые сервисы</div>
+        <div class="item__hint">Показывает, какие внешние сервисы подключены к Codex. Сейчас список пуст, первые подключим в части 4.</div>
+      </div>
+    </div>
+    <div class="note note--warn"><span class="note__icon">💬</span><span><strong>Одна задача — один диалог.</strong> Память диалога ограничена. Чем длиннее переписка, тем дороже каждый следующий ответ и тем чаще агент теряет начало. Закончили задачу — новый чат: <strong>Cmd + N</strong>.</span></div>
+    <div class="note note--info"><span class="note__icon">📄</span><span><strong>AGENTS.md</strong> — файл-инструкция: постоянные правила для Codex. Он читает его в начале каждой сессии, и вам не нужно повторять одно и то же. Инструкции бывают двух уровней, Codex читает обе:<ul class="hint-list"><li><strong>Общая.</strong> AGENTS.md в скрытой папке <strong>.codex</strong> в вашей домашней папке. Действует во всех проектах. Её ставим сейчас.</li><li><strong>Проекта.</strong> AGENTS.md в папке проекта: правила этого проекта. Сделаем в конце части.</li></ul>Скрытые папки на macOS показывает <strong>Cmd + Shift + точка</strong> в Finder.</span></div>
+    <details class="spoiler">
+      <summary>Как устроены правила ведущего</summary>
+      <div class="spoiler__content">
+        <p>Ведущий работает по такому же файлу, только со своими путями. У него файл называется CLAUDE.md: так его читает Claude Code. В нём четыре блока:</p>
+        <ul class="hint-list"><li><strong>Формат ответов:</strong> первая строка — результат, шаги списком до 5 пунктов, конкретное время, в конце одно следующее действие.</li><li><strong>Правила Карпаты:</strong> четыре правила осторожности из файла <a href="https://github.com/forrestchang/andrej-karpathy-skills" target="_blank" rel="noopener">andrej-karpathy-skills</a>. Его собрали по наблюдениям Андрея Карпаты о типичных ошибках ИИ в коде: сначала озвучь допущения, ничего сверх задачи, не трогай соседнее, проверяй каждый шаг.</li><li><strong>Честность:</strong> «готово» и «проверил» только с доказательством, непроверенное помечать.</li><li><strong>Безопасность:</strong> ключи только в .env; папки агент удаляет только по точному пути внутри проекта; перед массовой правкой показывает список и ждёт согласия; массовое удаление вы делаете сами.</li></ul>
+        <p>Андрей Карпаты — сооснователь OpenAI, бывший руководитель ИИ в Tesla, автор термина «вайб-кодинг» и один из самых влиятельных людей в ИИ: <a href="https://github.com/karpathy" target="_blank" rel="noopener">GitHub</a>, <a href="https://x.com/karpathy" target="_blank" rel="noopener">X (Twitter)</a>.</p>
+        <p>Часть правил выполняют скиллы, они срабатывают сами:</p>
+        <ul class="hint-list"><li><strong>i-have-adhd</strong> — формат ответов: коротко, по шагам, с одним следующим действием.</li><li><strong>ub-mode</strong> — правила для правок кода.</li><li><strong>humanizer</strong> — живой текст без канцелярита.</li><li><strong>Superpowers</strong> — обсудить идею перед работой и проверить результат после.</li></ul>
+      </div>
+    </details>
+    <div class="note note--green"><span class="note__icon">🧩</span><span><strong>Скиллы поставим в части 4.</strong> i-have-adhd, ub-mode, humanizer и Superpowers установите в следующей части. Уже сейчас Codex берёт из файла правила общения, работы с файлами и проверки результата. Со скиллами он получит и подробные инструкции, на которые файл ссылается.</span></div>
+    <div class="note note--info"><span class="note__icon">🇬🇧</span><span><strong>Почему файл на английском.</strong> Codex перечитывает AGENTS.md в начале каждой сессии. Английский текст занимает меньше токенов, чем русский: инструкция дешевле, быстрее читается и меньше занимает памяти диалога. Отвечать Codex всё равно будет по-русски, это первое правило файла. Перевод — под спойлером ниже.</span></div>
+    <div class="item" data-key="agents-md-global"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Поставить общий AGENTS.md</div>
+        <div class="item__hint"><ol class="hint-list"><li>Нажмите <strong>Скачать AGENTS.md</strong> ниже. Файл попадёт в папку «Загрузки».</li><li>Скопируйте промпт ниже и отправьте его в Codex. Агент задаст вам пять коротких вопросов и впишет ответы в раздел <strong>About me</strong>.</li><li>Агент положит файл в скрытую папку <strong>.codex</strong> в вашей домашней папке: это верхнеуровневая инструкция для всех проектов.</li><li>Начните новый чат (Cmd + N или Ctrl + N) и спросите: «Как меня зовут и какие правила из общего AGENTS.md ты видишь?» Codex не видит файл — перезагрузите окно: Cmd + Shift + P, команда <strong>Reload Window</strong>.</li></ol></div>
+        <a href="https://drive.google.com/uc?export=download&id=103bxrABjH_LjJjYw2s0fLYznvB1aPfQ8" target="_blank" rel="noopener" class="item__link" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v2.69a.75.75 0 0 0 1.5 0V3a.75.75 0 0 0-.75-.75H9a.75.75 0 0 0 0 1.5h2.69L6.22 8.72Z"/><path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z"/></svg> Скачать AGENTS.md</a>
+      </div>
+    </div>
+    <div class="cmd-copy">
+      <span class="cmd-copy__text" id="promptAgentsMdGlobal">В папке «Загрузки» лежит файл AGENTS.md (имя может быть AGENTS (1).md). Это моя общая верхнеуровневая инструкция для всех проектов. Сначала познакомься со мной: задай по одному вопросу — как меня зовут, обращаться на «ты» или на «вы», у меня macOS или Windows, какой у меня опыт с компьютером и ИИ, чем занимается мой бизнес в одной строке. Ответы впиши на английском в раздел «About me» этого файла. Затем положи файл в скрытую папку .codex в моей домашней папке под именем AGENTS.md (~/.codex/AGENTS.md), создай папку, если её нет. Если там уже есть AGENTS.md, покажи его и спроси, заменить или дописать; перед изменением сохрани копию старого файла с датой в имени. В конце покажи путь к файлу и заполненный раздел About me.</span>
+      <button class="btn-copy" onclick="copyBlock('promptAgentsMdGlobal',this)">📋 Копировать промпт</button>
+    </div>
+    <details class="spoiler">
+      <summary>Посмотреть правила общего AGENTS.md</summary>
+      <div class="spoiler__content">
+    <div class="code-block">
+      <span class="code-block__label">общий AGENTS.md для студентов</span>
+      <div class="code-block__scroll" id="agentsMdGlobal"># Global instructions
 
+Base rules for every project. Project-specific rules live in each project's own `AGENTS.md`.
+
+## About me
+
+- Name: &lt;name&gt;
+- Address me: &lt;informal «ты» / formal «вы»&gt;
+- Computer: &lt;macOS / Windows&gt;
+- Experience: &lt;e.g. not a programmer, first steps with AI agents&gt;
+- My business: &lt;one line&gt;
+
+## Replies
+
+- Reply in Russian. I am not a programmer: explain in plain words and define each new term in one line.
+- Every reply follows the `i-have-adhd` skill: first line = result or next action, numbered steps, max 5 items, step N of M, concrete time estimates, one next action at the end, no preamble/recap/pleasantries, no walls of text.
+- Write all agent instruction files (CLAUDE.md, AGENTS.md, skills) in English.
+
+## How to work
+
+- Report unrelated findings; don't turn them into new tasks or fix them unasked.
+- Two substantially different outcomes possible: study context, ask one short question. Decide routine choices yourself.
+- Never say "read", "checked", "ran" or "done" without proof from this session; label anything unverified.
+- PROJECT.md is a reference: read only relevant sections.
+- Work in the project I name, regardless of the current folder.
+- Missing tool: ask before installing; never imitate it.
+
+## Karpathy rules (caution over speed; judgment on trivial tasks)
+
+1. State assumptions; unclear → stop and ask; several readings → present them; simpler way → say so and push back.
+2. Nothing beyond the request: no single-use abstractions, unrequested options, impossible-error handling, extra test rigs or "safety" repeats. 200 lines that could be 50 → rewrite.
+3. Every changed line traces to the request. Don't touch adjacent code, comments or formatting; don't refactor working code; match style; mention unrelated dead code, remove only your own orphans.
+4. Turn the task into a verifiable check; multi-step → plan "step → verify"; loop until verified.
+
+## Skills
+
+- Code changes: follow the `ub-mode` skill.
+- Texts for people: run them through the `humanizer` skill.
+- New features: start with Superpowers brainstorming; verify before saying "done".
+
+## Secrets and safety
+
+- Secrets: only in a gitignored `.env` (`.env.example` with placeholders); never print them. Check `git diff --staged` for keys before committing. Rotate leaked secrets.
+- New keys/.env values: never ask for, see or read them (no chat, screenshots, clipboard). Give me one terminal command with a hidden prompt that I paste myself; output only the byte count. Then verify with a status-only call.
+- Recursive delete: literal relative paths inside the project; no variables, wildcards, `~`, `.` or `..`.
+- No `sudo`, `curl … | sh`, `git clean -x*`, `find … -delete`: stop and ask me to run it.
+- Mass file operations: list targets, await my approval.
+- Before editing someone else's config (a tool or system file, not the project's own): make a dated backup.</div>
+      <button class="btn-copy" onclick="copyBlock('agentsMdGlobal',this)">📋 Копировать AGENTS.md</button>
+    </div>
+        <p><strong>Короткий перевод с английского</strong></p>
+        <ul class="hint-list"><li><strong>About me:</strong> имя, обращение, macOS или Windows, опыт и бизнес в одной строке — заполнит агент после ваших ответов.</li><li><strong>Replies.</strong> Отвечай по-русски, простыми словами, каждый новый термин объясняй одной строкой. Формат — по скиллу i-have-adhd: сначала результат или следующий шаг, шаги списком до 5 пунктов, «шаг N из M», конкретное время, в конце одно действие, без вступлений и пересказа. Инструкции для агентов пиши на английском.</li><li><strong>How to work.</strong> Постороннюю проблему — назови, но не чини без спроса. Возможны два разных результата — задай один короткий вопрос, мелочи решай сам. «Готово» и «проверил» — только с доказательством. PROJECT.md — справочник: читай нужные разделы. Работай в проекте, который я назвал. Нужной программы нет — спроси перед установкой.</li><li><strong>Karpathy rules.</strong> 1) Озвучивай допущения, неясно — спроси, есть путь проще — скажи. 2) Ничего сверх задачи, 200 строк там, где хватит 50, — перепиши. 3) Каждая изменённая строка — по задаче, соседнее не трогай. 4) Преврати задачу в проверку и проверяй каждый шаг.</li><li><strong>Skills.</strong> Код — по скиллу ub-mode, тексты для людей — через humanizer, новые функции — сначала обсуждение в Superpowers, перед «готово» проверка.</li><li><strong>Secrets and safety.</strong> Ключи — только в .env, никогда не показывать; новый ключ — командой со скрытым вводом, которую вставляю я. Удаление — только точные пути внутри проекта. Команды с правами администратора, запуск скриптов прямо из интернета и массовое удаление агент сам не выполняет. Массовые операции — список и моё подтверждение. Перед правкой чужих настроек — копия с датой.</li></ul>
+      </div>
+    </details>
+    <div class="note note--info"><span class="note__icon">📁</span><span><strong>Файлы проекта.</strong> В папке бизнеса («1. Мой бизнес» или «1. Моя работа» из части 2) будут два файла:<ul class="hint-list"><li><strong>PROJECT.md</strong> — подробный справочник о бизнесе: продукты, клиенты, цифры, цели, решения. Агент читает нужные разделы, когда они нужны.</li><li><strong>AGENTS.md проекта</strong> — короткие правила для агента в этом проекте: что за проект, откуда брать факты, что не трогать. Ссылается на PROJECT.md.</li></ul>Сначала выгрузим всё, что о вашем бизнесе уже знают обычные Claude и ChatGPT, потом соберём из этого PROJECT.md и AGENTS.md проекта по шаблонам.</span></div>
+    <div class="item" data-key="export-business"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Выгрузить знания о бизнесе из обычного Claude</div>
+        <div class="item__hint"><ol class="hint-list"><li>Откройте <strong>claude.ai</strong> в браузере под своим аккаунтом.</li><li>Обсуждали бизнес в проекте на claude.ai — откройте этот проект и пишите там. Всё было в одном чате — откройте его. Начинаете с нуля — в новом чате коротко напишите, чем занимаетесь, что продаёте и кому.</li><li>Отправьте промпт ниже и скачайте файл <strong>business-claude.md</strong>: он попадёт в «Загрузки».</li></ol>Пользуетесь только ChatGPT — этот пункт просто отметьте.</div>
+        <a href="https://claude.ai/new" target="_blank" rel="noopener" class="item__link" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v2.69a.75.75 0 0 0 1.5 0V3a.75.75 0 0 0-.75-.75H9a.75.75 0 0 0 0 1.5h2.69L6.22 8.72Z"/><path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z"/></svg> claude.ai — новый чат</a>
+      </div>
+    </div>
+    <div class="cmd-copy">
+      <span class="cmd-copy__text" id="promptExportClaude">Собери всё, что ты знаешь обо мне и моём бизнесе из наших прошлых чатов, проектов и памяти. Оформи одним файлом Markdown с именем business-claude.md и разделами:
+1. Кто я и чем занимаюсь
+2. Бизнес: продукты и услуги, цены, география
+3. Клиенты: кто они, откуда приходят, что для них важно
+4. Команда и роли
+5. Процессы и инструменты: как устроена работа, какими сервисами пользуемся
+6. Цифры: выручка, расходы, ключевые показатели
+7. Цели на ближайший год
+8. Рутина и задачи, которые я хочу отдать ИИ
+9. Вопросы ко мне: чего ты обо мне не знаешь
+Пиши только то, что есть в наших чатах. Чего нет — пометь «нет данных», не выдумывай. В конце дай файл для скачивания.</span>
+      <button class="btn-copy" onclick="copyBlock('promptExportClaude',this)">📋 Копировать промпт</button>
+    </div>
+    <div class="item" data-key="export-business-gpt"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Выгрузить знания о бизнесе из обычного ChatGPT</div>
+        <div class="item__hint"><ol class="hint-list"><li>Откройте <strong>chatgpt.com</strong> в браузере под своим аккаунтом.</li><li>Обсуждали бизнес в проекте ChatGPT — откройте его. Иначе начните новый чат: ChatGPT подтянет то, что помнит о вас.</li><li>Отправьте промпт ниже и скачайте файл <strong>business-chatgpt.md</strong>: он попадёт в «Загрузки».</li></ol></div>
+        <a href="https://chatgpt.com/" target="_blank" rel="noopener" class="item__link" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v2.69a.75.75 0 0 0 1.5 0V3a.75.75 0 0 0-.75-.75H9a.75.75 0 0 0 0 1.5h2.69L6.22 8.72Z"/><path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z"/></svg> chatgpt.com — новый чат</a>
+      </div>
+    </div>
+    <div class="cmd-copy">
+      <span class="cmd-copy__text" id="promptExportChatGPT">Собери всё, что ты знаешь обо мне и моём бизнесе из наших прошлых чатов, проектов и памяти. Оформи одним файлом Markdown с именем business-chatgpt.md и разделами:
+1. Кто я и чем занимаюсь
+2. Бизнес: продукты и услуги, цены, география
+3. Клиенты: кто они, откуда приходят, что для них важно
+4. Команда и роли
+5. Процессы и инструменты: как устроена работа, какими сервисами пользуемся
+6. Цифры: выручка, расходы, ключевые показатели
+7. Цели на ближайший год
+8. Рутина и задачи, которые я хочу отдать ИИ
+9. Вопросы ко мне: чего ты обо мне не знаешь
+Пиши только то, что есть в наших чатах. Чего нет — пометь «нет данных», не выдумывай. В конце дай файл для скачивания.</span>
+      <button class="btn-copy" onclick="copyBlock('promptExportChatGPT',this)">📋 Копировать промпт</button>
+    </div>
+    <div class="item" data-key="project-md"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Собрать PROJECT.md в папке бизнеса</div>
+        <div class="item__hint"><ol class="hint-list"><li>Скачайте шаблон <strong>PROJECT.md</strong> ниже. Он собран по образцу рабочего PROJECT.md ведущего, без личных данных.</li><li>Посмотрите на список файлов слева: должна быть открыта папка бизнеса из части 2.</li><li>Отправьте промпт ниже в Codex и ответьте на вопросы о пробелах.</li><li>Откройте <strong>PROJECT.md</strong> слева и проверьте, что там ваш бизнес, без выдуманных фактов.</li></ol></div>
+        <a href="https://drive.google.com/uc?export=download&id=1C5tnXzgPvYAcT00MbvWjZMuKhHZWopus" target="_blank" rel="noopener" class="item__link" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v2.69a.75.75 0 0 0 1.5 0V3a.75.75 0 0 0-.75-.75H9a.75.75 0 0 0 0 1.5h2.69L6.22 8.72Z"/><path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z"/></svg> Скачать шаблон PROJECT.md</a>
+      </div>
+    </div>
+    <div class="cmd-copy">
+      <span class="cmd-copy__text" id="promptProjectMd">В папке «Загрузки» лежат шаблон PROJECT.md и файлы business-claude.md и business-chatgpt.md (может быть только один из них) с информацией о моём бизнесе. Скопируй шаблон в корень этого проекта и заполни его по этим файлам. В шапке шаблона замени CLAUDE.md на AGENTS.md. Где файлы противоречат друг другу, спроси меня. Ничего не выдумывай: чего нет, оставь в разделе «Открытые вопросы». Потом задай мне по одному вопросу о пробелах и допиши ответы в PROJECT.md. В конце покажи раздел «Коротко».</span>
+      <button class="btn-copy" onclick="copyBlock('promptProjectMd',this)">📋 Копировать промпт</button>
+    </div>
     <div class="item" data-key="agents-md"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
-        <div class="item__text">Создать свой AGENTS.md в папке проекта</div>
-        <div class="item__hint">Можно править образец руками, а можно собрать файл разговором — вставьте промпт ниже.<br>Есть и третий способ: команда <strong>/init</strong> создаёт заготовку AGENTS.md по файлам проекта. Для пустой папки удобнее промпт.</div>
+        <div class="item__text">Создать AGENTS.md проекта</div>
+        <div class="item__hint"><ul class="hint-list"><li><strong>Что это:</strong> короткие правила для агента в этом проекте, до 40 строк. Шаблон собран по образцу проектного файла правил ведущего, без личных данных.</li><li><strong>Что внутри:</strong> что за проект, откуда брать факты (PROJECT.md, таблицы, папки), правила работы, что нельзя трогать, кто есть кто.</li><li><strong>Как сделать:</strong> скачайте шаблон, отправьте промпт ниже в той же папке бизнеса и ответьте на вопросы Codex.</li><li><strong>Проверка:</strong> Codex покажет строку с вашим запретом и её перевод. Сверьте перевод со своим ответом и найдите эту строку в AGENTS.md слева.</li></ul></div>
+        <a href="https://drive.google.com/uc?export=download&id=13bZVUN0D3nTBzOIge1j4v1ScUZ666C2m" target="_blank" rel="noopener" class="item__link" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v2.69a.75.75 0 0 0 1.5 0V3a.75.75 0 0 0-.75-.75H9a.75.75 0 0 0 0 1.5h2.69L6.22 8.72Z"/><path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z"/></svg> Скачать шаблон AGENTS.md проекта</a>
       </div>
     </div>
-
     <div class="cmd-copy">
-      <span class="cmd-copy__text" id="promptAgentsMd">Собери мне файл AGENTS.md для этого проекта. Задай мне по одному вопросу за раз: кто я, чем занимается мой бизнес, как ты должен со мной разговаривать, что тебе запрещено трогать, где что лежит в папке. Из моих ответов составь файл и сохрани его в корне проекта.</span>
+      <span class="cmd-copy__text" id="promptAgentsMd">В папке «Загрузки» лежит шаблон AGENTS-project-template.md. Сделай из него AGENTS.md в корне этого проекта: заполни по PROJECT.md из этой папки, пиши на английском, коротко, до 40 строк. Чего не знаешь — спроси меня по одному вопросу, обязательно спроси, что тебе запрещено трогать. После сохранения покажи точную строку из AGENTS.md с моим запретом и переведи её на русский.</span>
       <button class="btn-copy" onclick="copyBlock('promptAgentsMd',this)">📋 Копировать промпт</button>
     </div>
 
