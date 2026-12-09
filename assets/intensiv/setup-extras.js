@@ -89,7 +89,11 @@
   // offsetTop ignores fade-in transforms; lazy screenshots above the target grow the page while we travel,
   // so the target is re-measured every frame and corrected for a moment after arrival.
   const docTop = el => { let y = 0; for (; el; el = el.offsetParent) y += el.offsetTop; return y; };
+  // A new jump or the user's own scrolling cancels the running one: two settle loops would bounce the page between two parts
+  let jumpId = 0, jumpTimer = 0;
+  for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, () => { jumpId++; }, { passive: true });
   const jumpTo = section => {
+    const id = ++jumpId;
     const targetOf = () => Math.max(0, docTop(section) - wrap.offsetHeight - 16);
     // Blocks fade in as you scroll; after a jump they would all fade in at once and the screen flashes dark.
     // Show every block up to the target at once, without the fade.
@@ -97,21 +101,23 @@
     root.classList.add('is-jumping');
     const limit = docTop(section) + innerHeight;
     for (const el of document.querySelectorAll('.reveal:not(.is-in)')) if (docTop(el) < limit) el.classList.add('is-in');
-    setTimeout(() => root.classList.remove('is-jumping'), 600);
-    let userMoved = false;
-    const stop = () => { userMoved = true; };
-    for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, stop, { once: true, passive: true });
+    clearTimeout(jumpTimer);
+    jumpTimer = setTimeout(() => root.classList.remove('is-jumping'), 600);
     let tries = 0;
     const settle = () => {
-      if (userMoved) return;
+      if (id !== jumpId) return;
       const t = targetOf();
       if (Math.abs(scrollY - t) > 2) scrollTo(0, t);
       if (++tries < 15) setTimeout(settle, 100);
     };
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { settle(); return; }
+    // Skip the content in between and glide only the last third of a screen:
+    // flying past thousands of pixels per frame strobes the whole page
+    const gap = targetOf() - scrollY;
+    scrollTo(0, targetOf() - Math.sign(gap) * Math.min(Math.abs(gap), innerHeight / 3));
     const from = scrollY, t0 = performance.now(), dur = 250;
     const step = now => {
-      if (userMoved) return;
+      if (id !== jumpId) return;
       const k = Math.min(1, (now - t0) / dur), ease = 1 - Math.pow(1 - k, 3);
       scrollTo(0, from + (targetOf() - from) * ease);
       if (k < 1) requestAnimationFrame(step); else settle();
@@ -204,7 +210,7 @@
     const { seg } = part;
     seg.addEventListener('pointerenter', e => {
       if (e.pointerType !== 'mouse') return;
-      clearTimeout(switchTimer);
+      clearTimeout(switchTimer); clearTimeout(hideTimer); // back from its own card: keep the card open
       // While another card is open, wait a moment: the mouse may be crossing this segment on its way to that card
       if (pop.hidden) showPop(part); else if (popPart !== part) switchTimer = setTimeout(() => showPop(part), 150);
     });
