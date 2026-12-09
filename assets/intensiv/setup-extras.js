@@ -47,6 +47,24 @@
     viewer.addEventListener('close', () => { if (opener) opener.focus({ preventScroll: true }); });
   }
 
+  // ---- Confirm dialog in the page style (replaces window.confirm) ----
+  const confirmDlg = document.createElement('dialog');
+  confirmDlg.className = 'confirm-dialog';
+  confirmDlg.setAttribute('aria-labelledby', 'confirm-title');
+  confirmDlg.setAttribute('aria-describedby', 'confirm-text');
+  confirmDlg.innerHTML = '<form method="dialog"><p class="confirm-dialog__title" id="confirm-title"></p><p class="confirm-dialog__text" id="confirm-text"></p>'
+    + '<div class="confirm-dialog__actions"><button value="cancel" class="pop-btn pop-btn--ghost" autofocus>Отмена</button>'
+    + '<button value="ok" class="pop-btn pop-btn--danger">Сбросить</button></div></form>';
+  document.body.append(confirmDlg);
+  confirmDlg.addEventListener('click', e => { if (e.target === confirmDlg) confirmDlg.close('cancel'); });
+  window.askConfirm = (title, text) => new Promise(resolve => {
+    confirmDlg.querySelector('.confirm-dialog__title').textContent = title;
+    confirmDlg.querySelector('.confirm-dialog__text').textContent = text;
+    confirmDlg.returnValue = '';
+    confirmDlg.addEventListener('close', () => resolve(confirmDlg.returnValue === 'ok'), { once: true });
+    confirmDlg.showModal();
+  });
+
   // ---- Staged progress ----
   const sections = [...document.querySelectorAll('#sections > .section')].filter(s => s.querySelector('.item[data-key]'));
   const wrap = document.querySelector('.progress-wrap');
@@ -87,13 +105,11 @@
     const seg = document.createElement('button');
     seg.type = 'button';
     seg.className = 'progress-step';
-    seg.dataset.tip = `Часть ${Number(num)} · ${title}`;
     seg.setAttribute('aria-label', `Перейти к части ${Number(num)}: ${title}`);
     const bar = document.createElement('span');
     bar.className = 'progress-step__bar';
     bar.append(document.createElement('i'));
     seg.append(bar);
-    seg.addEventListener('click', () => jumpTo(section));
     steps.append(seg);
     const card = section.querySelector('.section__card');
     const doneNote = [...card.querySelectorAll(':scope > .note--green')].find(n => n.querySelector('.note__icon')?.textContent.includes('✅'));
@@ -104,7 +120,88 @@
     plaque.querySelector('.stage-done__title').textContent = `🎉 Часть ${Number(num)} пройдена!`;
     plaque.querySelector('.stage-done__sub').textContent = title;
     if (doneNote) doneNote.after(plaque); else card.append(plaque);
-    return { seg, items: [...section.querySelectorAll('.item[data-key]')], doneNote, plaque, num: Number(num), title, done: null };
+    return { seg, section, items: [...section.querySelectorAll('.item[data-key]')], doneNote, plaque, num: Number(num), title, done: null };
+  });
+
+  // Part popover: hover a segment (tap on phones) → mark the whole part or reset it
+  const pop = document.createElement('div');
+  pop.className = 'part-pop';
+  pop.hidden = true;
+  pop.innerHTML = '<div class="part-pop__title"></div><div class="part-pop__meta"></div><div class="part-pop__actions">'
+    + '<button type="button" class="pop-btn pop-btn--green" data-act="all">✓ Отметить все</button>'
+    + '<button type="button" class="pop-btn pop-btn--reset" data-act="reset">Сбросить</button>'
+    + '<button type="button" class="pop-btn pop-btn--violet" data-act="go">Перейти к части →</button></div>';
+  let popPart = null, hideTimer = 0, switchTimer = 0, quiet = false, lastPointer = '';
+  const fillPop = () => {
+    const checked = popPart.items.filter(it => it.classList.contains('checked')).length;
+    pop.querySelector('.part-pop__title').textContent = `Часть ${popPart.num} · ${popPart.title}`;
+    pop.querySelector('.part-pop__meta').textContent = `Отмечено ${checked} из ${popPart.items.length}`;
+    pop.querySelector('[data-act="all"]').disabled = checked === popPart.items.length;
+    pop.querySelector('[data-act="reset"]').disabled = checked === 0;
+  };
+  const showPop = (part, byTouch = false) => {
+    clearTimeout(hideTimer); clearTimeout(switchTimer);
+    popPart = part;
+    part.seg.after(pop);
+    pop.querySelector('[data-act="go"]').hidden = !byTouch;
+    pop.hidden = false;
+    fillPop();
+    // Below the segment; above it when the bar has not stuck yet and the card would leave the screen
+    const w = wrap.getBoundingClientRect(), s = part.seg.getBoundingClientRect(), h = pop.offsetHeight;
+    const left = s.left + s.width / 2 - w.left - pop.offsetWidth / 2;
+    const up = s.bottom + 4 + h > innerHeight && s.top - 4 - h >= 0;
+    pop.classList.toggle('is-up', up);
+    pop.style.left = Math.max(8, Math.min(left, w.width - pop.offsetWidth - 8)) + 'px';
+    pop.style.top = (up ? s.top - w.top - 4 - h : s.bottom - w.top + 4) + 'px';
+  };
+  const hidePop = () => { clearTimeout(hideTimer); clearTimeout(switchTimer); pop.hidden = true; popPart = null; };
+  const focusSeg = part => { quiet = true; part.seg.focus({ preventScroll: true }); quiet = false; };
+  const hideSoon = () => { clearTimeout(hideTimer); hideTimer = setTimeout(hidePop, 200); };
+  const setPart = (part, on) => {
+    for (const it of part.items) {
+      const cb = it.querySelector('input[type="checkbox"]');
+      if (cb.checked === on) continue;
+      cb.checked = on;
+      cb.dispatchEvent(new Event('change'));
+    }
+  };
+  for (const part of parts) {
+    const { seg } = part;
+    seg.addEventListener('pointerenter', e => {
+      if (e.pointerType !== 'mouse') return;
+      clearTimeout(switchTimer);
+      // While another card is open, wait a moment: the mouse may be crossing this segment on its way to that card
+      if (pop.hidden) showPop(part); else if (popPart !== part) switchTimer = setTimeout(() => showPop(part), 150);
+    });
+    seg.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { clearTimeout(switchTimer); hideSoon(); } });
+    seg.addEventListener('pointerdown', e => { lastPointer = e.pointerType; });
+    seg.addEventListener('focus', () => { if (!quiet && seg.matches(':focus-visible')) showPop(part); });
+    seg.addEventListener('click', () => {
+      const byTouch = lastPointer === 'touch' || lastPointer === 'pen';
+      lastPointer = '';
+      if (!byTouch) jumpTo(part.section);
+      else if (popPart === part) hidePop();
+      else showPop(part, true);
+    });
+  }
+  pop.addEventListener('pointerenter', () => { clearTimeout(hideTimer); clearTimeout(switchTimer); });
+  pop.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideSoon(); });
+  steps.addEventListener('focusout', e => { if (!steps.contains(e.relatedTarget)) hidePop(); });
+  document.addEventListener('pointerdown', e => { if (!steps.contains(e.target)) hidePop(); });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || !popPart) return;
+    const part = popPart, inside = pop.contains(document.activeElement);
+    hidePop();
+    if (inside) focusSeg(part);
+  });
+  pop.addEventListener('click', async e => {
+    const act = e.target.closest('[data-act]')?.dataset.act, part = popPart;
+    if (!act || !part) return;
+    hidePop();
+    if (act === 'go') { jumpTo(part.section); return; }
+    if (act === 'all') setPart(part, true);
+    else if (await window.askConfirm(`Сбросить прогресс части ${part.num}?`, `Галочки в части «${part.title}» снимутся. Остальные части не изменятся.`)) setPart(part, false);
+    focusSeg(part);
   });
 
   // Full-screen salute: fireworks bursts plus a confetti shower. Same show for every part and for the finish.
@@ -219,6 +316,7 @@
     stage.classList.toggle('is-all-done', !current);
     stage.innerHTML = current ? 'Сейчас: <b></b>' : '<b>Все части пройдены</b>';
     if (current) stage.querySelector('b').textContent = `часть ${current.num} · ${current.title}`;
+    if (popPart) fillPop();
     first = false;
   };
   render();
