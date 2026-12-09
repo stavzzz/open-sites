@@ -3,6 +3,7 @@
   // ---- Term tooltips ----
   for (const trigger of document.querySelectorAll('.term-trigger')) {
     const tip = document.getElementById(trigger.getAttribute('aria-controls'));
+    document.body.append(tip); // fixed positioning breaks inside animated (transformed) ancestors
     const hide = () => { tip.hidden = true; trigger.setAttribute('aria-expanded', 'false'); };
     const show = () => {
       tip.hidden = false;
@@ -77,22 +78,22 @@
     return { seg, items: [...section.querySelectorAll('.item[data-key]')], doneNote, plaque, num: Number(num), title, done: null };
   });
 
-  const burst = el => {
+  // Micro salute across the whole screen
+  const burst = () => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const r = el.getBoundingClientRect();
     const colors = ['#fbbf24', '#db2777', '#34d399', '#9d7cff'];
-    for (let k = 0; k < 28; k++) {
+    for (let k = 0; k < 70; k++) {
       const p = document.createElement('span');
       p.className = 'mini-burst';
-      const angle = Math.random() * Math.PI * 2, dist = 60 + Math.random() * 90;
-      p.style.left = r.left + r.width / 2 + 'px';
-      p.style.top = r.top + r.height / 2 + 'px';
+      p.style.left = Math.random() * innerWidth + 'px';
+      p.style.top = innerHeight * (0.15 + Math.random() * 0.5) + 'px';
       p.style.background = colors[k % colors.length];
-      p.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
-      p.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
-      p.style.setProperty('--rot', Math.random() * 540 + 'deg');
+      p.style.setProperty('--dx', (Math.random() - 0.5) * 240 + 'px');
+      p.style.setProperty('--dy', 120 + Math.random() * 260 + 'px');
+      p.style.setProperty('--rot', Math.random() * 720 + 'deg');
+      p.style.animationDelay = Math.random() * 0.25 + 's';
       document.body.append(p);
-      setTimeout(() => p.remove(), 1000);
+      setTimeout(() => p.remove(), 1600);
     }
   };
 
@@ -110,7 +111,7 @@
         if (part.doneNote) part.doneNote.hidden = done;
         if (done && !first) {
           part.plaque.classList.remove('is-new'); void part.plaque.offsetWidth; part.plaque.classList.add('is-new');
-          burst(part.plaque);
+          burst();
         }
         part.done = done;
       }

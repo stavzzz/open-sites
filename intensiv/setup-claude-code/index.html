@@ -189,7 +189,7 @@
   .header__time{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:24px;font:500 14px/1.5 'Onest',sans-serif;color:#aaa5bb;animation:fadeDown .6s ease .35s both;}
   .route{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:24px 0 0;padding:0;animation:fadeDown .6s ease .3s both;}
   .route li{display:inline-flex;align-items:center;gap:8px;color:#aaa5bb;font:500 13px/1.5 'JetBrains Mono',monospace;}
-  .route li span{padding:6px 12px;border-radius:8px;border:1px solid var(--border-accent);background:var(--bg-card);}
+  .route li > span{padding:6px 12px;border-radius:8px;border:1px solid var(--border-accent);background:var(--bg-card);}
   .route li + li::before{content:'➜';color:#aa90ff;}
   @media (prefers-reduced-motion:reduce){.route,.header__time{animation:none;}}
   .reveal{opacity:0;transform:translateY(16px);}
@@ -213,8 +213,8 @@
   .code-block .btn-copy{margin-top:12px;}
   @media (max-width:480px){ .part-tag{display:none;} .cmd-copy{margin:12px 16px;} .code-block{margin:12px 16px;padding:14px 16px;} }
 </style>
-<link rel="stylesheet" href="../../assets/intensiv/setup-extras.css?v=20261209">
-<script src="../../assets/intensiv/setup-extras.js?v=20261209" defer></script>
+<link rel="stylesheet" href="../../assets/intensiv/setup-extras.css?v=20261209b">
+<script src="../../assets/intensiv/setup-extras.js?v=20261209b" defer></script>
 
 
 <body>
@@ -235,17 +235,17 @@
       </ul>
     </div>
     <ol class="route" aria-label="Маршрут урока">
-      <li><span>VS Code</span></li>
-      <li><span>Claude Code</span></li>
-      <li><span>DCG</span></li>
-      <li><span>GitHub</span></li>
-      <li><span>Сервер</span></li>
-      <li><span>OpenClaw</span></li>
-      <li><span>ChatGPT</span></li>
-      <li><span>Telegram</span></li>
-      <li><span>Голосовые · Groq</span></li>
-      <li><span>Голос · TTS</span></li>
-      <li><span>Google Workspace MCP</span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-1" aria-describedby="route-tip-1">VS Code</button><span class="term-definition" id="route-tip-1" role="tooltip" hidden>Visual Studio Code — редактор, внутри которого работает ИИ-агент.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-2" aria-describedby="route-tip-2">Claude Code</button><span class="term-definition" id="route-tip-2" role="tooltip" hidden>ИИ-агент от Anthropic: по вашей задаче читает и меняет файлы, запускает команды.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-3" aria-describedby="route-tip-3">DCG</button><span class="term-definition" id="route-tip-3" role="tooltip" hidden>Сторож, который проверяет команды агента и блокирует опасные до запуска.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-4" aria-describedby="route-tip-4">GitHub</button><span class="term-definition" id="route-tip-4" role="tooltip" hidden>Облако для кода и проектов. Через него агент забирает код связок.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-5" aria-describedby="route-tip-5">Сервер</button><span class="term-definition" id="route-tip-5" role="tooltip" hidden>Арендованный компьютер в интернете: на нём круглосуточно работают ваши агенты.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-6" aria-describedby="route-tip-6">OpenClaw</button><span class="term-definition" id="route-tip-6" role="tooltip" hidden>Платформа для ИИ-агентов на сервере. Здесь живёт ваш главный агент.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-7" aria-describedby="route-tip-7">ChatGPT</button><span class="term-definition" id="route-tip-7" role="tooltip" hidden>Модель, которой думает агент OpenClaw, — по вашей подписке ChatGPT.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-8" aria-describedby="route-tip-8">Telegram</button><span class="term-definition" id="route-tip-8" role="tooltip" hidden>Канал связи с главным агентом: пишете ему как обычному контакту.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-9" aria-describedby="route-tip-9">Голосовые · Groq</button><span class="term-definition" id="route-tip-9" role="tooltip" hidden>Groq бесплатно переводит ваши голосовые в текст.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-10" aria-describedby="route-tip-10">Голос · TTS</button><span class="term-definition" id="route-tip-10" role="tooltip" hidden>Text-to-speech: главный агент отвечает вам голосом.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-11" aria-describedby="route-tip-11">Google Workspace MCP</button><span class="term-definition" id="route-tip-11" role="tooltip" hidden>Доступ главного агента к вашей почте, календарю, Диску и Таблицам Google.</span></span></li>
     </ol>
     <div class="header__time"><span aria-hidden="true">⏳</span> Время прохождения: 5–7 часов</div>
   </header>
@@ -261,7 +261,7 @@
   <div id="sections">
 
 <!-- ====== 01 VS CODE + CLAUDE CODE ====== -->
-<div class="section">
+<div class="section" id="part-1">
   <div class="section__header">
     <div class="section__num">01</div>
     <div class="section__title">Visual Studio Code и Claude Code</div>
@@ -269,7 +269,7 @@
   </div>
   <div class="section__card">
     <div class="note note--green"><span class="note__icon">🎯</span><span><strong>Что получите в этой части:</strong> редактор Visual Studio Code, папку VIBE CODING для всех проектов и Claude Code внутри редактора, который отвечает на ваши сообщения.</span></div>
-    <div class="note note--info"><span class="note__icon">🧑‍💻</span><span><strong>Visual Studio Code</strong> (коротко VS Code) — бесплатный редактор от Microsoft. Это <button type="button" class="term-trigger" aria-expanded="false" aria-controls="ide-def" aria-describedby="ide-def">IDE</button><span class="term-definition" id="ide-def" role="tooltip" hidden>IDE (Integrated Development Environment) — среда разработки: одно окно, где собраны файлы проекта, редактор кода, терминал и дополнения.</span>: в одном окне собраны список файлов проекта, редактор, терминал и расширения. Здесь будет работать ваш ИИ-агент.</span></div>
+    <div class="note note--info"><span class="note__icon">🧑‍💻</span><span><strong>Visual Studio Code</strong> (коротко VS Code) — бесплатный редактор от Microsoft. Это <button type="button" class="term-trigger" aria-expanded="false" aria-controls="ide-def" aria-describedby="ide-def">IDE</button><span class="term-definition" id="ide-def" role="tooltip" hidden>IDE (Integrated Development Environment) — среда разработки: одно окно, где собраны файлы проекта, редактор кода, терминал и дополнения.</span>: в одном окне видны файлы проекта, сами файлы, терминал и расширения. Здесь будет работать ваш ИИ-агент.</span></div>
     <div class="item" data-key="vscode-install"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
         <div class="item__text">Скачать и установить Visual Studio Code</div>
@@ -334,7 +334,7 @@
         <p>Иногда из некоторых стран магазин расширений не отдаёт Claude Code напрямую. Тогда расширение ставят файлом.</p>
         <p><strong>VSIX</strong> — установочный файл расширения VS Code с окончанием <strong>.vsix</strong>. Внутри — сам код расширения и его описание.</p>
         <ol class="hint-list">
-          <li>Скачайте .vsix-файл расширения Claude Code — как это сделать, показано в видеоуроке.</li>
+          <li>Откройте страницу расширения в каталоге <a href="https://open-vsx.org/extension/Anthropic/claude-code" target="_blank" rel="noopener">Open VSX</a> — открытом каталоге расширений, где издатель отмечен как проверенный. Нажмите <strong>Download</strong> и выберите свою систему: <strong>macOS Apple Silicon</strong> (M1 и новее) — darwin-arm64, <strong>macOS Intel</strong> — darwin-x64, <strong>Windows</strong> — win32-x64.</li>
           <li>Если файл скачался с другим окончанием, переименуйте его: в конце имени должно стоять <strong>.vsix</strong>.</li>
           <li>Откройте командную палитру: <strong>Cmd+Shift+P</strong> на macOS, <strong>Ctrl+Shift+P</strong> на Windows.</li>
           <li>Выберите <strong>Extensions: Install from VSIX…</strong>, укажите скачанный файл и подтвердите установку.</li>
@@ -344,7 +344,7 @@
     <div class="item" data-key="cc-login"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
         <div class="item__text">Войти в свою подписку Claude</div>
-        <div class="item__hint">Откройте Claude Code: значок ✳ в правом верхнем углу редактора. Нажмите кнопку входа в свой аккаунт — вариант с подпиской <strong>Claude.ai Subscription</strong>.<br>Не выбирайте <strong>Anthropic Console</strong>: это вход по API-ключу с отдельной оплатой, подписка Claude Max там не работает.<br>Откроется браузер — подтвердите вход тем аккаунтом, на который оформлена подписка Claude Max.</div>
+        <div class="item__hint"><strong>Сначала браузер:</strong> в Google Chrome откройте <a href="https://claude.ai/" target="_blank" rel="noopener">claude.ai</a> и войдите в аккаунт, на котором оформлена подписка Claude Max. Вход в редакторе откроет именно этот браузер.<br>Затем откройте Claude Code: значок ✳ в правом верхнем углу редактора. Нажмите кнопку входа в свой аккаунт — вариант с подпиской <strong>Claude.ai Subscription</strong>.<br>Не выбирайте <strong>Anthropic Console</strong>: это вход по API-ключу с отдельной оплатой, подписка Claude Max там не работает.<br>В открывшемся Chrome подтвердите вход и вернитесь в редактор.</div>
       </div>
     </div>
     <div class="note note--info"><span class="note__icon">💡</span><span><strong>VPN должен быть включён.</strong> Порядок тот же, что и в подготовке: сначала VPN, потом вход в Claude.</span></div>
@@ -354,24 +354,32 @@
         <div class="item__hint">Напишите что-нибудь простое, например: «расскажи, что ты умеешь делать на моём компьютере». Ответ пришёл — редактор и агент работают.</div>
       </div>
     </div>
-    <div class="note note--green"><span class="note__icon">✅</span><span><strong>Часть 1 пройдена, если:</strong> папка VIBE CODING создана, VS Code открывается, Claude Code внутри него отвечает на ваш вопрос.</span></div>
   </div>
 </div>
 
 <!-- ====== 02 ОКРУЖЕНИЕ И ЗАЩИТА ====== -->
-<div class="section">
+<div class="section" id="part-2">
   <div class="section__header">
     <div class="section__num">02</div>
     <div class="section__title">Окружение и защита</div>
     <span class="part-tag">видео 2</span>
   </div>
   <div class="section__card">
+    <div class="note note--info"><span class="note__icon">🤝</span><span><strong>Дальше вам помогает сам агент.</strong> Claude Code уже работает в редакторе. Скопируйте промпт, отправьте его в новый чат — и агент проведёт вас по этому чек-листу шаг за шагом.</span></div>
+    <div class="cmd-copy">
+      <span class="cmd-copy__text" id="promptMentor">Ты мой наставник по интенсиву «ИИ-ВИЗАЦИЯ». Я прохожу урок «Инфраструктура и вайб-кодинг на Claude Code». Открой чек-лист урока: https://stavzzz.github.io/open-sites/intensiv/setup-claude-code/#part-2 — и веди меня по нему, начиная с части 2 «Окружение и защита». Если открыть ссылку не получится, попроси меня вставить текст части.
+
+Спроси, у меня macOS или Windows. Давай по одному небольшому действию: что сделать и по какому признаку я пойму, что всё получилось. Объясняй простыми словами и жди моего «готово».
+
+Перед командой, которая что-то устанавливает или меняет за пределами папки проекта, одной фразой скажи, что она делает. Если я застряну, спроси, что видно на экране, и разбирайся с одной причиной за раз. Пароли, токены и ключи не проси показывать в чате, кроме шагов, где чек-лист прямо говорит отдать их тебе.</span>
+      <button class="btn-copy" onclick="copyBlock('promptMentor',this)">📋 Копировать промпт</button>
+    </div>
     <div class="note note--green"><span class="note__icon">🎯</span><span><strong>Что получите в этой части:</strong> рабочую папку под проект, установленное окружение и защиту DCG, которая не даёт агенту выполнить опасную команду.</span></div>
 
     <div class="item" data-key="work-folder"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
         <div class="item__text">Создать рабочую папку и открыть её как проект</div>
-        <div class="item__hint">Внутри «Vibe Coding» создайте папку проекта — например, <strong>AI-office</strong>. В редакторе: <strong>File → Open Folder</strong> → выберите эту папку. Агент работает внутри неё.</div>
+        <div class="item__hint">Внутри «VIBE CODING» создайте папку проекта — например, <strong>AI-office</strong>. В редакторе: <strong>File → Open Folder</strong> → выберите эту папку. Агент работает внутри неё.</div>
       </div>
     </div>
 
@@ -413,12 +421,11 @@
       </div>
     </div>
 
-    <div class="note note--green"><span class="note__icon">✅</span><span><strong>Часть 2 пройдена, если:</strong> папка проекта открыта в редакторе, версии node и npm показаны, DCG установлен и проверен.</span></div>
   </div>
 </div>
 
 <!-- ====== 03 УПРАВЛЕНИЕ АГЕНТОМ ====== -->
-<div class="section">
+<div class="section" id="part-3">
   <div class="section__header">
     <div class="section__num">03</div>
     <div class="section__title">Управление агентом Claude Code</div>
@@ -453,7 +460,7 @@
       <div class="item__body">
         <div class="item__text">Разобраться в интерфейсе: шесть мест, куда вы будете смотреть</div>
         <div class="item__hint">
-          • <strong>Открыть другой проект</strong> — File → Open Folder, выбираете нужную папку внутри «Vibe Coding»<br>
+          • <strong>Открыть другой проект</strong> — File → Open Folder, выбираете нужную папку внутри «VIBE CODING»<br>
           • <strong>Выбор модели</strong> — переключается в интерфейсе или командой /model<br>
           • <strong>Режим размышления</strong> — Thinking и /effort: чем глубже, тем дольше и дороже ответ<br>
           • <strong>Остаток памяти диалога</strong> — виден в интерфейсе и по команде /context<br>
@@ -517,12 +524,11 @@
       <button class="btn-copy" onclick="copyBlock('promptClaudeMd',this)">📋 Копировать промпт</button>
     </div>
 
-    <div class="note note--green"><span class="note__icon">✅</span><span><strong>Часть 3 пройдена, если:</strong> вы вызвали каждую команду из таблицы, нашли в интерфейсе выбор модели, список сессий и остаток памяти, указали файл через @, и в папке проекта лежит ваш CLAUDE.md.</span></div>
   </div>
 </div>
 
 <!-- ====== 04 GITHUB И MCP ====== -->
-<div class="section">
+<div class="section" id="part-4">
   <div class="section__header">
     <div class="section__num">04</div>
     <div class="section__title">GitHub, скиллы и MCP</div>
@@ -600,12 +606,11 @@ claude mcp add --scope user playwright -- npx -y @playwright/mcp@latest
       </div>
     </div>
 
-    <div class="note note--green"><span class="note__icon">✅</span><span><strong>Часть 4 пройдена, если:</strong> аккаунт GitHub создан, 2FA включена, токен выпущен и сохранён, в списке серверов github и playwright в статусе Connected, Superpowers установлен.</span></div>
   </div>
 </div>
 
 <!-- ====== 05 ПОКУПКА РАБОЧЕГО СЕРВЕРА ====== -->
-<div class="section">
+<div class="section" id="part-5">
   <div class="section__header">
     <div class="section__num">05</div>
     <div class="section__title">Покупка рабочего сервера</div>
@@ -672,12 +677,11 @@ claude mcp add --scope user playwright -- npx -y @playwright/mcp@latest
       </div>
     </div>
 
-    <div class="note note--green"><span class="note__icon">✅</span><span><strong>Часть 5 пройдена, если:</strong> сервер активен, у вас на руках его IP-адрес и root-пароль, система — Ubuntu 24.04.</span></div>
   </div>
 </div>
 
 <!-- ====== 06 ВХОД НА СЕРВЕР ПО КЛЮЧУ ====== -->
-<div class="section">
+<div class="section" id="part-6">
   <div class="section__header">
     <div class="section__num">06</div>
     <div class="section__title">Вход на сервер по ключу</div>
@@ -724,12 +728,11 @@ claude mcp add --scope user playwright -- npx -y @playwright/mcp@latest
       </div>
     </div>
 
-    <div class="note note--green"><span class="note__icon">✅</span><span><strong>Часть 6 пройдена, если:</strong> команда <strong>ssh my-server</strong> открывает сервер без пароля, вход по паролю отключён, доступ проверен во втором терминале.</span></div>
   </div>
 </div>
 
 <!-- ====== 07 СТАВИМ OPENCLAW ====== -->
-<div class="section">
+<div class="section" id="part-7">
   <div class="section__header">
     <div class="section__num">07</div>
     <div class="section__title">Ставим OpenClaw</div>
@@ -804,12 +807,11 @@ claude mcp add --scope user playwright -- npx -y @playwright/mcp@latest
       </div>
     </div>
 
-    <div class="note note--green"><span class="note__icon">✅</span><span><strong>Часть 7 пройдена, если:</strong> команда openclaw doctor отработала без ошибок, мастер настройки пройден до выбора модели, панель открывается в браузере.</span></div>
   </div>
 </div>
 
 <!-- ====== 08 ПОДКЛЮЧАЕМ CHATGPT ====== -->
-<div class="section">
+<div class="section" id="part-8">
   <div class="section__header">
     <div class="section__num">08</div>
     <div class="section__title">Подключаем ChatGPT</div>
@@ -862,12 +864,11 @@ claude mcp add --scope user playwright -- npx -y @playwright/mcp@latest
       </div>
     </div>
 
-    <div class="note note--green"><span class="note__icon">✅</span><span><strong>Часть 8 пройдена, если:</strong> подписка ChatGPT авторизована, модель выбрана, уровень размышления выставлен, бот отвечает на вопрос.</span></div>
   </div>
 </div>
 
 <!-- ====== 09 TELEGRAM И ГОЛОС ====== -->
-<div class="section">
+<div class="section" id="part-9">
   <div class="section__header">
     <div class="section__num">09</div>
     <div class="section__title">Telegram и голос</div>
@@ -949,12 +950,11 @@ claude mcp add --scope user playwright -- npx -y @playwright/mcp@latest
       </div>
     </details>
 
-    <div class="note note--green"><span class="note__icon">✅</span><span><strong>Часть 9 пройдена, если:</strong> бот отвечает на текст в Telegram, понимает ваше голосовое и отвечает голосом.</span></div>
   </div>
 </div>
 
 <!-- ====== 10 GOOGLE WORKSPACE MCP ====== -->
-<div class="section">
+<div class="section" id="part-10">
   <div class="section__header">
     <div class="section__num">10</div>
     <div class="section__title">Google Workspace MCP</div>
@@ -1013,12 +1013,11 @@ claude mcp add --scope user playwright -- npx -y @playwright/mcp@latest
         <div class="item__hint">Спросите бота: «Какие у меня встречи завтра?» или «Найди последнее письмо от Google». Ответил данными из вашего аккаунта — Google подключён.</div>
       </div>
     </div>
-    <div class="note note--green"><span class="note__icon">✅</span><span><strong>Часть 10 пройдена, если:</strong> клиент Google создан, сервисы включены, бот в Telegram отвечает данными из вашей почты и календаря.</span></div>
   </div>
 </div>
 
 <!-- ====== 11 ФИНАЛЬНАЯ ПРОВЕРКА ====== -->
-<div class="section">
+<div class="section" id="part-11">
   <div class="section__header">
     <div class="section__num">11</div>
     <div class="section__title">Всё работает?</div>
@@ -1054,7 +1053,7 @@ claude mcp add --scope user playwright -- npx -y @playwright/mcp@latest
       <div class="item__body"><div class="item__text">Редактор открывается, Claude Code отвечает</div></div>
     </div>
     <div class="item" data-key="final-2"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="item__body"><div class="item__text">Папка Vibe Coding создана, проект открыт из неё</div></div>
+      <div class="item__body"><div class="item__text">Папка VIBE CODING создана, проект открыт из неё</div></div>
     </div>
     <div class="item" data-key="final-3"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body"><div class="item__text">Node.js стоит, DCG установлен и проверен</div></div>

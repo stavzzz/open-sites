@@ -189,7 +189,7 @@
   .header__time{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:24px;font:500 14px/1.5 'Onest',sans-serif;color:#aaa5bb;animation:fadeDown .6s ease .35s both;}
   .route{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:24px 0 0;padding:0;animation:fadeDown .6s ease .3s both;}
   .route li{display:inline-flex;align-items:center;gap:8px;color:#aaa5bb;font:500 13px/1.5 'JetBrains Mono',monospace;}
-  .route li span{padding:6px 12px;border-radius:8px;border:1px solid var(--border-accent);background:var(--bg-card);}
+  .route li > span{padding:6px 12px;border-radius:8px;border:1px solid var(--border-accent);background:var(--bg-card);}
   .route li + li::before{content:'➜';color:#aa90ff;}
   @media (prefers-reduced-motion:reduce){.route,.header__time{animation:none;}}
   .reveal{opacity:0;transform:translateY(16px);}
@@ -213,8 +213,8 @@
   .code-block .btn-copy{margin-top:12px;}
   @media (max-width:480px){ .part-tag{display:none;} .cmd-copy{margin:12px 16px;} .code-block{margin:12px 16px;padding:14px 16px;} }
 </style>
-<link rel="stylesheet" href="../../assets/intensiv/setup-extras.css?v=20261209">
-<script src="../../assets/intensiv/setup-extras.js?v=20261209" defer></script>
+<link rel="stylesheet" href="../../assets/intensiv/setup-extras.css?v=20261209b">
+<script src="../../assets/intensiv/setup-extras.js?v=20261209b" defer></script>
 
 
 <body>
@@ -227,23 +227,27 @@
     <div class="header__goal">
       <span class="header__goal-label">Что получите в итоге</span>
       <ul class="header__goal-list">
-        <li>Настроенный Codex внутри редактора: им вы собираете все семь связок</li>
-        <li>Защиту: песочница Codex и сторож DCG не дают агенту ломать файлы вне рабочей папки</li>
-        <li>Аккаунт GitHub, набор скиллов и два подключённых сервиса</li>
-        <li>Рабочий сервер с&nbsp;OpenClaw — на нём работают ваши боты</li>
-        <li>Telegram-бота, который понимает текст и&nbsp;голосовые</li>
+        <li>Настроенный Codex внутри редактора VS&nbsp;Code</li>
+        <li>Защиту DCG: агент не выполнит опасную команду</li>
+        <li>Аккаунт GitHub, набор скиллов и подключённый Google Workspace MCP</li>
+        <li>Рабочий сервер с&nbsp;OpenClaw — на нём будут работать ваши будущие агенты</li>
+        <li>Главного агента на&nbsp;OpenClaw в&nbsp;Telegram: понимает текст и&nbsp;голосовые и&nbsp;отвечает вам голосом</li>
       </ul>
     </div>
     <ol class="route" aria-label="Маршрут урока">
-      <li><span>Codex</span></li>
-      <li><span>DCG</span></li>
-      <li><span>GitHub + MCP</span></li>
-      <li><span>Сервер</span></li>
-      <li><span>OpenClaw</span></li>
-      <li><span>ChatGPT</span></li>
-      <li><span>Telegram</span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-1" aria-describedby="route-tip-1">VS Code</button><span class="term-definition" id="route-tip-1" role="tooltip" hidden>Visual Studio Code — редактор, внутри которого работает ИИ-агент.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-2" aria-describedby="route-tip-2">Codex</button><span class="term-definition" id="route-tip-2" role="tooltip" hidden>ИИ-агент от OpenAI: по вашей задаче читает и меняет файлы, запускает команды.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-3" aria-describedby="route-tip-3">DCG</button><span class="term-definition" id="route-tip-3" role="tooltip" hidden>Сторож, который проверяет команды агента и блокирует опасные до запуска.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-4" aria-describedby="route-tip-4">GitHub</button><span class="term-definition" id="route-tip-4" role="tooltip" hidden>Облако для кода и проектов. Через него агент забирает код связок.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-5" aria-describedby="route-tip-5">Сервер</button><span class="term-definition" id="route-tip-5" role="tooltip" hidden>Арендованный компьютер в интернете: на нём круглосуточно работают ваши агенты.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-6" aria-describedby="route-tip-6">OpenClaw</button><span class="term-definition" id="route-tip-6" role="tooltip" hidden>Платформа для ИИ-агентов на сервере. Здесь живёт ваш главный агент.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-7" aria-describedby="route-tip-7">ChatGPT</button><span class="term-definition" id="route-tip-7" role="tooltip" hidden>Модель, которой думает агент OpenClaw, — по вашей подписке ChatGPT.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-8" aria-describedby="route-tip-8">Telegram</button><span class="term-definition" id="route-tip-8" role="tooltip" hidden>Канал связи с главным агентом: пишете ему как обычному контакту.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-9" aria-describedby="route-tip-9">Голосовые · Groq</button><span class="term-definition" id="route-tip-9" role="tooltip" hidden>Groq бесплатно переводит ваши голосовые в текст.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-10" aria-describedby="route-tip-10">Голос · TTS</button><span class="term-definition" id="route-tip-10" role="tooltip" hidden>Text-to-speech: главный агент отвечает вам голосом.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-11" aria-describedby="route-tip-11">Google Workspace MCP</button><span class="term-definition" id="route-tip-11" role="tooltip" hidden>Доступ главного агента к вашей почте, календарю, Диску и Таблицам Google.</span></span></li>
     </ol>
-    <div class="header__time"><span aria-hidden="true">⏳</span> Время прохождения: 4–6 часов</div>
+    <div class="header__time"><span aria-hidden="true">⏳</span> Время прохождения: 5–7 часов</div>
   </header>
 
   <div class="progress-wrap">
@@ -257,7 +261,7 @@
   <div id="sections">
 
 <!-- ====== 01 VS CODE + CODEX ====== -->
-<div class="section">
+<div class="section" id="part-1">
   <div class="section__header">
     <div class="section__num">01</div>
     <div class="section__title">Visual Studio Code и Codex</div>
@@ -265,7 +269,7 @@
   </div>
   <div class="section__card">
     <div class="note note--green"><span class="note__icon">🎯</span><span><strong>Что получите в этой части:</strong> редактор Visual Studio Code, папку VIBE CODING для всех проектов и Codex внутри редактора, который отвечает на ваши сообщения.</span></div>
-    <div class="note note--info"><span class="note__icon">🧑‍💻</span><span><strong>Visual Studio Code</strong> (коротко VS Code) — бесплатный редактор от Microsoft. Это <button type="button" class="term-trigger" aria-expanded="false" aria-controls="ide-def" aria-describedby="ide-def">IDE</button><span class="term-definition" id="ide-def" role="tooltip" hidden>IDE (Integrated Development Environment) — среда разработки: одно окно, где собраны файлы проекта, редактор кода, терминал и дополнения.</span>: в одном окне собраны список файлов проекта, редактор, терминал и расширения. Здесь будет работать ваш ИИ-агент.</span></div>
+    <div class="note note--info"><span class="note__icon">🧑‍💻</span><span><strong>Visual Studio Code</strong> (коротко VS Code) — бесплатный редактор от Microsoft. Это <button type="button" class="term-trigger" aria-expanded="false" aria-controls="ide-def" aria-describedby="ide-def">IDE</button><span class="term-definition" id="ide-def" role="tooltip" hidden>IDE (Integrated Development Environment) — среда разработки: одно окно, где собраны файлы проекта, редактор кода, терминал и дополнения.</span>: в одном окне видны файлы проекта, сами файлы, терминал и расширения. Здесь будет работать ваш ИИ-агент.</span></div>
     <div class="item" data-key="vscode-install"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
         <div class="item__text">Скачать и установить Visual Studio Code</div>
@@ -330,7 +334,7 @@
         <p>Иногда из некоторых стран магазин расширений не отдаёт Codex напрямую. Тогда расширение ставят файлом.</p>
         <p><strong>VSIX</strong> — установочный файл расширения VS Code с окончанием <strong>.vsix</strong>. Внутри — сам код расширения и его описание.</p>
         <ol class="hint-list">
-          <li>Скачайте .vsix-файл расширения Codex — как это сделать, показано в видеоуроке.</li>
+          <li>Откройте страницу расширения в каталоге <a href="https://open-vsx.org/extension/openai/chatgpt" target="_blank" rel="noopener">Open VSX</a> — открытом каталоге расширений, где издатель отмечен как проверенный. Нажмите <strong>Download</strong> и выберите свою систему: <strong>macOS Apple Silicon</strong> (M1 и новее) — darwin-arm64, <strong>macOS Intel</strong> — darwin-x64, <strong>Windows</strong> — win32-x64.</li>
           <li>Если файл скачался с другим окончанием, переименуйте его: в конце имени должно стоять <strong>.vsix</strong>.</li>
           <li>Откройте командную палитру: <strong>Cmd+Shift+P</strong> на macOS, <strong>Ctrl+Shift+P</strong> на Windows.</li>
           <li>Выберите <strong>Extensions: Install from VSIX…</strong>, укажите скачанный файл и подтвердите установку.</li>
@@ -340,7 +344,7 @@
     <div class="item" data-key="codex-login"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
         <div class="item__text">Войти через аккаунт ChatGPT</div>
-        <div class="item__hint">Откройте Codex: значок OpenAI на боковой панели. Если его не видно, нажмите <strong>Cmd+Shift+P</strong> (Windows: <strong>Ctrl+Shift+P</strong>) и выполните <strong>Codex: Open Codex Sidebar</strong>.<br>Нажмите кнопку входа в свой аккаунт — <strong>Sign in with ChatGPT</strong>. Не выбирайте вход по API-ключу: так часть функций Codex недоступна, а запросы оплачиваются отдельно.<br>Откроется браузер — подтвердите вход тем аккаунтом, на котором оформлена подписка ChatGPT Plus или Pro.</div>
+        <div class="item__hint"><strong>Сначала браузер:</strong> в Google Chrome откройте <a href="https://chatgpt.com/" target="_blank" rel="noopener">chatgpt.com</a> и войдите в аккаунт, на котором оформлена подписка ChatGPT Plus или Pro. Вход в редакторе откроет именно этот браузер.<br>Затем откройте Codex: значок OpenAI на боковой панели. Если его не видно, нажмите <strong>Cmd+Shift+P</strong> (Windows: <strong>Ctrl+Shift+P</strong>) и выполните <strong>Codex: Open Codex Sidebar</strong>.<br>Нажмите кнопку входа в свой аккаунт — <strong>Sign in with ChatGPT</strong>. Не выбирайте вход по API-ключу: так часть функций Codex недоступна, а запросы оплачиваются отдельно.<br>В открывшемся Chrome подтвердите вход и вернитесь в редактор.</div>
       </div>
     </div>
     <div class="note note--info"><span class="note__icon">💡</span><span><strong>VPN должен быть включён.</strong> Порядок тот же, что и в подготовке: сначала VPN, потом вход в ChatGPT.</span></div>
@@ -350,29 +354,36 @@
         <div class="item__hint">Напишите что-нибудь простое, например: «расскажи, что ты умеешь делать на моём компьютере». Ответ пришёл — редактор и агент работают.</div>
       </div>
     </div>
-    <div class="note note--info"><span class="note__icon">🪟</span><span><strong>На Windows.</strong> Codex работает прямо в Windows, в своей встроенной песочнице: WSL ставить не нужно. Если панель Codex не отвечает, установите <a href="https://visualstudio.microsoft.com/visual-cpp-build-tools/" target="_blank" rel="noopener">C++ Build Tools</a> и полностью перезапустите редактор.</span></div>
-    <div class="note note--green"><span class="note__icon">✅</span><span><strong>Часть 1 пройдена, если:</strong> папка VIBE CODING создана, VS Code открывается, Codex внутри него отвечает на ваш вопрос.</span></div>
   </div>
 </div>
 
 <!-- ====== 02 ОКРУЖЕНИЕ И ЗАЩИТА ====== -->
-<div class="section">
+<div class="section" id="part-2">
   <div class="section__header">
     <div class="section__num">02</div>
     <div class="section__title">Окружение и защита</div>
     <span class="part-tag">видео 2</span>
   </div>
   <div class="section__card">
-    <div class="note note--green"><span class="note__icon">🎯</span><span><strong>Что получите в этой части:</strong> рабочую папку под проект, установленное окружение и защиту, при которой агент не меняет файлы за пределами этой папки.</span></div>
+    <div class="note note--info"><span class="note__icon">🤝</span><span><strong>Дальше вам помогает сам агент.</strong> Codex уже работает в редакторе. Скопируйте промпт, отправьте его в новый чат — и агент проведёт вас по этому чек-листу шаг за шагом.</span></div>
+    <div class="cmd-copy">
+      <span class="cmd-copy__text" id="promptMentor">Ты мой наставник по интенсиву «ИИ-ВИЗАЦИЯ». Я прохожу урок «Инфраструктура и вайб-кодинг на Codex». Открой чек-лист урока: https://stavzzz.github.io/open-sites/intensiv/setup-codex/#part-2 — и веди меня по нему, начиная с части 2 «Окружение и защита». Если открыть ссылку не получится, попроси меня вставить текст части.
+
+Спроси, у меня macOS или Windows. Давай по одному небольшому действию: что сделать и по какому признаку я пойму, что всё получилось. Объясняй простыми словами и жди моего «готово».
+
+Перед командой, которая что-то устанавливает или меняет за пределами папки проекта, одной фразой скажи, что она делает. Если я застряну, спроси, что видно на экране, и разбирайся с одной причиной за раз. Пароли, токены и ключи не проси показывать в чате, кроме шагов, где чек-лист прямо говорит отдать их тебе.</span>
+      <button class="btn-copy" onclick="copyBlock('promptMentor',this)">📋 Копировать промпт</button>
+    </div>
+    <div class="note note--green"><span class="note__icon">🎯</span><span><strong>Что получите в этой части:</strong> рабочую папку под проект, установленное окружение и защиту DCG, которая не даёт агенту выполнить опасную команду.</span></div>
 
     <div class="item" data-key="work-folder"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
         <div class="item__text">Создать рабочую папку и открыть её как проект</div>
-        <div class="item__hint">Внутри «Vibe Coding» создайте папку проекта — например, <strong>AI-office</strong>. В редакторе: <strong>File → Open Folder</strong> → выберите эту папку. Агент работает внутри неё.</div>
+        <div class="item__hint">Внутри «VIBE CODING» создайте папку проекта — например, <strong>AI-office</strong>. В редакторе: <strong>File → Open Folder</strong> → выберите эту папку. Агент работает внутри неё.</div>
       </div>
     </div>
 
-    <div class="note note--warn"><span class="note__icon">⚠️</span><span><strong>Одна папка на весь интенсив.</strong> Не раскладывайте связки по разным местам: песочница Codex пускает агента только в открытую папку.</span></div>
+    <div class="note note--warn"><span class="note__icon">⚠️</span><span><strong>Одна папка на весь интенсив.</strong> Не раскладывайте связки по разным местам: все проекты интенсива живут в одной папке.</span></div>
 
     <div class="note note--info"><span class="note__icon">⚙️</span><span><strong>Окружение</strong> — программы, без которых код связок не запустится. Ставятся один раз. Команды руками не набираете: копируете промпт под свою систему и вставляете в чат Codex.<br><br>Для установки агенту нужен интернет и доступ за пределы папки, поэтому Codex попросит разрешение. Прочитайте, что он хочет выполнить, и разрешите.</span></div>
 
@@ -393,12 +404,12 @@
       </div>
     </div>
 
-    <div class="note note--alert"><span class="note__icon">🚫</span><span><strong>Зачем защита.</strong> Codex выполняет команды на вашем компьютере по-настоящему. Песочница держит его внутри папки проекта, но внутри неё он может по ошибке удалить нужные файлы. Ставим сторожа, который проверяет команду до запуска.</span></div>
+    <div class="note note--alert"><span class="note__icon">🚫</span><span><strong>Зачем защита.</strong> Codex выполняет команды на вашем компьютере по-настоящему. Песочница держит его внутри папки проекта, но внутри неё он может по ошибке удалить нужное. При ошибке он может удалить нужные файлы. Ставим сторожа, который проверяет команду до запуска.</span></div>
 
     <div class="note note--info"><span class="note__icon">🛡</span><span><strong>DCG</strong> — бесплатная программа-сторож. Проверяет команду до запуска и блокирует опасную.<br><br><strong>Что ловит:</strong> удаление файлов и папок целиком · откат и затирание истории проекта · опасные команды с базами и серверами.<br><strong>Чего не ловит:</strong> действия злоумышленника, правку файлов напрямую, команды внутри скриптов.</span></div>
 
     <div class="cmd-copy">
-      <span class="cmd-copy__text" id="promptDcg">Установи и настрой мне DCG — защиту от опасных команд для Codex, из репозитория https://github.com/Dicklesworthstone/destructive_command_guard. Следуй разделу про Codex в README: хук должен попасть в ~/.codex/hooks.json. Я новичок — веди по шагам простыми словами, подскажи, как мне подтвердить доверие к хуку в Codex, и в конце проверь, что защита блокирует опасную команду.</span>
+      <span class="cmd-copy__text" id="promptDcg">Установи мне DCG — защиту Codex от опасных команд: https://github.com/Dicklesworthstone/destructive_command_guard. Сделай по разделу про Codex в README: хук должен попасть в ~/.codex/hooks.json. Подскажи, как мне подтвердить доверие к хуку, и в конце покажи, что опасная команда блокируется.</span>
       <button class="btn-copy" onclick="copyBlock('promptDcg',this)">📋 Копировать промпт</button>
     </div>
 
@@ -410,14 +421,11 @@
       </div>
     </div>
 
-    <div class="note note--info"><span class="note__icon">🔐</span><span><strong>Замок на папку у Codex встроенный.</strong> Это песочница: в обычном режиме агент меняет файлы только в открытой папке, а за её пределы и в интернет выходит после вашего разрешения. Режимы разберём в части 3.</span></div>
-
-    <div class="note note--green"><span class="note__icon">✅</span><span><strong>Часть 2 пройдена, если:</strong> папка проекта открыта в редакторе, версии node и npm показаны, DCG установлен и проверен.</span></div>
   </div>
 </div>
 
 <!-- ====== 03 УПРАВЛЕНИЕ АГЕНТОМ ====== -->
-<div class="section">
+<div class="section" id="part-3">
   <div class="section__header">
     <div class="section__num">03</div>
     <div class="section__title">Управление агентом Codex</div>
@@ -452,7 +460,7 @@
       <div class="item__body">
         <div class="item__text">Разобраться в интерфейсе: шесть мест, куда вы будете смотреть</div>
         <div class="item__hint">
-          • <strong>Открыть другой проект</strong> — File → Open Folder, выбираете нужную папку внутри «Vibe Coding»<br>
+          • <strong>Открыть другой проект</strong> — File → Open Folder, выбираете нужную папку внутри «VIBE CODING»<br>
           • <strong>Выбор модели</strong> — переключатель под полем ввода или команда /model<br>
           • <strong>Режим размышления</strong> — там же, рядом с моделью: Light, Medium, High, Extra High. Чем глубже, тем дольше ответ и быстрее тратится лимит<br>
           • <strong>Остаток памяти диалога</strong> — по команде /status<br>
@@ -472,7 +480,7 @@
     <div class="item" data-key="permissions-mode"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
         <div class="item__text">Найти режимы разрешений</div>
-        <div class="item__hint">Переключатель режимов — под полем ввода.<br>• <strong>Ask for approval</strong> — обычный режим. Codex работает внутри папки проекта и спрашивает, прежде чем выйти за неё или в интернет. С ним проходите части 1–5.<br>• <strong>Full access</strong> — без песочницы и без вопросов. Включайте только на частях 6–9, где агент работает с сервером, и возвращайте обычный режим после.<br>OpenAI советует начинать со стандартных настроек и ослаблять их, только когда это нужно.</div>
+        <div class="item__hint">Переключатель режимов — под полем ввода.<br>• <strong>Ask for approval</strong> — обычный режим. Codex работает внутри папки проекта и спрашивает, прежде чем выйти за неё или в интернет. С ним проходите части 1–5.<br>• <strong>Full access</strong> — без песочницы и без вопросов. Включайте только на частях 6–10, где агент работает с сервером, и возвращайте обычный режим после.<br>OpenAI советует начинать со стандартных настроек и ослаблять их, только когда это нужно.</div>
       </div>
     </div>
 
@@ -516,12 +524,11 @@
       <button class="btn-copy" onclick="copyBlock('promptAgentsMd',this)">📋 Копировать промпт</button>
     </div>
 
-    <div class="note note--green"><span class="note__icon">✅</span><span><strong>Часть 3 пройдена, если:</strong> вы вызвали каждую команду из таблицы, нашли выбор модели, режимы разрешений и историю чатов, указали файл через @, и в папке проекта лежит ваш AGENTS.md.</span></div>
   </div>
 </div>
 
 <!-- ====== 04 GITHUB И MCP ====== -->
-<div class="section">
+<div class="section" id="part-4">
   <div class="section__header">
     <div class="section__num">04</div>
     <div class="section__title">GitHub, скиллы и MCP</div>
@@ -557,24 +564,25 @@
     <div class="note note--info"><span class="note__icon">🔌</span><span><strong>MCP</strong> — способ подключить к Codex внешние сервисы: GitHub, браузер, таблицы. Подключили — и агент умеет с ними работать.<br>Подключаем два: <strong>GitHub</strong> и <strong>Playwright</strong>. Команды руками не набираете — копируете промпт, вставляете в чат, агент делает и проверяет сам.</span></div>
 
     <div class="cmd-copy">
-      <span class="cmd-copy__text" id="promptGh">Подключи мне официальный GitHub MCP к Codex. Спроси у меня токен доступа (PAT), затем добавь в файл ~/.codex/config.toml блок, подставив мой токен вместо МОЙ_ТОКЕН:
+      <span class="cmd-copy__text" id="promptGh">Подключи к Codex официальный GitHub MCP. Спроси у меня токен (PAT) и добавь в ~/.codex/config.toml, подставив его:
 [mcp_servers.github]
 url = "https://api.githubcopilot.com/mcp/"
 http_headers = { Authorization = "Bearer МОЙ_ТОКЕН" }
-Токен никуда больше не выводи. Затем проверь список серверов командой codex mcp list. Если github в списке и работает — скажи мне и напомни перезапустить редактор. Если ошибка — покажи её и помоги починить.</span>
+Проверь codex mcp list: github должен быть в списке. Токен больше нигде не показывай и напомни мне перезапустить редактор.</span>
       <button class="btn-copy" onclick="copyBlock('promptGh',this)">📋 Копировать промпт</button>
     </div>
 
     <div class="item" data-key="mcp-github"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
         <div class="item__text">Подключить GitHub — сервер виден в /mcp</div>
-        <div class="item__hint">Вставьте промпт выше. Агент спросит токен и подключит сервис. Затем перезапустите редактор, откройте Codex и наберите <strong>/mcp</strong>: github должен быть в списке.</div>
+        <div class="item__hint">Вставьте промпт выше. Агент спросит токен и подключит сервис. Перезапустите редактор, откройте Codex и наберите <strong>/mcp</strong>: github должен быть в списке.</div>
       </div>
     </div>
 
     <div class="cmd-copy">
-      <span class="cmd-copy__text" id="promptPw">Установи мне MCP-сервер Playwright для Codex. Выполни команду: codex mcp add playwright -- npx -y @playwright/mcp@latest
-Затем проверь список серверов командой codex mcp list. Если playwright в списке — скажи мне и напомни перезапустить редактор. Если ошибка — покажи её и помоги починить.</span>
+      <span class="cmd-copy__text" id="promptPw">Подключи к Codex Playwright MCP:
+codex mcp add playwright -- npx -y @playwright/mcp@latest
+Проверь codex mcp list: playwright должен быть в списке. Напомни мне перезапустить редактор.</span>
       <button class="btn-copy" onclick="copyBlock('promptPw',this)">📋 Копировать промпт</button>
     </div>
 
@@ -588,7 +596,7 @@ http_headers = { Authorization = "Bearer МОЙ_ТОКЕН" }
     <div class="note note--warn"><span class="note__icon">⚠️</span><span><strong>MCP расходуют память диалога.</strong> Держите включённым только то, чем пользуетесь. Остальное отключайте.</span></div>
 
     <div class="cmd-copy">
-      <span class="cmd-copy__text" id="promptSp">Установи набор скиллов Superpowers из репозитория https://github.com/obra/superpowers — зайди по ссылке, найди инструкцию установки для Codex и выполни её. После установки скажи мне перезапустить редактор.</span>
+      <span class="cmd-copy__text" id="promptSp">Установи набор скиллов Superpowers: https://github.com/obra/superpowers. Возьми инструкцию для Codex из README и после установки напомни мне перезапустить редактор.</span>
       <button class="btn-copy" onclick="copyBlock('promptSp',this)">📋 Копировать промпт</button>
     </div>
 
@@ -600,12 +608,11 @@ http_headers = { Authorization = "Bearer МОЙ_ТОКЕН" }
       </div>
     </div>
 
-    <div class="note note--green"><span class="note__icon">✅</span><span><strong>Часть 4 пройдена, если:</strong> аккаунт GitHub создан, 2FA включена, токен выпущен и сохранён, github и playwright видны в /mcp, Superpowers установлен.</span></div>
   </div>
 </div>
 
 <!-- ====== 05 ПОКУПКА РАБОЧЕГО СЕРВЕРА ====== -->
-<div class="section">
+<div class="section" id="part-5">
   <div class="section__header">
     <div class="section__num">05</div>
     <div class="section__title">Покупка рабочего сервера</div>
@@ -672,12 +679,11 @@ http_headers = { Authorization = "Bearer МОЙ_ТОКЕН" }
       </div>
     </div>
 
-    <div class="note note--green"><span class="note__icon">✅</span><span><strong>Часть 5 пройдена, если:</strong> сервер активен, у вас на руках его IP-адрес и root-пароль, система — Ubuntu 24.04.</span></div>
   </div>
 </div>
 
 <!-- ====== 06 ВХОД НА СЕРВЕР ПО КЛЮЧУ ====== -->
-<div class="section">
+<div class="section" id="part-6">
   <div class="section__header">
     <div class="section__num">06</div>
     <div class="section__title">Вход на сервер по ключу</div>
@@ -691,26 +697,13 @@ http_headers = { Authorization = "Bearer МОЙ_ТОКЕН" }
     <div class="note note--warn"><span class="note__icon">📋</span><span><strong>Порядок действий:</strong><br>1. Скопируйте промпт ниже.<br>2. Впишите в него реальный IP вашего сервера вместо подсказки в скобках.<br>3. Откройте новый чат Codex.<br>4. Включите режим Full access.<br>5. Отправьте промпт и выполняйте указания агента.<br><br>Что-то непонятно — спрашивайте прямо там же, присылайте скриншоты и текст из терминала.</span></div>
 
     <div class="cmd-copy">
-      <span class="cmd-copy__text" id="promptSsh">Привет! Я только что получил доступ к новому серверу. Его IP-адрес: (ВПИШИТЕ СЮДА IP ВАШЕГО СЕРВЕРА)
-
-Помоги мне настроить подключение к этому серверу по SSH-ключу без пароля. Дай пошаговый план и проведи меня по нему, учитывая что:
-— я новичок и, скорее всего, SSH-ключа у меня ещё нет — нужно будет его сгенерировать;
-— файла ~/.ssh/config у меня тоже может не быть — его нужно создать или дополнить;
-— мне нужно, чтобы подключение работало и здесь, в Codex, и из любого терминала на моём устройстве — одной короткой командой, например ssh my-server.
-
-План должен покрывать:
-— Проверку, есть ли уже SSH-ключ на моём компьютере (в папке ~/.ssh/).
-— Генерацию нового ключа (ed25519), если ключа нет — с понятным объяснением, что такое приватный и публичный ключ и зачем passphrase.
-— Копирование публичного ключа на сервер командой ssh-copy-id — с одним вводом пароля root.
-— Добавление алиаса в ~/.ssh/config (Host, HostName, User, IdentityFile), чтобы подключаться коротко.
-— Проверку, что подключение работает без пароля.
-— Отключение парольного входа в /etc/ssh/sshd_config, чтобы сервер нельзя было брутфорсить — со страховкой «второй открытый терминал на случай, если что-то пойдёт не так».
-
-ВАЖНО:
-— Объясняй каждый шаг простыми словами — что мы делаем и зачем.
-— После каждого шага дождись моего подтверждения, прежде чем переходить к следующему.
-— Если я где-то ошибусь, например вставлю команду не туда — поправь и объясни, в чём была ошибка.
-Отвечай на русском, на «ты».</span>
+      <span class="cmd-copy__text" id="promptSsh">Мой новый сервер: IP (ВПИШИТЕ IP ВАШЕГО СЕРВЕРА), пользователь root.
+Настрой вход по SSH-ключу без пароля с коротким именем my-server:
+1. Проверь, есть ли у меня SSH-ключ. Если нет — создай ed25519.
+2. Положи ключ на сервер: пароль root я введу один раз.
+3. Пропиши алиас my-server в ~/.ssh/config и проверь вход без пароля.
+4. Попроси меня открыть второй терминал с сервером и только потом отключи вход по паролю.
+Я новичок: объясняй каждый шаг простыми словами и жди моего «готово».</span>
       <button class="btn-copy" onclick="copyBlock('promptSsh',this)">📋 Копировать промпт</button>
     </div>
 
@@ -737,12 +730,11 @@ http_headers = { Authorization = "Bearer МОЙ_ТОКЕН" }
       </div>
     </div>
 
-    <div class="note note--green"><span class="note__icon">✅</span><span><strong>Часть 6 пройдена, если:</strong> команда <strong>ssh my-server</strong> открывает сервер без пароля, вход по паролю отключён, доступ проверен во втором терминале.</span></div>
   </div>
 </div>
 
 <!-- ====== 07 СТАВИМ OPENCLAW ====== -->
-<div class="section">
+<div class="section" id="part-7">
   <div class="section__header">
     <div class="section__num">07</div>
     <div class="section__title">Ставим OpenClaw</div>
@@ -774,93 +766,12 @@ http_headers = { Authorization = "Bearer МОЙ_ТОКЕН" }
     </div>
 
     <div class="cmd-copy">
-      <span class="cmd-copy__text" id="promptInstallOc">Подключись к серверу по SSH: ssh my-server
-Если алиас не сработает — спроси у меня IP и root-пароль.
-
-Используй скилл openclaw-docs как единственный источник истины по OpenClaw.
-Команды, флаги и ключи конфигурации бери только оттуда — не выдумывай.
-Перед первым ответом прогони проверку актуальности скилла.
-
-Docker не ставь — для OpenClaw он не нужен.
-Ничего интерактивного не запускай: команды выполняй с &lt; /dev/null,
-для apt используй DEBIAN_FRONTEND=noninteractive.
-
-Выполни на сервере строго по порядку.
-
-1. ОБНОВИТЬ СИСТЕМУ
-
-   export DEBIAN_FRONTEND=noninteractive
-   apt-get update
-   apt-get -y -o Dpkg::Options::=--force-confold -o Dpkg::Options::=--force-confdef upgrade
-   apt-get -y autoremove
-
-   Во время апгрейда перезапускается sshd, и SSH может 30–90 секунд отвечать
-   "Connection refused". Это нормально: подожди и переподключись, ничего не
-   переустанавливай. Если появился /var/run/reboot-required — сообщи мне,
-   но сам не перезагружай.
-
-2. УСТАНОВИТЬ OPENCLAW
-
-   curl -fsSL --proto '=https' --tlsv1.2 https://openclaw.ai/install.sh -o /root/openclaw-install.sh
-   bash /root/openclaw-install.sh --no-onboard
-
-   Качаем файлом, а не через curl | bash: так установка проходит через любые
-   guard-хуки и скрипт можно проверить до запуска. Результат тот же.
-   Инсталлятор сам поставит Node.js LTS через NodeSource и build tools — 2–5 минут.
-
-3. ПРОВЕРИТЬ УСТАНОВКУ
-
-   hash -r
-   openclaw --version
-
-   Если "openclaw: command not found" — это PATH, а НЕ ошибка установки.
-   Открой новый SSH-сеанс или выполни hash -r и повтори. НЕ переустанавливай.
-
-4. ПОДНЯТЬ GATEWAY
-
-   openclaw config set gateway.mode local
-   openclaw doctor --fix --generate-gateway-token --non-interactive &lt; /dev/null
-   loginctl enable-linger root
-   openclaw gateway install &lt; /dev/null
-
-   Зачем каждый шаг:
-   - gateway.mode=local обязателен: без него Gateway отказывается стартовать
-     и не угадывает значение сам.
-   - --generate-gateway-token создаёт постоянный токен. Без него Gateway на
-     каждом старте делает эфемерный, восстановить его нельзя.
-   - enable-linger нужен, потому что Gateway ставится как systemd USER-сервис:
-     без linger он умрёт при выходе из SSH и не поднимется после перезагрузки.
-   - bind оставь loopback (по умолчанию). Сервер публичный, порт 18789
-     наружу не открывай.
-
-5. ПРОВЕРИТЬ, ЧТО ВСЁ РАБОТАЕТ
-
-   systemctl --user is-enabled openclaw-gateway.service
-   systemctl --user is-active openclaw-gateway.service
-   openclaw gateway status &lt; /dev/null
-   openclaw gateway health --port 18789 &lt; /dev/null
-   openclaw doctor &lt; /dev/null
-
-   Порт поднимается не мгновенно. Если видишь "Connectivity probe: failed"
-   или ECONNREFUSED — подожди 5–10 секунд и повтори gateway status.
-
-   Успех выглядит так:
-   enabled / active / Linger=yes
-   Runtime: running
-   Connectivity probe: ok
-   Listening: 127.0.0.1:18789
-   Gateway Health OK
-
-ОТЧЁТ
-Покажи вывод openclaw --version, openclaw gateway status и openclaw doctor.
-Отдельным списком назови, что осталось настроить мастером вручную —
-провайдер модели, command owner, каналы. Это не ошибки, а незаполненные шаги,
-и doctor будет о них напоминать до настройки.
-
-Control UI слушает только loopback. Чтобы открыть его со своей машины:
-ssh -L 18789:127.0.0.1:18789 my-server, затем http://127.0.0.1:18789/
-Токен покажет openclaw gateway auth-token --show — эту команду студент
-запускает сам в своём терминале, она требует живого TTY.</span>
+      <span class="cmd-copy__text" id="promptInstallOc">Поставь OpenClaw на мой сервер: ssh my-server. Команды бери только из скилла openclaw-docs, ничего не выдумывай. Docker не ставь.
+1. Обнови систему без интерактивных вопросов. Если SSH на минуту отвалится — подожди и переподключись. Сервер сам не перезагружай.
+2. Скачай официальный установщик файлом и запусти его с --no-onboard.
+3. Подними Gateway постоянным сервисом: режим local, постоянный токен, linger для root, порт 18789 только на 127.0.0.1.
+4. Проверь и покажи мне: openclaw --version, openclaw gateway status, openclaw doctor.
+В конце скажи, что осталось пройти в мастере настройки.</span>
       <button class="btn-copy" onclick="copyBlock('promptInstallOc',this)">📋 Копировать промпт</button>
     </div>
 
@@ -883,13 +794,11 @@ ssh -L 18789:127.0.0.1:18789 my-server, затем http://127.0.0.1:18789/
     <div class="note note--info"><span class="note__icon">🖥️</span><span><strong>Панель управления и защищённый туннель.</strong> Панель живёт на сервере и наружу закрыта, чтобы её не открыл кто-то чужой. Туннель — зашифрованный канал между вашим компьютером и сервером: пока окно открыто, панель доступна в браузере; закрыли — канал закрылся.</span></div>
 
     <div class="cmd-copy">
-      <span class="cmd-copy__text" id="promptWebui">Помоги мне открыть веб-панель (Web UI) моего OpenClaw в браузере. Сверяйся с документацией OpenClaw (скилл openclaw-docs), ничего не выдумывай. Сделай по шагам и объясняй простыми словами:
-1. Подключись к моему серверу по SSH (алиас my-server; если не сработает — спроси у меня IP и пароль).
-2. Узнай токен доступа к панели из конфига OpenClaw.
-3. Подними защищённый SSH-туннель с сервера на мой компьютер (порт 18789; если он занят — выбери свободный и скажи какой). Туннель оставь запущенным.
-4. Собери готовую ссылку для входа вида http://localhost:ПОРТ/#token=ТОКЕН и пришли её мне.
-5. Коротко объясни, что ты сделал, и дай мне команду, которой я смогу сам снова открыть туннель, если панель перестанет отвечать.
-Мой токен никуда не выводи, кроме этой ссылки для меня.</span>
+      <span class="cmd-copy__text" id="promptWebui">Открой мне панель OpenClaw в браузере, сверяясь со скиллом openclaw-docs:
+1. Подними SSH-туннель с my-server на порт 18789 и оставь его запущенным.
+2. Возьми токен панели из конфига и пришли ссылку вида http://localhost:18789/#token=ТОКЕН.
+3. Дай команду, которой я сам открою туннель, если панель перестанет отвечать.
+Токен нигде, кроме ссылки, не показывай.</span>
       <button class="btn-copy" onclick="copyBlock('promptWebui',this)">📋 Копировать промпт</button>
     </div>
 
@@ -900,12 +809,11 @@ ssh -L 18789:127.0.0.1:18789 my-server, затем http://127.0.0.1:18789/
       </div>
     </div>
 
-    <div class="note note--green"><span class="note__icon">✅</span><span><strong>Часть 7 пройдена, если:</strong> команда openclaw doctor отработала без ошибок, мастер настройки пройден до выбора модели, панель открывается в браузере.</span></div>
   </div>
 </div>
 
 <!-- ====== 08 ПОДКЛЮЧАЕМ CHATGPT ====== -->
-<div class="section">
+<div class="section" id="part-8">
   <div class="section__header">
     <div class="section__num">08</div>
     <div class="section__title">Подключаем ChatGPT</div>
@@ -919,15 +827,11 @@ ssh -L 18789:127.0.0.1:18789 my-server, затем http://127.0.0.1:18789/
     <div class="note note--green"><span class="note__icon">🤖</span><span><strong>Команды в терминал вводить не нужно.</strong> Всё подключает Codex: копируете промпт, вставляете в чат, отвечаете на его вопросы.</span></div>
 
     <div class="cmd-copy">
-      <span class="cmd-copy__text" id="promptLlm">Подключи модель к моему OpenClaw на сервере. Сверяйся со скиллом openclaw-docs, ничего не выдумывай.
-
-1. Подключись к серверу по SSH (алиас my-server; если не сработает — спроси у меня IP).
-2. Помоги авторизоваться через мою подписку ChatGPT: дай ссылку, я войду в браузере, дождись подтверждения.
-3. Проверь, доступна ли моему аккаунту модель openai/gpt-6-astra. Если доступна — выбери её. Если нет — покажи список доступных моделей OpenAI и предложи лучшую, объясни выбор простыми словами.
-4. Выставь уровень размышления high и объясни, чем он отличается от low, который стоит по умолчанию.
-5. Проверь, что бот отвечает, и покажи мне результат.
-
-Объясняй каждый шаг простыми словами и дожидайся моего подтверждения перед следующим.</span>
+      <span class="cmd-copy__text" id="promptLlm">Подключи к OpenClaw на my-server мою подписку ChatGPT, сверяясь со скиллом openclaw-docs:
+1. Дай мне ссылку для входа и дождись, пока я войду.
+2. Выбери модель openai/gpt-6-astra. Если её нет — лучшую доступную, и объясни выбор.
+3. Поставь уровень размышления high.
+4. Проверь, что бот отвечает.</span>
       <button class="btn-copy" onclick="copyBlock('promptLlm',this)">📋 Копировать промпт</button>
     </div>
 
@@ -962,19 +866,18 @@ ssh -L 18789:127.0.0.1:18789 my-server, затем http://127.0.0.1:18789/
       </div>
     </div>
 
-    <div class="note note--green"><span class="note__icon">✅</span><span><strong>Часть 8 пройдена, если:</strong> подписка ChatGPT авторизована, модель выбрана, уровень размышления выставлен, бот отвечает на вопрос.</span></div>
   </div>
 </div>
 
 <!-- ====== 09 TELEGRAM И ГОЛОС ====== -->
-<div class="section">
+<div class="section" id="part-9">
   <div class="section__header">
     <div class="section__num">09</div>
-    <div class="section__title">Telegram и голосовые</div>
+    <div class="section__title">Telegram и голос</div>
     <span class="part-tag">видео 9</span>
   </div>
   <div class="section__card">
-    <div class="note note--green"><span class="note__icon">🎯</span><span><strong>Что получите в этой части:</strong> своего бота в Telegram, который отвечает на текст и понимает голосовые сообщения.</span></div>
+    <div class="note note--green"><span class="note__icon">🎯</span><span><strong>Что получите в этой части:</strong> главного агента в Telegram: он отвечает на текст, понимает голосовые и отвечает вам голосом.</span></div>
 
     <div class="item" data-key="tg-newbot"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
@@ -1018,27 +921,25 @@ ssh -L 18789:127.0.0.1:18789 my-server, затем http://127.0.0.1:18789/
     </div>
 
     <div class="cmd-copy">
-      <span class="cmd-copy__text" id="promptVoice">Подключись к моему серверу по SSH (алиас my-server) и включи распознавание голосовых сообщений через бесплатный Groq Whisper. Сверяйся со скиллом openclaw-docs, ничего не выдумывай.
-
-1. Спроси у меня ключ Groq и добавь его в переменные окружения OpenClaw.
-2. Включи распознавание аудио и оставь единственным провайдером groq с моделью whisper-large-v3.
-3. Перезапусти шлюз, проверь логи и подтверди, что ошибок нет.
-
-Объясняй шаги простыми словами. Ключ никуда не выводи и не показывай в ответах.</span>
+      <span class="cmd-copy__text" id="promptVoice">Научи моего бота на my-server голосу, сверяясь со скиллом openclaw-docs:
+1. Распознавание голосовых — через Groq, модель whisper-large-v3. Ключ Groq спроси у меня и сохрани в переменных окружения OpenClaw.
+2. Ответы голосом — через бесплатный Microsoft TTS без ключа, русский голос. Пусть бот отвечает голосом, когда я пишу ему голосом.
+3. Перезапусти шлюз и проверь логи.
+Ключ в ответах не показывай.</span>
       <button class="btn-copy" onclick="copyBlock('promptVoice',this)">📋 Копировать промпт</button>
     </div>
 
     <div class="item" data-key="voice-on"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
-        <div class="item__text">Включить голос промптом</div>
-        <div class="item__hint">Отправьте промпт выше в Codex. Он спросит ключ, настроит распознавание и перезапустит бота.</div>
+        <div class="item__text">Включить распознавание и голосовые ответы</div>
+        <div class="item__hint">Отправьте промпт выше в Codex. Он спросит ключ Groq, настроит распознавание и голос бота и перезапустит его.</div>
       </div>
     </div>
 
     <div class="item" data-key="voice-test"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
         <div class="item__text">Записать боту голосовое</div>
-        <div class="item__hint">Зажмите микрофон в чате с ботом и скажите что-нибудь простое, например «Привет, какая сегодня погода?». В ответ должна прийти расшифровка и ответ бота.</div>
+        <div class="item__hint">Зажмите микрофон в чате с ботом и скажите что-нибудь простое, например «Привет, какая сегодня погода?». В ответ бот должен прислать голосовое сообщение.</div>
       </div>
     </div>
 
@@ -1051,16 +952,78 @@ ssh -L 18789:127.0.0.1:18789 my-server, затем http://127.0.0.1:18789/
       </div>
     </details>
 
-    <div class="note note--green"><span class="note__icon">✅</span><span><strong>Часть 9 пройдена, если:</strong> бот отвечает на текст в Telegram и присылает расшифровку вашего голосового.</span></div>
   </div>
 </div>
 
-<!-- ====== 10 ФИНАЛЬНАЯ ПРОВЕРКА ====== -->
-<div class="section">
+<!-- ====== 10 GOOGLE WORKSPACE MCP ====== -->
+<div class="section" id="part-10">
   <div class="section__header">
     <div class="section__num">10</div>
-    <div class="section__title">Всё работает?</div>
+    <div class="section__title">Google Workspace MCP</div>
     <span class="part-tag">видео 10</span>
+  </div>
+  <div class="section__card">
+    <div class="note note--green"><span class="note__icon">🎯</span><span><strong>Что получите в этой части:</strong> главный агент работает с вашей почтой, календарём, Диском, Документами и Таблицами Google.</span></div>
+    <div class="note note--info"><span class="note__icon">🔌</span><span><strong>Google Workspace MCP</strong> — набор инструментов Google для агента. Он ставится на сервер рядом с OpenClaw.<br>Подключаем по новой схеме Google: личный клиент для ИИ-агента. Настраивать экран согласия и публиковать приложение не нужно.</span></div>
+    <div class="note note--warn"><span class="note__icon">👤</span><span><strong>Все шаги в браузере делайте в том аккаунте Google, с которым будет работать бот.</strong> Агент получит доступ именно к нему.</span></div>
+    <div class="item" data-key="gws-client"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Создать личный клиент Google для агента</div>
+        <div class="item__hint">1. Откройте ссылку ниже → <strong>Select project</strong> → <strong>Create a new project</strong>, имя можно оставить.<br>2. Тип клиента — <strong>Desktop app</strong>. Галочку <strong>Use this client for an AI-powered agent</strong> оставьте.<br>3. Согласитесь с правилами → <strong>Continue</strong>.<br>4. Сохраните <strong>Client ID</strong> и <strong>Client Secret</strong> в менеджер паролей.</div>
+        <a href="https://console.cloud.google.com/auth/overview/personal?apis=ws,wsmcp,tasksmcp&amp;clientType=desktop&amp;isAgent=true" target="_blank" class="item__link" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v2.69a.75.75 0 0 0 1.5 0V3a.75.75 0 0 0-.75-.75H9a.75.75 0 0 0 0 1.5h2.69L6.22 8.72Z"/><path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z"/></svg> console.cloud.google.com — личный клиент</a>
+      </div>
+    </div>
+    <div class="item" data-key="gws-apis"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Включить сервисы Google одной ссылкой</div>
+        <div class="item__hint">Ссылка включает сразу Gmail, Календарь, Диск, Документы, Таблицы, Презентации, Формы, Задачи, Контакты и Apps Script. Выберите проект из прошлого шага и нажмите <strong>Enable</strong>.</div>
+        <a href="https://console.cloud.google.com/flows/enableapi?apiid=gmail.googleapis.com,calendar-json.googleapis.com,drive.googleapis.com,docs.googleapis.com,sheets.googleapis.com,slides.googleapis.com,forms.googleapis.com,tasks.googleapis.com,people.googleapis.com,script.googleapis.com" target="_blank" class="item__link" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v2.69a.75.75 0 0 0 1.5 0V3a.75.75 0 0 0-.75-.75H9a.75.75 0 0 0 0 1.5h2.69L6.22 8.72Z"/><path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z"/></svg> console.cloud.google.com — включить сервисы</a>
+      </div>
+    </div>
+    <div class="item" data-key="gws-script"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Разрешить Apps Script</div>
+        <div class="item__hint">Откройте настройки Apps Script и включите <strong>Google Apps Script API</strong>. Без этого часть инструментов Google не заработает.</div>
+        <a href="https://script.google.com/home/usersettings" target="_blank" class="item__link" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v2.69a.75.75 0 0 0 1.5 0V3a.75.75 0 0 0-.75-.75H9a.75.75 0 0 0 0 1.5h2.69L6.22 8.72Z"/><path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z"/></svg> script.google.com — настройки</a>
+      </div>
+    </div>
+    <div class="cmd-copy">
+      <span class="cmd-copy__text" id="promptGws">Подключи к OpenClaw на my-server Google Workspace MCP, сверяясь со скиллом openclaw-docs:
+1. Спроси у меня Client ID и Client Secret Google и сохрани их в переменных окружения OpenClaw.
+2. Поставь на сервер workspace-mcp версии 2.1.0 в отдельное окружение Python.
+3. Запусти вход в Google через туннель на порт 8000 и пришли мне ссылку.
+4. Когда я войду, проверь, что доступ сохранился, и закрой временный сервер и туннель.
+5. Добавь workspace-mcp в OpenClaw как MCP-сервер, перезапусти шлюз и проверь, что бот видит инструменты Google.
+Ключи в ответах и в конфиге открытым текстом не показывай.</span>
+      <button class="btn-copy" onclick="copyBlock('promptGws',this)">📋 Копировать промпт</button>
+    </div>
+    <div class="item" data-key="gws-install"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Подключить Google к агенту промптом</div>
+        <div class="item__hint">Отправьте промпт выше в Codex. Он спросит Client ID и Client Secret, поставит сервис на сервер и пришлёт ссылку для входа в Google.</div>
+      </div>
+    </div>
+    <div class="item" data-key="gws-consent"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Разрешить доступ в Google</div>
+        <div class="item__hint">Откройте ссылку от агента в этом же браузере. Google напишет <strong>Google hasn't verified this app</strong> — для личного клиента это нормально: <strong>Advanced</strong> → перейти дальше.<br>На экране доступов отметьте <strong>Select all</strong>: без этого Диск будет только на чтение. Пока открыт этот экран, не просите вторую ссылку — она отменит первую.</div>
+      </div>
+    </div>
+    <div class="item" data-key="gws-test"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Проверить Google в Telegram</div>
+        <div class="item__hint">Спросите бота: «Какие у меня встречи завтра?» или «Найди последнее письмо от Google». Ответил данными из вашего аккаунта — Google подключён.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== 11 ФИНАЛЬНАЯ ПРОВЕРКА ====== -->
+<div class="section" id="part-11">
+  <div class="section__header">
+    <div class="section__num">11</div>
+    <div class="section__title">Всё работает?</div>
+    <span class="part-tag">видео 11</span>
   </div>
   <div class="section__card">
     <div class="note note--green"><span class="note__icon">🎯</span><span><strong>Что получите в этой части:</strong> уверенность, что контур собран целиком и готов к связкам, плюс понимание, что делать, когда бот замолчал.</span></div>
@@ -1086,13 +1049,13 @@ ssh -L 18789:127.0.0.1:18789 my-server, затем http://127.0.0.1:18789/
 
     <div class="note note--warn"><span class="note__icon">🔧</span><span><strong>Бот молчит.</strong> Выполните по порядку: ssh my-server, затем openclaw doctor --fix, затем openclaw gateway restart, в конце openclaw status. Это лечит большинство случаев. Не помогло — опишите проблему в Codex и пришлите ему то, что показал status.</span></div>
 
-    <div class="note note--info"><span class="note__icon">🏁</span><span><strong>Финальная проверка контура.</strong> Отметьте десять пунктов ниже. Если все зелёные, инфраструктура готова и к связкам можно приступать.</span></div>
+    <div class="note note--info"><span class="note__icon">🏁</span><span><strong>Финальная проверка контура.</strong> Отметьте пункты ниже. Если все зелёные, инфраструктура готова и к связкам можно приступать.</span></div>
 
     <div class="item" data-key="final-1"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body"><div class="item__text">Редактор открывается, Codex отвечает</div></div>
     </div>
     <div class="item" data-key="final-2"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="item__body"><div class="item__text">Папка Vibe Coding создана, проект открыт из неё</div></div>
+      <div class="item__body"><div class="item__text">Папка VIBE CODING создана, проект открыт из неё</div></div>
     </div>
     <div class="item" data-key="final-3"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body"><div class="item__text">Node.js и Codex CLI стоят, DCG установлен и проверен</div></div>
@@ -1116,7 +1079,10 @@ ssh -L 18789:127.0.0.1:18789 my-server, затем http://127.0.0.1:18789/
       <div class="item__body"><div class="item__text">Подписка ChatGPT подключена, бот отвечает</div></div>
     </div>
     <div class="item" data-key="final-10"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="item__body"><div class="item__text">Telegram-бот отвечает на текст и голосовые</div></div>
+      <div class="item__body"><div class="item__text">Telegram-бот понимает текст и голосовые и отвечает голосом</div></div>
+    </div>
+    <div class="item" data-key="final-11"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body"><div class="item__text">Google Workspace подключён, бот видит почту и календарь</div></div>
     </div>
   </div>
 </div>
@@ -1128,12 +1094,12 @@ ssh -L 18789:127.0.0.1:18789 my-server, затем http://127.0.0.1:18789/
     <div class="footer__done" id="doneBlock">
       <div class="footer__done-emoji">🎉</div>
       <div class="footer__done-text">Контур проверен</div>
-      <div class="footer__done-sub">Все пункты отмечены: редактор, защита, сервер, OpenClaw и бот в Telegram работают.</div>
+      <div class="footer__done-sub">Все пункты отмечены: редактор, защита, сервер, OpenClaw, бот в Telegram и Google работают.</div>
     </div>
     <section class="footer__final-part3" aria-labelledby="setup-complete">
       <div class="footer__final-emoji" aria-hidden="true">🛠️</div>
       <h2 class="footer__final-text" id="setup-complete">Инфраструктура готова!</h2>
-      <p class="footer__final-sub">У вас настроен Codex с&nbsp;защитой DCG, подключены GitHub и&nbsp;MCP, на сервере работает OpenClaw, а&nbsp;бот в&nbsp;Telegram отвечает на текст и&nbsp;голосовые. Можно браться за связки.</p>
+      <p class="footer__final-sub">У вас настроен Codex с&nbsp;защитой DCG, есть GitHub и&nbsp;скиллы, на сервере работает OpenClaw. Главный агент в&nbsp;Telegram понимает текст и&nbsp;голосовые, отвечает голосом и&nbsp;работает с&nbsp;вашим Google. Можно браться за связки.</p>
     </section>
     <div class="footer__contact" id="contacts">
       <p class="footer__q">Возникли вопросы?</p>
