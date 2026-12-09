@@ -90,10 +90,13 @@
   // so the target is re-measured every frame and corrected for a moment after arrival.
   const docTop = el => { let y = 0; for (; el; el = el.offsetParent) y += el.offsetTop; return y; };
   // A new jump or the user's own scrolling cancels the running one: two settle loops would bounce the page between two parts
-  let jumpId = 0, jumpTimer = 0;
+  // While a jump runs, the status line and outline stay on its target instead of hopping over the parts in between
+  let jumpId = 0, jumpTimer = 0, pinnedJump = -1;
   for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, () => { jumpId++; }, { passive: true });
-  const jumpTo = section => {
+  const jumpTo = part => {
+    const { section } = part;
     const id = ++jumpId;
+    pinnedJump = id; viewedPart = part; showStage();
     const targetOf = () => Math.max(0, docTop(section) - wrap.offsetHeight - 16);
     // Blocks fade in as you scroll; after a jump they would all fade in at once and the screen flashes dark.
     // Show every block up to the target at once, without the fade.
@@ -108,7 +111,7 @@
       if (id !== jumpId) return;
       const t = targetOf();
       if (Math.abs(scrollY - t) > 2) scrollTo(0, t);
-      if (++tries < 15) setTimeout(settle, 100);
+      if (++tries < 15) setTimeout(settle, 100); else { pinnedJump = -1; spy(); }
     };
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { settle(); return; }
     // Skip the content in between and glide only the last third of a screen:
@@ -220,7 +223,11 @@
     seg.addEventListener('click', () => {
       const byTouch = lastPointer === 'touch' || lastPointer === 'pen';
       lastPointer = '';
-      if (!byTouch) jumpTo(part.section);
+      if (!byTouch) {
+        // A bar that has not stuck yet flies to the top from under the mouse: its card would hang off screen
+        if (wrap.getBoundingClientRect().top > 1) hidePop();
+        jumpTo(part);
+      }
       else if (popPart === part) hidePop();
       else showPop(part, true);
     });
@@ -240,7 +247,7 @@
     const act = e.target.closest('[data-act]')?.dataset.act, part = popPart;
     if (!act || !part) return;
     hidePop();
-    if (act === 'go') { jumpTo(part.section); return; }
+    if (act === 'go') { jumpTo(part); return; }
     if (act === 'all') setPart(part, true);
     else if (await window.askConfirm(`Сбросить прогресс части ${part.num}?`, `Галочки в части «${part.title}» снимутся. Остальные части не изменятся.`)) setPart(part, false);
     focusSeg(part);
@@ -353,6 +360,7 @@
   let spyQueued = false;
   const spy = () => {
     spyQueued = false;
+    if (pinnedJump === jumpId) return;
     const line = scrollY + wrap.getBoundingClientRect().bottom + 24;
     let seen = null;
     for (const p of parts) if (docTop(p.section) <= line) seen = p;
