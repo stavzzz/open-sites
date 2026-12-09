@@ -58,6 +58,15 @@
   stage.className = 'progress-stage';
   stage.setAttribute('aria-live', 'polite');
   wrap.append(steps, stage);
+  if (typeof window.resetProgress === 'function') {
+    const reset = document.createElement('button');
+    reset.type = 'button';
+    reset.className = 'progress-reset';
+    reset.textContent = 'Сбросить';
+    reset.title = 'Сбросить весь прогресс: все галочки на этой странице снимутся';
+    reset.addEventListener('click', () => window.resetProgress());
+    wrap.querySelector('.progress-top')?.append(reset);
+  }
 
   const parts = sections.map((section, i) => {
     const seg = document.createElement('span');

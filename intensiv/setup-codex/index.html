@@ -213,8 +213,8 @@
   .code-block .btn-copy{margin-top:12px;}
   @media (max-width:480px){ .part-tag{display:none;} .cmd-copy{margin:12px 16px;} .code-block{margin:12px 16px;padding:14px 16px;} }
 </style>
-<link rel="stylesheet" href="../../assets/intensiv/setup-extras.css?v=20261209c">
-<script src="../../assets/intensiv/setup-extras.js?v=20261209c" defer></script>
+<link rel="stylesheet" href="../../assets/intensiv/setup-extras.css?v=20261209d">
+<script src="../../assets/intensiv/setup-extras.js?v=20261209d" defer></script>
 
 
 <body>
@@ -301,6 +301,7 @@
       <div class="item__body">
         <div class="item__text">Найти Explorer — файлы проекта</div>
         <div class="item__hint"><ul class="hint-list"><li><strong>Где:</strong> верхняя иконка на левой панели, два листа.</li><li><strong>Что показывает:</strong> папки и файлы открытого проекта. Всё, что создаст агент, появится здесь.</li><li><strong>Как открыть проект:</strong> File → Open Folder → папка проекта внутри VIBE CODING.</li></ul></div>
+        <figure class="lesson-shot"><button type="button" class="shot-preview shot-preview--narrow" aria-haspopup="dialog" aria-label="Увеличить скриншот: Иконка Explorer на левой панели VS Code"><img src="../../assets/intensiv/setup-img/vscode-explorer.png" alt="Иконка Explorer на левой панели VS Code" loading="lazy"></button><figcaption>Explorer — верхняя иконка на левой панели</figcaption></figure>
         <figure class="lesson-shot"><button type="button" class="shot-preview shot-preview--wide" aria-haspopup="dialog" aria-label="Увеличить скриншот: Папка VIBE CODING с пронумерованными проектами"><img src="../../assets/intensiv/setup-img/vibe-coding-folder.png" alt="Папка VIBE CODING с пронумерованными проектами" loading="lazy"></button><figcaption>Так выглядит папка VIBE CODING: каждый проект в своей папке, с номером и понятным названием</figcaption></figure>
       </div>
     </div>
@@ -308,6 +309,7 @@
       <div class="item__body">
         <div class="item__text">Найти Extensions — расширения</div>
         <div class="item__hint"><ul class="hint-list"><li><strong>Где:</strong> иконка с четырьмя квадратиками на левой панели.</li><li><strong>Что такое расширение:</strong> дополнение, которое добавляет редактору новую функцию — ИИ-агента, просмотр PDF, красивый Markdown.</li><li><strong>Что уже стоит:</strong> раздел <strong>Installed</strong> вверху списка.</li></ul></div>
+        <figure class="lesson-shot"><button type="button" class="shot-preview shot-preview--narrow" aria-haspopup="dialog" aria-label="Увеличить скриншот: Иконка Extensions на левой панели VS Code"><img src="../../assets/intensiv/setup-img/vscode-extensions.png" alt="Иконка Extensions на левой панели VS Code" loading="lazy"></button><figcaption>Extensions — иконка с четырьмя квадратиками на левой панели</figcaption></figure>
         <figure class="lesson-shot"><button type="button" class="shot-preview shot-preview--narrow" aria-haspopup="dialog" aria-label="Увеличить скриншот: Раздел Extensions, список Installed"><img src="../../assets/intensiv/setup-img/extensions-installed.png" alt="Раздел Extensions, список Installed" loading="lazy"></button><figcaption>Extensions → Installed: установленные расширения. У официальных — синяя галочка издателя</figcaption></figure>
       </div>
     </div>
@@ -323,6 +325,7 @@
       <div class="item__body">
         <div class="item__text">Разобраться, что такое терминал</div>
         <div class="item__hint"><ul class="hint-list"><li><strong>Что это:</strong> окно, где команды пишут текстом, а не нажимают кнопки.</li><li><strong>В редакторе:</strong> меню Terminal → New Terminal, панель откроется в нижней части окна.</li><li><strong>Отдельно:</strong> macOS — Cmd+Пробел → «Терминал»; Windows — «Пуск» → «Терминал» или «PowerShell».</li><li><strong>Сейчас ничего запускать не нужно:</strong> почти все команды за вас выполнит агент.</li></ul></div>
+        <figure class="lesson-shot"><button type="button" class="shot-preview" aria-haspopup="dialog" aria-label="Увеличить скриншот: Окно терминала macOS"><img src="../../assets/intensiv/setup-img/terminal.png" alt="Окно терминала macOS" loading="lazy"></button><figcaption>Терминал: окно, куда команды пишут текстом</figcaption></figure>
       </div>
     </div>
     <div class="note note--info"><span class="note__icon">🧩</span><span><strong><button type="button" class="term-trigger" aria-expanded="false" aria-controls="cli-def" aria-describedby="cli-def">CLI</button><span class="term-definition" id="cli-def" role="tooltip" hidden>CLI (Command Line Interface) — управление программой текстовыми командами вместо кнопок.</span>, или командная строка.</strong><ul class="hint-list"><li>Управление программой текстом: вы пишете строку, программа отвечает текстом.</li><li>Для ИИ это родная среда: агент сам пишет команду, читает ответ и понимает, получилось ли.</li><li>Поэтому дальше вы ставите задачу словами, а команды пишет и разбирает агент.</li></ul></span></div>
@@ -336,7 +339,7 @@
       </div>
     </div>
     <details class="spoiler">
-      <summary>Расширение не устанавливается? Поставьте его файлом VSIX</summary>
+      <summary><span class="summary-alert" aria-hidden="true">❗</span> Расширение не устанавливается? Поставьте его файлом VSIX</summary>
       <div class="spoiler__content">
         <p>Иногда из некоторых стран магазин расширений не отдаёт Codex напрямую. Тогда расширение ставят файлом.</p>
         <p><strong>VSIX</strong> — установочный файл расширения VS Code с окончанием <strong>.vsix</strong>. Внутри — сам код расширения и его описание.</p>
@@ -1218,7 +1221,7 @@ items.forEach(item=>{
   });
   cb.addEventListener('change',function(){item.classList.toggle('checked',this.checked);saveState();updateProgress(true)});
 });
-function resetProgress(){if(!confirm('Сбросить весь прогресс?'))return;items.forEach(item=>{const cb=item.querySelector('input[type="checkbox"]');cb.checked=false;item.classList.remove('checked')});wasComplete=false;saveState();updateProgress(false)}
+function resetProgress(){if(!confirm('Вы уверены, что хотите сбросить весь прогресс? Все галочки на этой странице снимутся.'))return;items.forEach(item=>{const cb=item.querySelector('input[type="checkbox"]');cb.checked=false;item.classList.remove('checked')});wasComplete=false;saveState();updateProgress(false)}
 loadState();
 </script>
 
