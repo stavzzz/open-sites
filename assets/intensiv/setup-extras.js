@@ -53,7 +53,7 @@
   if (!sections.length || !wrap) return;
   const steps = document.createElement('div');
   steps.className = 'progress-steps';
-  steps.setAttribute('aria-hidden', 'true');
+  steps.setAttribute('aria-label', 'Части урока');
   const stage = document.createElement('div');
   stage.className = 'progress-stage';
   stage.setAttribute('aria-live', 'polite');
@@ -69,12 +69,19 @@
   }
 
   const parts = sections.map((section, i) => {
-    const seg = document.createElement('span');
-    seg.className = 'progress-step';
-    seg.append(document.createElement('i'));
-    steps.append(seg);
     const num = section.querySelector('.section__num')?.textContent.trim() || String(i + 1);
     const title = section.querySelector('.section__title')?.textContent.trim() || '';
+    const seg = document.createElement('button');
+    seg.type = 'button';
+    seg.className = 'progress-step';
+    seg.dataset.tip = `Часть ${Number(num)} · ${title}`;
+    seg.setAttribute('aria-label', `Перейти к части ${Number(num)}: ${title}`);
+    const bar = document.createElement('span');
+    bar.className = 'progress-step__bar';
+    bar.append(document.createElement('i'));
+    seg.append(bar);
+    seg.addEventListener('click', () => section.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }));
+    steps.append(seg);
     const card = section.querySelector('.section__card');
     const doneNote = [...card.querySelectorAll(':scope > .note--green')].find(n => n.querySelector('.note__icon')?.textContent.includes('✅'));
     const plaque = document.createElement('div');
