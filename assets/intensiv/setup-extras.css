@@ -1,0 +1,53 @@
+/* Shared add-ons for the setup checklists (setup-claude-code, setup-codex): terms, screenshots, staged progress. */
+
+/* Terms with a hover/tap definition */
+.term-trigger { cursor: help; background: transparent; border: 0; color: inherit; font: inherit; padding: 0; text-decoration: underline dotted #aa90ff; text-underline-offset: .22em; pointer-events: auto; }
+.term-definition { position: fixed; z-index: 50; width: max-content; max-width: min(320px, calc(100vw - 24px)); padding: 12px 16px; border: 1px solid #aa90ff; border-radius: 8px; background: var(--bg-card-hover); color: var(--text-primary); font: 400 15px/1.5 'Onest', sans-serif; text-align: left; }
+[hidden] { display: none !important; }
+
+/* Bulleted hint lists */
+.hint-list { margin: 4px 0 0; padding-left: 20px; display: grid; gap: 4px; }
+.hint-list li::marker { color: var(--accent-glow); }
+.item__link + .item__link { margin-left: 16px; }
+
+/* Screenshots: click opens a full-window viewer */
+.lesson-shot { margin: 16px 0 0; text-align: center; }
+.lesson-shot figcaption { margin-top: 8px; color: var(--text-secondary); font-size: 16px; line-height: 1.45; }
+.shot-preview { display: block; width: min(100%, 560px); margin: 0 auto; padding: 0; border: 1px solid var(--border-accent); border-radius: 8px; background: var(--bg-deep); cursor: zoom-in; pointer-events: auto; }
+.shot-preview--wide { width: 100%; }
+.shot-preview--narrow { width: min(100%, 360px); }
+.shot-preview:hover, .shot-preview:focus-visible { border-color: #aa90ff; }
+.shot-preview img { display: block; width: 100%; height: auto; border-radius: 7px; }
+body:has(#shot-viewer[open]) { overflow: hidden; }
+#shot-viewer { inset: 0; margin: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; padding: 0; border: 0; background: var(--bg-deep); color: var(--text-primary); }
+#shot-viewer[open] { display: flex; flex-direction: column; justify-content: center; }
+#shot-viewer::backdrop { background: rgb(0 0 0 / 80%); }
+.viewer-stage { flex: 0 1 calc(100vw / var(--shot-ratio, 1)); min-height: 0; container-type: size; display: grid; place-items: center; }
+.viewer-frame { position: relative; width: min(100cqw, calc(100cqh * var(--shot-ratio, 1))); }
+.viewer-image { display: block; width: 100%; height: auto; cursor: zoom-out; }
+#shot-caption { flex: none; margin: 0; padding: 8px 16px max(8px, env(safe-area-inset-bottom)); text-align: center; font-size: clamp(16px, 2vw, 20px); font-weight: 600; line-height: 1.4; }
+.viewer-close { position: fixed; top: max(8px, env(safe-area-inset-top)); right: max(8px, env(safe-area-inset-right)); padding: 8px 12px; border: 1px solid var(--border-accent); border-radius: 8px; color: var(--text-primary); background: var(--bg-card-hover); font: 600 14px 'Onest', sans-serif; cursor: pointer; }
+.viewer-close:hover, .viewer-close:focus-visible { border-color: #aa90ff; }
+
+/* Staged progress: one segment per part; amber = current, green = done */
+.progress-wrap .progress-bar { display: none; }
+.progress-steps { display: flex; gap: 4px; }
+.progress-step { flex: 1; height: 8px; border-radius: 100px; background: var(--border); overflow: hidden; }
+.progress-step i { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--amber); transition: width .4s ease; }
+.progress-step.is-current { box-shadow: 0 0 0 1px rgba(251,191,36,.5); }
+.progress-step.is-done i { width: 100% !important; background: var(--green); }
+.progress-stage { margin-top: 8px; color: var(--text-secondary); font: 500 14px/1.5 'JetBrains Mono', monospace; }
+.progress-stage b { color: var(--amber); font-weight: 600; }
+.progress-stage.is-all-done b { color: var(--green); }
+
+/* Mini plaque when a part is complete (replaces the «Часть N пройдена, если» note) */
+.stage-done { position: relative; margin: 16px 24px; padding: 16px 24px; text-align: center; border: 1px solid rgba(251,191,36,.25); border-radius: var(--radius); overflow: hidden;
+  background: radial-gradient(circle at 20% 0%, rgba(251,191,36,.12), transparent 55%), radial-gradient(circle at 80% 100%, rgba(219,39,119,.12), transparent 55%), linear-gradient(135deg, rgba(251,191,36,.08), rgba(219,39,119,.08)); }
+.stage-done__title { font-size: 21px; font-weight: 800; letter-spacing: -.2px; line-height: 1.3; background: linear-gradient(90deg, #fbbf24, #db2777); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.stage-done__sub { margin-top: 4px; color: var(--text-secondary); font-size: 16px; }
+.stage-done.is-new { animation: stagePop .5s cubic-bezier(.34,1.56,.64,1) both; }
+@keyframes stagePop { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
+.mini-burst { position: fixed; z-index: 60; width: 8px; height: 8px; border-radius: 2px; pointer-events: none; animation: miniBurst .9s ease-out forwards; }
+@keyframes miniBurst { to { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .stage-done.is-new { animation: none; } .mini-burst { display: none; } .progress-step i { transition: none; } }
+@media (max-width: 480px) { .stage-done { margin: 12px 16px; padding: 16px; } .progress-steps { gap: 3px; } }

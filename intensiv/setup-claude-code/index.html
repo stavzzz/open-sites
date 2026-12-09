@@ -213,6 +213,9 @@
   .code-block .btn-copy{margin-top:12px;}
   @media (max-width:480px){ .part-tag{display:none;} .cmd-copy{margin:12px 16px;} .code-block{margin:12px 16px;padding:14px 16px;} }
 </style>
+<link rel="stylesheet" href="../../assets/intensiv/setup-extras.css?v=20261209">
+<script src="../../assets/intensiv/setup-extras.js?v=20261209" defer></script>
+
 
 <body>
 <canvas id="confetti-canvas"></canvas>
@@ -265,67 +268,93 @@
     <span class="part-tag">видео 1</span>
   </div>
   <div class="section__card">
-    <div class="note note--green"><span class="note__icon">🎯</span><span><strong>Что получите в этой части:</strong> редактор Visual Studio Code и работающий внутри него Claude Code. После неё агент выполняет ваши задачи текстом.</span></div>
-
+    <div class="note note--green"><span class="note__icon">🎯</span><span><strong>Что получите в этой части:</strong> редактор Visual Studio Code, папку VIBE CODING для всех проектов и Claude Code внутри редактора, который отвечает на ваши сообщения.</span></div>
+    <div class="note note--info"><span class="note__icon">🧑‍💻</span><span><strong>Visual Studio Code</strong> (коротко VS Code) — бесплатный редактор от Microsoft. Это <button type="button" class="term-trigger" aria-expanded="false" aria-controls="ide-def" aria-describedby="ide-def">IDE</button><span class="term-definition" id="ide-def" role="tooltip" hidden>IDE (Integrated Development Environment) — среда разработки: одно окно, где собраны файлы проекта, редактор кода, терминал и дополнения.</span>: в одном окне собраны список файлов проекта, редактор, терминал и расширения. Здесь будет работать ваш ИИ-агент.</span></div>
     <div class="item" data-key="vscode-install"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
         <div class="item__text">Скачать и установить Visual Studio Code</div>
-        <div class="item__hint">Бесплатный редактор от Microsoft. Сайт определит вашу систему сам — нажмите синюю кнопку.<br><strong>macOS:</strong> распакуйте архив и перетащите приложение в «Программы».<br><strong>Windows:</strong> запустите установщик, галочки оставьте по умолчанию.</div>
-        <a href="https://code.visualstudio.com/" target="_blank" class="item__link" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v2.69a.75.75 0 0 0 1.5 0V3a.75.75 0 0 0-.75-.75H9a.75.75 0 0 0 0 1.5h2.69L6.22 8.72Z"/><path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z"/></svg> code.visualstudio.com — скачать редактор</a>
+        <div class="item__hint">Сайт определит вашу систему сам — нажмите синюю кнопку.<ul class="hint-list"><li><strong>macOS:</strong> распакуйте архив и перетащите приложение в «Программы».</li><li><strong>Windows:</strong> запустите установщик, галочки оставьте по умолчанию.</li></ul></div>
+        <a href="https://code.visualstudio.com/" target="_blank" rel="noopener" class="item__link" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v2.69a.75.75 0 0 0 1.5 0V3a.75.75 0 0 0-.75-.75H9a.75.75 0 0 0 0 1.5h2.69L6.22 8.72Z"/><path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z"/></svg> code.visualstudio.com — скачать редактор</a>
       </div>
     </div>
-
+    <div class="item" data-key="vscode-first-run"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Запустить VS Code и закрыть окно входа</div>
+        <div class="item__hint">При первом запуске VS Code предлагает войти в аккаунт и пройти настройку. <strong>Аккаунт для интенсива не нужен:</strong> просто закройте это окно крестиком или нажмите <strong>Skip</strong>.</div>
+      </div>
+    </div>
     <div class="item" data-key="root-folder"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
-        <div class="item__text">Создать общую папку «Vibe Coding»</div>
-        <div class="item__hint">На рабочем столе или в «Документах» создайте папку и назовите её <strong>Vibe Coding</strong>. В ней будут лежать все ваши проекты.<br>Внутри — по отдельной папке на каждый проект: <strong>отдельная папка — отдельный проект</strong>. Диалоги Claude Code привязаны к папке: открыли папку проекта — агент видит её файлы и помнит прошлые сессии по ней.</div>
+        <div class="item__text">Создать папку VIBE CODING</div>
+        <div class="item__hint">На рабочем столе или в «Документах» создайте папку и назовите её <strong>VIBE CODING</strong>. В ней будут лежать все ваши проекты.</div>
       </div>
     </div>
-
-    <div class="item" data-key="vscode-tour"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <div class="note note--info"><span class="note__icon">📁</span><span><strong>Внутри VIBE CODING — отдельная папка на каждый проект.</strong> Все файлы проекта создаются прямо на вашем компьютере: вы и <button type="button" class="term-trigger" aria-expanded="false" aria-controls="agent-def" aria-describedby="agent-def">coding agent</button><span class="term-definition" id="agent-def" role="tooltip" hidden>Coding agent — ИИ-помощник, который сам читает и меняет файлы, запускает команды и проверяет результат. Claude Code и Codex — coding agents. Подробнее разберём дальше.</span> работаете в них вместе.<br><br>Называйте папки понятно: номер и суть, например «1. Бот для отзывов», «2. Учёт расходов». Тогда и вы, и агент быстро найдёте нужное, а проекты не перемешаются.</span></div>
+    <div class="item" data-key="vscode-explorer"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
-        <div class="item__text">Запустить редактор и найти три элемента</div>
-        <div class="item__hint">Остальное в интерфейсе пока не понадобится:<br>• <strong>Explorer</strong> — список файлов, верхняя иконка слева<br>• <strong>Extensions</strong> — расширения, иконка с квадратиками<br>• <strong>Терминал</strong> — панель снизу, меню Terminal → New Terminal</div>
+        <div class="item__text">Найти Explorer — файлы проекта</div>
+        <div class="item__hint"><ul class="hint-list"><li><strong>Где:</strong> верхняя иконка на левой панели, два листа.</li><li><strong>Что показывает:</strong> папки и файлы открытого проекта. Всё, что создаст агент, появится здесь.</li><li><strong>Как открыть проект:</strong> File → Open Folder → папка проекта внутри VIBE CODING.</li></ul></div>
+        <figure class="lesson-shot"><button type="button" class="shot-preview shot-preview--wide" aria-haspopup="dialog" aria-label="Увеличить скриншот: Папка VIBE CODING с пронумерованными проектами"><img src="../../assets/intensiv/setup-img/vibe-coding-folder.png" alt="Папка VIBE CODING с пронумерованными проектами" loading="lazy"></button><figcaption>Так выглядит папка VIBE CODING: каждый проект в своей папке, с номером и понятным названием</figcaption></figure>
       </div>
     </div>
-
-    <div class="note note--info"><span class="note__icon">⌨️</span><span><strong>Что такое терминал.</strong> Окно, куда команды пишут текстом, вместо того чтобы нажимать кнопки мышкой. Почти всё за вас будет делать Claude Code, но пару раз терминал понадобится открыть самому, например при настройке OpenClaw.<br><br><strong>На macOS:</strong> нажмите Cmd и пробел, наберите «Терминал», запустите.<br><strong>На Windows:</strong> откройте «Пуск», наберите «Терминал» или «PowerShell», запустите.<br><br>Внутри редактора терминал тоже есть, это та самая панель снизу. Команды одинаковые, разницы нет.</span></div>
-
-    <div class="note note--info"><span class="note__icon">🧩</span><span><strong>CLI, или командная строка.</strong> Command Line Interface. Так называют способ управлять программой не кнопками, а текстовыми командами: вы пишете строку, программа отвечает текстом.<br><br>Именно поэтому языковые модели так хорошо работают с CLI. Текст для них родная среда: агент сам составляет команду, сам читает ответ программы и по нему понимает, получилось или нет. Кликать мышкой по чужому интерфейсу он не умеет, а писать команды и разбирать вывод умеет отлично.<br><br>Отсюда и весь дальнейший курс: вы говорите задачу словами, а команды пишет и разбирает агент.</span></div>
-
+    <div class="item" data-key="vscode-extensions"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Найти Extensions — расширения</div>
+        <div class="item__hint"><ul class="hint-list"><li><strong>Где:</strong> иконка с четырьмя квадратиками на левой панели.</li><li><strong>Что такое расширение:</strong> дополнение, которое добавляет редактору новую функцию — ИИ-агента, просмотр PDF, красивый Markdown.</li><li><strong>Что уже стоит:</strong> раздел <strong>Installed</strong> вверху списка.</li></ul></div>
+        <figure class="lesson-shot"><button type="button" class="shot-preview shot-preview--narrow" aria-haspopup="dialog" aria-label="Увеличить скриншот: Раздел Extensions, список Installed"><img src="../../assets/intensiv/setup-img/extensions-installed.png" alt="Раздел Extensions, список Installed" loading="lazy"></button><figcaption>Extensions → Installed: установленные расширения. У официальных — синяя галочка издателя</figcaption></figure>
+      </div>
+    </div>
+    <div class="item" data-key="vscode-bonus-ext"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Бонус: поставить Markdown Preview Enhanced и PDF Viewer</div>
+        <div class="item__hint">Необязательно, но удобно. <strong>Markdown Preview Enhanced</strong> показывает .md-файлы красиво оформленными — агент пишет инструкции и планы именно в Markdown. <strong>PDF Viewer</strong> открывает PDF прямо в редакторе.</div>
+        <a href="https://marketplace.visualstudio.com/items?itemName=shd101wyy.markdown-preview-enhanced" target="_blank" rel="noopener" class="item__link" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v2.69a.75.75 0 0 0 1.5 0V3a.75.75 0 0 0-.75-.75H9a.75.75 0 0 0 0 1.5h2.69L6.22 8.72Z"/><path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z"/></svg> Markdown Preview Enhanced</a>
+        <a href="https://marketplace.visualstudio.com/items?itemName=mathematic.vscode-pdf" target="_blank" rel="noopener" class="item__link" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v2.69a.75.75 0 0 0 1.5 0V3a.75.75 0 0 0-.75-.75H9a.75.75 0 0 0 0 1.5h2.69L6.22 8.72Z"/><path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z"/></svg> PDF Viewer</a>
+      </div>
+    </div>
+    <div class="item" data-key="vscode-terminal"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Разобраться, что такое терминал</div>
+        <div class="item__hint"><ul class="hint-list"><li><strong>Что это:</strong> окно, где команды пишут текстом, а не нажимают кнопки.</li><li><strong>В редакторе:</strong> меню Terminal → New Terminal, панель откроется в нижней части окна.</li><li><strong>Отдельно:</strong> macOS — Cmd+Пробел → «Терминал»; Windows — «Пуск» → «Терминал» или «PowerShell».</li><li><strong>Сейчас ничего запускать не нужно:</strong> почти все команды за вас выполнит агент.</li></ul></div>
+      </div>
+    </div>
+    <div class="note note--info"><span class="note__icon">🧩</span><span><strong><button type="button" class="term-trigger" aria-expanded="false" aria-controls="cli-def" aria-describedby="cli-def">CLI</button><span class="term-definition" id="cli-def" role="tooltip" hidden>CLI (Command Line Interface) — управление программой текстовыми командами вместо кнопок.</span>, или командная строка.</strong><ul class="hint-list"><li>Управление программой текстом: вы пишете строку, программа отвечает текстом.</li><li>Для ИИ это родная среда: агент сам пишет команду, читает ответ и понимает, получилось ли.</li><li>Поэтому дальше вы ставите задачу словами, а команды пишет и разбирает агент.</li></ul></span></div>
+    <div class="note note--warn"><span class="note__icon">🛠</span><span><strong>Это нормально.</strong> При установке и настройке Claude Code система может предложить поставить дополнительные программы: Git, на macOS — Command Line Tools. Соглашайтесь и дождитесь конца установки: так и должно быть.</span></div>
     <div class="item" data-key="cc-extension"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
-        <div class="item__text">Установить расширение Claude Code</div>
-        <div class="item__hint">Откройте <strong>Extensions</strong> → наберите в поиске <strong>claude code</strong> → у расширения от Anthropic нажмите <strong>Install</strong>.</div>
+        <div class="item__text">Установить официальное расширение Claude Code</div>
+        <div class="item__hint"><ul class="hint-list"><li>Откройте <strong>Extensions</strong> и наберите в поиске <strong>claude code</strong>.</li><li>Выберите <strong>Claude Code for VS Code</strong>. Проверьте издателя: <strong>Anthropic</strong> с синей галочкой.</li><li>Нажмите <strong>Install</strong>.</li></ul></div>
+        <figure class="lesson-shot"><button type="button" class="shot-preview" aria-haspopup="dialog" aria-label="Увеличить скриншот: Официальное расширение Claude Code от Anthropic"><img src="../../assets/intensiv/setup-img/ext-claude-code.png" alt="Официальное расширение Claude Code от Anthropic" loading="lazy"></button><figcaption>Официальное расширение: издатель Anthropic с синей галочкой</figcaption></figure>
+        <a href="https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code" target="_blank" rel="noopener" class="item__link" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v2.69a.75.75 0 0 0 1.5 0V3a.75.75 0 0 0-.75-.75H9a.75.75 0 0 0 0 1.5h2.69L6.22 8.72Z"/><path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z"/></svg> marketplace.visualstudio.com — расширение Claude Code</a>
       </div>
     </div>
-
+    <details class="spoiler">
+      <summary>Расширение не устанавливается? Поставьте его файлом VSIX</summary>
+      <div class="spoiler__content">
+        <p>Иногда из некоторых стран магазин расширений не отдаёт Claude Code напрямую. Тогда расширение ставят файлом.</p>
+        <p><strong>VSIX</strong> — установочный файл расширения VS Code с окончанием <strong>.vsix</strong>. Внутри — сам код расширения и его описание.</p>
+        <ol class="hint-list">
+          <li>Скачайте .vsix-файл расширения Claude Code — как это сделать, показано в видеоуроке.</li>
+          <li>Если файл скачался с другим окончанием, переименуйте его: в конце имени должно стоять <strong>.vsix</strong>.</li>
+          <li>Откройте командную палитру: <strong>Cmd+Shift+P</strong> на macOS, <strong>Ctrl+Shift+P</strong> на Windows.</li>
+          <li>Выберите <strong>Extensions: Install from VSIX…</strong>, укажите скачанный файл и подтвердите установку.</li>
+        </ol>
+      </div>
+    </details>
     <div class="item" data-key="cc-login"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
         <div class="item__text">Войти в свою подписку Claude</div>
-        <div class="item__hint">Запустите Claude Code и наберите <strong>/login</strong>. Откроется браузер — подтвердите вход тем аккаунтом, на который оформлена подписка Claude Max.</div>
+        <div class="item__hint">Откройте Claude Code: значок ✳ в правом верхнем углу редактора. Нажмите кнопку входа в свой аккаунт — вариант с подпиской <strong>Claude.ai Subscription</strong>.<br>Не выбирайте <strong>Anthropic Console</strong>: это вход по API-ключу с отдельной оплатой, подписка Claude Max там не работает.<br>Откроется браузер — подтвердите вход тем аккаунтом, на который оформлена подписка Claude Max.</div>
       </div>
     </div>
-
     <div class="note note--info"><span class="note__icon">💡</span><span><strong>VPN должен быть включён.</strong> Порядок тот же, что и в подготовке: сначала VPN, потом вход в Claude.</span></div>
-
     <div class="item" data-key="cc-first-prompt"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
         <div class="item__text">Отправить первый запрос и получить ответ</div>
         <div class="item__hint">Напишите что-нибудь простое, например: «расскажи, что ты умеешь делать на моём компьютере». Ответ пришёл — редактор и агент работают.</div>
       </div>
     </div>
-
-    <details class="spoiler">
-      <summary>Если пойдёте по пути Codex вместо Claude Code</summary>
-      <div class="spoiler__content">
-        <p><strong>Codex</strong> — такой же агент, только от OpenAI и по подписке ChatGPT. Ставится рядом и Claude Code не мешает.</p>
-        <p>Берите его, если основная подписка у вас ChatGPT. Команды и логика работы совпадают.</p>
-        <p>Для него есть отдельный чек-лист этого урока: <a href="https://stavzzz.github.io/open-sites/intensiv/setup-codex/" target="_blank" rel="noopener">«Инфраструктура и вайб-кодинг на Codex»</a>.</p>
-      </div>
-    </details>
-
-    <div class="note note--green"><span class="note__icon">✅</span><span><strong>Часть 1 пройдена, если:</strong> папка Vibe Coding создана, редактор открывается, Claude Code внутри него отвечает на ваш вопрос.</span></div>
+    <div class="note note--green"><span class="note__icon">✅</span><span><strong>Часть 1 пройдена, если:</strong> папка VIBE CODING создана, VS Code открывается, Claude Code внутри него отвечает на ваш вопрос.</span></div>
   </div>
 </div>
 
@@ -1178,7 +1207,7 @@ loadState();
     var check = item.querySelector('.item__check');
     if (!check) return;
     item.addEventListener('click', function(e) {
-      if (e.target.closest('a')) return;
+      if (e.target.closest('a, button')) return;
       if (check.contains(e.target)) return;
       e.preventDefault();
       e.stopPropagation();
@@ -1216,5 +1245,10 @@ loadState();
   requestAnimationFrame(sweep);   // первый экран проявляется тоже плавно
 })();
 </script>
+<dialog id="shot-viewer" aria-labelledby="shot-caption">
+  <div class="viewer-stage"><div class="viewer-frame"><img class="viewer-image" alt=""></div></div>
+  <form method="dialog"><button class="viewer-close" autofocus>Закрыть ✕</button></form>
+  <p id="shot-caption"></p>
+</dialog>
 </body>
 </html>
