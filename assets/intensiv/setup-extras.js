@@ -94,15 +94,17 @@
   let jumpId = 0, jumpTimer = 0, pinnedJump = -1;
   for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, () => { jumpId++; }, { passive: true });
   const jumpTo = part => {
-    const { section } = part;
+    // Started part → its first unchecked item; untouched or finished part → its title (Stas 10.12.2026)
+    const open = part.items.filter(it => !it.classList.contains('checked'));
+    const target = open.length && open.length < part.items.length ? open[0] : part.section;
     const id = ++jumpId;
     pinnedJump = id; viewedPart = part; showStage();
-    const targetOf = () => Math.max(0, docTop(section) - wrap.offsetHeight - 16);
+    const targetOf = () => Math.max(0, docTop(target) - wrap.offsetHeight - 16);
     // Blocks fade in as you scroll; after a jump they would all fade in at once and the screen flashes dark.
     // Show every block up to the target at once, without the fade.
     const root = document.documentElement;
     root.classList.add('is-jumping');
-    const limit = docTop(section) + innerHeight;
+    const limit = docTop(target) + innerHeight;
     for (const el of document.querySelectorAll('.reveal:not(.is-in)')) if (docTop(el) < limit) el.classList.add('is-in');
     clearTimeout(jumpTimer);
     jumpTimer = setTimeout(() => root.classList.remove('is-jumping'), 600);
