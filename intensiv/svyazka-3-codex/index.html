@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ИНТЕНСИВ ИИ-ВИЗАЦИЯ | СВЯЗКА №3. ФИНАНСОВЫЙ БОТ КОМПАНИИ В TELEGRAM · CODEX</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #0a0a0f;
+    --bg-card: #12121a;
+    --bg-card-hover: #181825;
+    --border: #1e1e2e;
+    --border-accent: #2a2a3e;
+    --text-primary: #e8e6f0;
+    --text-secondary: #8b879e;
+    --text-muted: #5a5670;
+    --accent: #7c5bf5;
+    --accent-glow: #9d7cff;
+    --accent-soft: rgba(124, 91, 245, 0.12);
+    --green: #34d399;
+    --green-glow: #6ee7b7;
+    --green-soft: rgba(52, 211, 153, 0.1);
+    --amber: #fbbf24;
+    --amber-soft: rgba(251, 191, 36, 0.1);
+    --red-soft: rgba(248, 113, 113, 0.1);
+    --red: #f87171;
+    --radius: 14px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Onest', sans-serif; background: var(--bg-deep); color: var(--text-primary); line-height: 1.65; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+  body::before { content: ''; position: fixed; inset: 0; background-image: radial-gradient(circle at 20% 20%, rgba(124,91,245,0.04) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(52,211,153,0.03) 0%, transparent 50%); pointer-events: none; z-index: 0; }
+  .wrapper { position: relative; z-index: 1; max-width:850px; margin: 0 auto; padding: 40px 20px 80px; }
+
+  /* Шапка */
+  .header { text-align: center; margin-bottom: 26px; }
+  .header__badge { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size:14px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-glow); background: var(--accent-soft); border: 1px solid rgba(124,91,245,0.2); padding: 6px 16px; border-radius: 100px; margin-bottom: 24px; animation: fadeDown .6s ease both; }
+  .header__title { font-size:clamp(35px,6vw,50px); font-weight: 800; line-height: 1.15; letter-spacing: -0.5px; margin-bottom: 12px; animation: fadeDown .6s ease .1s both; }
+  .header__title span { background: linear-gradient(135deg, var(--accent-glow), var(--green)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .header__topics { list-style:none; display:flex; flex-direction:column; gap:7px; max-width:575px; margin:16px auto 0; animation:fadeDown .6s ease .3s both; }
+  .header__topics li { font-size:17px; color:var(--text-secondary); display:flex; align-items:flex-start; gap:8px; text-align:left; }
+  .header__topics li::before { content:'→'; color:var(--accent); flex-shrink:0; font-family:'JetBrains Mono',monospace; font-size:14px; margin-top:3px; }
+  .header__subtitle { font-size:19px; color: var(--text-secondary); max-width:625px; margin: 0 auto; animation: fadeDown .6s ease .2s both; }
+
+  /* Прогресс-бар (sticky) */
+  .progress-wrap { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 36px; position: sticky; top: 12px; z-index: 10; backdrop-filter: blur(16px); background: rgba(18,18,26,0.92); animation: fadeDown .6s ease .3s both; }
+  .progress-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .progress-label { font-size:16px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; font-family: 'JetBrains Mono', monospace; }
+  .progress-count { font-family: 'JetBrains Mono', monospace; font-size:17.5px; font-weight: 700; color: var(--accent-glow); }
+  .progress-bar { width: 100%; height: 8px; background: var(--border); border-radius: 100px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--green)); border-radius: 100px; transition: width .5s cubic-bezier(.34,1.56,.64,1); width: 0%; }
+
+  /* Секции */
+  .section { margin-bottom: 28px; }
+  .section__header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; padding-left: 2px; }
+  .section__num { font-family: 'JetBrains Mono', monospace; font-size:15px; font-weight: 700; color: var(--accent); background: var(--accent-soft); width:40px; height:40px; display: flex; align-items: center; justify-content: center; border-radius: 8px; flex-shrink: 0; }
+  .section__title { font-size:21px; font-weight: 700; letter-spacing: -0.2px; }
+  .section__card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: border-color .3s; }
+  .section__card:hover { border-color: var(--border-accent); }
+
+  /* Пункт чек-листа */
+  .item { display: flex; align-items: flex-start; gap: 14px; padding: 16px 20px; border-bottom: 1px solid var(--border); transition: background .2s; cursor: pointer; user-select: none; }
+  .item:last-child { border-bottom: none; }
+  .item:hover { background: var(--bg-card-hover); }
+  .item.checked .item__text { color: var(--text-muted); text-decoration: line-through; }
+  .item.checked .item__link { opacity: 0.4; }
+  .item__check { position: relative; width: 22px; height: 22px; flex-shrink: 0; margin-top: 1px; }
+  .item__check input { position: absolute; opacity: 0; width: 100%; height: 100%; cursor: pointer; z-index: 2; }
+  .item__check .cm { width: 22px; height: 22px; border: 2px solid var(--border-accent); border-radius: 6px; display: flex; align-items: center; justify-content: center; transition: all .25s cubic-bezier(.34,1.56,.64,1); }
+  .item__check .cm svg { width: 12px; height: 12px; opacity: 0; transform: scale(0); transition: all .25s cubic-bezier(.34,1.56,.64,1); }
+  .item__check input:checked + .cm { background: var(--green); border-color: var(--green); }
+  .item__check input:checked + .cm svg { opacity: 1; transform: scale(1); }
+  .item__body { flex: 1; min-width: 0; }
+  .item__text { font-size:18px; font-weight: 500; color: var(--text-primary); transition: all .3s; }
+  .item__hint { font-size:16px; color: var(--text-secondary); margin-top: 4px; line-height: 1.6; }
+  .item__hint a { color: var(--accent-glow); text-decoration: none; font-weight: 600; }
+  .item__hint a:hover { text-decoration: underline; }
+  .item__hint strong { color: var(--text-primary); }
+  .item__link { display: inline-flex; align-items: center; gap: 4px; font-size:16px; font-family: 'JetBrains Mono', monospace; color: var(--accent-glow); text-decoration: none; margin-top: 5px; transition: all .2s; word-break: break-all; }
+  .item__link:hover { color: #bba4ff; text-decoration: underline; }
+  .item__link svg { width: 13px; height: 13px; flex-shrink: 0; }
+  .lnk { display: inline-flex; align-items: center; gap: 4px; font-size:16px; font-family: 'JetBrains Mono', monospace; color: var(--accent-glow); text-decoration: none; word-break: break-all; }
+  .lnk:hover { color: #bba4ff; text-decoration: underline; }
+
+  /* Заметки */
+  .note { display: flex; align-items: flex-start; gap: 10px; padding: 14px 20px; font-size:16px; color: var(--text-secondary); line-height: 1.6; border-bottom: 1px solid var(--border); }
+  .note:last-child { border-bottom: none; }
+  .note--warn { background: var(--amber-soft); color: var(--amber); }
+  .note--info { background: var(--accent-soft); }
+  .note--alert { background: var(--red-soft); color: var(--red); }
+  .note--green { background: var(--green-soft); color: var(--green-glow); }
+  .note__icon { flex-shrink: 0; font-size:19px; }
+  .note a { color: var(--accent-glow); text-decoration: none; font-weight: 600; }
+  .note a:hover { text-decoration: underline; }
+  .note strong { color: inherit; }
+  .tg { color: #2dd4bf !important; font-weight: 700; text-decoration: underline; text-decoration-color: rgba(45,212,191,0.4); text-underline-offset: 2px; transition: all .2s; }
+  .tg:hover { color: #5eead4 !important; text-decoration-color: #5eead4; }
+
+  /* Спойлер */
+  .spoiler { border-bottom: 1px solid var(--border); }
+  .spoiler:last-child { border-bottom: none; }
+  .spoiler summary { padding: 14px 20px; font-size:17px; font-weight: 600; color: var(--text-secondary); cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; transition: color .2s; }
+  .spoiler summary:hover { color: var(--text-primary); }
+  .spoiler summary::before { content: '▸'; font-size:15px; transition: transform .2s; }
+  .spoiler[open] summary::before { transform: rotate(90deg); }
+  .spoiler__content { padding: 0 20px 16px 34px; font-size:16px; color: var(--text-secondary); line-height: 1.7; }
+  .spoiler__content p { margin-bottom: 8px; }
+  .spoiler__content strong { color: var(--text-primary); font-weight: 600; }
+
+  /* Таблицы */
+  .os-table { width: 100%; font-size:16px; border-collapse: collapse; margin: 8px 0; }
+  .os-table th { text-align: left; font-weight: 600; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size:14px; text-transform: uppercase; letter-spacing: 1px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+  .os-table td { padding: 8px 0; border-bottom: 1px solid var(--border); color: var(--text-secondary); vertical-align: top; }
+  .os-table tr:last-child td { border-bottom: none; }
+  .os-table td:first-child { color: var(--text-primary); font-weight: 500; }
+  .data-table { width:100%; font-size:16px; border-collapse:collapse; }
+  .data-table th { text-align:left; font-weight:600; color:var(--text-muted); font-family:'JetBrains Mono',monospace; font-size:12.5px; text-transform:uppercase; letter-spacing:1.2px; padding:10px 20px; border-bottom:1px solid var(--border); background:rgba(0,0,0,0.2); }
+  .data-table td { padding:11px 20px; border-bottom:1px solid var(--border); color:var(--text-secondary); vertical-align:top; line-height:1.5; }
+  .data-table tr:last-child td { border-bottom:none; }
+  .data-table td:first-child { color:var(--text-primary); font-weight:600; }
+
+  /* Промпт (копировать → в Codex) */
+  .prompt-block { background:rgba(0,0,0,0.25); border:1px solid var(--border-accent); border-radius:10px; padding:18px 20px; margin:12px 16px; }
+  .prompt-block__title { font-size:16px; font-weight:700; color:var(--accent-glow); margin-bottom:10px; display:flex; align-items:center; gap:8px; font-family:'JetBrains Mono',monospace; text-transform:uppercase; letter-spacing:1px; }
+  .prompt-block__text { font-size:16px; color:var(--text-secondary); line-height:1.7; white-space:pre-wrap; margin-bottom:14px; word-break:break-word; }
+  .btn-copy { display:inline-flex; align-items:center; gap:6px; font-family:'JetBrains Mono',monospace; font-size:14px; font-weight:600; color:var(--accent-glow); background:var(--accent-soft); border:1px solid rgba(124,91,245,0.3); padding:8px 16px; border-radius:8px; cursor:pointer; transition:all .2s; text-transform:uppercase; letter-spacing:1px; }
+  .btn-copy:hover { background:rgba(124,91,245,0.2); border-color:var(--accent); }
+  .btn-copy.copied { color:var(--green); background:var(--green-soft); border-color:rgba(52,211,153,0.3); }
+
+  /* Команды */
+  .code-block { background:rgba(0,0,0,0.4); border:1px solid var(--border-accent); border-radius:10px; padding:16px 20px; margin:12px 16px; font-family:'JetBrains Mono',monospace; font-size:15px; color:var(--green-glow); line-height:1.8; white-space:pre-wrap; word-break:break-all; overflow-x:auto; }
+  .code-block__label { font-size:12.5px; color:var(--text-muted); text-transform:uppercase; letter-spacing:1.5px; margin-bottom:8px; display:block; }
+  .code-block .btn-copy { margin-top:12px; }
+  .cmd-copy { background:rgba(0,0,0,0.35); border:1px solid var(--border-accent); border-radius:8px; padding:10px 14px; margin:8px 0; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .cmd-copy__text { font-family:'JetBrains Mono',monospace; font-size:15px; color:var(--green-glow); line-height:1.6; word-break:break-all; flex:1; white-space:pre-wrap; }
+  .cmd-copy .btn-copy { flex-shrink:0; padding:5px 12px; font-size:12.5px; }
+
+  /* Кнопка скачивания */
+  .btn-dl { display:inline-flex; align-items:center; gap:7px; font-family:'Onest',sans-serif; font-size:16px; font-weight:600; color:var(--accent-glow); background:var(--accent-soft); border:1px solid rgba(124,91,245,0.35); padding:9px 18px; border-radius:10px; text-decoration:none; transition:all .2s; cursor:pointer; }
+  .btn-dl:hover { background:rgba(124,91,245,0.2); border-color:var(--accent); }
+
+  /* Разделитель */
+  .section-divider { text-align:center; margin:48px 0 32px; padding:0 20px; }
+  .section-divider__line { height:1px; background:linear-gradient(90deg,transparent,var(--accent),transparent); margin-bottom:20px; }
+  .section-divider__title { font-family:'JetBrains Mono',monospace; font-size:14px; font-weight:700; color:var(--accent-glow); text-transform:uppercase; letter-spacing:3px; }
+
+  /* Футер */
+  .footer { text-align: center; margin-top: 48px; }
+  .footer__done { display: none; background: var(--green-soft); border: 1px solid rgba(52,211,153,0.25); border-radius: var(--radius); padding: 32px 24px; margin-bottom: 24px; }
+  .footer__done.visible { display: block; animation: popIn .5s cubic-bezier(.34,1.56,.64,1) both; }
+  .footer__done-emoji { font-size:60px; margin-bottom: 10px; }
+  .footer__done-text { font-size:27.5px; font-weight: 800; color: var(--green); margin-bottom: 6px; }
+  .footer__done-sub { font-size:19px; color: var(--text-secondary); }
+  .footer__contact { font-size:17.5px; color: var(--text-secondary); margin-bottom: 20px; }
+  .footer__contact a { color: #2dd4bf; text-decoration: underline; text-decoration-color: rgba(45,212,191,0.4); font-weight: 700; }
+  .btn-reset { background: none; border: 1px solid var(--border); color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size:15px; padding: 8px 20px; border-radius: 100px; cursor: pointer; transition: all .2s; }
+  .btn-reset:hover { border-color: var(--red); color: var(--red); }
+  .footer__final-part3 { background:linear-gradient(135deg,rgba(251,191,36,0.08),rgba(219,39,119,0.08)); border:1px solid rgba(251,191,36,0.25); border-radius:var(--radius); padding:34px 24px; margin-bottom:24px; text-align:center; position:relative; overflow:hidden; }
+  .footer__final-part3::before { content:''; position:absolute; inset:0; background:radial-gradient(circle at 20% 0%, rgba(251,191,36,0.12), transparent 50%), radial-gradient(circle at 80% 100%, rgba(219,39,119,0.12), transparent 50%); pointer-events:none; }
+  .footer__final-emoji { font-size:67.5px; margin-bottom:12px; line-height:1; position:relative; }
+  .footer__final-text { font-size:30px; font-weight:800; background:linear-gradient(90deg,#fbbf24,#db2777); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:10px; letter-spacing:-0.4px; position:relative; }
+  .footer__final-sub { font-size:19px; color:var(--text-secondary); line-height:1.6; max-width:700px; margin:0 auto; position:relative; }
+
+  #confetti-canvas { position: fixed; inset: 0; z-index: 9999; pointer-events: none; }
+
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes popIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+
+  /* Клик по .item переключает только чекбокс; ссылки/кнопки кликабельны */
+  .item { cursor: default; }
+  .item__body { pointer-events: none; user-select: text; }
+  .item__body a, .item__body .item__link, .item__body .lnk, .item__body .tg,
+  .item__body .cmd-copy, .item__body .btn-copy { pointer-events: auto !important; cursor: pointer !important; }
+  .item__check { pointer-events: auto; cursor: pointer; }
+  .item__check:hover { cursor: pointer; }
+  .cm { cursor: pointer; }
+
+  @media (max-width: 480px) {
+    .wrapper { padding: 28px 14px 60px; }
+    .item { padding: 14px 16px; gap: 12px; }
+    .note { padding: 12px 16px; }
+    .spoiler summary { padding: 12px 16px; }
+    .spoiler__content { padding: 0 16px 14px 28px; }
+    .progress-wrap { padding: 16px 18px; top: 8px; }
+    .cmd-copy { padding:8px 12px; flex-direction:column; align-items:flex-start; }
+    .data-table th,.data-table td { padding:8px 14px; }
+    .prompt-block { margin:10px 12px; }
+    .code-block { margin:10px 12px; font-size:12px; }
+  }
+  .header__time{display:inline-flex;align-items:center;justify-content:center;margin-top:20px;font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:1;color:var(--text-muted);border:1px solid var(--border);padding:10px 18px;border-radius:100px;animation:fadeDown .6s ease .35s both;}
+  .reveal{opacity:0;transform:translateY(16px);}
+  .reveal.is-in{opacity:1;transform:none;transition:opacity .55s ease,transform .55s ease;}
+  @media (prefers-reduced-motion:reduce){.reveal,.reveal.is-in{opacity:1;transform:none;transition:none;}}
+  @media print{.reveal{opacity:1;transform:none;}}
+
+/* --- оформление связок по образцу урока «Инфраструктура и вайб-кодинг» (10.12.2026) --- */
+.header__goal{max-width:640px;margin:20px auto 0;padding:18px 24px;background:var(--green-soft);border:1px solid rgba(52,211,153,0.25);border-radius:var(--radius);text-align:left;animation:fadeDown .6s ease .25s both;}
+.header__goal-label{display:block;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);margin-bottom:10px;}
+.header__goal-list{list-style:none;display:flex;flex-direction:column;gap:7px;margin:0;padding:0;}
+.header__goal-list li{font-size:17px;color:var(--text-primary);line-height:1.5;display:flex;align-items:flex-start;gap:9px;}
+.header__goal-list li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0;line-height:1.5;}
+.header__time{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:24px;font:500 14px/1.5 'Onest',sans-serif;color:#aaa5bb;animation:fadeDown .6s ease .35s both;}
+.route{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:24px 0 0;padding:0;animation:fadeDown .6s ease .3s both;}
+.route li{display:inline-flex;align-items:center;gap:8px;color:#aaa5bb;font:500 13px/1.5 'JetBrains Mono',monospace;}
+.route li > span{padding:6px 12px;border-radius:8px;border:1px solid var(--border-accent);background:var(--bg-card);}
+.route li + li::before{content:'➜';color:#aa90ff;}
+@media (prefers-reduced-motion:reduce){.route,.header__time,.header__goal{animation:none;}}
+.footer__contact { font-size:17.5px; color: var(--text-secondary); margin-bottom: 24px; }
+.footer__contact p { margin: 0 auto 12px; max-width: 640px; line-height: 1.6; text-wrap: balance; }
+.footer__contact .footer__q { color: var(--text-primary); font-weight: 700; font-size: 20px; }
+.footer__contact .footer__bye { margin-bottom: 0; }
+.footer__tg { white-space: nowrap; }
+@media (max-width: 360px) { .footer__tg { white-space: normal; } }
+.footer__contact a { color: #2dd4bf; text-decoration: underline; text-decoration-color: rgba(45,212,191,0.4); text-underline-offset: 2px; font-weight: 700; transition: color .2s, text-decoration-color .2s; }
+.footer__contact a:hover, .footer__contact a:focus-visible { color: #5eead4; text-decoration-color: #5eead4; }
+.item { user-select: text; -webkit-user-select: text; }
+.item__body { pointer-events: auto; user-select: text; -webkit-user-select: text; }
+.item__check { user-select: none; -webkit-user-select: none; }
+.setup-ref { display:block; margin-top:8px; }
+/* на телефоне липкий прогресс-бар выше: якорь #part-N не должен прятать заголовок части под ним */
+#sections > .section[id] { scroll-margin-top: 160px; }
+@media (max-width:480px){ #sections > .section[id] { scroll-margin-top: 250px; } }
+</style>
+<link rel="stylesheet" href="../../assets/intensiv/setup-extras.css?v=20261210e">
+<script src="../../assets/intensiv/setup-extras.js?v=20261210e" defer></script>
+</head>
+<body>
+<canvas id="confetti-canvas"></canvas>
+<div class="wrapper">
+  <header class="header">
+    <div class="header__badge">ИИ-ВИЗАЦИЯ · ПОТОК 5 · СВЯЗКА 3</div>
+    <h1 class="header__title">Финансовый <span>бот компании</span> в&nbsp;Telegram</h1>
+    <div class="header__goal">
+      <span class="header__goal-label">Что получите в итоге</span>
+      <ul class="header__goal-list">
+      <li>Сотрудник говорит: «Потратил 1500&nbsp;рублей на&nbsp;ручки и&nbsp;стикеры. Купил канцтовары сегодня»</li>
+      <li>Бот разбирает дату, сумму, валюту и&nbsp;категорию и&nbsp;пишет строку в&nbsp;Google-таблицу</li>
+      <li>Можно прислать фото чека — бот прочитает его&nbsp;сам</li>
+      <li>Любая валюта пересчитывается в&nbsp;валюту компании по&nbsp;курсу дня</li>
+      <li>Руководителю приходит копия каждой операции: кто, сколько и&nbsp;на&nbsp;что</li>
+      <li>Аналитика по&nbsp;кнопкам: итоги, бюджет план/факт, динамика, «кто сколько»</li>
+      <li>Сводка по&nbsp;расписанию — в&nbsp;выбранные дни и&nbsp;время</li>
+      </ul>
+    </div>
+    <ol class="route" aria-label="Маршрут связки">
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-1" aria-describedby="route-tip-1">Telegram</button><span class="term-definition" id="route-tip-1" role="tooltip" hidden>Сотрудники пишут и наговаривают траты, вы получаете копии и отчёты.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-2" aria-describedby="route-tip-2">OpenClaw</button><span class="term-definition" id="route-tip-2" role="tooltip" hidden>Через него модель разбирает фразы и читает фото чеков.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-3" aria-describedby="route-tip-3">Groq</button><span class="term-definition" id="route-tip-3" role="tooltip" hidden>Бесплатно переводит голосовые в текст.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-4" aria-describedby="route-tip-4">Google Таблицы</button><span class="term-definition" id="route-tip-4" role="tooltip" hidden>Сюда бот записывает каждую операцию.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-5" aria-describedby="route-tip-5">Google Скрипты</button><span class="term-definition" id="route-tip-5" role="tooltip" hidden>Уже вшиты в шаблон таблицы: вы только включаете их.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-6" aria-describedby="route-tip-6">Курсы валют</button><span class="term-definition" id="route-tip-6" role="tooltip" hidden>Бесплатный ключ ExchangeRate-API: курс дня для пересчёта в валюту компании.</span></span></li>
+    </ol>
+    <div class="header__time"><span aria-hidden="true">⏳</span> Время прохождения: 2–3 часа</div>
+  </header>
+
+  <div class="progress-wrap">
+    <div class="progress-top">
+      <span class="progress-label">Прогресс по уроку: Связка №3. Финансовый бот компании в Telegram · Codex</span>
+      <span class="progress-count" id="progressCount">0 / 0</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+
+  <div id="sections">
+
+    <div class="section" id="part-1">
+      <div class="section__header"><div class="section__num">01</div><div class="section__title">Зачем это нужно</div></div>
+      <div class="section__card">
+        <div class="note note--info"><span class="note__icon">🎯</span><span>Деньги компании перестают теряться в&nbsp;чеках и&nbsp;чужой памяти. Сотрудник говорит фразу — строка уже в&nbsp;таблице. Вы&nbsp;видите каждую операцию в&nbsp;тот&nbsp;же момент и&nbsp;спрашиваете цифры словами, не&nbsp;открывая таблицу.</span></div>
+
+        <div class="note"><span class="note__icon">👔</span><span><strong>Что говорит сотрудник:</strong><br>
+        •&nbsp;«Потратил 1500&nbsp;рублей на&nbsp;ручки и&nbsp;стикеры. Купил канцтовары сегодня»<br>
+        •&nbsp;То&nbsp;же самое голосовым — бот расшифрует<br>
+        •&nbsp;Фото чека из&nbsp;магазина — бот прочитает сумму и&nbsp;продавца<br>
+        •&nbsp;«Ошибся, удали» · «В&nbsp;R-12 сумма 2000»</span></div>
+
+        <div class="note"><span class="note__icon">📊</span><span><strong>Что видит руководитель:</strong> копию каждой операции с&nbsp;именем и&nbsp;ником автора, а&nbsp;по&nbsp;запросу — аналитику: итоги, бюджет план/факт, динамику, «кто сколько». Восемь кнопок в&nbsp;меню отвечают мгновенно, потому что считает код, а&nbsp;не&nbsp;модель.</span></div>
+
+        <table class="data-table">
+          <tr><th>Сотрудник говорит</th><th>Что происходит</th></tr>
+          <tr><td>«Потратил 1500&nbsp;рублей на&nbsp;канцтовары»</td><td>Строка в&nbsp;таблице: дата, сумма, категория, комментарий, источник</td></tr>
+          <tr><td>«Потратил 50&nbsp;лари на&nbsp;продукты»</td><td>Пересчёт в&nbsp;валюту компании по&nbsp;курсу дня, в&nbsp;таблице обе суммы</td></tr>
+          <tr><td>Присылает фото чека</td><td>Карточка «проверь» с&nbsp;кнопками — записывается только после подтверждения</td></tr>
+          <tr><td>«Ошибся, удали»</td><td>Уходит его&nbsp;последняя запись, чужие бот не&nbsp;трогает</td></tr>
+          <tr><td>Руководитель: «сколько потратили в&nbsp;июле»</td><td>Карточка с&nbsp;итогами, топом категорий и&nbsp;планом/фактом</td></tr>
+        </table>
+
+        <div class="note note--green"><span class="note__icon">🧠</span><span><strong>Модель не&nbsp;считает — считает код.</strong> Нейросеть нужна для&nbsp;трёх вещей: понять фразу, прочитать чек и&nbsp;разобрать вопрос. Все суммы, курсы и&nbsp;проценты считает программа, поэтому цифры не&nbsp;«плывут». Программный код руками писать не&nbsp;нужно: вы&nbsp;отдаёте ссылку и&nbsp;промпт в&nbsp;Codex, дальше он&nbsp;всё делает сам.</span></div>
+      </div>
+    </div>
+
+    <div class="section" id="part-2">
+      <div class="section__header"><div class="section__num">02</div><div class="section__title">Что нужно иметь до старта</div></div>
+      <div class="section__card">
+
+        <div class="note note--info"><span class="note__icon">💡</span><span>Всё из&nbsp;этого списка вы&nbsp;уже настраивали на&nbsp;курсе и&nbsp;в&nbsp;прошлых связках. Пробегитесь и&nbsp;отметьте, что живо.</span></div>
+
+
+        <div class="item" data-key="pre-cc"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Codex</div>
+            <div class="item__hint">Работает в&nbsp;VS&nbsp;Code и&nbsp;открыт в&nbsp;папке вашего бизнеса: там лежит папка openclaw-bot с&nbsp;данными сервера.<span class="setup-ref">Настраивали в уроке «Инфраструктура и вайб-кодинг»: <a href="../setup-codex/#part-1">часть&nbsp;1</a>.</span></div>
+          </div>
+        </div>
+
+        <div class="item" data-key="pre-vps"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Сервер VPS с&nbsp;установленным OpenClaw</div>
+            <div class="item__hint">Тот&nbsp;же, что и&nbsp;в&nbsp;прошлых связках. Docker тоже нужен: бот живёт в&nbsp;контейнере. Если на&nbsp;сервере его нет, Codex поставит его после вашего «да».<span class="setup-ref">Настраивали в уроке «Инфраструктура и вайб-кодинг»: <a href="../setup-codex/#part-5">часть&nbsp;5</a> и <a href="../setup-codex/#part-6">часть&nbsp;6</a>.</span></div>
+          </div>
+        </div>
+
+        <div class="item" data-key="pre-model"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Подписка ChatGPT</div>
+            <div class="item__hint">Подключается к&nbsp;OpenClaw так&nbsp;же, как в&nbsp;прошлых связках. Здесь модель не&nbsp;только разбирает фразы, но&nbsp;и&nbsp;<strong>читает фото чеков</strong>, поэтому нужна та, что умеет смотреть картинки.<span class="setup-ref">Настраивали в уроке «Инфраструктура и вайб-кодинг»: <a href="../setup-codex/#part-6">часть&nbsp;6</a>.</span></div>
+          </div>
+        </div>
+
+        <div class="item" data-key="pre-groq"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Ключ Groq для распознавания голосовых</div>
+            <div class="item__hint">Тот&nbsp;же ключ, что вы&nbsp;получили в&nbsp;уроке «Инфраструктура»: он&nbsp;уже лежит на&nbsp;сервере. Codex возьмёт его оттуда сам, вводить заново не&nbsp;нужно.<span class="setup-ref">Настраивали в уроке «Инфраструктура и вайб-кодинг»: <a href="../setup-codex/#part-6">часть&nbsp;6</a>.</span></div>
+          </div>
+        </div>
+
+        <div class="item" data-key="pre-gmcp"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Google-аккаунт с доступом к Google-таблицам</div>
+            <div class="item__hint">Обычного Gmail достаточно, платный Google&nbsp;Workspace не&nbsp;нужен. Если в&nbsp;уроке «Инфраструктура» вы&nbsp;подключили Google, доступ к&nbsp;таблицам у&nbsp;бота уже есть: в&nbsp;<a href="#part-4">части&nbsp;4</a> останется сделать копию таблицы и&nbsp;включить скрипты.<span class="setup-ref">Настраивали в уроке «Инфраструктура и вайб-кодинг»: <a href="../setup-codex/#part-7">часть&nbsp;7</a>.</span></div>
+          </div>
+        </div>
+
+        <div class="note note--green"><span class="note__icon">📌</span><span><strong>Это настроим дальше по&nbsp;чек-листу, заранее ничего делать не&nbsp;нужно:</strong><br>
+        •&nbsp;<strong>Google-таблица</strong> — копия готового шаблона к&nbsp;себе на&nbsp;Диск <span style="opacity:.6">(<a href="#part-4">часть&nbsp;4</a>, руками)</span><br>
+        •&nbsp;<strong>Доступ к&nbsp;Google-таблицам</strong>: берём из&nbsp;урока «Инфраструктура» <span style="opacity:.6">(если Google не&nbsp;подключали, <a href="../setup-codex/#part-7">часть&nbsp;7</a> урока «Инфраструктура»)</span><br>
+        •&nbsp;<strong>Google Скрипты</strong> — уже вшиты в&nbsp;шаблон, останется нажать две кнопки <span style="opacity:.6">(<a href="#part-4">часть&nbsp;4</a>, руками)</span><br>
+        •&nbsp;<strong>Ключ курсов валют</strong> — бесплатный, регистрация на&nbsp;минуту <span style="opacity:.6">(<a href="#part-5">часть&nbsp;5</a>, руками)</span><br>
+        •&nbsp;<strong>Telegram-бот</strong> — заводим нового, отдельно под&nbsp;финансы <span style="opacity:.6">(<a href="#part-3">часть&nbsp;3</a>, по&nbsp;промпту)</span></span></div>
+      </div>
+    </div>
+
+    <div class="section" id="part-3">
+      <div class="section__header"><div class="section__num">03</div><div class="section__title">Репозиторий и главный промпт</div></div>
+      <div class="section__card">
+
+        <div class="note note--info"><span class="note__icon">📦</span><span>Весь код и&nbsp;инструкция лежат в&nbsp;репозитории. Вы&nbsp;отдаёте ссылку и&nbsp;промпт в&nbsp;Codex, он&nbsp;делает всё по&nbsp;инструкции и&nbsp;ведёт вас за&nbsp;руку.</span></div>
+
+        <div class="item" data-key="repo-open"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Открыть репозиторий связки</div>
+            <div class="item__hint">Ссылка понадобится в&nbsp;промпте ниже.</div>
+            <a href="https://github.com/stavzzz/svyazka-3" target="_blank" class="item__link" onclick="event.stopPropagation()">Репозиторий связки 3</a>
+          </div>
+        </div>
+
+        <div class="note note--info"><span class="note__icon">🧠</span><span><strong>Как устроен бот внутри.</strong><br><br>Сам бот — <strong>самописный код</strong> на&nbsp;вашем сервере. Модель нужна ровно для&nbsp;трёх вещей: понять живую фразу, прочитать фото чека и&nbsp;разобрать вопрос по&nbsp;аналитике. Всю арифметику — суммы, курсы, проценты, план и&nbsp;факт — считает код, поэтому цифра в&nbsp;таблице всегда сходится с&nbsp;тем, что сказал человек.<br><br>Права проверяются <strong>до</strong>&nbsp;обращения к&nbsp;модели: если сотруднику не&nbsp;открыта аналитика, отказ придёт мгновенно и&nbsp;бесплатно. Восемь кнопок аналитики тоже не&nbsp;тратят ни&nbsp;одного токена — их&nbsp;целиком считает код.<br><br>Ещё две вещи бот делает сам, без вас:<br>•&nbsp;<strong>знакомится</strong> с&nbsp;новым человеком — просит настоящие имя и&nbsp;фамилию, потому что в&nbsp;профиле Telegram у&nbsp;людей бывает что угодно, а&nbsp;в&nbsp;таблице должно быть видно, кто внёс расход;<br>•&nbsp;<strong>рассылает копии операций</strong> руководителям — каждая запись, правка и&nbsp;удаление приходят им&nbsp;с&nbsp;именем и&nbsp;ником автора.</span></div>
+
+        <div class="note note--warn"><span class="note__icon">⚠</span><span>Сначала пройдите шаги&nbsp;1–8 <a href="#part-4">части&nbsp;4</a> и&nbsp;<a href="#part-5">часть&nbsp;5</a>: сделайте копию таблицы, включите скрипты и&nbsp;возьмите ключ курсов валют. Без них промпт остановится на&nbsp;третьем шаге.</span></div>
+
+        <div class="prompt-block">
+          <div class="prompt-block__title">📋 Промпт: собрать финансового бота (в Codex)</div>
+          <div class="prompt-block__text" id="promptMain">Ты разворачиваешь мне финансового бота компании в Telegram. Готовый код, тесты и документация лежат здесь: https://github.com/stavzzz/svyazka-3 — с нуля ничего не пиши, работай с этим репозиторием.
+
+МОЙ СЕРВЕР: его настроил скилл openclaw-install в уроке «Инфраструктура и вайб-кодинг». Данные установки лежат в папке openclaw-bot в этой папке проекта: SSH-алиас (SSH_ALIAS), мой Telegram ID (OWNER_TG_ID) и почта Google (OWNER_GMAIL) — в openclaw-bot/vars.env, история установки — в openclaw-bot/JOURNAL.md. Вход по ключу, пароль не нужен. OpenClaw работает от пользователя openclaw (/home/openclaw/.openclaw), его секреты лежат в /home/openclaw/.openclaw/.env. Команды OpenClaw запускай только от пользователя openclaw через помощник OC из /root/oc-install/server/lib.sh, никогда не как root. Подписка ChatGPT уже подключена, модель openai/gpt-6.2-sol: заново не логинь и модель не меняй. Основного бота не ломай: его модель, allowlist, правила и запреты (tools.deny, configWrites) не трогай; для связки заводи отдельного агента (и отдельный аккаунт канала, только если связке он нужен по шагам ниже), как требует документация, а перед правкой openclaw.json делай резервную копию. Пользуйся скиллами openclaw-install и openclaw-docs: команды и ключи конфигурации сверяй по документации, не выдумывай. README репозитория писался для прошлых потоков: если там другая модель (gpt-5.x), пути /root/.openclaw или gateway.auth.token прямо в конфиге — делай по-нашему: модель openai/gpt-6.2-sol, пути /home/openclaw/.openclaw, токен gateway бери из .env OpenClaw, переменная OPENCLAW_GATEWAY_TOKEN (в openclaw.json только ссылка на неё). HTTP-эндпоинт /v1/chat/completions у gateway на штатной установке выключен: если он нужен связке, включай его через OC после резервной копии, а gateway оставь слушать только 127.0.0.1.
+
+СЕКРЕТЫ: токены и ключи никогда не проходят через чат. Не проси их у меня и не выводи на экран ни значения, ни куски. Если нужно, чтобы я ввёл секрет, дай одну команду для терминала VS Code со скрытым вводом (macOS: read -rs, Windows PowerShell: Read-Host -AsSecureString): она передаёт значение через stdin ssh, обновляет в .env на сервере только нужную переменную (остальные строки не трогает, права 600) и показывает только число байт; в PowerShell SecureString преобразуй внутри самой команды, как в фазе 1 скилла openclaw-install.
+
+Веди меня по шагам. Я новичок: перед каждым шагом одной фразой скажи, что делаешь. После каждого шага показывай результат и жди подтверждения.
+
+Шаг 1. Проверь, что сервер жив, Node.js (урок «Инфраструктура» ставит 24.x — этого достаточно, в Docker-образе своя версия 22) и OpenClaw на месте, основной бот отвечает. Проверь, есть ли Docker: урок «Инфраструктура» его не ставил. Если Docker нет, покажи план установки из официального репозитория Docker для Ubuntu 24.04 и жди моего «да». Склонируй репозиторий в /root/finance-bot, прочитай docs/ целиком — там техзадание, все тексты сообщений и чек-лист приёмки.
+
+Шаг 2. Заведи Telegram-бота: нужен НОВЫЙ бот отдельно под финансы, даже если у меня уже есть другие. Продиктуй, что нажимать в @BotFather (/newbot, имя, username). Токен я введу командой со скрытым вводом прямо в .env бота. Мой Telegram id (OWNER_CHAT_ID, то есть я, главный админ) возьми из openclaw-bot/vars.env (OWNER_TG_ID); если его там нет, подскажи написать @userinfobot.
+
+Шаг 3. Спроси у меня ссылку на мою копию Google-таблицы — я её уже сделал руками (часть 4). Из адреса вида docs.google.com/spreadsheets/d/XXXXXXXX/edit сам достань идентификатор таблицы. Доступ к Google-таблицам: Google уже подключён к основному боту в уроке «Инфраструктура» (Google Workspace MCP), файл доступа с client_id, client_secret и refresh_token лежит в /home/openclaw/.google_workspace_mcp/credentials/: нужен файл с именем по моей почте OWNER_GMAIL из openclaw-bot/vars.env. Подключи его боту только на чтение (путь в docker-compose.yml), содержимое не печатай; если контейнер не может прочитать файл, сделай закрытую копию вне клона репозитория, в /root/finance-bot-secrets/google.json, с правами 600 и монтируй её только на чтение. Если Google к основному боту не подключён, остановись и отправь меня в часть 7 урока «Инфраструктура и вайб-кодинг» (подключить Google к боту), потом продолжим.
+
+Шаг 4. Проверь связь с таблицей: прочитай вкладку КОНФИГ и покажи мне название компании, базовую валюту и количество категорий. Убедись, что на месте вкладки PNL, СИСТЕМА, ДОСТУП, КОНФИГ, КАТЕГОРИИ и двенадцать листов месяцев. Если чего-то нет — скажи мне, что именно, дальше не иди.
+
+Шаг 4.1. Спроси меня, включил ли я скрипты таблицы: в части 4 я должен был открыть Расширения → Apps Script и запустить две функции — installNotesTrigger и rebuildAllNotes. Они вшиты в шаблон, писать их не нужно. Если я не сделал этого, попроси сделать сейчас: без них комментарии операций не будут превращаться в примечания на листах месяцев. Сам в код скриптов не лезь и в репозиторий их не тащи.
+
+Шаг 5. Заполни .env по образцу .env.example: мой id и идентификатор таблицы. Модель — через OpenClaw, а не MiniMax из образца: MODEL_FORMAT=openai, MODEL_BASE_URL=http://127.0.0.1:18789/v1, MODEL_NAME=openclaw/finance-clf, MODEL_API_KEY = OPENCLAW_GATEWAY_TOKEN; токен gateway и ключ Groq для голосовых скопируй на сервере из .env OpenClaw, не выводя на экран. Ключ курсов валют я взял в части 5 и введу его командой со скрытым вводом. Файл .env в git не коммить никогда.
+
+Шаг 6. Подключи модель в OpenClaw — это мозг, который разбирает мою речь и читает фото чеков. Заведи лёгкого агента finance-clf с моделью openai/gpt-6.2-sol (подписка ChatGPT) и включи HTTP-эндпоинт /v1/chat/completions, как описано выше. У этого агента не должно быть инструментов: задай ему минимальный профиль и запрет всех инструментов по схеме установленной версии (сверь с openclaw-docs); до запуска бота проверь, что ему недоступны оболочка, файлы и MCP. До запуска бота проверь двумя запросами: текст разбирается, фото чека читается. Не читается фото — скажи мне об этом прямо.
+
+Шаг 7. Подними бота в докере: docker compose up -d --build. Покажи мне лог старта: бот должен прочитать таблицу и зарегистрировать меню команд. Контейнер, падающий по кругу, между падениями выглядит работающим — проверь docker ps и логи, а не «сервис запущен».
+
+Шаг 8. Прогони автотесты из репозитория и покажи результат таблицей. Падать не должно ничего.
+
+Шаг 9. Я нажимаю Start у бота — первым запуском я стану главным админом, и бот сам создаст мою строку на листе ДОСТУП. Руками в таблицу никого не вписывай. Дальше проведи меня по живой проверке: записать расход текстом, голосом и фото чека, поправить запись, удалить.
+
+Шаг 10. Проверь доступы целиком: я приглашаю второго человека, ему приходит заявка, я одобряю кнопкой. Дальше бот сам просит у него настоящие имя и фамилию. Убедись, что имя записалось в таблицу, а мне пришла копия его операции с его ником.
+
+Шаг 11. Проверь заметки: попроси меня записать через бота операцию с комментарием, потом открой лист нужного месяца и убедись, что на пересечении «категория × день» появилось примечание с этим комментарием. Не появилось — проблема не в боте, а в триггерах таблицы: отправь меня в часть 4, шаги 6–7.
+
+Шаг 12. Прогони со мной чек-лист приёмки из docs/ и покажи результат по каждому блоку. В конце допиши в openclaw-bot/JOURNAL.md короткую запись: что поставлено для связки 3 и где лежит.
+
+Важные правила, не нарушай их:
+— Бот ДОБАВЛЯЕТ строки на лист PNL, а правит и удаляет их точечно по номеру строки. Формулы, структуру листов и расчётные вкладки не трогать никогда: таблица сама считает месяцы и аналитику.
+— Строки писать только через append с перезаписью, не вставкой: вставка сдвигает адреса в формулах и ломает подсчёты.
+— Все суммы, проценты и курсы считает код, а не модель.</div>
+          <button class="btn-copy" onclick="copyBlock('promptMain', this)">📋 Копировать промпт</button>
+        </div>
+
+        <div class="item" data-key="prompt-main-done"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Отправить промпт в Codex</div>
+            <div class="item__hint">Скопируйте промпт целиком и&nbsp;вставьте в&nbsp;Codex. Дальше отвечайте на&nbsp;его вопросы и&nbsp;подтверждайте шаги.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="part-4">
+      <div class="section__header"><div class="section__num">04</div><div class="section__title">Google: таблица, доступ и скрипты</div></div>
+      <div class="section__card">
+
+        <div class="note note--info"><span class="note__icon">📊</span><span>Вся финансовая машина — одна <strong>Google-таблица</strong>. Бот только добавляет строки на&nbsp;лист&nbsp;PNL, а&nbsp;листы месяцев и&nbsp;аналитика считают всё сами формулами. Шаблон уже собран — вам нужна своя копия.</span></div>
+
+        <div class="item" data-key="tbl-copy"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Шаг 1. Сделать копию шаблона на свой Google Диск</div>
+            <div class="item__hint">Откройте шаблон по&nbsp;ссылке и&nbsp;выберите <strong>Файл</strong> → <strong>Создать копию</strong> (<em>File → Make a&nbsp;copy</em>). Название любое. Копия ляжет на&nbsp;ваш Диск, дальше вы&nbsp;работаете <strong>только с&nbsp;ней</strong>.</div>
+            <a href="https://docs.google.com/spreadsheets/d/123_tPT0cs1zvBG-rhcKabPG-cngwOL5sRjl-e7zKaZs/edit?usp=sharing" target="_blank" class="item__link" onclick="event.stopPropagation()">Шаблон «ФИНАНСЫ КОМПАНИИ 2026»</a>
+          </div>
+        </div>
+
+        <div class="item" data-key="tbl-conf"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Шаг 2. Вписать название компании и валюту</div>
+            <div class="item__hint">Вкладка <strong>КОНФИГ</strong>: строка «НАЗВАНИЕ КОМПАНИИ» — своё название, строка «БАЗОВАЯ ВАЛЮТА» — выбрать из&nbsp;списка. Остальное настроите потом прямо из&nbsp;бота.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="tbl-link"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Шаг 3. Скопировать адрес своей копии</div>
+            <div class="item__hint">Просто скопируйте ссылку из&nbsp;адресной строки, когда открыта <strong>ваша</strong> копия. Codex сам достанет из&nbsp;неё идентификатор таблицы. Проверьте, что это адрес копии, а&nbsp;не&nbsp;шаблона — в&nbsp;шаблон бот писать не&nbsp;сможет.</div>
+          </div>
+        </div>
+
+        <div class="note note--alert"><span class="note__icon">🚫</span><span><strong>Не&nbsp;переделывайте структуру таблицы.</strong> Не&nbsp;удаляйте и&nbsp;не&nbsp;переименовывайте вкладки, не&nbsp;трогайте формулы, не&nbsp;переставляйте колонки. Месяцы и&nbsp;аналитика тянут данные из&nbsp;PNL по&nbsp;точным адресам: сломав одну формулу, вы&nbsp;потеряете все подсчёты. Планы вписывать можно и&nbsp;нужно — для&nbsp;этого есть колонка ПЛАН на&nbsp;листах месяцев.</span></div>
+
+        <div class="note note--green"><span class="note__icon">📎</span><span><strong>В&nbsp;шаблон вшиты два Google Скрипта, и&nbsp;они копируются вместе с&nbsp;таблицей.</strong> Это маленькие программы Apps&nbsp;Script, которые живут внутри вашей копии и&nbsp;работают только с&nbsp;ней. Устанавливать их&nbsp;не&nbsp;нужно — они уже там. Нужно один раз нажать две кнопки, дальше всё само.</span></div>
+
+        <table class="data-table">
+          <tr><th>Скрипт</th><th>Что делает</th><th>Настройка</th></tr>
+          <tr><td>💱 Смена валюты</td><td>Поменяли базовую валюту в&nbsp;КОНФИГ — символы и&nbsp;заголовки перекрашиваются во&nbsp;всех вкладках</td><td>работает сразу</td></tr>
+          <tr><td>📝 Заметки</td><td>Комментарий операции вешается примечанием на&nbsp;ячейку «категория&nbsp;× день» в&nbsp;листе месяца: наводите мышь на&nbsp;цифру — видно, из&nbsp;чего она сложилась</td><td>шаги&nbsp;5–7 ниже</td></tr>
+        </table>
+
+        <div class="item" data-key="gs-menu"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Шаг 4. Обновить страницу таблицы</div>
+            <div class="item__hint">В&nbsp;меню сверху сам собой появится пункт <strong>💱 Финбот</strong> — значит скрипты приехали вместе с&nbsp;копией. Ничего нажимать не&nbsp;нужно, это просто проверка, что они на&nbsp;месте.</div>
+          </div>
+        </div>
+
+        <div class="note note--info"><span class="note__icon">🔧</span><span><strong>Почему заметкам нужны две кнопки, а&nbsp;валюте нет.</strong><br><br>Перекраску валюты запускает <strong>простой триггер</strong> — функция со&nbsp;специальным именем, которую Google зовёт сам. Она едет вместе с&nbsp;кодом в&nbsp;любую копию, настраивать нечего.<br><br>А&nbsp;заметки должны появляться и&nbsp;на&nbsp;строки, которые пишет <strong>бот</strong>. Вот тут ловушка: на&nbsp;изменения, сделанные программой, Google простые триггеры <strong>не&nbsp;запускает вообще</strong>. Поэтому заметки висят на&nbsp;другом триггере, который такие изменения видит, — а&nbsp;он&nbsp;при копировании таблицы не&nbsp;переносится и&nbsp;его&nbsp;надо один раз включить руками.</span></div>
+
+        <div class="item" data-key="gs-open"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Шаг 5. Открыть редактор скриптов</div>
+            <div class="item__hint">В&nbsp;своей копии таблицы: меню <strong>Расширения</strong> → <strong>Apps&nbsp;Script</strong>. Откроется вкладка с&nbsp;двумя файлами слева — <strong>Код</strong> и&nbsp;<strong>Заметки</strong>. Все ваши проекты скриптов всегда лежат по&nbsp;ссылке ниже.</div>
+            <a href="https://script.google.com/home/projects" target="_blank" class="item__link" onclick="event.stopPropagation()">script.google.com/home/projects</a>
+          </div>
+        </div>
+
+        <div class="item" data-key="gs-install"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Шаг 6. Запустить <code>installNotesTrigger</code></div>
+            <div class="item__hint">Сверху есть выпадающий список функций. Выберите в&nbsp;нём <strong>installNotesTrigger</strong> и&nbsp;нажмите <strong>Run</strong> (▶). Google попросит авторизацию: <strong>Разрешить доступ</strong> → ваш аккаунт → на&nbsp;жёлтом экране «Приложение не&nbsp;проверено» нажмите <strong>Дополнительные настройки</strong> → <strong>Перейти к&nbsp;проекту</strong> → <strong>Разрешить</strong>. Экран пугает, но&nbsp;вы&nbsp;разрешаете своей копии работать с&nbsp;самой собой.</div>
+          </div>
+        </div>
+
+        <div class="note note--green"><span class="note__icon">📋</span><span>Внизу откроется <strong>журнал выполнения</strong>. Должна появиться строка «Готово: onChange + страховка 30&nbsp;мин» и&nbsp;<strong>Execution completed</strong>. Если написано <strong>Execution failed</strong> — скопируйте текст ошибки и&nbsp;отдайте его&nbsp;Codex, он&nbsp;разберётся.</span></div>
+
+        <div class="item" data-key="gs-rebuild"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Шаг 7. Запустить <code>rebuildAllNotes</code></div>
+            <div class="item__hint">В&nbsp;том&nbsp;же списке выберите <strong>rebuildAllNotes</strong> → <strong>Run</strong>. Эта функция один раз проходит по&nbsp;всем месяцам и&nbsp;задаёт точку отсчёта. Дальше скрипт пересобирает только тот месяц, где что-то поменялось, — поэтому работает за&nbsp;секунды.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="gs-triggers"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Шаг 8. Проверить, что всё встало</div>
+            <div class="item__hint">Слева в&nbsp;редакторе — значок <strong>будильника</strong> (Triggers). Откройте: там должно быть <strong>ровно две строки</strong>, обе на&nbsp;функцию <code>syncNotesAuto</code>. Одна срабатывает на&nbsp;изменение таблицы, вторая — раз в&nbsp;полчаса на&nbsp;всякий случай.</div>
+          </div>
+        </div>
+
+        <div class="note note--green"><span class="note__icon">🧪</span><span><strong>Живая проверка (30&nbsp;секунд).</strong> Впишите руками на&nbsp;листе <strong>PNL</strong> строку: дату, тип, категорию из&nbsp;списка, сумму и&nbsp;комментарий. Откройте лист нужного месяца и&nbsp;наведите мышь на&nbsp;цифру на&nbsp;пересечении «категория&nbsp;× день» — всплывёт ваш комментарий. Удалите строку из&nbsp;PNL — заметка исчезнет.</span></div>
+
+        <div class="note note--warn"><span class="note__icon">⚠</span><span>В&nbsp;меню <strong>💱 Финбот</strong> есть кнопка «Перекрасить валюту сейчас» — на&nbsp;случай, если после смены валюты что-то не&nbsp;перекрасилось. Обычно она не&nbsp;нужна: перекраска идёт сама.</span></div>
+
+        <div class="note note--green"><span class="note__icon">⏭</span><span><strong>Если в&nbsp;уроке «Инфраструктура и&nbsp;вайб-кодинг» вы&nbsp;подключили Google (<a href="../setup-codex/#part-7">часть&nbsp;7</a>), шаги&nbsp;9–15 ниже пропустите:</strong> бот возьмёт доступ к&nbsp;таблицам оттуда. Не&nbsp;подключали Google к&nbsp;боту? Пройдите <a href="../setup-codex/#part-7">часть&nbsp;7</a> урока «Инфраструктура»: это быстрее шагов 9–15, они оставлены для&nbsp;сверки с&nbsp;видео. Шаги&nbsp;1–8 с&nbsp;таблицей и&nbsp;скриптами нужны всем. Чтобы прогресс дошёл до&nbsp;конца, отметьте пропущенные шаги галочками.</span></div>
+        <div class="note note--warn"><span class="note__icon">⚠</span><span>Дальше — доступ к&nbsp;таблицам в&nbsp;консоли Google. Это единственная часть, которую нельзя поручить Codex: он&nbsp;не&nbsp;может зайти в&nbsp;вашу консоль. Каждый шаг со&nbsp;ссылкой, которая открывает сразу нужный экран. Займёт минут пятнадцать.</span></div>
+
+        <div class="note note--green"><span class="note__icon">💰</span><span><strong>Платить не&nbsp;нужно.</strong> Google&nbsp;Sheets&nbsp;API бесплатен, карту в&nbsp;консоли привязывать не&nbsp;требуется, платный Google&nbsp;Workspace тоже не&nbsp;нужен. Обычного Gmail достаточно.<br><br>Лимиты: 300&nbsp;запросов в&nbsp;минуту на&nbsp;проект и&nbsp;60&nbsp;в&nbsp;минуту на&nbsp;пользователя. Бот делает несколько десятков запросов в&nbsp;день, упереться невозможно.</span></div>
+
+        <div class="note note--info"><span class="note__icon">💡</span><span>Google периодически переносит эти экраны и&nbsp;переименовывает разделы. Если увидите другое название, ориентируйтесь по&nbsp;смыслу: нужен доступ к&nbsp;таблицам, согласие приложения и&nbsp;пара ключей.</span></div>
+
+        <div class="item" data-key="g-project"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Шаг 9. Открыть консоль и выбрать проект</div>
+            <div class="item__hint">Слева сверху выпадающий список проектов. Если проект уже заводили в&nbsp;уроке «Инфраструктура» или в&nbsp;связке&nbsp;1, выберите его&nbsp;и&nbsp;ничего не&nbsp;создавайте. Если проекта нет, нажмите «Создать проект», имя любое, например&nbsp;finance.</div>
+            <a href="https://console.cloud.google.com/" target="_blank" class="item__link" onclick="event.stopPropagation()">console.cloud.google.com</a>
+          </div>
+        </div>
+
+        <div class="item" data-key="g-api"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Шаг 10. Включить Google Sheets API</div>
+            <div class="item__hint">Ссылка открывает сразу карточку нужного API — это доступ к&nbsp;Google-таблицам. Нажмите синюю кнопку «Включить». Если вместо неё написано «Управлять», значит API уже включён, идите дальше.</div>
+            <a href="https://console.cloud.google.com/apis/library/sheets.googleapis.com" target="_blank" class="item__link" onclick="event.stopPropagation()">Открыть Google Sheets API</a>
+          </div>
+        </div>
+
+        <div class="item" data-key="g-consent"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Шаг 11. Заполнить экран согласия</div>
+            <div class="item__hint">Тип пользователя «Внешний» → «Создать». Заполните три поля: название приложения, ваша почта для&nbsp;поддержки, ваша почта разработчика. Название увидите только вы, можно написать «Финансовый бот».</div>
+            <a href="https://console.cloud.google.com/apis/credentials/consent" target="_blank" class="item__link" onclick="event.stopPropagation()">Экран согласия OAuth</a>
+          </div>
+        </div>
+
+        <div class="item" data-key="g-scopes"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Шаг 12. Выдать права на таблицы</div>
+            <div class="item__hint">На&nbsp;шаге «Области доступа» нажмите «Добавить или удалить области». В&nbsp;поиске наберите <strong>sheets</strong> и&nbsp;отметьте строку <strong>.../auth/spreadsheets</strong> — это чтение и&nbsp;запись Google-таблиц. «Обновить» → «Сохранить и&nbsp;продолжить».</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="g-publish"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Шаг 13. Опубликовать приложение</div>
+            <div class="item__hint">Вернитесь на&nbsp;экран согласия. В&nbsp;блоке «Статус публикации» нажмите «Опубликовать приложение» и&nbsp;подтвердите. Статус должен смениться с&nbsp;«Тестирование» на&nbsp;«В&nbsp;эксплуатации».</div>
+            <a href="https://console.cloud.google.com/apis/credentials/consent" target="_blank" class="item__link" onclick="event.stopPropagation()">Статус публикации</a>
+          </div>
+        </div>
+
+        <div class="note note--alert"><span class="note__icon">🚫</span><span>Только если идёте по&nbsp;шагам&nbsp;9–15: не&nbsp;пропускайте шаг&nbsp;13. Если приложение останется в&nbsp;режиме тестирования, доступ к&nbsp;таблице отвалится ровно через семь дней, и&nbsp;бот молча перестанет записывать операции. Это самая частая причина поломки.</span></div>
+
+        <div class="item" data-key="g-client"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Шаг 14. Создать OAuth Client ID</div>
+            <div class="item__hint">Нажмите «Создать учётные данные», выберите «Идентификатор клиента OAuth». Тип приложения: <strong>Веб-приложение</strong>. В&nbsp;разделе «Разрешённые URI перенаправления» добавьте адрес обратного вызова. В&nbsp;потоке&nbsp;5 этот шаг не&nbsp;нужен: доступ к&nbsp;Google даёт <a href="../setup-codex/#part-7">часть&nbsp;7</a> урока «Инфраструктура». Нажмите «Создать».</div>
+            <a href="https://console.cloud.google.com/apis/credentials" target="_blank" class="item__link" onclick="event.stopPropagation()">Учётные данные</a>
+          </div>
+        </div>
+
+        <div class="item" data-key="g-keys"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Шаг 15. Сохранить два ключа</div>
+            <div class="item__hint">После создания появится окно с&nbsp;двумя строками: «Идентификатор клиента» и&nbsp;«Секрет клиента». Скопируйте обе в&nbsp;надёжное место. Позже их&nbsp;можно посмотреть там&nbsp;же, в&nbsp;списке учётных данных.</div>
+          </div>
+        </div>
+
+        <div class="note note--warn"><span class="note__icon">⚠</span><span>Секрет клиента это пароль от&nbsp;доступа к&nbsp;вашим таблицам. Не&nbsp;выкладывайте его&nbsp;в&nbsp;открытый репозиторий и&nbsp;не&nbsp;пересылайте ни&nbsp;в&nbsp;какие чаты.</span></div>
+
+        <div class="note note--info"><span class="note__icon">🔌</span><span>Если в&nbsp;уроке «Инфраструктура» вы&nbsp;подключили <strong>Google&nbsp;Workspace&nbsp;MCP</strong>, отдельные ключи не&nbsp;создавайте: Codex возьмёт из&nbsp;него готовый файл с&nbsp;доступами, доступ к&nbsp;таблицам в&nbsp;нём уже есть. Дальше боту сам MCP не&nbsp;нужен: он&nbsp;читает файл напрямую.</span></div>
+
+      </div>
+    </div>
+
+    <div class="section" id="part-5">
+      <div class="section__header"><div class="section__num">05</div><div class="section__title">Курсы валют: бесплатный ключ</div></div>
+      <div class="section__card">
+
+        <div class="note note--info"><span class="note__icon">💱</span><span>Нужен, если сотрудники платят в&nbsp;разных валютах: бот берёт курс дня и&nbsp;пересчитывает сумму в&nbsp;валюту компании. В&nbsp;таблице остаются обе суммы — исходная и&nbsp;пересчитанная.</span></div>
+
+        <div class="item" data-key="fx-signup"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Шаг 1. Зарегистрироваться на ExchangeRate-API</div>
+            <div class="item__hint">Откройте сайт, введите свою почту в&nbsp;поле на&nbsp;главной и&nbsp;нажмите <strong>Get Free Key</strong>. Тариф выбирайте <strong>Free</strong>. Карту привязывать не&nbsp;нужно — на&nbsp;бесплатном тарифе её&nbsp;не&nbsp;спрашивают.</div>
+            <a href="https://www.exchangerate-api.com/" target="_blank" class="item__link" onclick="event.stopPropagation()">exchangerate-api.com</a>
+          </div>
+        </div>
+
+        <div class="item" data-key="fx-confirm"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Шаг 2. Подтвердить почту</div>
+            <div class="item__hint">На&nbsp;почту придёт письмо со&nbsp;ссылкой — перейдите по&nbsp;ней и&nbsp;задайте пароль. Без подтверждения ключ работать не&nbsp;будет.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="fx-key"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Шаг 3. Скопировать ключ</div>
+            <div class="item__hint">В&nbsp;личном кабинете на&nbsp;главном экране будет строка <strong>Your API Key</strong>: длинный набор букв и&nbsp;цифр. Сохраните его в&nbsp;менеджер паролей. На&nbsp;пятом шаге промпта Codex даст команду со&nbsp;скрытым вводом: ключ вводите только в&nbsp;неё, в&nbsp;чат не&nbsp;вставляйте.</div>
+            <a href="https://app.exchangerate-api.com/dashboard" target="_blank" class="item__link" onclick="event.stopPropagation()">app.exchangerate-api.com/dashboard</a>
+          </div>
+        </div>
+
+        <div class="note note--green"><span class="note__icon">📉</span><span><strong>Бесплатного тарифа хватит с&nbsp;запасом.</strong> Дают <strong>1500&nbsp;запросов в&nbsp;месяц</strong>, курсы обновляются раз в&nbsp;сутки. Бот идёт за&nbsp;курсом <strong>только когда валюта операции отличается от&nbsp;валюты компании</strong>: платите в&nbsp;рублях и&nbsp;считаете в&nbsp;рублях — запросов не&nbsp;будет вообще.</span></div>
+
+        <div class="note note--info"><span class="note__icon">💡</span><span>Если лимит всё&nbsp;же кончится, бот не&nbsp;потеряет запись: сохранит операцию с&nbsp;пустой суммой в&nbsp;валюте компании и&nbsp;напишет об&nbsp;этом руководителю, чтобы тот проставил её&nbsp;руками.</span></div>
+
+      </div>
+    </div>
+
+    <div class="section" id="part-6">
+      <div class="section__header"><div class="section__num">06</div><div class="section__title">Проверьте, что всё работает</div></div>
+      <div class="section__card">
+
+        <div class="note note--info"><span class="note__icon">🧪</span><span>Пройдите подряд — эти пункты проверяют всю цепочку: речь, фото, валюту, права и&nbsp;аналитику.</span></div>
+
+        <div class="item" data-key="t-start"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Нажать Start и назвать своё имя</div>
+            <div class="item__hint">Первым запуском вы&nbsp;становитесь <strong>главным админом</strong>, бот сам заводит вашу строку в&nbsp;таблице. Затем команда <code>/name</code> — напишите имя и&nbsp;фамилию: по&nbsp;ним в&nbsp;таблице видно, кто внёс расход.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="t-text"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Записать расход текстом и голосом</div>
+            <div class="item__hint">Напишите: <em>«Потратил 1500&nbsp;рублей на&nbsp;ручки и&nbsp;стикеры. Купил канцтовары сегодня»</em>. Придёт карточка с&nbsp;номером записи, в&nbsp;таблице на&nbsp;листе PNL появится строка. Повторите голосовым — результат должен быть таким&nbsp;же.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="t-photo"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Прислать фото чека</div>
+            <div class="item__hint">Бот покажет карточку «Распознал чек — проверь». <strong>До&nbsp;нажатия «Записать» в&nbsp;таблице ничего нет.</strong> Нажмите «✏️ Исправить» и&nbsp;скажите голосом «сумма 1600» — карточка перерисуется.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="t-currency"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Внести трату в чужой валюте</div>
+            <div class="item__hint">Например: <em>«потратил 50&nbsp;лари на&nbsp;продукты»</em>. В&nbsp;таблице должны заполниться <strong>обе</strong> колонки: исходная сумма и&nbsp;пересчитанная в&nbsp;валюте компании.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="t-fix"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Поправить и удалить запись</div>
+            <div class="item__hint">Скажите <em>«ошибся, удали»</em> — уйдёт ваша последняя запись. Затем <em>«в R-2 сумма 2000»</em> — бот пересчитает и&nbsp;покажет «было / стало».</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="t-team"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Позвать сотрудника и раздать права</div>
+            <div class="item__hint">Дайте ему&nbsp;ссылку на&nbsp;бота: он&nbsp;жмёт «Запросить доступ» → вам приходит заявка → «Одобрить» и&nbsp;выбор роли. Бот сам попросит у&nbsp;него имя и&nbsp;фамилию. Права — <code>/settings</code> → <strong>👥 Люди и&nbsp;права</strong>, человеку приходит уведомление о&nbsp;каждом изменении.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="t-boss"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Проверить копию операции руководителю</div>
+            <div class="item__hint">Попросите сотрудника внести трату. Вам придёт та&nbsp;же карточка, но&nbsp;с&nbsp;именем и&nbsp;ником автора в&nbsp;строке «Источник». Между собой сотрудники таких копий не&nbsp;получают.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="t-analytics"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Прогнать аналитику и сводку</div>
+            <div class="item__hint"><code>/menu</code> → нажмите все восемь кнопок, они отвечают мгновенно. Потом спросите словами: <em>«сколько потратили в&nbsp;июле»</em>, <em>«кто больше потратил»</em>. Сводку проверьте так: <code>/settings</code> → <strong>📅 Сводка</strong> → поставьте сегодняшний день и&nbsp;ближайшее время.</div>
+          </div>
+        </div>
+
+        <div class="note note--info"><span class="note__icon">🕒</span><span>Время бот считает по&nbsp;часовому поясу из&nbsp;настроек: <code>/settings</code> → <strong>📅 Сводка по&nbsp;финансам</strong> → <strong>🌍 Часовой пояс</strong>. От&nbsp;него зависит, что считается «сегодня» и&nbsp;когда уходит сводка.</span></div>
+
+      </div>
+    </div>
+
+    <div class="section" id="part-7">
+      <div class="section__header"><div class="section__num">07</div><div class="section__title">Если что-то пошло не так</div></div>
+      <div class="section__card">
+
+        <table class="data-table">
+          <tr><th>Что видите</th><th>Что делать</th></tr>
+          <tr><td>Бот молчит на&nbsp;любое сообщение</td><td>Контейнер упал или не&nbsp;стартовал. Попросите Codex показать лог бота — в&nbsp;первых строках будет причина.</td></tr>
+          <tr><td>«Тебя ещё нет в&nbsp;списке команды», хотя вы&nbsp;владелец</td><td>В&nbsp;настройках бота не&nbsp;тот числовой id. Сверьте его&nbsp;с&nbsp;тем, что дал @userinfobot.</td></tr>
+          <tr><td>Операции не&nbsp;попадают в&nbsp;таблицу</td><td>Попросите Codex проверить доступ к&nbsp;Google у&nbsp;бота. Если Google настраивали вручную, приложение могло остаться в&nbsp;режиме «Тестирование»: опубликуйте его&nbsp;(<a href="#part-4">часть&nbsp;4</a>, шаг&nbsp;13) и&nbsp;пройдите авторизацию заново.</td></tr>
+          <tr><td>Ошибка доступа к&nbsp;таблице сразу после сборки</td><td>Вероятно, боту дали адрес шаблона, а&nbsp;не&nbsp;своей копии. Проверьте ссылку.</td></tr>
+          <tr><td>Пишет «не&nbsp;знаю такую валюту»</td><td>Назовите валюту кодом из&nbsp;трёх букв: RUB, USD, KZT, GEL.</td></tr>
+          <tr><td>Сумма в&nbsp;валюте компании пустая</td><td>Кончился лимит курсов или сервис не&nbsp;ответил. Запись сохранена — проставьте сумму руками, лимит проверьте в&nbsp;кабинете ExchangeRate-API.</td></tr>
+          <tr><td>Любое фото чека не&nbsp;читается</td><td>Попросите Codex проверить, как фото доходит до&nbsp;модели через шлюз OpenClaw, и&nbsp;настройки агента finance-clf.</td></tr>
+          <tr><td>Меню «💱 Финбот» не&nbsp;появилось в&nbsp;таблице</td><td>Обновите страницу таблицы. Если не&nbsp;помогло — <strong>Расширения → Apps Script</strong>, проверьте, что проект на&nbsp;месте. Меню показывается только при&nbsp;наличии вкладки КОНФИГ.</td></tr>
+          <tr><td>Поменяли валюту руками, таблица не&nbsp;перекрасилась</td><td>Обновите страницу таблицы и&nbsp;поменяйте валюту ещё раз. Не&nbsp;помогло — меню <strong>💱 Финбот</strong> → «Перекрасить валюту сейчас»: в&nbsp;первый раз Google спросит разрешение (<a href="#part-4">часть&nbsp;4</a>).</td></tr>
+          <tr><td>Заметки не&nbsp;появляются под&nbsp;цифрами в&nbsp;листе месяца</td><td>Скорее всего не&nbsp;включён триггер: <a href="#part-4">часть&nbsp;4</a>, шаги&nbsp;6–7, и&nbsp;проверьте, что в&nbsp;Triggers ровно две строки. Вторая причина — у&nbsp;операции <strong>нет комментария</strong>: заметку не&nbsp;из&nbsp;чего собрать.</td></tr>
+          <tr><td>Заметка есть, но&nbsp;значок валюты в&nbsp;ней старый</td><td>Подождите полчаса — страховочный триггер пересоберёт сам. Не&nbsp;ждать: редактор скриптов → <code>rebuildAllNotes</code> → <strong>Run</strong>.</td></tr>
+          <tr><td>Аналитика пишет «План не&nbsp;задан»</td><td>Это не&nbsp;ошибка: планы вписываются руками в&nbsp;колонку ПЛАН на&nbsp;листе месяца.</td></tr>
+          <tr><td>Формулы в&nbsp;таблице сломались (#REF!)</td><td><strong>Файл → История версий → Восстановить</strong>. Вернёт таблицу целиком, включая удалённые вкладки.</td></tr>
+        </table>
+
+        <div class="note note--green"><span class="note__icon">🛟</span><span>Любую поломку таблицы лечит <strong>История версий</strong>: Google хранит все состояния файла. Это ваша страховка — не&nbsp;бойтесь экспериментировать с&nbsp;планами и&nbsp;категориями.</span></div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <div class="footer__done" id="doneBlock">
+      <div class="footer__done-emoji">🎉</div>
+      <div class="footer__done-text">Финансы под контролем!</div>
+      <div class="footer__done-sub">Все пункты закрыты. Деньги компании считает бот.</div>
+    </div>
+    <div class="footer__final-part3">
+      <div class="footer__final-emoji">💰</div>
+      <div class="footer__final-text">Связка 3 собрана!</div>
+      <div class="footer__final-sub">Теперь траты попадают в&nbsp;таблицу в&nbsp;момент, когда их&nbsp;совершили, — голосом, текстом или фото чека. А&nbsp;вы&nbsp;видите каждую операцию и&nbsp;можете спросить цифры словами, не&nbsp;открывая таблицу.</div>
+    </div>
+    <div class="footer__contact" id="contacts">
+      <p class="footer__q">Возникли вопросы?</p>
+      <p>Напишите в&nbsp;учебный чат потока или в&nbsp;личные сообщения<br><span class="footer__tg"><a href="https://t.me/stavzzz" target="_blank" rel="noopener">@stavzzz</a> или <a href="https://t.me/mariya_eliseeva_v" target="_blank" rel="noopener">@mariya_eliseeva_v</a></span> в&nbsp;Telegram</p>
+      <p class="footer__bye">Спасибо и&nbsp;на&nbsp;связи!</p>
+    </div>
+    <button class="btn-reset" onclick="resetProgress()">Сбросить прогресс</button>
+  </div>
+
+</div>
+
+<script>
+// ====== CONFETTI ======
+const C = document.getElementById('confetti-canvas');
+const ctx = C.getContext('2d');
+let particles = [];
+let confettiActive = false;
+function resizeCanvas() { C.width = window.innerWidth; C.height = window.innerHeight; }
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+const COLORS = ['#7c5bf5','#9d7cff','#34d399','#6ee7b7','#fbbf24','#f87171','#fb7185','#38bdf8','#facc15','#a78bfa','#f472b6','#4ade80'];
+function rand(a,b){ return Math.random()*(b-a)+a; }
+function createBurst(x, y, count) {
+  for(let i=0;i<count;i++){
+    const angle=rand(0,Math.PI*2),speed=rand(4,14),size=rand(4,10);
+    particles.push({x,y,vx:Math.cos(angle)*speed+rand(-2,2),vy:Math.sin(angle)*speed*-0.8-rand(2,6),size,color:COLORS[Math.floor(Math.random()*COLORS.length)],rotation:rand(0,Math.PI*2),rotSpeed:rand(-0.2,0.2),gravity:rand(0.12,0.25),friction:rand(0.97,0.995),opacity:1,fadeSpeed:rand(0.005,0.015),shape:Math.random()>0.4?'rect':'circle'});
+  }
+}
+function launchConfetti(){
+  if(confettiActive)return;confettiActive=true;particles=[];
+  const W=C.width,H=C.height;
+  [[W*0.5,H*0.3,120],[W*0.15,H*0.2,80],[W*0.85,H*0.2,80],[W*0.5,H*0.1,100],[W*0.3,H*0.5,60],[W*0.7,H*0.5,60],[0,H*0.6,50],[W,H*0.6,50],[W*0.5,H*0.6,80]].forEach(([x,y,c],i)=>{setTimeout(()=>createBurst(x,y,c),i*150)});
+  setTimeout(()=>{createBurst(W*0.2,H*0.15,90);createBurst(W*0.8,H*0.15,90);createBurst(W*0.5,H*0.05,100)},1500);
+  setTimeout(()=>{createBurst(W*0.5,H*0.25,120);createBurst(W*0.1,H*0.4,60);createBurst(W*0.9,H*0.4,60)},2500);
+  animate();setTimeout(()=>{confettiActive=false},8000);
+}
+function animate(){
+  ctx.clearRect(0,0,C.width,C.height);
+  for(let i=particles.length-1;i>=0;i--){
+    const p=particles[i];p.vx*=p.friction;p.vy*=p.friction;p.vy+=p.gravity;p.x+=p.vx;p.y+=p.vy;p.rotation+=p.rotSpeed;p.opacity-=p.fadeSpeed;
+    if(p.opacity<=0){particles.splice(i,1);continue}
+    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rotation);ctx.globalAlpha=p.opacity;ctx.fillStyle=p.color;
+    if(p.shape==='rect'){ctx.fillRect(-p.size/2,-p.size/4,p.size,p.size/2)}else{ctx.beginPath();ctx.arc(0,0,p.size/2,0,Math.PI*2);ctx.fill()}
+    ctx.restore();
+  }
+  if(particles.length>0||confettiActive){requestAnimationFrame(animate)}else{ctx.clearRect(0,0,C.width,C.height)}
+}
+
+// ====== CHECKLIST ======
+const STORAGE_KEY='iivizaciya_intensiv_svyazka3_codex_v1';
+const items=document.querySelectorAll('.item[data-key]');
+const totalCount=items.length;
+let wasComplete=false;
+function loadState(){
+  try{const s=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');let c=0;items.forEach(item=>{const cb=item.querySelector('input[type="checkbox"]');if(s[item.dataset.key]){cb.checked=true;item.classList.add('checked');c++}});wasComplete=c===totalCount}catch(e){}
+  updateProgress(false);
+}
+function saveState(){const s={};items.forEach(item=>{s[item.dataset.key]=item.querySelector('input[type="checkbox"]').checked});try{localStorage.setItem(STORAGE_KEY,JSON.stringify(s))}catch(e){}}
+function updateProgress(canCelebrate=true){
+  let c=0;items.forEach(item=>{if(item.querySelector('input[type="checkbox"]').checked)c++});
+  document.getElementById('progressCount').textContent=`${c} / ${totalCount}`;
+  document.getElementById('progressFill').style.width=(totalCount>0?(c/totalCount)*100:0)+'%';
+  const done=document.getElementById('doneBlock');
+  if(c===totalCount){done.classList.add('visible');if(canCelebrate&&!wasComplete){launchConfetti()}wasComplete=true}else{done.classList.remove('visible');wasComplete=false}
+}
+items.forEach(item=>{
+  const cb=item.querySelector('input[type="checkbox"]');
+  item.addEventListener('click',function(e){
+    if(e.target.closest('a'))return;
+    if(e.target!==cb){cb.checked=!cb.checked;cb.dispatchEvent(new Event('change'))}
+  });
+  cb.addEventListener('change',function(){item.classList.toggle('checked',this.checked);saveState();updateProgress(true)});
+});
+async function resetProgress(){if(!await window.askConfirm('Сбросить весь прогресс связки?','Все галочки на этой странице снимутся.'))return;items.forEach(item=>{const cb=item.querySelector('input[type="checkbox"]');cb.checked=false;item.classList.remove('checked')});wasComplete=false;saveState();updateProgress(false)}
+loadState();
+
+// ====== COPY (промпты и команды) ======
+function copyBlock(id, btn){
+  const text=document.getElementById(id).textContent;
+  navigator.clipboard.writeText(text).then(()=>{
+    const orig=btn.innerHTML;
+    btn.classList.add('copied');
+    btn.innerHTML='✅ Скопировано!';
+    setTimeout(()=>{btn.classList.remove('copied');btn.innerHTML=orig;},2000);
+  });
+}
+</script>
+
+<script>
+// клик по .item не срабатывает на вложенных ссылках
+(function() {
+  document.querySelectorAll('.item').forEach(function(item) {
+    var check = item.querySelector('.item__check');
+    if (!check) return;
+    item.addEventListener('click', function(e) {
+      if (e.target.closest('a, button')) return;
+      if (check.contains(e.target)) return;
+      e.preventDefault();
+      e.stopPropagation();
+    }, true);
+  });
+})();
+</script>
+
+<script>
+// Плавное появление блоков по мере скролла. Класс вешает сам скрипт:
+// если JS отключён, страница обычная — прятать контент стилями нельзя.
+// Проверяем положение блока, а не события пересечения: при прыжке в конец
+// страницы (Cmd+End, ссылка-якорь) наблюдатель пропускал бы блоки, и они
+// остались бы невидимыми.
+(function(){
+  var sel='.section,.module,.event,.stage,.card,.footer';
+  var els=Array.prototype.slice.call(document.querySelectorAll(sel)).filter(function(el){
+    if(el.parentElement && el.parentElement.closest('.reveal')) return false;  // вложенные не прячем дважды
+    if(getComputedStyle(el).position!=='static') return false;                 // липкий прогресс-бар не трогаем
+    el.classList.add('reveal'); return true;
+  });
+  if(!els.length) return;
+  var ticking=false;
+  function sweep(){
+    ticking=false;
+    var edge=window.innerHeight-60;
+    for(var i=els.length-1;i>=0;i--){
+      if(els[i].getBoundingClientRect().top<edge){ els[i].classList.add('is-in'); els.splice(i,1); }
+    }
+    if(!els.length){ window.removeEventListener('scroll',onMove); window.removeEventListener('resize',onMove); }
+  }
+  function onMove(){ if(!ticking){ ticking=true; requestAnimationFrame(sweep); } }
+  window.addEventListener('scroll',onMove,{passive:true});
+  window.addEventListener('resize',onMove);
+  requestAnimationFrame(sweep);   // первый экран проявляется тоже плавно
+})();
+</script>
+</body>
+</html>
