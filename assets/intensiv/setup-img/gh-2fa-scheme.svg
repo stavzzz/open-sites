@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 600 280">
+  <!-- How two-factor authentication works (part 4 of the setup checklists, GitHub 2FA, 10.12.2026) -->
+  <rect width="600" height="280" rx="10" fill="#0a0a0f"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8b879e"/></marker>
+  </defs>
+  <g font-family="Onest, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">
+    <text x="300" y="34" font-size="15" font-weight="700" fill="#e8e6f0">Вход в GitHub = пароль + код с телефона</text>
+
+    <!-- Step 1: password -->
+    <rect x="20" y="58" width="160" height="150" rx="12" fill="#14141d" stroke="#7c5bf5" stroke-width="1.4"/>
+    <circle cx="100" cy="84" r="14" fill="#7c5bf5"/>
+    <text x="100" y="89" font-size="14" font-weight="800" fill="#ffffff">1</text>
+    <text x="100" y="124" font-size="14" font-weight="700" fill="#e8e6f0">Пароль</text>
+    <rect x="42" y="138" width="116" height="26" rx="6" fill="#1d1830" stroke="#3a3750"/>
+    <text x="100" y="156" font-size="14" fill="#c9b8ff" letter-spacing="3">••••••••</text>
+    <text x="100" y="188" font-size="11" fill="#b9b5c9">вводите на сайте</text>
+
+    <path d="M184 133 H216" stroke="#8b879e" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+
+    <!-- Step 2: code from the phone -->
+    <rect x="220" y="58" width="160" height="150" rx="12" fill="#14141d" stroke="#7c5bf5" stroke-width="1.4"/>
+    <circle cx="300" cy="84" r="14" fill="#7c5bf5"/>
+    <text x="300" y="89" font-size="14" font-weight="800" fill="#ffffff">2</text>
+    <text x="300" y="124" font-size="14" font-weight="700" fill="#e8e6f0">Код с телефона</text>
+    <rect x="262" y="134" width="76" height="40" rx="8" fill="#1d1830" stroke="#9d7cff" stroke-width="1.2"/>
+    <text x="300" y="160" font-size="15" font-weight="800" fill="#c9b8ff" letter-spacing="1">482 913</text>
+    <text x="300" y="188" font-size="11" fill="#b9b5c9">Google Authenticator,</text>
+    <text x="300" y="202" font-size="11" fill="#b9b5c9">новый каждые 30 секунд</text>
+
+    <path d="M384 133 H416" stroke="#8b879e" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+
+    <!-- Result: logged in -->
+    <rect x="420" y="58" width="160" height="150" rx="12" fill="#0f1f18" stroke="#34d399" stroke-width="1.6"/>
+    <circle cx="500" cy="84" r="14" fill="#34d399"/>
+    <path d="M493 84 L498 89 L507 79" stroke="#0a0a0f" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="500" y="124" font-size="14" font-weight="700" fill="#e8e6f0">Вы вошли</text>
+    <text x="500" y="160" font-size="22" font-weight="800" fill="#34d399">GitHub</text>
+    <text x="500" y="188" font-size="11" fill="#b9b5c9">только когда</text>
+    <text x="500" y="202" font-size="11" fill="#b9b5c9">совпали оба</text>
+
+    <!-- Why -->
+    <rect x="20" y="226" width="560" height="36" rx="10" fill="#1a1626" stroke="#3a3750"/>
+    <text x="300" y="249" font-size="12" fill="#e8e6f0">Украли пароль? Без вашего телефона в аккаунт всё равно не войти.</text>
+  </g>
+</svg>
