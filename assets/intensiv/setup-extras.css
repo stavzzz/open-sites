@@ -134,3 +134,6 @@ html.is-jumping .reveal { transition: none !important; }
 
 /* Long unbroken strings in prompts (gh scopes) wrap instead of widening the box */
 .cmd-copy__text { overflow-wrap: anywhere; min-width: 0; }
+
+/* Second line under a table cell (provider notes in part 5) */
+.os-table .cell-note { color: var(--text-secondary); font-size: 14px; line-height: 1.45; }

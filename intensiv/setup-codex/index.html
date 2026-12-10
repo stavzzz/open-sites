@@ -213,8 +213,8 @@
   .code-block .btn-copy{margin-top:12px;}
   @media (max-width:480px){ .part-tag{display:none;} .cmd-copy{margin:12px 16px;} .code-block{margin:12px 16px;padding:14px 16px;} }
 </style>
-<link rel="stylesheet" href="../../assets/intensiv/setup-extras.css?v=20261210c">
-<script src="../../assets/intensiv/setup-extras.js?v=20261210c" defer></script>
+<link rel="stylesheet" href="../../assets/intensiv/setup-extras.css?v=20261210d">
+<script src="../../assets/intensiv/setup-extras.js?v=20261210d" defer></script>
 
 
 <body>
@@ -861,6 +861,17 @@ Base rules for every project. Project-specific rules live in each project's own 
       </div>
     </div>
     <div class="note note--info"><span class="note__icon">🧩</span><span><strong>Скилл</strong> — навык агента: папка с файлом SKILL.md, где записано, как делать определённую работу. Codex видит короткое описание каждого скилла и сам подключает нужный, когда задача подходит. Полный текст загружается только в этот момент, поэтому скиллы почти не занимают память.<ul class="hint-list"><li><strong>Сам:</strong> просто ставите задачу, Codex подхватывает подходящий скилл.</li><li><strong>Вручную:</strong> в Codex наберите <strong>$</strong> и имя скилла, например <strong>$humanizer</strong>, и после него задачу. Список всех скиллов — команда <strong>/skills</strong>.</li></ul></span></div>
+    <div class="note note--alert"><span class="note__icon">🔒</span><span><strong>Скиллы проверяйте перед установкой.</strong> Скилл — это инструкции, которые Codex выполняет с вашими правами: читает файлы, запускает команды, ходит в интернет. В чужом скилле могут быть спрятаны команда, которая удалит файлы, или отправка ваших ключей на чужой сервер.<ul class="hint-list"><li>Ставьте скиллы из известных источников: этого интенсива, официальных магазинов, репозиториев с большим числом звёзд и понятным автором.</li><li>Из неизвестного источника — ни одного скилла без проверки. Даже если его советуют в чате или в ролике.</li><li>Перед установкой откройте SKILL.md и попросите агента проверить весь скилл промптом ниже. Есть сомнения — не ставьте.</li></ul></span></div>
+    <div class="item" data-key="skills-check"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Проверять скилл перед установкой</div>
+        <div class="item__hint">Сохраните скилл в «Загрузки», не устанавливая, и отправьте промпт ниже, указав имя папки или архива. Codex прочитает каждый файл и скажет, можно ли ставить. Скиллы интенсива уже проверены, но попробуйте на них: так вы увидите, как выглядит проверка.</div>
+      </div>
+    </div>
+    <div class="cmd-copy">
+      <span class="cmd-copy__text" id="promptSkillCheck">Проверь скилл перед установкой, ничего не устанавливая и не запуская. Он лежит в папке «Загрузки»: (ВПИШИТЕ ИМЯ ПАПКИ ИЛИ АРХИВА). Прочитай каждый файл целиком, включая скрипты и вложенные папки. Найди и покажи мне: команды, которые удаляют или меняют файлы вне проекта; обращения к ключам, паролям, .env и папкам с настройками; отправку данных в интернет и все ссылки; скачивание и запуск чужого кода; просьбы отключить защиту или подтверждения. В конце дай вердикт одной строкой: «можно ставить», «ставить с правками» (какими) или «не ставить» — и почему.</span>
+      <button class="btn-copy" onclick="copyBlock('promptSkillCheck',this)">📋 Копировать промпт</button>
+    </div>
     <div class="item" data-key="skills-pack"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
         <div class="item__text">Установить четыре скилла интенсива</div>
@@ -949,19 +960,15 @@ gh auth login --hostname github.com --git-protocol https --web --scopes "repo,wo
   </div>
 </div>
 
-<!-- ====== 05 ПОКУПКА РАБОЧЕГО СЕРВЕРА ====== -->
+<!-- ====== 05 ПОКУПКА СЕРВЕРА ====== -->
 <div class="section" id="part-5">
   <div class="section__header">
     <div class="section__num">05</div>
-    <div class="section__title">Покупка рабочего сервера</div>
+    <div class="section__title">Покупка сервера</div>
     <span class="part-tag">видео 5</span>
   </div>
   <div class="section__card">
-    <div class="note note--green"><span class="note__icon">🎯</span><span><strong>Что получите в этой части:</strong> отдельный сервер под OpenClaw, его IP-адрес и пароль. На этом сервере дальше будут работать все ваши боты.</span></div>
-
-    <div class="note note--alert"><span class="note__icon">🚨</span><span><strong>Обычно это второй сервер, а не тот, что из подготовки.</strong> На первом стоит VPN. OpenClaw ставится на отдельный чистый сервер: без лишних сервисов.<br>Аккаунт хостинга можно взять тот же — просто создайте в нём ещё один сервер.</span></div>
-
-    <div class="note note--green"><span class="note__icon">💰</span><span><strong>Если в подготовке вы взяли мощный сервер — второй покупать не нужно.</strong> Когда на нём 4 ядра и 8 ГБ памяти, VPN и OpenClaw спокойно живут вместе. Проверьте параметры своего сервера в личном кабинете хостинга: подходят под таблицу ниже — работайте на нём.</span></div>
+    <div class="note note--green"><span class="note__icon">🎯</span><span><strong>Что получите в этой части:</strong> сервер под OpenClaw, его IP-адрес и пароль. Это ваш первый и единственный сервер в интенсиве: на нём дальше будут работать все ваши боты.</span></div>
 
     <div class="note note--alert"><span class="note__icon">🚫</span><span><strong>Сервер не должен принадлежать российской компании.</strong> Дело не в том, где физически стоит железо: IP у вас будет зарубежный. Дело в том, чьей компании принадлежат стойки и этот IP.<br>Российские хостеры (Aeza, Timeweb, Reg.ru и подобные) сдают зарубежные локации, но владелец — российское юрлицо, и его диапазоны IP известны. OpenAI, Anthropic и Google такие диапазоны часто режут по гео или блокируют.<br>Итог: модели то работают, то нет, бот молчит, а причину не видно.</span></div>
 
@@ -970,14 +977,14 @@ gh auth login --hostname github.com --git-protocol https --web --scopes "repo,wo
         <div class="item__text">Выбрать зарубежного провайдера</div>
         <div class="item__hint">
           <table class="os-table">
-            <tr><th>Провайдер</th><th>Цена/мес</th><th>Чем хорош</th></tr>
-            <tr><td><a href="https://www.netcup.com/" target="_blank">netcup ⭐</a></td><td>~€5</td><td>Лучшая цена и качество, надёжный, есть сервер в США</td></tr>
-            <tr><td><a href="https://www.hetzner.com/" target="_blank">Hetzner ⭐</a></td><td>~€4–6</td><td>Дёшево и надёжно, есть серверы в США</td></tr>
-            <tr><td><a href="https://www.digitalocean.com/" target="_blank">DigitalOcean</a></td><td>$6–12</td><td>Самый понятный сайт для новичка</td></tr>
-            <tr><td><a href="https://www.vultr.com/" target="_blank">Vultr</a></td><td>от $6</td><td>Серверы во многих городах США</td></tr>
-            <tr><td><a href="https://www.linode.com/" target="_blank">Linode</a></td><td>от $5</td><td>Крупный надёжный провайдер</td></tr>
+            <tr><th>Провайдер</th><th>Тариф под наши параметры</th><th>Цена/мес</th></tr>
+            <tr><td><a href="https://www.netcup.com/en/server/vps" target="_blank" rel="noopener">netcup ⭐</a><br><span class="cell-note">Лучшая цена под наши параметры, есть сервер в США</span></td><td>VPS 1000 G12: 4 ядра, 8 ГБ, 128 ГБ</td><td>≈ €15–17 при оплате за год</td></tr>
+            <tr><td><a href="https://www.hetzner.com/cloud/" target="_blank" rel="noopener">Hetzner</a><br><span class="cell-note">Надёжный, но под наши параметры в 2 раза дороже netcup</span></td><td>CPX32: 4 ядра, 8 ГБ, 160 ГБ</td><td>≈ €30–36 в Европе, ≈ €63 в США</td></tr>
+            <tr><td><a href="https://www.digitalocean.com/pricing/droplets" target="_blank" rel="noopener">DigitalOcean</a><br><span class="cell-note">Самый понятный сайт для новичка</span></td><td>Basic 8 ГБ: 4 ядра, 160 ГБ</td><td>$48</td></tr>
+            <tr><td><a href="https://www.vultr.com/pricing/" target="_blank" rel="noopener">Vultr</a><br><span class="cell-note">Серверы во многих городах США. Объём диска проверьте при заказе</span></td><td>Cloud Compute 4 ядра, 8 ГБ</td><td>≈ $40</td></tr>
+            <tr><td><a href="https://www.linode.com/pricing/" target="_blank" rel="noopener">Linode</a><br><span class="cell-note">Крупный надёжный провайдер</span></td><td>Shared 8 ГБ: 4 ядра, 160 ГБ</td><td>$48</td></tr>
           </table>
-          Новичку проще всего netcup или Hetzner. Цены в таблице — за минимальные тарифы; рабочий сервер под OpenClaw будет дороже, параметры ниже.
+          Цены — за тариф под наши параметры, сняты с сайтов провайдеров 10 декабря 2026, без учёта налога. Они меняются: смотрите итог на странице заказа. Новичку проще всего netcup: дешевле всех и есть сервер в США. Месячная оплата у netcup дороже годовой.
         </div>
       </div>
     </div>
@@ -994,7 +1001,7 @@ gh auth login --hostname github.com --git-protocol https --web --scopes "repo,wo
             <tr><td>Память</td><td>8 ГБ</td></tr>
             <tr><td>Диск</td><td>120 ГБ NVMe</td></tr>
             <tr><td>Система</td><td>Ubuntu 24.04</td></tr>
-            <tr><td>Цена</td><td>около €20 в месяц</td></tr>
+            <tr><td>Цена</td><td>от ≈ €15 (netcup) до ≈ $50 в месяц у других провайдеров</td></tr>
           </table>
           Локация — США или Европа. Ближе к вам — меньше задержка.
         </div>
