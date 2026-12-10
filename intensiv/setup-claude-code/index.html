@@ -1054,15 +1054,22 @@ gh auth login --hostname github.com --git-protocol https --web --scopes "repo,wo
   </div>
 </div>
 
-<!-- ====== 06 УСТАНОВКА OPENCLAW ====== -->
+<!-- ====== 06 УСТАНОВКА И НАСТРОЙКА OPENCLAW ====== -->
 <div class="section" id="part-6">
   <div class="section__header">
     <div class="section__num">06</div>
-    <div class="section__title">Установка OpenClaw</div>
+    <div class="section__title">Установка и настройка OpenClaw</div>
     <span class="part-tag">видео 6</span>
   </div>
   <div class="section__card">
-    <div class="note note--green"><span class="note__icon">🎯</span><span><strong>Что получите в этой части:</strong> OpenClaw на вашем сервере и главного агента в Telegram. Он работает на вашей подписке ChatGPT, понимает голосовые и отвечает голосом, а изменить свои настройки сам не может.</span></div>
+    <div class="note note--green"><span class="note__icon">🎯</span><span><strong>Что получите в этой части:</strong> OpenClaw на вашем сервере и главного агента в Telegram: он знает вас и ваш проект, работает на подписке ChatGPT, понимает голосовые и отвечает выбранным вами голосом.</span></div>
+    <div class="item" data-key="oc-what"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Понять, что такое OpenClaw и как он устроен</div>
+        <div class="item__hint"><strong>OpenClaw</strong> — программа, которая превращает ваш сервер в личного ИИ-агента. Он живёт на сервере круглосуточно, вы общаетесь с ним в Telegram текстом и голосом, а думает он моделью ChatGPT по вашей подписке. Этого агента мы называем <strong>главным</strong>: дальше на нём будут работать связки.<ul class="hint-list"><li><strong>Сервер</strong> — дом агента: OpenClaw, его правила, память, скиллы и ключи в .env.</li><li><strong>ChatGPT, GPT-6.2 Sol</strong> — мозг: агент думает на вашей подписке.</li><li><strong>Groq и Microsoft TTS</strong> — уши и голос: голосовые в текст и ответы голосом.</li><li><strong>Google Workspace и GitHub</strong> — руки: почта, календарь, Диск, сайты.</li><li><strong>Claude Code у вас на компьютере</strong> — инженер: через скиллы openclaw-install и openclaw-docs он ставит, настраивает и чинит OpenClaw по SSH. Сам агент свои настройки не меняет.</li></ul></div>
+        <figure class="lesson-shot"><button type="button" class="shot-preview shot-preview--wide" aria-haspopup="dialog" aria-label="Увеличить скриншот: Схема: компьютер с Claude Code или Codex подключается к серверу с OpenClaw, OpenClaw связан с ChatGPT, Groq, Microsoft TTS, Google Workspace, GitHub и Telegram"><img src="../../assets/intensiv/setup-img/oc-architecture.svg" alt="Схема: компьютер с Claude Code или Codex подключается к серверу с OpenClaw, OpenClaw связан с ChatGPT, Groq, Microsoft TTS, Google Workspace, GitHub и Telegram" loading="lazy"></button><figcaption>Как устроен OpenClaw. Нажмите, чтобы увеличить</figcaption></figure>
+      </div>
+    </div>
     <div class="note note--info"><span class="note__icon">🤖</span><span><strong>Как устроена установка.</strong> Всё ставит скилл <strong>openclaw-install</strong>: это проверенная схема установки, собранная на живых серверах. Claude сам подключается к серверу, ставит OpenClaw и настраивает защиту, голос и Telegram. От вас пять вещей:<ul class="hint-list"><li>создать бота в Telegram и узнать свой ID;</li><li>получить бесплатный ключ Groq для голоса;</li><li>один раз ввести пароль root в терминал;</li><li>ввести ключи командой со скрытым вводом: в чат они не попадают;</li><li>войти в ChatGPT и GitHub одноразовыми кодами.</li></ul>На части 6–8 заложите около 2,5 часа, ваше участие — примерно 40 минут: агент позовёт, когда нужны вы. Команды на сервере набирать не нужно.</span></div>
     <div class="item" data-key="oc-skills"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
@@ -1087,7 +1094,7 @@ gh auth login --hostname github.com --git-protocol https --web --scopes "repo,wo
     <div class="item" data-key="tg-id"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
         <div class="item__text">Узнать свой Telegram ID</div>
-        <div class="item__hint">Откройте <strong>@userinfobot</strong> и нажмите Start. В ответе строка <strong>Id</strong> — это число, например 123456789. По нему бот узнаёт, что хозяин — вы, и отвечает только вам.</div>
+        <div class="item__hint">Пригодится на всякий случай: агент может спросить его при установке. Откройте <strong>@userinfobot</strong> и нажмите Start. В ответе строка <strong>Id</strong> — это число, например 123456789. По нему бот узнаёт, что хозяин — вы, и отвечает только вам.</div>
         <a href="https://t.me/userinfobot" target="_blank" rel="noopener" class="item__link" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v2.69a.75.75 0 0 0 1.5 0V3a.75.75 0 0 0-.75-.75H9a.75.75 0 0 0 0 1.5h2.69L6.22 8.72Z"/><path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z"/></svg> @userinfobot в Telegram</a>
       </div>
     </div>
@@ -1125,49 +1132,66 @@ gh auth login --hostname github.com --git-protocol https --web --scopes "repo,wo
     <div class="item" data-key="llm-connect"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
         <div class="item__text">Войти в ChatGPT одноразовым кодом</div>
-        <div class="item__hint">Claude пришлёт ссылку и короткий код. Откройте ссылку, войдите в аккаунт ChatGPT с подпиской и введите код. Бот будет работать на вашей подписке: отдельно за токены платить не нужно.</div>
+        <div class="item__hint"><ol class="hint-list"><li>Claude даст команду для терминала. Вставьте её в терминал VS Code: она покажет ссылку и короткий код.</li><li>Откройте ссылку, войдите в аккаунт ChatGPT с подпиской и введите код.</li><li>Терминал напишет, что вход выполнен, — напишите Claude «готово». Код и ссылку в чат не копируйте.</li></ol>Бот будет работать на вашей подписке: отдельно за токены платить не нужно.</div>
       </div>
     </div>
     <div class="note note--info"><span class="note__icon">🧠</span><span><strong>Модель — GPT-6.2 Sol с уровнем размышления high.</strong> Это рабочий выбор для связок: ответы точные, а лимит подписки тратится разумно. Более сильная модель тратит лимит в несколько раз быстрее, поэтому скилл ставит Sol всегда.</span></div>
     <div class="item" data-key="gh-server"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
         <div class="item__text">Войти в GitHub на сервере</div>
-        <div class="item__hint">Боту тоже нужен GitHub: он будет публиковать сайты в вашем аккаунте. Claude пришлёт код для github.com/login/device. Введите его и нажмите <strong>Authorize</strong>. Доступ, как и у вас на компьютере, полный, кроме удаления репозиториев.</div>
+        <div class="item__hint">Боту тоже нужен GitHub: он будет публиковать сайты в вашем аккаунте. Claude даст команду для терминала: она покажет код и ссылку github.com/login/device. Введите код, нажмите <strong>Authorize</strong> и напишите Claude «готово». Доступ, как и у вас на компьютере, полный, кроме удаления репозиториев. В плане агент предупредит: бот создаст публичный репозиторий sites для своих сайтов.</div>
       </div>
     </div>
     <div class="item" data-key="oc-live"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
         <div class="item__text">Дождаться, пока агент включит бота</div>
-        <div class="item__hint">Дальше Claude работает сам: записывает правила бота, ставит голос, футер с остатком лимита, сторожа и включает Telegram. Около 15 минут.<ul class="hint-list"><li>Не пишите боту, пока агент не скажет: первое сообщение запускает знакомство, а к нему всё должно быть готово.</li><li>Не закрывайте этот чат: в нём же агент перейдёт к Google — это часть 7.</li></ul></div>
+        <div class="item__hint">Дальше Claude работает сам: записывает правила бота, ставит голос, футер с остатком лимита, сторожа и включает Telegram. Около 15 минут.<ul class="hint-list"><li>Не пишите боту, пока агент не скажет: первое сообщение запускает знакомство, а к нему всё должно быть готово.</li><li>Агент напишет «Бот подключён», когда можно начинать.</li></ul></div>
       </div>
     </div>
+    <div class="item" data-key="oc-onboard"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Начать общаться с ботом: знакомство</div>
+        <div class="item__hint"><ol class="hint-list"><li>Откройте своего бота в Telegram и нажмите <strong>Start</strong>.</li><li>Бот задаст вопросы: как вас зовут, чем занимаетесь, как к вам обращаться, как назвать его самого. Отвечайте обычными словами, можно голосом.</li><li>Бот подтвердит, что всё записал (около 10 минут). Вернитесь в VS Code и напишите Claude «знакомство пройдено».</li></ol></div>
+      </div>
+    </div>
+    <div class="item" data-key="tts-voice"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Выбрать голос бота</div>
+        <div class="item__hint">Бот отвечает голосом через бесплатный Microsoft TTS. Русских голосов несколько — выберите свой.<ol class="hint-list"><li>Claude пришлёт в Telegram от имени бота несколько коротких голосовых — по одному на каждый голос.</li><li>Послушайте и напишите Claude номер или имя голоса, который нравится.</li><li>Агент поставит этот голос: дальше на ваши голосовые бот отвечает им.</li></ol>Передумали — попросите агента сменить голос в любой момент.</div>
+      </div>
+    </div>
+    <div class="item" data-key="oc-project"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Загрузить в бота информацию о вашем проекте</div>
+        <div class="item__hint">Бот уже знает вас по знакомству. Теперь дадим ему справочник о бизнесе — PROJECT.md из части 3. Отправьте промпт ниже в Claude Code в папке бизнеса. Готово, когда бот в Telegram ответит на вопрос «Что ты знаешь о моём бизнесе?» вашими фактами.</div>
+      </div>
+    </div>
+    <div class="cmd-copy">
+      <span class="cmd-copy__text" id="promptOcProject">Загрузи в главного агента OpenClaw на моём сервере информацию о моём проекте по скиллу openclaw-install, сверяясь с openclaw-docs. Возьми PROJECT.md из этой папки, убери из копии пароли, ключи и всё, что помечено как конфиденциальное, покажи мне, что загрузишь, и дождись моего «да». Потом положи файл в рабочую папку бота так, как советует документация, и допиши в его правила, где лежит справочник о бизнесе. Настройки бота не меняй. В конце попроси меня спросить у бота в Telegram: «Что ты знаешь о моём бизнесе?»</span>
+      <button class="btn-copy" onclick="copyBlock('promptOcProject',this)">📋 Копировать промпт</button>
+    </div>
+    <div class="note note--info"><span class="note__icon">➡️</span><span>Не закрывайте этот чат: в нём же агент перейдёт к Google — это часть 7.</span></div>
     <div class="note note--warn"><span class="note__icon">🛡️</span><span><strong>Что бот не может.</strong> Менять свои настройки, перезапускаться и обновляться через свои инструменты; прав администратора на сервере у него нет. Терминал у бота есть: он нужен для сайтов и GitHub. Поэтому все изменения настроек делайте через агента на компьютере, а не просьбой к боту.</span></div>
 
   </div>
 </div>
 
-<!-- ====== 07 УСТАНОВКА OPENCLAW: GOOGLE WORKSPACE MCP ====== -->
+<!-- ====== 07 GOOGLE WORKSPACE MCP ====== -->
 <div class="section" id="part-7">
   <div class="section__header">
     <div class="section__num">07</div>
-    <div class="section__title">Установка OpenClaw: Google Workspace MCP</div>
+    <div class="section__title">Google Workspace MCP</div>
     <span class="part-tag">видео 7</span>
   </div>
   <div class="section__card">
-    <div class="note note--green"><span class="note__icon">🎯</span><span><strong>Что получите в этой части:</strong> главный агент работает с вашей почтой, календарём, Диском, Документами, Таблицами и задачами Google.</span></div>
-    <div class="note note--info"><span class="note__icon">🔌</span><span><strong>Google Workspace MCP</strong> — набор инструментов Google для бота, 111 штук. Claude ставит его на сервер рядом с OpenClaw по скиллу openclaw-install: после части 6 он сам перейдёт к этому шагу.<br>Подключаем по новой быстрой схеме Google: личный клиент для ИИ-агента. Настраивать экран согласия и публиковать приложение не нужно.</span></div>
+    <div class="note note--green"><span class="note__icon">🎯</span><span><strong>Что получите в этой части:</strong> Google Workspace у вас в Claude Code на компьютере и у главного агента на сервере: оба работают с вашей почтой, календарём, Диском, Документами, Таблицами и задачами.</span></div>
+    <div class="note note--info"><span class="note__icon">🔌</span><span><strong>Google Workspace MCP</strong> — набор инструментов Google для агентов, 111 штук. Ставим в два места: в Claude Code у вас на компьютере и в главного агента на сервере. Клиент Google один на оба.<br>Подключаем по новой быстрой схеме Google: личный клиент для ИИ-агента. Настраивать экран согласия и публиковать приложение не нужно.</span></div>
     <div class="note note--alert"><span class="note__icon">👤</span><span><strong>Все шаги в браузере делайте в том аккаунте Google, с которым будет работать бот.</strong> Агент получит доступ именно к нему. Сначала проверьте аккаунт в правом верхнем углу страницы.</span></div>
     <div class="item" data-key="gws-client"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
         <div class="item__text">Создать личный клиент Google для агента</div>
-        <div class="item__hint"><ol class="hint-list"><li>Откройте ссылку ниже → Select project → <strong>Create a new project</strong>, имя можно оставить.</li><li>Тип клиента — <strong>Desktop app</strong>. Галочку <strong>Use this client for an AI-powered agent</strong> оставьте.</li><li>Согласитесь с правилами → <strong>Continue</strong>.</li><li>Client ID и Client Secret не копируйте в чат: введёте их в следующем пункте.</li></ol></div>
+        <div class="item__hint"><ol class="hint-list"><li>Откройте ссылку ниже → Select project → <strong>Create a new project</strong>, имя можно оставить.</li><li>Тип клиента — <strong>Desktop app</strong>. Галочку <strong>Use this client for an AI-powered agent</strong> оставьте.</li><li>Согласитесь с правилами → <strong>Continue</strong>.</li><li>Скачайте файл с ключами клиента: кнопка <strong>Download JSON</strong>. Файл client_secret_….json попадёт в «Загрузки». Не открывайте его и не отправляйте в чат: в нём Client Secret.</li></ol></div>
         <a href="https://console.cloud.google.com/auth/overview/personal?apis=ws,wsmcp,tasksmcp&clientType=desktop&isAgent=true" target="_blank" rel="noopener" class="item__link" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v2.69a.75.75 0 0 0 1.5 0V3a.75.75 0 0 0-.75-.75H9a.75.75 0 0 0 0 1.5h2.69L6.22 8.72Z"/><path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z"/></svg> console.cloud.google.com — личный клиент</a>
-      </div>
-    </div>
-    <div class="item" data-key="gws-secrets"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="item__body">
-        <div class="item__text">Ввести Client ID и Client Secret скрытой командой</div>
-        <div class="item__hint">Оставьте вкладку с Client ID и Client Secret открытой. Claude даст команду для терминала: вставьте её, она спросит оба значения, ввод не виден, значения уходят прямо на сервер. Потом сделайте два следующих пункта и напишите агенту «готово».</div>
       </div>
     </div>
     <div class="item" data-key="gws-apis"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
@@ -1184,10 +1208,36 @@ gh auth login --hostname github.com --git-protocol https --web --scopes "repo,wo
         <a href="https://script.google.com/home/usersettings" target="_blank" rel="noopener" class="item__link" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v2.69a.75.75 0 0 0 1.5 0V3a.75.75 0 0 0-.75-.75H9a.75.75 0 0 0 0 1.5h2.69L6.22 8.72Z"/><path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z"/></svg> script.google.com — настройки</a>
       </div>
     </div>
+    <div class="item" data-key="gws-local"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Подключить Google к Claude Code на компьютере</div>
+        <div class="item__hint">Отправьте промпт ниже. Claude поставит Google Workspace MCP у вас на компьютере и спрячет файл с ключами клиента в закрытую папку. Потом в новой сессии попросите: «Какие у меня встречи завтра?» — откроется вход в Google: войдите, Advanced → перейти дальше, отметьте <strong>Select all</strong>. Готово, когда Claude покажет ваши встречи.</div>
+      </div>
+    </div>
+    <div class="cmd-copy">
+      <span class="cmd-copy__text" id="promptGwsLocal">Подключи Google Workspace MCP к Claude Code у меня на компьютере. Я новичок: перед каждым шагом одной фразой скажи, что делаешь.
+1. Проверь uv --version. Нет uv — установи: на macOS brew install uv, на Windows winget install --id astral-sh.uv --accept-source-agreements --accept-package-agreements. Если после установки команда не находится, попроси меня закрыть VS Code целиком и открыть снова.
+2. Найди в «Загрузках» файл client_secret_*.json. Не открывай и не печатай его содержимое. Скопируй его в закрытую папку .google-workspace-mcp в моей домашней папке под именем client_secret.json и сделай файл доступным только мне.
+3. Выполни claude mcp add --scope user google-workspace -e GOOGLE_CLIENT_SECRET_PATH=&lt;полный путь к этому файлу&gt; -e OAUTHLIB_INSECURE_TRANSPORT=1 -- uvx workspace-mcp==2.1.0 --tool-tier complete
+4. Проверь claude mcp list: google-workspace в списке. Напомни мне начать новую сессию и спросить «Какие у меня встречи завтра?»: при первом вызове откроется вход в Google.</span>
+      <button class="btn-copy" onclick="copyBlock('promptGwsLocal',this)">📋 Копировать промпт</button>
+    </div>
+    <div class="item" data-key="gws-server"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Отправить файл Google на сервер одной командой</div>
+        <div class="item__hint">Теперь Google для бота. Напишите Claude в чате установки: «Подключи Google к боту по скиллу openclaw-install, файл client_secret в Загрузках». Claude даст команду для терминала: она откроет окно выбора файла — выберите client_secret_….json. Файл уйдёт прямо на сервер, ключи попадут в .env, а на экране будет только число байт.</div>
+      </div>
+    </div>
     <div class="item" data-key="gws-consent"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
-        <div class="item__text">Разрешить доступ в Google</div>
-        <div class="item__hint"><ul class="hint-list"><li>Claude пришлёт ссылку для входа. Откройте её в том же браузере и войдите в нужный аккаунт.</li><li><strong>Google hasn’t verified this app</strong> — для личного клиента это нормально: Advanced → перейти дальше.</li><li>На экране доступов отметьте <strong>Select all</strong>: без этого Диск будет только на чтение.</li><li>Пока открыт этот экран, не просите вторую ссылку: она отменит первую.</li></ul>Браузер покажет сообщение об успехе — напишите агенту «готово». Адрес последней страницы в чат не копируйте. Готово, когда Claude напишет, что подключил инструменты Google к боту и пора знакомиться с ботом.</div>
+        <div class="item__text">Разрешить боту доступ в Google</div>
+        <div class="item__hint"><ul class="hint-list"><li>Claude даст команду для терминала: она покажет ссылку для входа. Откройте её в том же браузере и войдите в нужный аккаунт.</li><li><strong>Google hasn’t verified this app</strong> — для личного клиента это нормально: Advanced → перейти дальше.</li><li>На экране доступов отметьте <strong>Select all</strong>: без этого Диск будет только на чтение.</li><li>Пока открыт этот экран, не просите вторую ссылку: она отменит первую.</li></ul>Браузер покажет сообщение об успехе — напишите агенту «готово». Адрес последней страницы в чат не копируйте. Готово, когда Claude напишет, что подключил инструменты Google к боту.</div>
+      </div>
+    </div>
+    <div class="item" data-key="gws-test"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Проверить Google у бота</div>
+        <div class="item__hint">Спросите бота в Telegram: «Какие у меня встречи завтра?» или «Найди последнее письмо от Google». Ответил данными из вашего аккаунта — Google у бота работает.</div>
       </div>
     </div>
 
@@ -1202,14 +1252,7 @@ gh auth login --hostname github.com --git-protocol https --web --scopes "repo,wo
     <span class="part-tag">видео 8</span>
   </div>
   <div class="section__card">
-    <div class="note note--green"><span class="note__icon">🎯</span><span><strong>Что получите в этой части:</strong> бот знает вас, отвечает голосом и ставит напоминания, а вы знаете, что делать, если он замолчит.</span></div>
-    <div class="note note--info"><span class="note__icon">👋</span><span><strong>Знакомство с ботом.</strong> Пока вы его не прошли, бот не знает, кто вы и как к вам обращаться. Агент на компьютере подскажет, когда начинать.</span></div>
-    <div class="item" data-key="oc-onboard"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="item__body">
-        <div class="item__text">Пройти знакомство с ботом в Telegram</div>
-        <div class="item__hint"><ol class="hint-list"><li>Когда агент скажет, откройте своего бота и нажмите <strong>Start</strong>.</li><li>Бот задаст вопросы: как вас зовут, чем занимаетесь, как к вам обращаться, как назвать его самого. Отвечайте обычными словами, можно голосом.</li><li>Бот подтвердит, что всё записал (около 10 минут). Вернитесь в VS Code и напишите агенту «знакомство пройдено».</li></ol></div>
-      </div>
-    </div>
+    <div class="note note--green"><span class="note__icon">🎯</span><span><strong>Что получите в этой части:</strong> проверенный контур: бот отвечает голосом, видит календарь и ставит напоминания, а вы знаете, как чинить OpenClaw через Claude Code — вашего инженера.</span></div>
     <div class="item" data-key="alert-test"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
         <div class="item__text">Получить тестовую тревогу</div>
@@ -1218,8 +1261,8 @@ gh auth login --hostname github.com --git-protocol https --web --scopes "repo,wo
     </div>
     <div class="item" data-key="voice-test"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
-        <div class="item__text">Проверить голос и календарь</div>
-        <div class="item__hint"><ul class="hint-list"><li>Зажмите микрофон и скажите: «Что у меня в календаре на завтра?».</li><li>Бот должен ответить голосовым, и ответ должен совпасть с вашим календарём Google.</li><li>Внизу текстовых ответов бота — футер с остатком лимита подписки.</li></ul></div>
+        <div class="item__text">Проверить голос, TTS и календарь</div>
+        <div class="item__hint"><ul class="hint-list"><li>Зажмите микрофон и скажите: «Что у меня в календаре на завтра?».</li><li>Бот должен ответить голосовым выбранным вами голосом, и ответ должен совпасть с вашим календарём Google.</li><li>Внизу текстовых ответов бота — футер с остатком лимита подписки.</li></ul></div>
       </div>
     </div>
     <div class="item" data-key="reminder-test"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
@@ -1234,7 +1277,7 @@ gh auth login --hostname github.com --git-protocol https --web --scopes "repo,wo
         <div class="item__hint">Claude прогонит на сервере итоговый чек-лист, удалит с сервера временные файлы установки и пришлёт короткое резюме: что стоит, что проверено и что делать, если бот замолчит.</div>
       </div>
     </div>
-    <div class="note note--info"><span class="note__icon">🤝</span><span><strong>Если бот замолчал или ведёт себя странно</strong>, не лезьте на сервер руками. Откройте в VS Code ту же папку бизнеса, что в части 6, начните новую сессию и отправьте промпт ниже: у Claude есть скиллы openclaw-install и openclaw-docs, он сам подключится к серверу, найдёт причину и починит.</span></div>
+    <div class="note note--info"><span class="note__icon">🛠️</span><span><strong>Claude Code — ваш инженер по OpenClaw.</strong> Сломалось что-то в OpenClaw, в главном агенте или в агентах, которых вы добавите на связках, — чиним не просьбой к боту и не руками на сервере, а через Claude Code у вас на компьютере.<ul class="hint-list"><li>У него скиллы openclaw-install и openclaw-docs: схема вашей установки и полная документация OpenClaw.</li><li>Он сам подключается к серверу по ключу, смотрит статус, логи и лимиты, находит причину и чинит.</li><li>Настройки бота меняет только после вашего «да». Бот сам свои настройки менять не может — так задумано.</li></ul>Откройте в VS Code ту же папку бизнеса, что в части 6, начните новую сессию и отправьте промпт ниже.</span></div>
     <div class="cmd-copy">
       <span class="cmd-copy__text" id="promptOcFix">Мой бот OpenClaw (ОПИШИТЕ, ЧТО ПРОИСХОДИТ: молчит, отвечает с ошибкой, не понимает голосовые). Сервер и история установки — в папке openclaw-bot: начни с openclaw-bot/JOURNAL.md. Проверь по скиллу openclaw-install и документации openclaw-docs: статус шлюза, логи, лимиты подписки. Найди причину, объясни простыми словами и почини. Пароли, ключи и полные логи в чат не выводи. Настройки бота меняй только после моего «да».</span>
       <button class="btn-copy" onclick="copyBlock('promptOcFix',this)">📋 Копировать промпт</button>
@@ -1288,12 +1331,12 @@ gh auth login --hostname github.com --git-protocol https --web --scopes "repo,wo
     </div>
     <div class="item" data-key="final-9"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
-        <div class="item__text">Бот прошёл знакомство, понимает текст и голосовые и отвечает голосом</div>
+        <div class="item__text">Бот прошёл знакомство, знает ваш проект, понимает голосовые и отвечает выбранным голосом</div>
       </div>
     </div>
     <div class="item" data-key="final-10"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
-        <div class="item__text">Google Workspace подключён, бот видит почту и календарь</div>
+        <div class="item__text">Google Workspace подключён у Claude Code и у бота: оба видят почту и календарь</div>
       </div>
     </div>
     <div class="item" data-key="final-11"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
