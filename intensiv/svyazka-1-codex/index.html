@@ -221,7 +221,8 @@
 .item__check { user-select: none; -webkit-user-select: none; }
 .setup-ref { display:block; margin-top:8px; }
 /* на телефоне липкий прогресс-бар выше: якорь #part-N не должен прятать заголовок части под ним */
-@media (max-width:480px){ #sections > .section[id] { scroll-margin-top: 200px; } }
+#sections > .section[id] { scroll-margin-top: 160px; }
+@media (max-width:480px){ #sections > .section[id] { scroll-margin-top: 250px; } }
 </style>
 <link rel="stylesheet" href="../../assets/intensiv/setup-extras.css?v=20261210e">
 <script src="../../assets/intensiv/setup-extras.js?v=20261210e" defer></script>
@@ -257,7 +258,7 @@
 
   <div class="progress-wrap">
     <div class="progress-top">
-      <span class="progress-label">Прогресс по уроку: Связка №1 на Codex</span>
+      <span class="progress-label">Прогресс по уроку: Связка №1. Личный ИИ-секретарь в Telegram · Codex</span>
       <span class="progress-count" id="progressCount">0 / 0</span>
     </div>
     <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
@@ -391,7 +392,7 @@
 
 МОЙ СЕРВЕР: его настроил скилл openclaw-install в уроке «Инфраструктура и вайб-кодинг». SSH-алиас, мой Telegram ID и история установки лежат в папке openclaw-bot в этой папке проекта: начни с openclaw-bot/JOURNAL.md. Вход по ключу, пароль не нужен. OpenClaw работает от пользователя openclaw (/home/openclaw/.openclaw), его секреты лежат в /home/openclaw/.openclaw/.env. Команды OpenClaw запускай только от пользователя openclaw через помощник OC из /root/oc-install/server/lib.sh, никогда не как root. Подписка ChatGPT уже подключена, модель openai/gpt-6.2-sol: заново не логинь и модель не меняй. Основного бота не ломай: его модель, allowlist, правила и запреты (tools.deny, configWrites) не трогай; для связки заводи отдельного агента (и отдельный аккаунт канала, только если связке он нужен по шагам ниже), как требует документация, а перед правкой openclaw.json делай резервную копию. Пользуйся скиллами openclaw-install и openclaw-docs: команды и ключи конфигурации сверяй по документации, не выдумывай. README репозитория писался для прошлых потоков: если там другая модель (gpt-5.x), пути /root/.openclaw или gateway.auth.token прямо в конфиге — делай по-нашему: модель openai/gpt-6.2-sol, пути /home/openclaw/.openclaw, токен gateway бери из .env OpenClaw (в openclaw.json только ссылка на переменную).
 
-СЕКРЕТЫ: токены и ключи никогда не проходят через чат. Не проси их у меня и не выводи на экран ни значения, ни куски. Если нужно, чтобы я ввёл секрет, дай одну команду для терминала VS Code со скрытым вводом (macOS: read -rs, Windows PowerShell: Read-Host -AsSecureString): она пишет значение прямо в .env на сервере и показывает только число байт.
+СЕКРЕТЫ: токены и ключи никогда не проходят через чат. Не проси их у меня и не выводи на экран ни значения, ни куски. Если нужно, чтобы я ввёл секрет, дай одну команду для терминала VS Code со скрытым вводом (macOS: read -rs, Windows PowerShell: Read-Host -AsSecureString): она передаёт значение через stdin ssh, обновляет в .env на сервере только нужную переменную (остальные строки не трогает, права 600) и показывает только число байт; в PowerShell SecureString преобразуй внутри самой команды, как в фазе 1 скилла openclaw-install.
 
 АРХИТЕКТУРА (не нарушать): модель превращает мою фразу в строгий JSON с командой, а если фраза не про календарь — отвечает свободным текстом (freeAnswer). Всё календарное делает программный код из репозитория: часовые пояса, конфликты, шаблоны сообщений, кнопки, напоминания. Проверка: одна и та же КАЛЕНДАРНАЯ фраза, отправленная несколько раз, даёт побайтово одинаковый ответ.
 
@@ -809,7 +810,7 @@
           <tr><td>Напоминания не&nbsp;приходят</td><td>Попросите Codex показать расписания и&nbsp;проверить, куда настроена доставка</td></tr>
         </table>
 
-        <div class="note note--info"><span class="note__icon">💬</span><span>Любую ошибку отправляйте в&nbsp;Codex целиком, вместе с&nbsp;текстом из&nbsp;терминала. Он&nbsp;разберёт и&nbsp;починит.</span></div>
+        <div class="note note--info"><span class="note__icon">💬</span><span>Любую ошибку отправляйте в&nbsp;Codex вместе с&nbsp;текстом из&nbsp;терминала, только сначала уберите из&nbsp;него ключи, токены и&nbsp;ссылки, в&nbsp;которых они есть. Он&nbsp;разберёт и&nbsp;починит.</span></div>
 
         <div class="note note--green"><span class="note__icon">💡</span><span><strong>На будущее:</strong> секретарь это первый сотрудник вашего AI-офиса. Тот&nbsp;же приём работает для задач, финансов и&nbsp;почты: один агент, понятные правила, расписание.</span></div>
       </div>
