@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ИИ-ВИЗАЦИЯ — Связка 7: ИИ-БИОХАКЕР, дневник тела на голосовых</title>
+<title>ИНТЕНСИВ ИИ-ВИЗАЦИЯ | СВЯЗКА №7. ИИ-БИОХАКЕР: ДНЕВНИК ТЕЛА НА ГОЛОСОВЫХ · CLAUDE CODE</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -186,28 +186,69 @@
   .reveal.is-in{opacity:1;transform:none;transition:opacity .55s ease,transform .55s ease;}
   @media (prefers-reduced-motion:reduce){.reveal,.reveal.is-in{opacity:1;transform:none;transition:none;}}
   @media print{.reveal{opacity:1;transform:none;}}
+
+/* --- оформление связок по образцу урока «Инфраструктура и вайб-кодинг» (10.12.2026) --- */
+.header__goal{max-width:640px;margin:20px auto 0;padding:18px 24px;background:var(--green-soft);border:1px solid rgba(52,211,153,0.25);border-radius:var(--radius);text-align:left;animation:fadeDown .6s ease .25s both;}
+.header__goal-label{display:block;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);margin-bottom:10px;}
+.header__goal-list{list-style:none;display:flex;flex-direction:column;gap:7px;margin:0;padding:0;}
+.header__goal-list li{font-size:17px;color:var(--text-primary);line-height:1.5;display:flex;align-items:flex-start;gap:9px;}
+.header__goal-list li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0;line-height:1.5;}
+.header__time{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:24px;font:500 14px/1.5 'Onest',sans-serif;color:#aaa5bb;animation:fadeDown .6s ease .35s both;}
+.route{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:24px 0 0;padding:0;animation:fadeDown .6s ease .3s both;}
+.route li{display:inline-flex;align-items:center;gap:8px;color:#aaa5bb;font:500 13px/1.5 'JetBrains Mono',monospace;}
+.route li > span{padding:6px 12px;border-radius:8px;border:1px solid var(--border-accent);background:var(--bg-card);}
+.route li + li::before{content:'➜';color:#aa90ff;}
+@media (prefers-reduced-motion:reduce){.route,.header__time,.header__goal{animation:none;}}
+.footer__contact { font-size:17.5px; color: var(--text-secondary); margin-bottom: 24px; }
+.footer__contact p { margin: 0 auto 12px; max-width: 640px; line-height: 1.6; text-wrap: balance; }
+.footer__contact .footer__q { color: var(--text-primary); font-weight: 700; font-size: 20px; }
+.footer__contact .footer__bye { margin-bottom: 0; }
+.footer__tg { white-space: nowrap; }
+@media (max-width: 360px) { .footer__tg { white-space: normal; } }
+.footer__contact a { color: #2dd4bf; text-decoration: underline; text-decoration-color: rgba(45,212,191,0.4); text-underline-offset: 2px; font-weight: 700; transition: color .2s, text-decoration-color .2s; }
+.footer__contact a:hover, .footer__contact a:focus-visible { color: #5eead4; text-decoration-color: #5eead4; }
+.item { user-select: text; -webkit-user-select: text; }
+.item__body { pointer-events: auto; user-select: text; -webkit-user-select: text; }
+.item__check { user-select: none; -webkit-user-select: none; }
+.setup-ref { display:block; margin-top:8px; }
+/* на телефоне липкий прогресс-бар выше: якорь #part-N не должен прятать заголовок части под ним */
+#sections > .section[id] { scroll-margin-top: 160px; }
+@media (max-width:480px){ #sections > .section[id] { scroll-margin-top: 250px; } }
 </style>
+<link rel="stylesheet" href="../../assets/intensiv/setup-extras.css?v=20261210e">
+<script src="../../assets/intensiv/setup-extras.js?v=20261210e" defer></script>
 </head>
 <body>
 <canvas id="confetti-canvas"></canvas>
 <div class="wrapper">
   <header class="header">
-    <div class="header__badge">ИИ-ВИЗАЦИЯ · СВЯЗКА 7</div>
+    <div class="header__badge">ИИ-ВИЗАЦИЯ · ПОТОК 5 · СВЯЗКА 7</div>
     <h1 class="header__title">ИИ-БИОХАКЕР: дневник тела на&nbsp;<span>голосовых</span></h1>
-    <ul class="header__topics">
+    <div class="header__goal">
+      <span class="header__goal-label">Что получите в итоге</span>
+      <ul class="header__goal-list">
       <li>Говорите боту «съел 180&nbsp;грамм куриной грудки и&nbsp;салат» — он&nbsp;сам разберёт речь</li>
       <li>Считает КБЖУ и&nbsp;21&nbsp;микронутриент по&nbsp;государственной базе продуктов USDA</li>
       <li>Фото тарелки: модель определяет блюдо и&nbsp;вес, цифры всё равно берутся из&nbsp;базы</li>
       <li>Сон, восстановление и&nbsp;нагрузка подтягиваются с&nbsp;фитнес-браслета сами</li>
       <li>Раз в&nbsp;день объясняет человеческим языком, что происходит с&nbsp;телом</li>
       <li>Шесть агентов OpenClaw с&nbsp;разной глубиной размышления, 916&nbsp;автотестов</li>
-    </ul>
-  <div class="header__time">⏳ Время прохождения: 2–3 часа</div>
+      </ul>
+    </div>
+    <ol class="route" aria-label="Маршрут связки">
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-1" aria-describedby="route-tip-1">Telegram</button><span class="term-definition" id="route-tip-1" role="tooltip" hidden>Говорите боту, что съели, выпили и как тренировались.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-2" aria-describedby="route-tip-2">OpenClaw</button><span class="term-definition" id="route-tip-2" role="tooltip" hidden>Мозг связки: шесть агентов с разной глубиной размышления.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-3" aria-describedby="route-tip-3">USDA</button><span class="term-definition" id="route-tip-3" role="tooltip" hidden>Бесплатная государственная база продуктов США: КБЖУ и микронутриенты.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-4" aria-describedby="route-tip-4">OpenRouter</button><span class="term-definition" id="route-tip-4" role="tooltip" hidden>Платный ключ для агента-критика, который проверяет выводы.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-5" aria-describedby="route-tip-5">Groq · по желанию</button><span class="term-definition" id="route-tip-5" role="tooltip" hidden>Бесплатно переводит голосовые в текст.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-6" aria-describedby="route-tip-6">WHOOP · по желанию</button><span class="term-definition" id="route-tip-6" role="tooltip" hidden>Фитнес-браслет: сон, восстановление и нагрузка.</span></span></li>
+    </ol>
+    <div class="header__time"><span aria-hidden="true">⏳</span> Время прохождения: 2–3 часа</div>
   </header>
 
   <div class="progress-wrap">
     <div class="progress-top">
-      <span class="progress-label">Прогресс</span>
+      <span class="progress-label">Прогресс по уроку: Связка №7. ИИ-БИОХАКЕР: дневник тела на голосовых · Claude Code</span>
       <span class="progress-count" id="progressCount">0 / 0</span>
     </div>
     <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
@@ -215,7 +256,7 @@
 
   <div id="sections">
 
-    <div class="section">
+    <div class="section" id="part-1">
       <div class="section__header"><div class="section__num">01</div><div class="section__title">Зачем это нужно</div></div>
       <div class="section__card">
         <div class="note note--info"><span class="note__icon">🎯</span><span>Любой дневник питания умирает на&nbsp;третий день: искать продукт в&nbsp;списке, выбирать граммовку, тыкать в&nbsp;формы — на&nbsp;это никого не&nbsp;хватает. Здесь вы&nbsp;<strong>просто говорите</strong>, как рассказали&nbsp;бы другу, а&nbsp;всё остальное делает бот.</span></div>
@@ -232,51 +273,45 @@
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-2">
       <div class="section__header"><div class="section__num">02</div><div class="section__title">Что нужно иметь до старта</div></div>
       <div class="section__card">
 
-        <div class="note note--info"><span class="note__icon">💡</span><span>Почти всё из&nbsp;этого списка вы&nbsp;уже настраивали на&nbsp;курсе. Новый здесь один пункт — бесплатный ключ USDA, им&nbsp;занимается блок&nbsp;04.</span></div>
+        <div class="note note--info"><span class="note__icon">💡</span><span>Почти всё из&nbsp;этого списка вы&nbsp;уже настраивали на&nbsp;курсе. Новый здесь один пункт — бесплатный ключ USDA, им&nbsp;занимается <a href="#part-4">часть&nbsp;4</a>.</span></div>
 
-        <div class="item" data-key="pre-vpn"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-          <div class="item__body">
-            <div class="item__text">VPN</div>
-            <div class="item__hint">Нужен для&nbsp;доступа к&nbsp;зарубежным сервисам.</div>
-          </div>
-        </div>
 
         <div class="item" data-key="pre-cc"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Claude Code</div>
-            <div class="item__hint">Установлен и&nbsp;запускается на&nbsp;вашем компьютере.</div>
+            <div class="item__hint">Работает в&nbsp;VS&nbsp;Code и&nbsp;открыт в&nbsp;папке вашего бизнеса: там лежит папка openclaw-bot с&nbsp;данными сервера.<span class="setup-ref">Настраивали в уроке «Инфраструктура и вайб-кодинг»: <a href="../setup-claude-code/#part-1">часть&nbsp;1</a>.</span></div>
           </div>
         </div>
 
         <div class="item" data-key="pre-vps"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Сервер VPS с Docker</div>
-            <div class="item__hint">Тот&nbsp;же, что и&nbsp;в&nbsp;прошлых связках. На&nbsp;нём поднимутся два контейнера: сам бот и&nbsp;база Postgres. Хватит 2&nbsp;ГБ памяти.</div>
+            <div class="item__hint">Тот&nbsp;же, что и&nbsp;в&nbsp;прошлых связках. На&nbsp;нём поднимутся два контейнера: сам бот и&nbsp;база Postgres. Хватит 2&nbsp;ГБ памяти. Если Docker на&nbsp;сервере нет, Claude&nbsp;Code поставит его после вашего «да».<span class="setup-ref">Настраивали в уроке «Инфраструктура и вайб-кодинг»: <a href="../setup-claude-code/#part-5">часть&nbsp;5</a>.</span></div>
           </div>
         </div>
 
         <div class="item" data-key="pre-openclaw"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">OpenClaw с подключённой подпиской</div>
-            <div class="item__hint">Здесь он&nbsp;<strong>обязателен</strong> и&nbsp;работает мозгом связки: бот ходит в&nbsp;модель только через локальный gateway. Проверьте, что он&nbsp;жив, — в&nbsp;блоке&nbsp;05 мы&nbsp;заведём в&nbsp;нём шесть агентов.</div>
+            <div class="item__hint">Здесь он&nbsp;<strong>обязателен</strong> и&nbsp;работает мозгом связки: бот ходит в&nbsp;модель только через локальный gateway. Проверьте, что он&nbsp;жив, — в&nbsp;<a href="#part-5">части&nbsp;5</a> мы&nbsp;заведём в&nbsp;нём шесть агентов.<span class="setup-ref">Настраивали в уроке «Инфраструктура и вайб-кодинг»: <a href="../setup-claude-code/#part-6">часть&nbsp;6</a>.</span></div>
           </div>
         </div>
 
         <div class="item" data-key="pre-usda"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Ключ USDA — им считается еда</div>
-            <div class="item__hint"><strong>Полностью бесплатный</strong>. Государственная база продуктов США: именно она знает, сколько в&nbsp;продукте белка, железа и&nbsp;магния. Как получить — <strong>блок&nbsp;04</strong>.</div>
+            <div class="item__hint"><strong>Полностью бесплатный</strong>. Государственная база продуктов США: именно она знает, сколько в&nbsp;продукте белка, железа и&nbsp;магния. Как получить — <strong><a href="#part-4">часть&nbsp;4</a></strong>.</div>
           </div>
         </div>
 
         <div class="item" data-key="pre-openrouter"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Ключ OpenRouter — им работает агент-критик <strong>(платный)</strong></div>
-            <div class="item__hint">Единственный агент, который идёт <strong>не&nbsp;через вашу подписку</strong>: критик специально живёт на&nbsp;модели другого семейства, и&nbsp;за&nbsp;его вызовы платите отдельно. Зовётся он&nbsp;редко — раз в&nbsp;сутки на&nbsp;утреннем прогреве и&nbsp;на&nbsp;спорной записи еды. <strong>Не&nbsp;хотите платить</strong> — поставьте <code>INSIGHT_ENABLED=false</code> и&nbsp;<code>FOOD_CRITIC_ENABLED=false</code>: бот работает полностью, просто без проверки выводов.</div>
+            <div class="item__hint">Единственный агент, который идёт <strong>не&nbsp;через вашу подписку</strong>: критик специально живёт на&nbsp;модели другого семейства, и&nbsp;за&nbsp;его вызовы платите отдельно. Зовётся он&nbsp;редко — раз в&nbsp;сутки на&nbsp;утреннем прогреве и&nbsp;на&nbsp;спорной записи еды. <strong>Не&nbsp;хотите платить</strong> — поставьте <code>INSIGHT_ENABLED=false</code> и&nbsp;<code>FOOD_CRITIC_ENABLED=false</code>: бот работает, но&nbsp;без ночного инсайта и&nbsp;проверки записей еды. Claude&nbsp;Code выставит оба флага сам. Ключ в&nbsp;чат не&nbsp;вставляйте: Claude&nbsp;Code даст команду со&nbsp;скрытым вводом.</div>
             <a href="https://openrouter.ai/keys" target="_blank" class="item__link" onclick="event.stopPropagation()">openrouter.ai/keys</a>
           </div>
         </div>
@@ -284,7 +319,7 @@
         <div class="item" data-key="pre-groq"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Ключ Groq — им распознаётся голос (по желанию)</div>
-            <div class="item__hint">Тот&nbsp;же ключ, что делали на&nbsp;курсе и&nbsp;в&nbsp;Связке&nbsp;5. Без него связка работает — просто голосовые не&nbsp;распознаются, и&nbsp;еду придётся писать текстом. Бесплатного тарифа хватает с&nbsp;запасом.</div>
+            <div class="item__hint">Тот&nbsp;же ключ, что вы&nbsp;получили в&nbsp;уроке «Инфраструктура»: он&nbsp;уже лежит на&nbsp;сервере, Claude&nbsp;Code возьмёт его оттуда сам. Без него связка работает — просто голосовые не&nbsp;распознаются, и&nbsp;еду придётся писать текстом. Бесплатного тарифа хватает с&nbsp;запасом.<span class="setup-ref">Настраивали в уроке «Инфраструктура и вайб-кодинг»: <a href="../setup-claude-code/#part-6">часть&nbsp;6</a>.</span></div>
             <a href="https://console.groq.com/keys" target="_blank" class="item__link" onclick="event.stopPropagation()">console.groq.com/keys</a>
           </div>
         </div>
@@ -292,18 +327,18 @@
         <div class="item" data-key="pre-whoop"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Фитнес-браслет WHOOP (по желанию)</div>
-            <div class="item__hint">Даёт сон, восстановление и&nbsp;нагрузку — без него бот считает еду и&nbsp;воду, а&nbsp;разделы про восстановление просто не&nbsp;показываются. Подключение — <strong>блок&nbsp;07</strong>, его&nbsp;спокойно можно отложить на&nbsp;потом.</div>
+            <div class="item__hint">Даёт сон, восстановление и&nbsp;нагрузку — без него бот считает еду и&nbsp;воду, а&nbsp;разделы про восстановление просто не&nbsp;показываются. Подключение — <strong><a href="#part-7">часть&nbsp;7</a></strong>, его&nbsp;спокойно можно отложить на&nbsp;потом.</div>
           </div>
         </div>
 
-        <div class="note note--green"><span class="note__icon">✅</span><span><strong>Это настроим дальше по&nbsp;чек-листу, заранее ничего делать не&nbsp;нужно:</strong><br>
-        •&nbsp;<strong>Telegram-бот</strong> — заводим нового, отдельно под&nbsp;биохакера <span style="opacity:.6">(блок&nbsp;03, по&nbsp;промпту)</span><br>
-        •&nbsp;<strong>База Postgres</strong> — поднимется в&nbsp;докере сама <span style="opacity:.6">(блок&nbsp;03, по&nbsp;промпту)</span><br>
-        •&nbsp;<strong>Шесть агентов в&nbsp;OpenClaw</strong> — заводятся готовыми скриптами <span style="opacity:.6">(блок&nbsp;05)</span></span></div>
+        <div class="note note--green"><span class="note__icon">📌</span><span><strong>Это настроим дальше по&nbsp;чек-листу, заранее ничего делать не&nbsp;нужно:</strong><br>
+        •&nbsp;<strong>Telegram-бот</strong> — заводим нового, отдельно под&nbsp;биохакера <span style="opacity:.6">(<a href="#part-3">часть&nbsp;3</a>, по&nbsp;промпту)</span><br>
+        •&nbsp;<strong>База Postgres</strong> — поднимется в&nbsp;докере сама <span style="opacity:.6">(<a href="#part-3">часть&nbsp;3</a>, по&nbsp;промпту)</span><br>
+        •&nbsp;<strong>Шесть агентов в&nbsp;OpenClaw</strong> — Claude&nbsp;Code заводит их по&nbsp;образцам из&nbsp;репозитория <span style="opacity:.6">(<a href="#part-5">часть&nbsp;5</a>)</span></span></div>
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-3">
       <div class="section__header"><div class="section__num">03</div><div class="section__title">Репозиторий и главный промпт</div></div>
       <div class="section__card">
 
@@ -319,38 +354,44 @@
 
         <div class="note note--info"><span class="note__icon">🧠</span><span><strong>Как устроен биохакер внутри.</strong><br><br>Это&nbsp;<strong>самописный код</strong> на&nbsp;вашем сервере: Телеграм-бот на&nbsp;Node&nbsp;22 и&nbsp;база Postgres рядом. Модель зовётся только там, где без неё нельзя: <strong>разобрать речь</strong> («съел 180&nbsp;грамм грудки» → продукт и&nbsp;граммы), <strong>посмотреть на&nbsp;фото</strong> и&nbsp;оценить вес порции, <strong>объяснить словами</strong> утренний разбор.<br><br>Всё остальное считает код: ищет продукт в&nbsp;базе USDA, складывает КБЖУ и&nbsp;микронутриенты за&nbsp;день, ведёт воду и&nbsp;тренировки, решает, что показать в&nbsp;карточке, и&nbsp;рисует её&nbsp;по&nbsp;одному стандарту. Поэтому карточка выглядит одинаково каждый день, а&nbsp;не&nbsp;как модель сегодня придумала.<br><br><strong>Где что оказывается.</strong> Вся история хранится в&nbsp;вашей базе Postgres на&nbsp;вашем сервере. Но&nbsp;часть данных по&nbsp;делу уходит наружу: в&nbsp;модель через OpenClaw — возраст, масса, талия, восстановление, сон, HRV, пульс покоя, история еды и&nbsp;микронутриенты; голосовые — в&nbsp;Groq; фото — модели зрения; названия продуктов — в&nbsp;базу USDA; проверка выводов — в&nbsp;OpenRouter. Отключается флагами <code>INSIGHT_ENABLED=false</code> и&nbsp;<code>FOOD_CRITIC_ENABLED=false</code>; без ключа Groq голос не&nbsp;уходит никуда.</span></div>
 
-        <div class="note note--warn"><span class="note__icon">⚠</span><span>Перед промптом получите ключ USDA (блок&nbsp;04) и&nbsp;убедитесь, что OpenClaw на&nbsp;сервере жив. Без ключа промпт дойдёт до&nbsp;еды и&nbsp;встанет.</span></div>
+        <div class="note note--warn"><span class="note__icon">⚠</span><span>Перед промптом получите ключ USDA (<a href="#part-4">часть&nbsp;4</a>) и&nbsp;убедитесь, что OpenClaw на&nbsp;сервере жив. Без ключа промпт дойдёт до&nbsp;еды и&nbsp;встанет.</span></div>
 
         <div class="prompt-block">
           <div class="prompt-block__title">📋 Промпт: собрать ИИ-БИОХАКЕРА (в Claude Code)</div>
-          <div class="prompt-block__text" id="promptMain">Ты разворачиваешь мне личного агента здоровья: Телеграм-бот, который считает еду по голосу и фото, ведёт воду и тренировки и раз в день объясняет, что происходит с телом. Готовый код, тесты и документация лежат здесь: https://github.com/stavzzz/svyazka-7 — с нуля ничего не пиши, работай с этим репозиторием. Веди меня по шагам, после каждого шага показывай результат и жди подтверждения.
+          <div class="prompt-block__text" id="promptMain">Ты разворачиваешь мне личного агента здоровья: Телеграм-бот, который считает еду по голосу и фото, ведёт воду и тренировки и раз в день объясняет, что происходит с телом. Готовый код, тесты и документация лежат здесь: https://github.com/stavzzz/svyazka-7 — с нуля ничего не пиши, работай с этим репозиторием.
 
-Шаг 1. Проверь, что сервер жив, на нём есть Docker и работает OpenClaw. Склонируй репозиторий в /root/bio — дальше все команды выполняй оттуда. Прочитай /root/bio/README.md целиком — там архитектура, порядок запуска и объяснение, почему модель ничего не считает. Заодно покажи мне, что лежит в папках bot/src, prompts и openclaw, чтобы я понимал, где что.
+МОЙ СЕРВЕР: его настроил скилл openclaw-install в уроке «Инфраструктура и вайб-кодинг». Данные установки лежат в папке openclaw-bot в этой папке проекта: SSH-алиас (SSH_ALIAS), мой Telegram ID (OWNER_TG_ID) и почта Google (OWNER_GMAIL) — в openclaw-bot/vars.env, история установки — в openclaw-bot/JOURNAL.md. Вход по ключу, пароль не нужен. OpenClaw работает от пользователя openclaw (/home/openclaw/.openclaw), его секреты лежат в /home/openclaw/.openclaw/.env. Команды OpenClaw запускай только от пользователя openclaw через помощник OC из /root/oc-install/server/lib.sh, никогда не как root. Подписка ChatGPT уже подключена, модель openai/gpt-6.2-sol: заново не логинь и модель не меняй. Основного бота не ломай: его модель, allowlist, правила и запреты (tools.deny, configWrites) не трогай; для связки заводи отдельного агента (и отдельный аккаунт канала, только если связке он нужен по шагам ниже), как требует документация, а перед правкой openclaw.json делай резервную копию. Пользуйся скиллами openclaw-install и openclaw-docs: команды и ключи конфигурации сверяй по документации, не выдумывай. README репозитория писался для прошлых потоков: если там другая модель (gpt-5.x), пути /root/.openclaw или gateway.auth.token прямо в конфиге — делай по-нашему: модель openai/gpt-6.2-sol, пути /home/openclaw/.openclaw, токен gateway бери из .env OpenClaw, переменная OPENCLAW_GATEWAY_TOKEN (в openclaw.json только ссылка на неё). HTTP-эндпоинт /v1/chat/completions у gateway на штатной установке выключен: если он нужен связке, включай его через OC после резервной копии, а gateway оставь слушать только 127.0.0.1.
 
-Шаг 2. Заведи Telegram-бота: нужен НОВЫЙ бот отдельно под биохакера, даже если у меня уже есть другие. Продиктуй, что нажимать в @BotFather (/newbot, имя, username), забери у меня токен. Затем подскажи написать @userinfobot и забери мой Telegram id — это будет OWNER_CHAT_ID. Задай его явно: тогда работать с&nbsp;ботом смогу только я. Постороннему он&nbsp;отвечает одной строкой «Это персональный бот» и&nbsp;больше ничего не&nbsp;делает — ни&nbsp;записей, ни&nbsp;разборов. Данные тела не&nbsp;показывают случайным людям.
+СЕКРЕТЫ: токены и ключи никогда не проходят через чат. Не проси их у меня и не выводи на экран ни значения, ни куски. Если нужно, чтобы я ввёл секрет, дай одну команду для терминала VS Code со скрытым вводом (macOS: read -rs, Windows PowerShell: Read-Host -AsSecureString): она передаёт значение через stdin ssh, обновляет в .env на сервере только нужную переменную (остальные строки не трогает, права 600) и показывает только число байт; в PowerShell SecureString преобразуй внутри самой команды, как в фазе 1 скилла openclaw-install.
 
-Шаг 3. Собери .env по образцу /root/bio/bot/.env.example: токен бота, мой id, адрес и токен gateway OpenClaw, ключ USDA, ключ Groq для голосовых, пароль базы. Каждая строка в образце подписана — читай подписи, а не угадывай. Файл .env в git не коммить никогда. Значения массы, калоража, воды и часового пояса в образце — это ЗАПАСНЫЕ ориентиры на случай пустого профиля, а не чьи-то настоящие настройки: как только я задам своё в боте на шаге 7, считаться будет от моих данных.
+Веди меня по шагам. Я новичок: перед каждым шагом одной фразой скажи, что делаешь. После каждого шага показывай результат и жди подтверждения.
 
-Шаг 4. Заведи агентов в OpenClaw скриптами из папки /root/bio/infra: bio-brain (разбор речи и чат), bio-vision (фото еды), bio-coach (разборы дня и недели), bio-eat («что съесть сейчас»), bio-critic (проверяет выводы, идёт через платный OpenRouter). Шестого агента bio-analyst (подробный анализ приёма и дня) заводит свой скрипт openclaw-add-analyst-agent.sh — он лежит там же. Критик должен быть на МОДЕЛИ ДРУГОГО СЕМЕЙСТВА, чем остальные, — в этом весь смысл: проверять текст тем же мозгом, что его написал, значит проверять его же слепые пятна. После каждого скрипта проверь, что агент реально отвечает, а не просто создан.
+Шаг 1. Проверь, что сервер жив и OpenClaw работает, основной бот отвечает. Проверь, есть ли Docker: урок «Инфраструктура» его не ставил. Если Docker нет, покажи план установки из официального репозитория Docker для Ubuntu 24.04 и жди моего «да». Склонируй репозиторий в /root/bio — дальше все команды выполняй оттуда. Прочитай /root/bio/README.md целиком — там архитектура, порядок запуска и объяснение, почему модель ничего не считает. Заодно покажи мне, что лежит в папках bot/src, prompts и openclaw, чтобы я понимал, где что.
 
-Шаг 5. Подними базу и бота: docker compose up -d. Миграции бот накатывает сам при старте — отдельно их прогонять не нужно. Убедись, что база поднялась ПУСТОЙ: в ней не должно быть ни одной чужой записи, профиль и замеры я заполню сам. Покажи мне лог старта бота: там должно быть имя моего бота. Контейнер, падающий по кругу, между падениями выглядит работающим — проверяй docker ps и логи, а не «сервис запущен».
+Шаг 2. Заведи Telegram-бота: нужен НОВЫЙ бот отдельно под биохакера, даже если у меня уже есть другие. Продиктуй, что нажимать в @BotFather (/newbot, имя, username). Токен я введу командой со скрытым вводом прямо в .env бота; в OpenClaw этого бота не добавляй, если README этого не требует. Мой Telegram id (OWNER_CHAT_ID) возьми из openclaw-bot/vars.env (OWNER_TG_ID); если его там нет, подскажи написать @userinfobot. Задай его явно: тогда работать с ботом смогу только я. Постороннему он отвечает одной строкой «Это персональный бот» и больше ничего не делает — ни записей, ни разборов. Данные тела не показывают случайным людям.
 
-Шаг 6. Прогони автотесты из репозитория (cd bot && npm install && npm test) и покажи результат таблицей. Ожидается ноль упавших за пару секунд, падать не должно ничего. Тесты не ходят в сеть и не трогают базу, так что гонять их можно сколько угодно.
+Шаг 3. Дополни существующий /root/bio/bot/.env по образцу .env.example, сохранив уже введённый токен бота; копировать .env.example поверх .env нельзя. Впиши: мой id, адрес gateway OpenClaw, пароль базы (сгенерируй сам, не выводи). Токен gateway и ключ Groq для голосовых скопируй на сервере из .env OpenClaw, не выводя на экран. Если ключа Groq там нет, оставь GROQ_API_KEY пустым: еду тогда пишем текстом. Ключ USDA (я получил его в части 4) я введу командой со скрытым вводом. Каждая строка в образце подписана — читай подписи, а не угадывай. Файл .env в git не коммить никогда. Значения массы, калоража, воды и часового пояса в образце — это ЗАПАСНЫЕ ориентиры на случай пустого профиля, а не чьи-то настоящие настройки: как только я задам своё в боте на шаге 7, считаться будет от моих данных.
 
-Шаг 7. Проверим живьём. Я пишу боту /start, потом /profile — заполняю пол, рост и дату рождения, потом /mission — пишу свою большую цель. Проведи меня по кругу и объясни, зачем цель: от неё агент меряет каждый совет, и подставлять чужую он не должен. Затем я наговариваю голосовое про еду — проверь, что бот разобрал речь, нашёл продукты и собрал карточку приёма.
+Шаг 4. Заведи агентов в OpenClaw скриптами из папки /root/bio/infra: bio-brain (разбор речи и чат), bio-vision (фото еды), bio-coach (разборы дня и недели), bio-eat («что съесть сейчас»), bio-critic (проверяет выводы, идёт через платный OpenRouter). Шестого агента bio-analyst (подробный анализ приёма и дня) заводит свой скрипт openclaw-add-analyst-agent.sh — он лежит там же. Это образцы конфигурации, а не готовые установщики: они писались под OpenClaw от root (/root/.openclaw и системный сервис), поэтому как есть их не запускай. SOUL каждого агента клади в его рабочий каталог от пользователя openclaw (помощник put из /root/oc-install/server/lib.sh), конфигурацию применяй через OC с резервной копией openclaw.json и проверкой конфига, потом перезапусти gateway и убедись, что основной бот отвечает. Модель всех агентов, кроме критика, — openai/gpt-6.2-sol. Критик должен быть на МОДЕЛИ ДРУГОГО СЕМЕЙСТВА через OpenRouter — в этом весь смысл: проверять текст тем же мозгом, что его написал, значит проверять его же слепые пятна. Ключ OpenRouter я введу командой со скрытым вводом в .env OpenClaw. Если я не хочу платить за критика, поставь INSIGHT_ENABLED=false и FOOD_CRITIC_ENABLED=false и критика не заводи: тогда обязательных агентов пять. После настройки каждого агента проверь, что он реально отвечает, а не просто создан.
+
+Шаг 5. Попроси меня открыть нового бота в Telegram и нажать Start. Подними базу и бота: cd /root/bio/bot &amp;&amp; docker compose up -d --build (файл Compose лежит в папке bot). Миграции бот накатывает сам при старте — отдельно их прогонять не нужно. Убедись, что база поднялась ПУСТОЙ: в ней не должно быть ни одной чужой записи, профиль и замеры я заполню сам. Покажи мне лог старта бота: там должно быть имя моего бота. Контейнер, падающий по кругу, между падениями выглядит работающим — проверяй docker ps и логи, а не «сервис запущен».
+
+Шаг 6. Прогони автотесты из репозитория (cd bot &amp;&amp; npm install &amp;&amp; npm test) и покажи результат таблицей. Ожидается ноль упавших за пару секунд, падать не должно ничего. Тесты не ходят в сеть и не трогают базу, так что гонять их можно сколько угодно.
+
+Шаг 7. Проверим живьём. Я пишу боту /profile — заполняю пол, рост и дату рождения, потом /mission — пишу свою большую цель. Проведи меня по кругу и объясни, зачем цель: от неё агент меряет каждый совет, и подставлять чужую он не должен. Затем я наговариваю голосовое про еду (если ключа Groq нет — пишу тот же приём пищи текстом) — проверь, что бот разобрал речь, нашёл продукты и собрал карточку приёма.
 
 Шаг 8. Проверь фото и воду. Я присылаю фото тарелки: бот должен назвать блюдо, оценить вес порции и посчитать КБЖУ по базе, а не «на глаз». Потом пишу «выпил 500 мл» — вода должна попасть в счётчик дня одной записью, без дублей.
 
-Шаг 9. Браслет WHOOP — только если он у меня есть, иначе пропусти и оставь WHOOP_ENABLED=false. Проведи регистрацию приложения, пропиши ключи в .env, подними бота и скажи мне написать боту команду /whoop_connect — он пришлёт одноразовую ссылку авторизации на 10 минут. Проверь, что история подтянулась, а вебхуки приходят. Убедись, что адрес обратного вызова совпадает с портом, на котором реально слушает бот, — это классическое место, где всё встаёт.
+Шаг 9. Браслет WHOOP — только если он у меня есть, иначе пропусти и оставь WHOOP_ENABLED=false. Для вебхуков нужен публичный HTTPS-адрес: урок «Инфраструктура» не ставил Caddy, а файрвол пускает только SSH. Покажи план (домен, Caddy, порты 80 и 443) и жди моего «да». Проведи регистрацию приложения: адрес обратного вызова https://&lt;домен&gt;/whoop/callback (WHOOP_REDIRECT_URI), вебхук https://&lt;домен&gt;/whoop/webhook, Caddy проксирует оба пути на 127.0.0.1:8091 (HTTP_PORT бота). Ключи WHOOP я введу командой со скрытым вводом. Поставь WHOOP_ENABLED=true, пересоздай контейнер бота и скажи мне написать боту команду /whoop_connect — он пришлёт одноразовую ссылку авторизации на 10 минут. Проверь, что история подтянулась, а вебхуки приходят.
 
-Шаг 10. Расскажи мне человеческим языком, что получилось: какие команды есть в меню, что приходит утром само, где лежат данные и как их забрать или удалить целиком. И честно скажи, чего этот агент делать НЕ будет.</div>
+Шаг 10. Расскажи мне человеческим языком, что получилось: какие команды есть в меню, что приходит утром само, где лежат данные и как их забрать или удалить целиком. И честно скажи, чего этот агент делать НЕ будет. Без браслета утренняя карточка сама не приходит: еду и воду за день показывает команда /day. В конце допиши в openclaw-bot/JOURNAL.md короткую запись: что поставлено для связки 7 и где лежит.</div>
           <button class="btn-copy" onclick="copyBlock('promptMain', this)">📋 Копировать промпт</button>
         </div>
 
         <div class="item" data-key="repo-prompt"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Отдать промпт Claude Code и пройти шаги 1–6</div>
-            <div class="item__hint">Дальше он&nbsp;ведёт сам и&nbsp;спрашивает только то, чего не&nbsp;может узнать: токен бота, доступ к&nbsp;серверу, ключи. Шаги&nbsp;7–10 — это&nbsp;блок&nbsp;10 этого чек-листа.</div>
+            <div class="item__hint">Дальше он&nbsp;ведёт сам. Доступ к&nbsp;серверу у&nbsp;него уже есть, а&nbsp;токен бота и&nbsp;ключи вы&nbsp;введёте командой со&nbsp;скрытым вводом, которую он&nbsp;даст. Продолжайте по&nbsp;промпту до&nbsp;шага&nbsp;10.</div>
           </div>
         </div>
 
@@ -358,7 +399,7 @@
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-4">
       <div class="section__header"><div class="section__num">04</div><div class="section__title">USDA: бесплатный ключ на еду</div></div>
       <div class="section__card">
 
@@ -367,7 +408,7 @@
         <div class="item" data-key="usda-key"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Получить ключ USDA FoodData Central</div>
-            <div class="item__hint">Форма на&nbsp;одну страницу: имя и&nbsp;почта. Ключ придёт письмом сразу. Положите его&nbsp;в&nbsp;<code>USDA_API_KEY</code> — Claude&nbsp;Code попросит на&nbsp;шаге&nbsp;3.</div>
+            <div class="item__hint">Форма на&nbsp;одну страницу: имя и&nbsp;почта. Ключ придёт письмом сразу. Сохраните его в&nbsp;менеджер паролей. На&nbsp;шаге&nbsp;3 промпта Claude&nbsp;Code даст команду со&nbsp;скрытым вводом: ключ вводите только в&nbsp;неё.</div>
             <a href="https://fdc.nal.usda.gov/api-key-signup" target="_blank" class="item__link" onclick="event.stopPropagation()">fdc.nal.usda.gov/api-key-signup</a>
           </div>
         </div>
@@ -386,7 +427,7 @@
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-5">
       <div class="section__header"><div class="section__num">05</div><div class="section__title">Шесть агентов в OpenClaw</div></div>
       <div class="section__card">
 
@@ -408,15 +449,15 @@
 
         <div class="item" data-key="agents-create"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
-            <div class="item__text">Завести всех пятерых готовыми скриптами</div>
-            <div class="item__hint">Скрипты лежат в&nbsp;папке <code>infra/</code>, по&nbsp;одному на&nbsp;агента, — это&nbsp;шаг&nbsp;4 промпта. Каждый скрипт создаёт агента и&nbsp;кладёт ему конституцию (SOUL): кто он, что делает и&nbsp;чего не&nbsp;делает никогда.</div>
+            <div class="item__text">Завести пятерых агентов по&nbsp;образцам из&nbsp;репозитория</div>
+            <div class="item__hint">Образцы настроек лежат в&nbsp;папке <code>infra/</code>, по&nbsp;одному на&nbsp;агента, — это&nbsp;шаг&nbsp;4 промпта. Claude&nbsp;Code переносит их на&nbsp;ваш OpenClaw и&nbsp;кладёт каждому агенту конституцию (SOUL): кто он, что делает и&nbsp;чего не&nbsp;делает никогда.</div>
           </div>
         </div>
 
         <div class="item" data-key="agents-critic"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Поставить критика на модель другого семейства</div>
-            <div class="item__hint">Не&nbsp;поленитесь: если критик и&nbsp;автор — одна модель, проверка превращается в&nbsp;самолюбование. Смысл критика ровно в&nbsp;том, чтобы у&nbsp;него были <strong>другие слепые пятна</strong>. Решение по&nbsp;его&nbsp;вердикту принимает код, а&nbsp;не&nbsp;он&nbsp;сам.</div>
+            <div class="item__hint">Только если подключили OpenRouter; без него отметьте пункт как пройденный. Не&nbsp;поленитесь: если критик и&nbsp;автор — одна модель, проверка превращается в&nbsp;самолюбование. Смысл критика ровно в&nbsp;том, чтобы у&nbsp;него были <strong>другие слепые пятна</strong>. Решение по&nbsp;его&nbsp;вердикту принимает код, а&nbsp;не&nbsp;он&nbsp;сам.</div>
           </div>
         </div>
 
@@ -424,7 +465,7 @@
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-6">
       <div class="section__header"><div class="section__num">06</div><div class="section__title">Голос и фото — как с ботом разговаривать</div></div>
       <div class="section__card">
 
@@ -432,7 +473,7 @@
 
         <div class="item" data-key="voice-groq"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
-            <div class="item__text">Вписать ключ Groq — чтобы работали голосовые</div>
+            <div class="item__text">Проверить ключ Groq — чтобы работали голосовые</div>
             <div class="item__hint">Голос превращается в&nbsp;текст моделью Whisper, дальше текст разбирает <code>bio-brain</code>. Без ключа бот честно скажет, что не&nbsp;умеет слушать, и&nbsp;останется текстовым.</div>
           </div>
         </div>
@@ -450,7 +491,7 @@
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-7">
       <div class="section__header"><div class="section__num">07</div><div class="section__title">Браслет WHOOP — по желанию</div></div>
       <div class="section__card">
 
@@ -467,14 +508,14 @@
         <div class="item" data-key="whoop-port"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Сделать публичный HTTPS-адрес обратного вызова</div>
-            <div class="item__hint">Бот слушает <strong>только localhost</strong>, поэтому <code>localhost</code> из&nbsp;примера <code>.env</code> в&nbsp;качестве callback не&nbsp;годится: WHOOP должен достучаться снаружи. Нужен домен и&nbsp;reverse proxy (Caddy или nginx) на&nbsp;порт бота. И&nbsp;сверьте порты: в&nbsp;образце <code>WHOOP_REDIRECT_URI</code> стоит <strong>8080</strong>, а&nbsp;<code>HTTP_PORT</code> — <strong>8091</strong>; они обязаны совпадать.</div>
+            <div class="item__hint">Бот слушает <strong>только localhost</strong>, поэтому <code>localhost</code> из&nbsp;примера <code>.env</code> в&nbsp;качестве callback не&nbsp;годится: WHOOP должен достучаться снаружи. Нужен домен и&nbsp;reverse proxy (Caddy или nginx) на&nbsp;порт бота. Снаружи нужны два адреса: <code>https://ваш-домен/whoop/callback</code> и&nbsp;<code>https://ваш-домен/whoop/webhook</code>; Caddy передаёт оба на&nbsp;<code>127.0.0.1:8091</code> (порт бота). Это шаг&nbsp;9 промпта, Claude&nbsp;Code настроит после вашего «да».</div>
           </div>
         </div>
 
         <div class="item" data-key="whoop-connect"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Подключить браслет командой <code>/whoop_connect</code></div>
-            <div class="item__hint">Ключи в&nbsp;<code>.env</code>, <code>WHOOP_ENABLED=true</code>, подняли бота — и&nbsp;пишете боту <code>/whoop_connect</code>. Он&nbsp;присылает <strong>одноразовую ссылку авторизации</strong>: она живёт 10&nbsp;минут и&nbsp;гаснет при&nbsp;первом переходе. Разрешили доступ — бот сам вытянет всю историю и&nbsp;отчитается, сколько чего приехало. Команда доступна <strong>только владельцу</strong> (<code>OWNER_CHAT_ID</code>): токен WHOOP у&nbsp;бота один, и&nbsp;пройди по&nbsp;ссылке кто-то другой — к&nbsp;боту привязались&nbsp;бы его часы. Забыли ключи или выключен модуль — команда скажет прямым текстом, чего не&nbsp;хватает.</div>
+            <div class="item__hint">Ключи вводите командой со&nbsp;скрытым вводом, Claude&nbsp;Code ставит <code>WHOOP_ENABLED=true</code> и&nbsp;пересоздаёт контейнер — и&nbsp;вы пишете боту <code>/whoop_connect</code>. Он&nbsp;присылает <strong>одноразовую ссылку авторизации</strong>: она живёт 10&nbsp;минут и&nbsp;гаснет при&nbsp;первом переходе. Разрешили доступ — бот сам вытянет всю историю и&nbsp;отчитается, сколько чего приехало. Команда доступна <strong>только владельцу</strong> (<code>OWNER_CHAT_ID</code>): токен WHOOP у&nbsp;бота один, и&nbsp;пройди по&nbsp;ссылке кто-то другой — к&nbsp;боту привязались&nbsp;бы его часы. Забыли ключи или выключен модуль — команда скажет прямым текстом, чего не&nbsp;хватает.</div>
           </div>
         </div>
 
@@ -484,7 +525,7 @@
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-8">
       <div class="section__header"><div class="section__num">08</div><div class="section__title">Профиль и миссия: без них агент пустой</div></div>
       <div class="section__card">
 
@@ -510,7 +551,7 @@
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-9">
       <div class="section__header"><div class="section__num">09</div><div class="section__title">Граница: агент не врач — и это в коде</div></div>
       <div class="section__card">
 
@@ -523,7 +564,7 @@
         <div class="item" data-key="safe-data"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Понять, где лежат ваши данные тела</div>
-            <div class="item__hint">История — в&nbsp;базе Postgres <strong>на&nbsp;вашем сервере</strong>. Но&nbsp;«и&nbsp;больше нигде» было&nbsp;бы неправдой: по&nbsp;функции наружу уходят голос (Groq), фото (модель зрения), названия продуктов (USDA), контекст разборов (модель через OpenClaw) и&nbsp;проверка выводов (OpenRouter). Полный список — в&nbsp;блоке&nbsp;04. Секреты — в&nbsp;<code>.env</code> на&nbsp;сервере. Данные тела — особая категория: не&nbsp;выносите их&nbsp;в&nbsp;публичные репозитории и&nbsp;в&nbsp;чужие логи. Если решите показать кому-то свой код — сначала уберите из&nbsp;него всё, что описывает вас.</div>
+            <div class="item__hint">История — в&nbsp;базе Postgres <strong>на&nbsp;вашем сервере</strong>. Но&nbsp;«и&nbsp;больше нигде» было&nbsp;бы неправдой: по&nbsp;функции наружу уходят голос (Groq), фото (модель зрения), названия продуктов (USDA), контекст разборов (модель через OpenClaw) и&nbsp;проверка выводов (OpenRouter). Полный список — в&nbsp;<a href="#part-3">части&nbsp;3</a>. Секреты — в&nbsp;<code>.env</code> на&nbsp;сервере. Данные тела — особая категория: не&nbsp;выносите их&nbsp;в&nbsp;публичные репозитории и&nbsp;в&nbsp;чужие логи. Если решите показать кому-то свой код — сначала уберите из&nbsp;него всё, что описывает вас.</div>
           </div>
         </div>
 
@@ -532,7 +573,7 @@
     </div>
 
 
-    <div class="section">
+    <div class="section" id="part-10">
       <div class="section__header"><div class="section__num">10</div><div class="section__title">Что бот умеет: команды и голосовые правки</div></div>
       <div class="section__card">
 
@@ -582,12 +623,12 @@
         </div>
 
         <div class="note note--green"><span class="note__icon">🤖</span><span><strong>Что приходит само, без команд:</strong>
-        утренний разбор вчерашнего дня, карточка после каждой тренировки, напоминание про воду, если день идёт
+        утренний разбор вчерашнего дня (когда подключён браслет WHOOP), карточка после каждой тренировки, напоминание про воду, если день идёт
         к&nbsp;концу&nbsp;с&nbsp;недобором, и&nbsp;план на&nbsp;новую неделю в&nbsp;воскресенье.</span></div>
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-11">
       <div class="section__header"><div class="section__num">11</div><div class="section__title">Забрать и удалить свои данные</div></div>
       <div class="section__card">
 
@@ -620,7 +661,7 @@
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-12">
       <div class="section__header"><div class="section__num">12</div><div class="section__title">Проверьте, что всё работает</div></div>
       <div class="section__card">
 
@@ -643,7 +684,7 @@
         <div class="item" data-key="t-voice"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Наговорить приём пищи голосом</div>
-            <div class="item__hint">Скажите живой фразой, с&nbsp;двумя-тремя продуктами и&nbsp;граммовкой хотя&nbsp;бы у&nbsp;одного. Бот должен разобрать речь, найти продукты и&nbsp;собрать карточку приёма с&nbsp;КБЖУ. Это&nbsp;главная проверка связки: работают и&nbsp;Groq, и&nbsp;агент разбора, и&nbsp;база USDA разом.</div>
+            <div class="item__hint">Скажите живой фразой, с&nbsp;двумя-тремя продуктами и&nbsp;граммовкой хотя&nbsp;бы у&nbsp;одного. Бот должен разобрать речь, найти продукты и&nbsp;собрать карточку приёма с&nbsp;КБЖУ. Нет ключа Groq — напишите тот&nbsp;же приём пищи текстом. Это&nbsp;главная проверка связки: работают и&nbsp;Groq, и&nbsp;агент разбора, и&nbsp;база USDA разом.</div>
           </div>
         </div>
 
@@ -664,7 +705,7 @@
         <div class="item" data-key="t-day"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Прожить с ботом один полный день</div>
-            <div class="item__hint">Занесите всю еду и&nbsp;воду за&nbsp;день и&nbsp;дождитесь утреннего разбора. Это&nbsp;единственная проверка, которая покажет реальную пользу: разовая карточка красива, а&nbsp;ценность появляется, когда виден день целиком.</div>
+            <div class="item__hint">Занесите всю еду и&nbsp;воду за&nbsp;день и&nbsp;дождитесь утреннего разбора (с&nbsp;браслетом WHOOP); без браслета посмотрите итог дня командой <code>/day</code>. Это&nbsp;единственная проверка, которая покажет реальную пользу: разовая карточка красива, а&nbsp;ценность появляется, когда виден день целиком.</div>
           </div>
         </div>
 
@@ -677,7 +718,7 @@
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-13">
       <div class="section__header"><div class="section__num">13</div><div class="section__title">Если что-то пошло не так</div></div>
       <div class="section__card">
 
@@ -686,8 +727,8 @@
           <tr><td>Бот молчит на&nbsp;любое сообщение</td><td>Контейнер упал или не&nbsp;стартовал. Попросите Claude&nbsp;Code показать журнал бота — причина будет в&nbsp;первых строках.</td></tr>
           <tr><td>Бот молчит только вам, а&nbsp;раньше отвечал</td><td>Сменился числовой id в&nbsp;настройках. Сверьте <code>OWNER_CHAT_ID</code> с&nbsp;тем, что дал @userinfobot.</td></tr>
           <tr><td>Бот не&nbsp;стартует, в&nbsp;логах «env … не&nbsp;задан»</td><td>В&nbsp;<code>.env</code> нет обязательного ключа. Бот честно падает на&nbsp;старте, а&nbsp;не&nbsp;работает наполовину — сверьте файл с&nbsp;<code>.env.example</code>.</td></tr>
-          <tr><td>Голосовые не&nbsp;распознаются, текст работает</td><td>Не&nbsp;вписан или кончился ключ Groq. Ищите в&nbsp;журнале строки со&nbsp;словом groq.</td></tr>
-          <tr><td>Еда не&nbsp;находится или калории странные</td><td>Скорее всего работает <code>DEMO_KEY</code> и&nbsp;упёрся в&nbsp;лимит. Получите свой ключ USDA — блок&nbsp;04.</td></tr>
+          <tr><td>Голосовые не&nbsp;распознаются, текст работает</td><td>Не&nbsp;записан или кончился ключ Groq. Попросите Claude&nbsp;Code поискать в&nbsp;журнале строки со&nbsp;словом groq и&nbsp;проверить ключ в&nbsp;.env на&nbsp;сервере.</td></tr>
+          <tr><td>Еда не&nbsp;находится или калории странные</td><td>Скорее всего работает <code>DEMO_KEY</code> и&nbsp;упёрся в&nbsp;лимит. Получите свой ключ USDA — <a href="#part-4">часть&nbsp;4</a>.</td></tr>
           <tr><td>Фото описано неверно, названо не&nbsp;то&nbsp;блюдо</td><td>У&nbsp;агента <code>bio-vision</code> модель без зрения — она не&nbsp;сообщает об&nbsp;этом, а&nbsp;фантазирует. Смените модель агента.</td></tr>
           <tr><td>Разборы приходят пустыми или не&nbsp;приходят</td><td>Не&nbsp;отвечает gateway OpenClaw либо не&nbsp;заведён нужный агент. Проверьте, что все пятеро реально отвечают, а&nbsp;не&nbsp;просто созданы.</td></tr>
           <tr><td>Ответ «что съесть» идёт полторы минуты</td><td>Задача ушла к&nbsp;агенту с&nbsp;максимальной глубиной размышления. Проверьте, что <code>bio-eat</code> заведён и&nbsp;у&nbsp;него минимальная глубина.</td></tr>
@@ -696,7 +737,7 @@
           <tr><td>Бот пишет утренний разбор дважды</td><td>Перезапустили контейнер посреди утреннего окна. Штатно защищено, но&nbsp;при&nbsp;ручных перезапусках бывает — просто игнорируйте второй.</td></tr>
         </table>
 
-        <div class="note note--info"><span class="note__icon">💬</span><span>Любую ошибку отправляйте в&nbsp;Claude&nbsp;Code целиком, вместе с&nbsp;текстом из&nbsp;терминала. Он&nbsp;разберёт и&nbsp;починит.</span></div>
+        <div class="note note--info"><span class="note__icon">💬</span><span>Любую ошибку отправляйте в&nbsp;Claude&nbsp;Code вместе с&nbsp;текстом из&nbsp;терминала, только сначала уберите из&nbsp;него ключи, токены и&nbsp;ссылки, в&nbsp;которых они есть. Он&nbsp;разберёт и&nbsp;починит.</span></div>
 
         <div class="note note--green"><span class="note__icon">🛟</span><span><strong>Про сохранность честно.</strong> База лежит на&nbsp;диске сервера отдельным томом, поэтому пересборку контейнера история переживает. Но&nbsp;это&nbsp;<strong>не&nbsp;резервная копия</strong>: потеря сервера или диска уносит всё. Настройте <code>pg_dump</code> по&nbsp;расписанию и&nbsp;хотя&nbsp;бы раз проверьте восстановление из&nbsp;дампа — на&nbsp;пустой базе, а&nbsp;не&nbsp;на&nbsp;боевой.</span></div>
 
@@ -717,7 +758,11 @@
       <div class="footer__final-text">Связка 7 собрана!</div>
       <div class="footer__final-sub">Теперь одна фраза голосом — и&nbsp;еда посчитана по&nbsp;настоящей базе, вода в&nbsp;счётчике, тренировка разобрана, а&nbsp;утром приходит честный разбор: что вчера получилось, что нет и&nbsp;что с&nbsp;этим делать сегодня.</div>
     </div>
-    <div class="footer__contact">Возникли вопросы? Напишите <a href="https://t.me/stavzzz" target="_blank" class="tg">@stavzzz</a> в&nbsp;Telegram</div>
+    <div class="footer__contact" id="contacts">
+      <p class="footer__q">Возникли вопросы?</p>
+      <p>Напишите в&nbsp;учебный чат потока или в&nbsp;личные сообщения<br><span class="footer__tg"><a href="https://t.me/stavzzz" target="_blank" rel="noopener">@stavzzz</a> или <a href="https://t.me/mariya_eliseeva_v" target="_blank" rel="noopener">@mariya_eliseeva_v</a></span> в&nbsp;Telegram</p>
+      <p class="footer__bye">Спасибо и&nbsp;на&nbsp;связи!</p>
+    </div>
     <button class="btn-reset" onclick="resetProgress()">Сбросить прогресс</button>
   </div>
 
@@ -760,7 +805,7 @@ function animate(){
 }
 
 // ====== CHECKLIST ======
-const STORAGE_KEY='iivizaciya_checklist_svyazka7_v1';
+const STORAGE_KEY='iivizaciya_intensiv_svyazka7_claude_code_v1';
 const items=document.querySelectorAll('.item[data-key]');
 const totalCount=items.length;
 let wasComplete=false;
@@ -784,7 +829,7 @@ items.forEach(item=>{
   });
   cb.addEventListener('change',function(){item.classList.toggle('checked',this.checked);saveState();updateProgress(true)});
 });
-function resetProgress(){if(!confirm('Сбросить весь прогресс?'))return;items.forEach(item=>{const cb=item.querySelector('input[type="checkbox"]');cb.checked=false;item.classList.remove('checked')});wasComplete=false;saveState();updateProgress(false)}
+async function resetProgress(){if(!await window.askConfirm('Сбросить весь прогресс связки?','Все галочки на этой странице снимутся.'))return;items.forEach(item=>{const cb=item.querySelector('input[type="checkbox"]');cb.checked=false;item.classList.remove('checked')});wasComplete=false;saveState();updateProgress(false)}
 loadState();
 
 // ====== COPY ======
@@ -805,7 +850,7 @@ function copyBlock(id, btn){
     var check = item.querySelector('.item__check');
     if (!check) return;
     item.addEventListener('click', function(e) {
-      if (e.target.closest('a')) return;
+      if (e.target.closest('a, button')) return;
       if (check.contains(e.target)) return;
       e.preventDefault();
       e.stopPropagation();
@@ -841,6 +886,18 @@ function copyBlock(id, btn){
   window.addEventListener('scroll',onMove,{passive:true});
   window.addEventListener('resize',onMove);
   requestAnimationFrame(sweep);   // первый экран проявляется тоже плавно
+})();
+</script>
+<script>
+// Якорь #part-N: часть встаёт сразу под липким прогресс-баром, и бар показывает именно её.
+// Отступ = высота бара + 16 px (бар меняет высоту на телефоне); пересчёт после загрузки и при смене якоря.
+(function(){
+  function fit(){var w=document.querySelector('.progress-wrap');if(!w)return;var m=(w.offsetHeight+16)+'px';
+    document.querySelectorAll('#sections > .section[id]').forEach(function(s){s.style.scrollMarginTop=m;});}
+  function go(){fit();var id=location.hash.slice(1);if(!/^part-\d+$/.test(id))return;var el=document.getElementById(id);if(el)el.scrollIntoView();}
+  addEventListener('load',function(){setTimeout(go,60);});
+  addEventListener('hashchange',go);
+  addEventListener('resize',fit);
 })();
 </script>
 </body>

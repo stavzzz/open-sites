@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ИНТЕНСИВ ИИ-ВИЗАЦИЯ | СВЯЗКА №7. ИИ-БИОХАКЕР: ДНЕВНИК ТЕЛА НА ГОЛОСОВЫХ · CODEX</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #0a0a0f;
+    --bg-card: #12121a;
+    --bg-card-hover: #181825;
+    --border: #1e1e2e;
+    --border-accent: #2a2a3e;
+    --text-primary: #e8e6f0;
+    --text-secondary: #8b879e;
+    --text-muted: #5a5670;
+    --accent: #7c5bf5;
+    --accent-glow: #9d7cff;
+    --accent-soft: rgba(124, 91, 245, 0.12);
+    --green: #34d399;
+    --green-glow: #6ee7b7;
+    --green-soft: rgba(52, 211, 153, 0.1);
+    --amber: #fbbf24;
+    --amber-soft: rgba(251, 191, 36, 0.1);
+    --red-soft: rgba(248, 113, 113, 0.1);
+    --red: #f87171;
+    --radius: 14px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Onest', sans-serif; background: var(--bg-deep); color: var(--text-primary); line-height: 1.65; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+  body::before { content: ''; position: fixed; inset: 0; background-image: radial-gradient(circle at 20% 20%, rgba(124,91,245,0.04) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(52,211,153,0.03) 0%, transparent 50%); pointer-events: none; z-index: 0; }
+  .wrapper { position: relative; z-index: 1; max-width:850px; margin: 0 auto; padding: 40px 20px 80px; }
+
+  .header { text-align: center; margin-bottom: 26px; }
+  .header__badge { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size:14px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-glow); background: var(--accent-soft); border: 1px solid rgba(124,91,245,0.2); padding: 6px 16px; border-radius: 100px; margin-bottom: 24px; animation: fadeDown .6s ease both; }
+  .header__title { font-size:clamp(35px,6vw,50px); font-weight: 800; line-height: 1.15; letter-spacing: -0.5px; margin-bottom: 12px; animation: fadeDown .6s ease .1s both; }
+  .header__title span { background: linear-gradient(135deg, var(--accent-glow), var(--green)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .header__topics { list-style:none; display:flex; flex-direction:column; gap:7px; max-width:575px; margin:16px auto 0; animation:fadeDown .6s ease .3s both; }
+  .header__topics li { font-size:17px; color:var(--text-secondary); display:flex; align-items:flex-start; gap:8px; text-align:left; }
+  .header__topics li::before { content:'→'; color:var(--accent); flex-shrink:0; font-family:'JetBrains Mono',monospace; font-size:14px; margin-top:3px; }
+  .header__subtitle { font-size:19px; color: var(--text-secondary); max-width:625px; margin: 0 auto; animation: fadeDown .6s ease .2s both; }
+
+  .progress-wrap { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 36px; position: sticky; top: 12px; z-index: 10; backdrop-filter: blur(16px); background: rgba(18,18,26,0.92); animation: fadeDown .6s ease .3s both; }
+  .progress-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .progress-label { font-size:16px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; font-family: 'JetBrains Mono', monospace; }
+  .progress-count { font-family: 'JetBrains Mono', monospace; font-size:17.5px; font-weight: 700; color: var(--accent-glow); }
+  .progress-bar { width: 100%; height: 8px; background: var(--border); border-radius: 100px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--green)); border-radius: 100px; transition: width .5s cubic-bezier(.34,1.56,.64,1); width: 0%; }
+
+  .section { margin-bottom: 28px; }
+  .section__header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; padding-left: 2px; }
+  .section__num { font-family: 'JetBrains Mono', monospace; font-size:15px; font-weight: 700; color: var(--accent); background: var(--accent-soft); width:40px; height:40px; display: flex; align-items: center; justify-content: center; border-radius: 8px; flex-shrink: 0; }
+  .section__title { font-size:21px; font-weight: 700; letter-spacing: -0.2px; }
+  .section__card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: border-color .3s; }
+  .section__card:hover { border-color: var(--border-accent); }
+
+  .item { display: flex; align-items: flex-start; gap: 14px; padding: 16px 20px; border-bottom: 1px solid var(--border); transition: background .2s; cursor: pointer; user-select: none; }
+  .item:last-child { border-bottom: none; }
+  .item:hover { background: var(--bg-card-hover); }
+  .item.checked .item__text { color: var(--text-muted); text-decoration: line-through; }
+  .item.checked .item__link { opacity: 0.4; }
+  .item__check { position: relative; width: 22px; height: 22px; flex-shrink: 0; margin-top: 1px; }
+  .item__check input { position: absolute; opacity: 0; width: 100%; height: 100%; cursor: pointer; z-index: 2; }
+  .item__check .cm { width: 22px; height: 22px; border: 2px solid var(--border-accent); border-radius: 6px; display: flex; align-items: center; justify-content: center; transition: all .25s cubic-bezier(.34,1.56,.64,1); }
+  .item__check .cm svg { width: 12px; height: 12px; opacity: 0; transform: scale(0); transition: all .25s cubic-bezier(.34,1.56,.64,1); }
+  .item__check input:checked + .cm { background: var(--green); border-color: var(--green); }
+  .item__check input:checked + .cm svg { opacity: 1; transform: scale(1); }
+  .item__body { flex: 1; min-width: 0; }
+  .item__text { font-size:18px; font-weight: 500; color: var(--text-primary); transition: all .3s; }
+  .item__hint { font-size:16px; color: var(--text-secondary); margin-top: 4px; line-height: 1.6; }
+  .item__hint a { color: var(--accent-glow); text-decoration: none; font-weight: 600; }
+  .item__hint a:hover { text-decoration: underline; }
+  .item__hint strong { color: var(--text-primary); }
+  .item__hint code { font-family:'JetBrains Mono',monospace; font-size:15px; background:rgba(0,0,0,0.35); padding:1px 5px; border-radius:4px; color:var(--green-glow); }
+  .item__link { display: inline-flex; align-items: center; gap: 4px; font-size:16px; font-family: 'JetBrains Mono', monospace; color: var(--accent-glow); text-decoration: none; margin-top: 5px; transition: all .2s; word-break: break-all; }
+  .item__link:hover { color: #bba4ff; text-decoration: underline; }
+  .item__link svg { width: 13px; height: 13px; flex-shrink: 0; }
+  .lnk { display: inline-flex; align-items: center; gap: 4px; font-size:16px; font-family: 'JetBrains Mono', monospace; color: var(--accent-glow); text-decoration: none; word-break: break-all; }
+  .lnk:hover { color: #bba4ff; text-decoration: underline; }
+
+  .note { display: flex; align-items: flex-start; gap: 10px; padding: 14px 20px; font-size:16px; color: var(--text-secondary); line-height: 1.6; border-bottom: 1px solid var(--border); }
+  .note:last-child { border-bottom: none; }
+  .note--warn { background: var(--amber-soft); color: var(--amber); }
+  .note--info { background: var(--accent-soft); }
+  .note--alert { background: var(--red-soft); color: var(--red); }
+  .note--green { background: var(--green-soft); color: var(--green-glow); }
+  .note__icon { flex-shrink: 0; font-size:19px; }
+  .note a { color: var(--accent-glow); text-decoration: none; font-weight: 600; }
+  .note a:hover { text-decoration: underline; }
+  .note strong { color: inherit; }
+  .note code { font-family:'JetBrains Mono',monospace; font-size:15px; background:rgba(0,0,0,0.3); padding:1px 5px; border-radius:4px; }
+  .tg { color: #2dd4bf !important; font-weight: 700; text-decoration: underline; text-decoration-color: rgba(45,212,191,0.4); text-underline-offset: 2px; transition: all .2s; }
+  .tg:hover { color: #5eead4 !important; text-decoration-color: #5eead4; }
+
+  .spoiler { border-bottom: 1px solid var(--border); }
+  .spoiler:last-child { border-bottom: none; }
+  .spoiler summary { padding: 14px 20px; font-size:17px; font-weight: 600; color: var(--text-secondary); cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; transition: color .2s; }
+  .spoiler summary:hover { color: var(--text-primary); }
+  .spoiler summary::before { content: '▸'; font-size:15px; transition: transform .2s; }
+  .spoiler[open] summary::before { transform: rotate(90deg); }
+  .spoiler__content { padding: 0 20px 16px 34px; font-size:16px; color: var(--text-secondary); line-height: 1.7; }
+  .spoiler__content p { margin-bottom: 8px; }
+  .spoiler__content strong { color: var(--text-primary); font-weight: 600; }
+  .spoiler__content code { font-family:'JetBrains Mono',monospace; font-size:15px; background:rgba(0,0,0,0.35); padding:1px 5px; border-radius:4px; color:var(--green-glow); }
+
+  .os-table { width: 100%; font-size:16px; border-collapse: collapse; margin: 8px 0; }
+  .os-table th { text-align: left; font-weight: 600; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size:14px; text-transform: uppercase; letter-spacing: 1px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+  .os-table td { padding: 8px 0; border-bottom: 1px solid var(--border); color: var(--text-secondary); vertical-align: top; }
+  .os-table tr:last-child td { border-bottom: none; }
+  .os-table td:first-child { color: var(--text-primary); font-weight: 500; }
+  .data-table { width:100%; font-size:16px; border-collapse:collapse; }
+  .data-table th { text-align:left; font-weight:600; color:var(--text-muted); font-family:'JetBrains Mono',monospace; font-size:12.5px; text-transform:uppercase; letter-spacing:1.2px; padding:10px 20px; border-bottom:1px solid var(--border); background:rgba(0,0,0,0.2); }
+  .data-table td { padding:11px 20px; border-bottom:1px solid var(--border); color:var(--text-secondary); vertical-align:top; line-height:1.5; }
+  .data-table tr:last-child td { border-bottom:none; }
+  .data-table td:first-child { color:var(--text-primary); font-weight:600; }
+  .data-table code { font-family:'JetBrains Mono',monospace; font-size:15px; background:rgba(0,0,0,0.3); padding:1px 5px; border-radius:4px; color:var(--green-glow); }
+
+  .prompt-block { background:rgba(0,0,0,0.25); border:1px solid var(--border-accent); border-radius:10px; padding:18px 20px; margin:12px 16px; }
+  .prompt-block__title { font-size:16px; font-weight:700; color:var(--accent-glow); margin-bottom:10px; display:flex; align-items:center; gap:8px; font-family:'JetBrains Mono',monospace; text-transform:uppercase; letter-spacing:1px; }
+  .prompt-block__text { font-size:16px; color:var(--text-secondary); line-height:1.7; white-space:pre-wrap; margin-bottom:14px; word-break:break-word; }
+  .btn-copy { display:inline-flex; align-items:center; gap:6px; font-family:'JetBrains Mono',monospace; font-size:14px; font-weight:600; color:var(--accent-glow); background:var(--accent-soft); border:1px solid rgba(124,91,245,0.3); padding:8px 16px; border-radius:8px; cursor:pointer; transition:all .2s; text-transform:uppercase; letter-spacing:1px; }
+  .btn-copy:hover { background:rgba(124,91,245,0.2); border-color:var(--accent); }
+  .btn-copy.copied { color:var(--green); background:var(--green-soft); border-color:rgba(52,211,153,0.3); }
+
+  .code-block { background:rgba(0,0,0,0.4); border:1px solid var(--border-accent); border-radius:10px; padding:16px 20px; margin:12px 16px; font-family:'JetBrains Mono',monospace; font-size:15px; color:var(--green-glow); line-height:1.8; white-space:pre-wrap; word-break:break-all; overflow-x:auto; }
+  .code-block__label { font-size:12.5px; color:var(--text-muted); text-transform:uppercase; letter-spacing:1.5px; margin-bottom:8px; display:block; }
+  .code-block .btn-copy { margin-top:12px; }
+  .cmd-copy { background:rgba(0,0,0,0.35); border:1px solid var(--border-accent); border-radius:8px; padding:10px 14px; margin:8px 0; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .cmd-copy__text { font-family:'JetBrains Mono',monospace; font-size:15px; color:var(--green-glow); line-height:1.6; word-break:break-all; flex:1; white-space:pre-wrap; }
+  .cmd-copy .btn-copy { flex-shrink:0; padding:5px 12px; font-size:12.5px; }
+
+  .btn-dl { display:inline-flex; align-items:center; gap:7px; font-family:'Onest',sans-serif; font-size:16px; font-weight:600; color:var(--accent-glow); background:var(--accent-soft); border:1px solid rgba(124,91,245,0.35); padding:9px 18px; border-radius:10px; text-decoration:none; transition:all .2s; cursor:pointer; }
+  .btn-dl:hover { background:rgba(124,91,245,0.2); border-color:var(--accent); }
+
+  .section-divider { text-align:center; margin:48px 0 32px; padding:0 20px; }
+  .section-divider__line { height:1px; background:linear-gradient(90deg,transparent,var(--accent),transparent); margin-bottom:20px; }
+  .section-divider__title { font-family:'JetBrains Mono',monospace; font-size:14px; font-weight:700; color:var(--accent-glow); text-transform:uppercase; letter-spacing:3px; }
+
+  .footer { text-align: center; margin-top: 48px; }
+  .footer__done { display: none; background: var(--green-soft); border: 1px solid rgba(52,211,153,0.25); border-radius: var(--radius); padding: 32px 24px; margin-bottom: 24px; }
+  .footer__done.visible { display: block; animation: popIn .5s cubic-bezier(.34,1.56,.64,1) both; }
+  .footer__done-emoji { font-size:60px; margin-bottom: 10px; }
+  .footer__done-text { font-size:27.5px; font-weight: 800; color: var(--green); margin-bottom: 6px; }
+  .footer__done-sub { font-size:19px; color: var(--text-secondary); }
+  .footer__contact { font-size:17.5px; color: var(--text-secondary); margin-bottom: 20px; }
+  .footer__contact a { color: #2dd4bf; text-decoration: underline; text-decoration-color: rgba(45,212,191,0.4); font-weight: 700; }
+  .btn-reset { background: none; border: 1px solid var(--border); color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size:15px; padding: 8px 20px; border-radius: 100px; cursor: pointer; transition: all .2s; }
+  .btn-reset:hover { border-color: var(--red); color: var(--red); }
+  .footer__final-part3 { background:linear-gradient(135deg,rgba(251,191,36,0.08),rgba(219,39,119,0.08)); border:1px solid rgba(251,191,36,0.25); border-radius:var(--radius); padding:34px 24px; margin-bottom:24px; text-align:center; position:relative; overflow:hidden; }
+  .footer__final-part3::before { content:''; position:absolute; inset:0; background:radial-gradient(circle at 20% 0%, rgba(251,191,36,0.12), transparent 50%), radial-gradient(circle at 80% 100%, rgba(219,39,119,0.12), transparent 50%); pointer-events:none; }
+  .footer__final-emoji { font-size:67.5px; margin-bottom:12px; line-height:1; position:relative; }
+  .footer__final-text { font-size:30px; font-weight:800; background:linear-gradient(90deg,#fbbf24,#db2777); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:10px; letter-spacing:-0.4px; position:relative; }
+  .footer__final-sub { font-size:19px; color:var(--text-secondary); line-height:1.6; max-width:700px; margin:0 auto; position:relative; }
+
+  #confetti-canvas { position: fixed; inset: 0; z-index: 9999; pointer-events: none; }
+
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes popIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+
+  .item { cursor: default; }
+  .item__body { pointer-events: none; user-select: text; }
+  .item__body a, .item__body .item__link, .item__body .lnk, .item__body .tg,
+  .item__body .cmd-copy, .item__body .btn-copy { pointer-events: auto !important; cursor: pointer !important; }
+  .item__check { pointer-events: auto; cursor: pointer; }
+  .item__check:hover { cursor: pointer; }
+  .cm { cursor: pointer; }
+
+  @media (max-width: 480px) {
+    .wrapper { padding: 28px 14px 60px; }
+    .item { padding: 14px 16px; gap: 12px; }
+    .note { padding: 12px 16px; }
+    .spoiler summary { padding: 12px 16px; }
+    .spoiler__content { padding: 0 16px 14px 28px; }
+    .progress-wrap { padding: 16px 18px; top: 8px; }
+    .cmd-copy { padding:8px 12px; flex-direction:column; align-items:flex-start; }
+    .data-table th,.data-table td { padding:8px 14px; }
+    .prompt-block { margin:10px 12px; }
+    .code-block { margin:10px 12px; font-size:12px; }
+  }
+  .header__time{display:inline-flex;align-items:center;justify-content:center;margin-top:20px;font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:1;color:var(--text-muted);border:1px solid var(--border);padding:10px 18px;border-radius:100px;animation:fadeDown .6s ease .35s both;}
+  .reveal{opacity:0;transform:translateY(16px);}
+  .reveal.is-in{opacity:1;transform:none;transition:opacity .55s ease,transform .55s ease;}
+  @media (prefers-reduced-motion:reduce){.reveal,.reveal.is-in{opacity:1;transform:none;transition:none;}}
+  @media print{.reveal{opacity:1;transform:none;}}
+
+/* --- оформление связок по образцу урока «Инфраструктура и вайб-кодинг» (10.12.2026) --- */
+.header__goal{max-width:640px;margin:20px auto 0;padding:18px 24px;background:var(--green-soft);border:1px solid rgba(52,211,153,0.25);border-radius:var(--radius);text-align:left;animation:fadeDown .6s ease .25s both;}
+.header__goal-label{display:block;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);margin-bottom:10px;}
+.header__goal-list{list-style:none;display:flex;flex-direction:column;gap:7px;margin:0;padding:0;}
+.header__goal-list li{font-size:17px;color:var(--text-primary);line-height:1.5;display:flex;align-items:flex-start;gap:9px;}
+.header__goal-list li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0;line-height:1.5;}
+.header__time{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:24px;font:500 14px/1.5 'Onest',sans-serif;color:#aaa5bb;animation:fadeDown .6s ease .35s both;}
+.route{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:24px 0 0;padding:0;animation:fadeDown .6s ease .3s both;}
+.route li{display:inline-flex;align-items:center;gap:8px;color:#aaa5bb;font:500 13px/1.5 'JetBrains Mono',monospace;}
+.route li > span{padding:6px 12px;border-radius:8px;border:1px solid var(--border-accent);background:var(--bg-card);}
+.route li + li::before{content:'➜';color:#aa90ff;}
+@media (prefers-reduced-motion:reduce){.route,.header__time,.header__goal{animation:none;}}
+.footer__contact { font-size:17.5px; color: var(--text-secondary); margin-bottom: 24px; }
+.footer__contact p { margin: 0 auto 12px; max-width: 640px; line-height: 1.6; text-wrap: balance; }
+.footer__contact .footer__q { color: var(--text-primary); font-weight: 700; font-size: 20px; }
+.footer__contact .footer__bye { margin-bottom: 0; }
+.footer__tg { white-space: nowrap; }
+@media (max-width: 360px) { .footer__tg { white-space: normal; } }
+.footer__contact a { color: #2dd4bf; text-decoration: underline; text-decoration-color: rgba(45,212,191,0.4); text-underline-offset: 2px; font-weight: 700; transition: color .2s, text-decoration-color .2s; }
+.footer__contact a:hover, .footer__contact a:focus-visible { color: #5eead4; text-decoration-color: #5eead4; }
+.item { user-select: text; -webkit-user-select: text; }
+.item__body { pointer-events: auto; user-select: text; -webkit-user-select: text; }
+.item__check { user-select: none; -webkit-user-select: none; }
+.setup-ref { display:block; margin-top:8px; }
+/* на телефоне липкий прогресс-бар выше: якорь #part-N не должен прятать заголовок части под ним */
+#sections > .section[id] { scroll-margin-top: 160px; }
+@media (max-width:480px){ #sections > .section[id] { scroll-margin-top: 250px; } }
+</style>
+<link rel="stylesheet" href="../../assets/intensiv/setup-extras.css?v=20261210e">
+<script src="../../assets/intensiv/setup-extras.js?v=20261210e" defer></script>
+</head>
+<body>
+<canvas id="confetti-canvas"></canvas>
+<div class="wrapper">
+  <header class="header">
+    <div class="header__badge">ИИ-ВИЗАЦИЯ · ПОТОК 5 · СВЯЗКА 7</div>
+    <h1 class="header__title">ИИ-БИОХАКЕР: дневник тела на&nbsp;<span>голосовых</span></h1>
+    <div class="header__goal">
+      <span class="header__goal-label">Что получите в итоге</span>
+      <ul class="header__goal-list">
+      <li>Говорите боту «съел 180&nbsp;грамм куриной грудки и&nbsp;салат» — он&nbsp;сам разберёт речь</li>
+      <li>Считает КБЖУ и&nbsp;21&nbsp;микронутриент по&nbsp;государственной базе продуктов USDA</li>
+      <li>Фото тарелки: модель определяет блюдо и&nbsp;вес, цифры всё равно берутся из&nbsp;базы</li>
+      <li>Сон, восстановление и&nbsp;нагрузка подтягиваются с&nbsp;фитнес-браслета сами</li>
+      <li>Раз в&nbsp;день объясняет человеческим языком, что происходит с&nbsp;телом</li>
+      <li>Шесть агентов OpenClaw с&nbsp;разной глубиной размышления, 916&nbsp;автотестов</li>
+      </ul>
+    </div>
+    <ol class="route" aria-label="Маршрут связки">
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-1" aria-describedby="route-tip-1">Telegram</button><span class="term-definition" id="route-tip-1" role="tooltip" hidden>Говорите боту, что съели, выпили и как тренировались.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-2" aria-describedby="route-tip-2">OpenClaw</button><span class="term-definition" id="route-tip-2" role="tooltip" hidden>Мозг связки: шесть агентов с разной глубиной размышления.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-3" aria-describedby="route-tip-3">USDA</button><span class="term-definition" id="route-tip-3" role="tooltip" hidden>Бесплатная государственная база продуктов США: КБЖУ и микронутриенты.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-4" aria-describedby="route-tip-4">OpenRouter</button><span class="term-definition" id="route-tip-4" role="tooltip" hidden>Платный ключ для агента-критика, который проверяет выводы.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-5" aria-describedby="route-tip-5">Groq · по желанию</button><span class="term-definition" id="route-tip-5" role="tooltip" hidden>Бесплатно переводит голосовые в текст.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-6" aria-describedby="route-tip-6">WHOOP · по желанию</button><span class="term-definition" id="route-tip-6" role="tooltip" hidden>Фитнес-браслет: сон, восстановление и нагрузка.</span></span></li>
+    </ol>
+    <div class="header__time"><span aria-hidden="true">⏳</span> Время прохождения: 2–3 часа</div>
+  </header>
+
+  <div class="progress-wrap">
+    <div class="progress-top">
+      <span class="progress-label">Прогресс по уроку: Связка №7. ИИ-БИОХАКЕР: дневник тела на голосовых · Codex</span>
+      <span class="progress-count" id="progressCount">0 / 0</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+
+  <div id="sections">
+
+    <div class="section" id="part-1">
+      <div class="section__header"><div class="section__num">01</div><div class="section__title">Зачем это нужно</div></div>
+      <div class="section__card">
+        <div class="note note--info"><span class="note__icon">🎯</span><span>Любой дневник питания умирает на&nbsp;третий день: искать продукт в&nbsp;списке, выбирать граммовку, тыкать в&nbsp;формы — на&nbsp;это никого не&nbsp;хватает. Здесь вы&nbsp;<strong>просто говорите</strong>, как рассказали&nbsp;бы другу, а&nbsp;всё остальное делает бот.</span></div>
+
+        <div class="note"><span class="note__icon">🍽</span><span><strong>Что вы делаете:</strong><br>
+        •&nbsp;Наговариваете голосовое: «на&nbsp;обед был суп и&nbsp;два куска хлеба»<br>
+        •&nbsp;Или кидаете фото тарелки, когда лень описывать словами<br>
+        •&nbsp;Пишете «выпил 500&nbsp;мл» — вода уходит в&nbsp;счётчик дня<br>
+        •&nbsp;Утром получаете разбор: что было вчера и&nbsp;что с&nbsp;этим делать сегодня</span></div>
+
+        <div class="note note--green"><span class="note__icon">🧬</span><span><strong>Это седьмой сотрудник вашего AI-офиса</strong> — и&nbsp;первый, который работает не&nbsp;на&nbsp;бизнес, а&nbsp;на&nbsp;вас лично. Секретарь ведёт календарь, финансист считает деньги, а&nbsp;биохакер следит за&nbsp;тем единственным активом, который нельзя купить заново.</span></div>
+
+        <div class="note note--warn"><span class="note__icon">🧭</span><span><strong>Главный принцип связки, ради которого её&nbsp;стоит собрать:</strong> модель <strong>ничего не&nbsp;считает</strong>. Она отвечает ровно на&nbsp;два вопроса — «что человек сказал» и&nbsp;«как это объяснить». Калории, пороги, содержимое карточек и&nbsp;вся арифметика — обычный код, покрытый тестами. Запись воды делает регулярка, а&nbsp;не&nbsp;модель: фраза «выпил 500&nbsp;мл» превращается в&nbsp;строку базы кодом, и&nbsp;карточка показывает то, что реально записано.</span></div>
+      </div>
+    </div>
+
+    <div class="section" id="part-2">
+      <div class="section__header"><div class="section__num">02</div><div class="section__title">Что нужно иметь до старта</div></div>
+      <div class="section__card">
+
+        <div class="note note--info"><span class="note__icon">💡</span><span>Почти всё из&nbsp;этого списка вы&nbsp;уже настраивали на&nbsp;курсе. Новый здесь один пункт — бесплатный ключ USDA, им&nbsp;занимается <a href="#part-4">часть&nbsp;4</a>.</span></div>
+
+
+        <div class="item" data-key="pre-cc"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Codex</div>
+            <div class="item__hint">Работает в&nbsp;VS&nbsp;Code и&nbsp;открыт в&nbsp;папке вашего бизнеса: там лежит папка openclaw-bot с&nbsp;данными сервера.<span class="setup-ref">Настраивали в уроке «Инфраструктура и вайб-кодинг»: <a href="../setup-codex/#part-1">часть&nbsp;1</a>.</span></div>
+          </div>
+        </div>
+
+        <div class="item" data-key="pre-vps"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Сервер VPS с Docker</div>
+            <div class="item__hint">Тот&nbsp;же, что и&nbsp;в&nbsp;прошлых связках. На&nbsp;нём поднимутся два контейнера: сам бот и&nbsp;база Postgres. Хватит 2&nbsp;ГБ памяти. Если Docker на&nbsp;сервере нет, Codex поставит его после вашего «да».<span class="setup-ref">Настраивали в уроке «Инфраструктура и вайб-кодинг»: <a href="../setup-codex/#part-5">часть&nbsp;5</a>.</span></div>
+          </div>
+        </div>
+
+        <div class="item" data-key="pre-openclaw"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">OpenClaw с подключённой подпиской</div>
+            <div class="item__hint">Здесь он&nbsp;<strong>обязателен</strong> и&nbsp;работает мозгом связки: бот ходит в&nbsp;модель только через локальный gateway. Проверьте, что он&nbsp;жив, — в&nbsp;<a href="#part-5">части&nbsp;5</a> мы&nbsp;заведём в&nbsp;нём шесть агентов.<span class="setup-ref">Настраивали в уроке «Инфраструктура и вайб-кодинг»: <a href="../setup-codex/#part-6">часть&nbsp;6</a>.</span></div>
+          </div>
+        </div>
+
+        <div class="item" data-key="pre-usda"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Ключ USDA — им считается еда</div>
+            <div class="item__hint"><strong>Полностью бесплатный</strong>. Государственная база продуктов США: именно она знает, сколько в&nbsp;продукте белка, железа и&nbsp;магния. Как получить — <strong><a href="#part-4">часть&nbsp;4</a></strong>.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="pre-openrouter"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Ключ OpenRouter — им работает агент-критик <strong>(платный)</strong></div>
+            <div class="item__hint">Единственный агент, который идёт <strong>не&nbsp;через вашу подписку</strong>: критик специально живёт на&nbsp;модели другого семейства, и&nbsp;за&nbsp;его вызовы платите отдельно. Зовётся он&nbsp;редко — раз в&nbsp;сутки на&nbsp;утреннем прогреве и&nbsp;на&nbsp;спорной записи еды. <strong>Не&nbsp;хотите платить</strong> — поставьте <code>INSIGHT_ENABLED=false</code> и&nbsp;<code>FOOD_CRITIC_ENABLED=false</code>: бот работает, но&nbsp;без ночного инсайта и&nbsp;проверки записей еды. Codex выставит оба флага сам. Ключ в&nbsp;чат не&nbsp;вставляйте: Codex даст команду со&nbsp;скрытым вводом.</div>
+            <a href="https://openrouter.ai/keys" target="_blank" class="item__link" onclick="event.stopPropagation()">openrouter.ai/keys</a>
+          </div>
+        </div>
+
+        <div class="item" data-key="pre-groq"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Ключ Groq — им распознаётся голос (по желанию)</div>
+            <div class="item__hint">Тот&nbsp;же ключ, что вы&nbsp;получили в&nbsp;уроке «Инфраструктура»: он&nbsp;уже лежит на&nbsp;сервере, Codex возьмёт его оттуда сам. Без него связка работает — просто голосовые не&nbsp;распознаются, и&nbsp;еду придётся писать текстом. Бесплатного тарифа хватает с&nbsp;запасом.<span class="setup-ref">Настраивали в уроке «Инфраструктура и вайб-кодинг»: <a href="../setup-codex/#part-6">часть&nbsp;6</a>.</span></div>
+            <a href="https://console.groq.com/keys" target="_blank" class="item__link" onclick="event.stopPropagation()">console.groq.com/keys</a>
+          </div>
+        </div>
+
+        <div class="item" data-key="pre-whoop"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Фитнес-браслет WHOOP (по желанию)</div>
+            <div class="item__hint">Даёт сон, восстановление и&nbsp;нагрузку — без него бот считает еду и&nbsp;воду, а&nbsp;разделы про восстановление просто не&nbsp;показываются. Подключение — <strong><a href="#part-7">часть&nbsp;7</a></strong>, его&nbsp;спокойно можно отложить на&nbsp;потом.</div>
+          </div>
+        </div>
+
+        <div class="note note--green"><span class="note__icon">📌</span><span><strong>Это настроим дальше по&nbsp;чек-листу, заранее ничего делать не&nbsp;нужно:</strong><br>
+        •&nbsp;<strong>Telegram-бот</strong> — заводим нового, отдельно под&nbsp;биохакера <span style="opacity:.6">(<a href="#part-3">часть&nbsp;3</a>, по&nbsp;промпту)</span><br>
+        •&nbsp;<strong>База Postgres</strong> — поднимется в&nbsp;докере сама <span style="opacity:.6">(<a href="#part-3">часть&nbsp;3</a>, по&nbsp;промпту)</span><br>
+        •&nbsp;<strong>Шесть агентов в&nbsp;OpenClaw</strong> — Codex заводит их по&nbsp;образцам из&nbsp;репозитория <span style="opacity:.6">(<a href="#part-5">часть&nbsp;5</a>)</span></span></div>
+      </div>
+    </div>
+
+    <div class="section" id="part-3">
+      <div class="section__header"><div class="section__num">03</div><div class="section__title">Репозиторий и главный промпт</div></div>
+      <div class="section__card">
+
+        <div class="note note--info"><span class="note__icon">📦</span><span>Весь код, тесты и&nbsp;документация лежат в&nbsp;репозитории. Вы&nbsp;отдаёте ссылку и&nbsp;промпт в&nbsp;Codex, он&nbsp;делает всё по&nbsp;инструкции и&nbsp;ведёт вас за&nbsp;руку.</span></div>
+
+        <div class="item" data-key="repo-open"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Открыть репозиторий связки</div>
+            <div class="item__hint">Ссылка понадобится в&nbsp;промпте ниже. Если она отвечает 404 — репозиторий ещё не&nbsp;открыт, напишите мне.</div>
+            <a href="https://github.com/stavzzz/svyazka-7" target="_blank" class="item__link" onclick="event.stopPropagation()">Репозиторий связки 7</a>
+          </div>
+        </div>
+
+        <div class="note note--info"><span class="note__icon">🧠</span><span><strong>Как устроен биохакер внутри.</strong><br><br>Это&nbsp;<strong>самописный код</strong> на&nbsp;вашем сервере: Телеграм-бот на&nbsp;Node&nbsp;22 и&nbsp;база Postgres рядом. Модель зовётся только там, где без неё нельзя: <strong>разобрать речь</strong> («съел 180&nbsp;грамм грудки» → продукт и&nbsp;граммы), <strong>посмотреть на&nbsp;фото</strong> и&nbsp;оценить вес порции, <strong>объяснить словами</strong> утренний разбор.<br><br>Всё остальное считает код: ищет продукт в&nbsp;базе USDA, складывает КБЖУ и&nbsp;микронутриенты за&nbsp;день, ведёт воду и&nbsp;тренировки, решает, что показать в&nbsp;карточке, и&nbsp;рисует её&nbsp;по&nbsp;одному стандарту. Поэтому карточка выглядит одинаково каждый день, а&nbsp;не&nbsp;как модель сегодня придумала.<br><br><strong>Где что оказывается.</strong> Вся история хранится в&nbsp;вашей базе Postgres на&nbsp;вашем сервере. Но&nbsp;часть данных по&nbsp;делу уходит наружу: в&nbsp;модель через OpenClaw — возраст, масса, талия, восстановление, сон, HRV, пульс покоя, история еды и&nbsp;микронутриенты; голосовые — в&nbsp;Groq; фото — модели зрения; названия продуктов — в&nbsp;базу USDA; проверка выводов — в&nbsp;OpenRouter. Отключается флагами <code>INSIGHT_ENABLED=false</code> и&nbsp;<code>FOOD_CRITIC_ENABLED=false</code>; без ключа Groq голос не&nbsp;уходит никуда.</span></div>
+
+        <div class="note note--warn"><span class="note__icon">⚠</span><span>Перед промптом получите ключ USDA (<a href="#part-4">часть&nbsp;4</a>) и&nbsp;убедитесь, что OpenClaw на&nbsp;сервере жив. Без ключа промпт дойдёт до&nbsp;еды и&nbsp;встанет.</span></div>
+
+        <div class="prompt-block">
+          <div class="prompt-block__title">📋 Промпт: собрать ИИ-БИОХАКЕРА (в Codex)</div>
+          <div class="prompt-block__text" id="promptMain">Ты разворачиваешь мне личного агента здоровья: Телеграм-бот, который считает еду по голосу и фото, ведёт воду и тренировки и раз в день объясняет, что происходит с телом. Готовый код, тесты и документация лежат здесь: https://github.com/stavzzz/svyazka-7 — с нуля ничего не пиши, работай с этим репозиторием.
+
+МОЙ СЕРВЕР: его настроил скилл openclaw-install в уроке «Инфраструктура и вайб-кодинг». Данные установки лежат в папке openclaw-bot в этой папке проекта: SSH-алиас (SSH_ALIAS), мой Telegram ID (OWNER_TG_ID) и почта Google (OWNER_GMAIL) — в openclaw-bot/vars.env, история установки — в openclaw-bot/JOURNAL.md. Вход по ключу, пароль не нужен. OpenClaw работает от пользователя openclaw (/home/openclaw/.openclaw), его секреты лежат в /home/openclaw/.openclaw/.env. Команды OpenClaw запускай только от пользователя openclaw через помощник OC из /root/oc-install/server/lib.sh, никогда не как root. Подписка ChatGPT уже подключена, модель openai/gpt-6.2-sol: заново не логинь и модель не меняй. Основного бота не ломай: его модель, allowlist, правила и запреты (tools.deny, configWrites) не трогай; для связки заводи отдельного агента (и отдельный аккаунт канала, только если связке он нужен по шагам ниже), как требует документация, а перед правкой openclaw.json делай резервную копию. Пользуйся скиллами openclaw-install и openclaw-docs: команды и ключи конфигурации сверяй по документации, не выдумывай. README репозитория писался для прошлых потоков: если там другая модель (gpt-5.x), пути /root/.openclaw или gateway.auth.token прямо в конфиге — делай по-нашему: модель openai/gpt-6.2-sol, пути /home/openclaw/.openclaw, токен gateway бери из .env OpenClaw, переменная OPENCLAW_GATEWAY_TOKEN (в openclaw.json только ссылка на неё). HTTP-эндпоинт /v1/chat/completions у gateway на штатной установке выключен: если он нужен связке, включай его через OC после резервной копии, а gateway оставь слушать только 127.0.0.1.
+
+СЕКРЕТЫ: токены и ключи никогда не проходят через чат. Не проси их у меня и не выводи на экран ни значения, ни куски. Если нужно, чтобы я ввёл секрет, дай одну команду для терминала VS Code со скрытым вводом (macOS: read -rs, Windows PowerShell: Read-Host -AsSecureString): она передаёт значение через stdin ssh, обновляет в .env на сервере только нужную переменную (остальные строки не трогает, права 600) и показывает только число байт; в PowerShell SecureString преобразуй внутри самой команды, как в фазе 1 скилла openclaw-install.
+
+Веди меня по шагам. Я новичок: перед каждым шагом одной фразой скажи, что делаешь. После каждого шага показывай результат и жди подтверждения.
+
+Шаг 1. Проверь, что сервер жив и OpenClaw работает, основной бот отвечает. Проверь, есть ли Docker: урок «Инфраструктура» его не ставил. Если Docker нет, покажи план установки из официального репозитория Docker для Ubuntu 24.04 и жди моего «да». Склонируй репозиторий в /root/bio — дальше все команды выполняй оттуда. Прочитай /root/bio/README.md целиком — там архитектура, порядок запуска и объяснение, почему модель ничего не считает. Заодно покажи мне, что лежит в папках bot/src, prompts и openclaw, чтобы я понимал, где что.
+
+Шаг 2. Заведи Telegram-бота: нужен НОВЫЙ бот отдельно под биохакера, даже если у меня уже есть другие. Продиктуй, что нажимать в @BotFather (/newbot, имя, username). Токен я введу командой со скрытым вводом прямо в .env бота; в OpenClaw этого бота не добавляй, если README этого не требует. Мой Telegram id (OWNER_CHAT_ID) возьми из openclaw-bot/vars.env (OWNER_TG_ID); если его там нет, подскажи написать @userinfobot. Задай его явно: тогда работать с ботом смогу только я. Постороннему он отвечает одной строкой «Это персональный бот» и больше ничего не делает — ни записей, ни разборов. Данные тела не показывают случайным людям.
+
+Шаг 3. Дополни существующий /root/bio/bot/.env по образцу .env.example, сохранив уже введённый токен бота; копировать .env.example поверх .env нельзя. Впиши: мой id, адрес gateway OpenClaw, пароль базы (сгенерируй сам, не выводи). Токен gateway и ключ Groq для голосовых скопируй на сервере из .env OpenClaw, не выводя на экран. Если ключа Groq там нет, оставь GROQ_API_KEY пустым: еду тогда пишем текстом. Ключ USDA (я получил его в части 4) я введу командой со скрытым вводом. Каждая строка в образце подписана — читай подписи, а не угадывай. Файл .env в git не коммить никогда. Значения массы, калоража, воды и часового пояса в образце — это ЗАПАСНЫЕ ориентиры на случай пустого профиля, а не чьи-то настоящие настройки: как только я задам своё в боте на шаге 7, считаться будет от моих данных.
+
+Шаг 4. Заведи агентов в OpenClaw скриптами из папки /root/bio/infra: bio-brain (разбор речи и чат), bio-vision (фото еды), bio-coach (разборы дня и недели), bio-eat («что съесть сейчас»), bio-critic (проверяет выводы, идёт через платный OpenRouter). Шестого агента bio-analyst (подробный анализ приёма и дня) заводит свой скрипт openclaw-add-analyst-agent.sh — он лежит там же. Это образцы конфигурации, а не готовые установщики: они писались под OpenClaw от root (/root/.openclaw и системный сервис), поэтому как есть их не запускай. SOUL каждого агента клади в его рабочий каталог от пользователя openclaw (помощник put из /root/oc-install/server/lib.sh), конфигурацию применяй через OC с резервной копией openclaw.json и проверкой конфига, потом перезапусти gateway и убедись, что основной бот отвечает. Модель всех агентов, кроме критика, — openai/gpt-6.2-sol. Критик должен быть на МОДЕЛИ ДРУГОГО СЕМЕЙСТВА через OpenRouter — в этом весь смысл: проверять текст тем же мозгом, что его написал, значит проверять его же слепые пятна. Ключ OpenRouter я введу командой со скрытым вводом в .env OpenClaw. Если я не хочу платить за критика, поставь INSIGHT_ENABLED=false и FOOD_CRITIC_ENABLED=false и критика не заводи: тогда обязательных агентов пять. После настройки каждого агента проверь, что он реально отвечает, а не просто создан.
+
+Шаг 5. Попроси меня открыть нового бота в Telegram и нажать Start. Подними базу и бота: cd /root/bio/bot &amp;&amp; docker compose up -d --build (файл Compose лежит в папке bot). Миграции бот накатывает сам при старте — отдельно их прогонять не нужно. Убедись, что база поднялась ПУСТОЙ: в ней не должно быть ни одной чужой записи, профиль и замеры я заполню сам. Покажи мне лог старта бота: там должно быть имя моего бота. Контейнер, падающий по кругу, между падениями выглядит работающим — проверяй docker ps и логи, а не «сервис запущен».
+
+Шаг 6. Прогони автотесты из репозитория (cd bot &amp;&amp; npm install &amp;&amp; npm test) и покажи результат таблицей. Ожидается ноль упавших за пару секунд, падать не должно ничего. Тесты не ходят в сеть и не трогают базу, так что гонять их можно сколько угодно.
+
+Шаг 7. Проверим живьём. Я пишу боту /profile — заполняю пол, рост и дату рождения, потом /mission — пишу свою большую цель. Проведи меня по кругу и объясни, зачем цель: от неё агент меряет каждый совет, и подставлять чужую он не должен. Затем я наговариваю голосовое про еду (если ключа Groq нет — пишу тот же приём пищи текстом) — проверь, что бот разобрал речь, нашёл продукты и собрал карточку приёма.
+
+Шаг 8. Проверь фото и воду. Я присылаю фото тарелки: бот должен назвать блюдо, оценить вес порции и посчитать КБЖУ по базе, а не «на глаз». Потом пишу «выпил 500 мл» — вода должна попасть в счётчик дня одной записью, без дублей.
+
+Шаг 9. Браслет WHOOP — только если он у меня есть, иначе пропусти и оставь WHOOP_ENABLED=false. Для вебхуков нужен публичный HTTPS-адрес: урок «Инфраструктура» не ставил Caddy, а файрвол пускает только SSH. Покажи план (домен, Caddy, порты 80 и 443) и жди моего «да». Проведи регистрацию приложения: адрес обратного вызова https://&lt;домен&gt;/whoop/callback (WHOOP_REDIRECT_URI), вебхук https://&lt;домен&gt;/whoop/webhook, Caddy проксирует оба пути на 127.0.0.1:8091 (HTTP_PORT бота). Ключи WHOOP я введу командой со скрытым вводом. Поставь WHOOP_ENABLED=true, пересоздай контейнер бота и скажи мне написать боту команду /whoop_connect — он пришлёт одноразовую ссылку авторизации на 10 минут. Проверь, что история подтянулась, а вебхуки приходят.
+
+Шаг 10. Расскажи мне человеческим языком, что получилось: какие команды есть в меню, что приходит утром само, где лежат данные и как их забрать или удалить целиком. И честно скажи, чего этот агент делать НЕ будет. Без браслета утренняя карточка сама не приходит: еду и воду за день показывает команда /day. В конце допиши в openclaw-bot/JOURNAL.md короткую запись: что поставлено для связки 7 и где лежит.</div>
+          <button class="btn-copy" onclick="copyBlock('promptMain', this)">📋 Копировать промпт</button>
+        </div>
+
+        <div class="item" data-key="repo-prompt"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Отдать промпт Codex и пройти шаги 1–6</div>
+            <div class="item__hint">Дальше он&nbsp;ведёт сам. Доступ к&nbsp;серверу у&nbsp;него уже есть, а&nbsp;токен бота и&nbsp;ключи вы&nbsp;введёте командой со&nbsp;скрытым вводом, которую он&nbsp;даст. Продолжайте по&nbsp;промпту до&nbsp;шага&nbsp;10.</div>
+          </div>
+        </div>
+
+        <div class="note note--green"><span class="note__icon">🧾</span><span><strong>Что стоит утащить себе из&nbsp;этого кода, даже если бот не&nbsp;нужен:</strong> все промпты лежат в&nbsp;одном файле и&nbsp;выгружаются в&nbsp;<code>.md</code> тестом-сторожом. Сторож сверяет файлы с&nbsp;кодом и&nbsp;падает при&nbsp;любом расхождении, поэтому документация промптов всегда совпадает с&nbsp;тем, что реально уходит в&nbsp;модель.</span></div>
+      </div>
+    </div>
+
+    <div class="section" id="part-4">
+      <div class="section__header"><div class="section__num">04</div><div class="section__title">USDA: бесплатный ключ на еду</div></div>
+      <div class="section__card">
+
+        <div class="note note--info"><span class="note__icon">🥗</span><span>FoodData Central — государственная база продуктов США. Именно она знает точные КБЖУ и&nbsp;микронутриенты. <strong>Ключ бесплатный, карта не&nbsp;нужна</strong>, выдаётся мгновенно.</span></div>
+
+        <div class="item" data-key="usda-key"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Получить ключ USDA FoodData Central</div>
+            <div class="item__hint">Форма на&nbsp;одну страницу: имя и&nbsp;почта. Ключ придёт письмом сразу. Сохраните его в&nbsp;менеджер паролей. На&nbsp;шаге&nbsp;3 промпта Codex даст команду со&nbsp;скрытым вводом: ключ вводите только в&nbsp;неё.</div>
+            <a href="https://fdc.nal.usda.gov/api-key-signup" target="_blank" class="item__link" onclick="event.stopPropagation()">fdc.nal.usda.gov/api-key-signup</a>
+          </div>
+        </div>
+
+        <div class="note note--warn"><span class="note__icon">🔑</span><span>Без своего ключа код возьмёт <code>DEMO_KEY</code> — он&nbsp;работает, но&nbsp;упирается в&nbsp;жёсткий лимит запросов и&nbsp;начнёт отваливаться на&nbsp;втором десятке продуктов. Пять минут на&nbsp;форму экономят вечер разбирательств.</span></div>
+
+        <details class="spoiler">
+          <summary>Почему еду считает база, а не модель</summary>
+          <div class="spoiler__content">
+            <p><strong>Модель оценивает, база знает.</strong> Спросите у&nbsp;любой языковой модели, сколько калорий в&nbsp;150&nbsp;граммах гречки, — она ответит правдоподобно и&nbsp;каждый раз чуть иначе. Для&nbsp;дневника это&nbsp;яд: цифры не&nbsp;сходятся сами с&nbsp;собой, и&nbsp;динамику за&nbsp;месяц смотреть бессмысленно.</p>
+            <p><strong>Поэтому разделение жёсткое.</strong> Модель говорит «это варёная гречка, 150&nbsp;грамм». Дальше код идёт в&nbsp;USDA и&nbsp;берёт числа оттуда. Одинаковый ответ сегодня, завтра и&nbsp;через год.</p>
+            <p><strong>Сухое против готового.</strong> Самая частая ошибка любого счётчика еды: «71&nbsp;грамм сухой гречки, я&nbsp;её&nbsp;варю» — если взять готовую, цифры уедут втрое. В&nbsp;коде на&nbsp;это стоит отдельное правило и&nbsp;отдельные тесты.</p>
+            <p><strong>Найденное запоминается.</strong> Один раз опознанный продукт кладётся в&nbsp;словарь и&nbsp;в&nbsp;следующий раз находится мгновенно и&nbsp;бесплатно.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <div class="section" id="part-5">
+      <div class="section__header"><div class="section__num">05</div><div class="section__title">Шесть агентов в OpenClaw</div></div>
+      <div class="section__card">
+
+        <div class="note note--info"><span class="note__icon">🧩</span><span>Агенты разделены не&nbsp;для&nbsp;красоты. У&nbsp;них <strong>разная глубина размышления</strong>, а&nbsp;она стоит секунд: одному нужно думать про дистанцию в&nbsp;тридцать лет, другому — просто разобрать фразу.</span></div>
+
+        <table class="data-table">
+          <tr><th>Агент</th><th>Что делает</th><th>Размышление</th></tr>
+          <tr><td><code>bio-brain</code></td><td>Разбор речи, перевод названий еды, чат</td><td>обычное</td></tr>
+          <tr><td><code>bio-vision</code></td><td>Фото еды: что на тарелке и сколько грамм</td><td>максимальное</td></tr>
+          <tr><td><code>bio-coach</code></td><td>Разборы утра, дня, недели, тренировки</td><td>низкое</td></tr>
+          <tr><td><code>bio-eat</code></td><td>«Что съесть сегодня» с учётом остатка дня</td><td>минимальное</td></tr>
+          <tr><td><code>bio-critic</code></td><td>Оспаривает выводы <strong>другой моделью</strong>, через OpenRouter</td><td>обычное</td></tr>
+          <tr><td><code>bio-analyst</code></td><td>Подробный разбор приёма пищи и дня</td><td>минимальное</td></tr>
+        </table>
+
+        <div class="note note--info"><span class="note__icon">🆕</span><span><strong>База приезжает ПУСТОЙ.</strong> Миграции создают только схему: ни профиля, ни замеров, ни целей, ни плана — ничьих данных в&nbsp;коде нет. Свои вы&nbsp;вводите прямо в&nbsp;боте: <code>/profile</code> — дата рождения, пол, рост, таймзона, масса и&nbsp;талия; <code>/mission</code> — своя большая цель, режим по&nbsp;массе, калораж, вода и&nbsp;трезвость; <code>/plan</code> — план недели. Пока поле пустое, бот его&nbsp;не&nbsp;выдумывает: горизонт цели он&nbsp;берёт из&nbsp;вашей&nbsp;же формулировки («в&nbsp;60&nbsp;лет пробежать марафон» → считает до&nbsp;60), а&nbsp;без возраста честно говорит «на&nbsp;долгой дистанции».</span></div>
+
+        <div class="note note--green"><span class="note__icon">🧾</span><span>Скрипты есть на&nbsp;<strong>всех шестерых</strong>, включая <code>bio-analyst</code>: <code>infra/openclaw-add-analyst-agent.sh</code>. Руками агентов заводить не&nbsp;нужно.</span></div>
+
+        <div class="item" data-key="agents-create"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Завести пятерых агентов по&nbsp;образцам из&nbsp;репозитория</div>
+            <div class="item__hint">Образцы настроек лежат в&nbsp;папке <code>infra/</code>, по&nbsp;одному на&nbsp;агента, — это&nbsp;шаг&nbsp;4 промпта. Codex переносит их на&nbsp;ваш OpenClaw и&nbsp;кладёт каждому агенту конституцию (SOUL): кто он, что делает и&nbsp;чего не&nbsp;делает никогда.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="agents-critic"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Поставить критика на модель другого семейства</div>
+            <div class="item__hint">Только если подключили OpenRouter; без него отметьте пункт как пройденный. Не&nbsp;поленитесь: если критик и&nbsp;автор — одна модель, проверка превращается в&nbsp;самолюбование. Смысл критика ровно в&nbsp;том, чтобы у&nbsp;него были <strong>другие слепые пятна</strong>. Решение по&nbsp;его&nbsp;вердикту принимает код, а&nbsp;не&nbsp;он&nbsp;сам.</div>
+          </div>
+        </div>
+
+        <div class="note note--green"><span class="note__icon">⚡</span><span><strong>Почему у&nbsp;агентов разная глубина размышления.</strong> Глубина стоит секунд: «что съесть сейчас» должно приходить за&nbsp;десяток секунд, а&nbsp;недельный разбор может думать. Поэтому лёгкие задачи идут к&nbsp;<code>bio-eat</code> и&nbsp;<code>bio-analyst</code> с&nbsp;минимальной глубиной, а&nbsp;<code>bio-vision</code> оценивает вес порции с&nbsp;максимальной — там глубина реально меняет цифру. У&nbsp;<code>bio-coach</code> стоит <strong>низкая</strong>, и&nbsp;это&nbsp;результат замера, а&nbsp;не&nbsp;вкуса: на&nbsp;одном и&nbsp;том&nbsp;же разборе недели максимальная глубина дала 45&nbsp;и&nbsp;111&nbsp;секунд, низкая — 41&nbsp;и&nbsp;42, при&nbsp;этом качество не&nbsp;просело. Прежде чем резать промпт, померьте, что именно тормозит: обычно это&nbsp;глубина, а&nbsp;не&nbsp;длина входа — и&nbsp;сравнивайте один и&nbsp;тот&nbsp;же промпт на&nbsp;разных уровнях, а&nbsp;не&nbsp;разные промпты.</span></div>
+      </div>
+    </div>
+
+    <div class="section" id="part-6">
+      <div class="section__header"><div class="section__num">06</div><div class="section__title">Голос и фото — как с ботом разговаривать</div></div>
+      <div class="section__card">
+
+        <div class="note note--info"><span class="note__icon">🎙</span><span>Смысл связки в&nbsp;том, чтобы <strong>не&nbsp;заполнять формы</strong>. Говорите как есть: «на&nbsp;завтрак овсянка на&nbsp;воде и&nbsp;два яйца», «выпил пол-литра воды», «сходил в&nbsp;зал час».</span></div>
+
+        <div class="item" data-key="voice-groq"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Проверить ключ Groq — чтобы работали голосовые</div>
+            <div class="item__hint">Голос превращается в&nbsp;текст моделью Whisper, дальше текст разбирает <code>bio-brain</code>. Без ключа бот честно скажет, что не&nbsp;умеет слушать, и&nbsp;останется текстовым.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="voice-photo"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Проверить, что модель зрения реально видит картинки</div>
+            <div class="item__hint">Частая ловушка: агенту назначена модель <strong>без зрения</strong>, и&nbsp;он&nbsp;об&nbsp;этом не&nbsp;скажет — просто начнёт фантазировать по&nbsp;подписи к&nbsp;фото. Пришлите тарелку и&nbsp;сверьте: если названо то, чего на&nbsp;снимке нет, дело в&nbsp;модели агента <code>bio-vision</code>.</div>
+          </div>
+        </div>
+
+        <div class="note"><span class="note__icon">📸</span><span><strong>Что бот делает с&nbsp;фото.</strong> Модель называет блюдо и&nbsp;оценивает вес порции — по&nbsp;опорным предметам в&nbsp;кадре: тарелка, вилка, кружка. Дальше вес идёт в&nbsp;базу USDA, и&nbsp;калории берутся оттуда. То&nbsp;есть <strong>глазами работает модель, счётчиком — база</strong>.</span></div>
+
+        <div class="note note--green"><span class="note__icon">🗂</span><span>Прислали альбом из&nbsp;пяти снимков одного обеда — это&nbsp;<strong>один приём пищи</strong>, а&nbsp;не&nbsp;пять. Отдельное окно склейки и&nbsp;отдельные тесты: снимки, приехавшие разными сообщениями, попадают в&nbsp;один приём, а&nbsp;не&nbsp;задваивают его.</span></div>
+      </div>
+    </div>
+
+    <div class="section" id="part-7">
+      <div class="section__header"><div class="section__num">07</div><div class="section__title">Браслет WHOOP — по желанию</div></div>
+      <div class="section__card">
+
+        <div class="note note--green"><span class="note__icon">⌚️</span><span><strong>Этот блок можно смело пропустить.</strong> Нет браслета — связка работает: еда, вода, тренировки и&nbsp;разборы на&nbsp;месте, просто разделы про сон и&nbsp;восстановление не&nbsp;показываются. Ничего не&nbsp;ломается и&nbsp;не&nbsp;выдумывается.</span></div>
+
+        <div class="item" data-key="whoop-app"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Зарегистрировать приложение в кабинете разработчика</div>
+            <div class="item__hint">Даёт пару ключей и&nbsp;адрес обратного вызова. После подключения бот <strong>сам вытянет историю</strong>. Дальше новые тренировки и&nbsp;сон приходят вебхуками, а&nbsp;<strong>раз в&nbsp;15&nbsp;минут бот дополнительно сам опрашивает WHOOP</strong> — страховка на&nbsp;случай, если вебхук не&nbsp;дошёл.</div>
+            <a href="https://developer.whoop.com/" target="_blank" class="item__link" onclick="event.stopPropagation()">developer.whoop.com</a>
+          </div>
+        </div>
+
+        <div class="item" data-key="whoop-port"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Сделать публичный HTTPS-адрес обратного вызова</div>
+            <div class="item__hint">Бот слушает <strong>только localhost</strong>, поэтому <code>localhost</code> из&nbsp;примера <code>.env</code> в&nbsp;качестве callback не&nbsp;годится: WHOOP должен достучаться снаружи. Нужен домен и&nbsp;reverse proxy (Caddy или nginx) на&nbsp;порт бота. Снаружи нужны два адреса: <code>https://ваш-домен/whoop/callback</code> и&nbsp;<code>https://ваш-домен/whoop/webhook</code>; Caddy передаёт оба на&nbsp;<code>127.0.0.1:8091</code> (порт бота). Это шаг&nbsp;9 промпта, Codex настроит после вашего «да».</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="whoop-connect"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Подключить браслет командой <code>/whoop_connect</code></div>
+            <div class="item__hint">Ключи вводите командой со&nbsp;скрытым вводом, Codex ставит <code>WHOOP_ENABLED=true</code> и&nbsp;пересоздаёт контейнер — и&nbsp;вы пишете боту <code>/whoop_connect</code>. Он&nbsp;присылает <strong>одноразовую ссылку авторизации</strong>: она живёт 10&nbsp;минут и&nbsp;гаснет при&nbsp;первом переходе. Разрешили доступ — бот сам вытянет всю историю и&nbsp;отчитается, сколько чего приехало. Команда доступна <strong>только владельцу</strong> (<code>OWNER_CHAT_ID</code>): токен WHOOP у&nbsp;бота один, и&nbsp;пройди по&nbsp;ссылке кто-то другой — к&nbsp;боту привязались&nbsp;бы его часы. Забыли ключи или выключен модуль — команда скажет прямым текстом, чего не&nbsp;хватает.</div>
+          </div>
+        </div>
+
+        <div class="note note--green"><span class="note__icon">🔐</span><span><strong>OAuth WHOOP защищён от&nbsp;подмены привязки.</strong> Параметр <code>state</code> — случайный и&nbsp;одноразовый, живёт 10&nbsp;минут и&nbsp;гасится при&nbsp;первом использовании, а&nbsp;обработчик callback обязательно его&nbsp;сверяет: не&nbsp;совпало или просрочено — код на&nbsp;токен не&nbsp;меняется. Без этого чужой мог&nbsp;бы прислать свой&nbsp;<code>code</code> на&nbsp;ваш адрес и&nbsp;привязать <strong>свой</strong> аккаунт WHOOP к&nbsp;вашему боту.</span></div>
+
+        <div class="note note--warn"><span class="note__icon">📊</span><span><strong>Цифра без базы ничего не&nbsp;значит.</strong> «HRV&nbsp;60» — это&nbsp;плохо или хорошо? Непонятно, пока не&nbsp;знаешь, что <em>обычно&nbsp;85</em>. Поэтому бот всегда показывает отклонение от&nbsp;вашей нормы, а&nbsp;не&nbsp;голое число из&nbsp;приложения.</span></div>
+      </div>
+    </div>
+
+    <div class="section" id="part-8">
+      <div class="section__header"><div class="section__num">08</div><div class="section__title">Профиль и миссия: без них агент пустой</div></div>
+      <div class="section__card">
+
+        <div class="note note--alert"><span class="note__icon">🎯</span><span><strong>Не&nbsp;пропускайте этот блок.</strong> Пока профиль пуст, код берёт технические значения из&nbsp;<code>.env</code> (масса, калораж, часовой пояс) — они нужны, чтобы карточки вообще считались, но&nbsp;это&nbsp;не&nbsp;ваши цифры. Своей цели у&nbsp;агента при&nbsp;этом нет вовсе: пока вы&nbsp;её&nbsp;не&nbsp;напишете, блок миссии остаётся пустым, и&nbsp;чужую он&nbsp;не&nbsp;подставляет.</span></div>
+
+        <div class="item" data-key="prof-profile"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Заполнить профиль: <code>/profile</code></div>
+            <div class="item__hint">Пол, рост, дата рождения, часовой пояс, замеры. Отсюда считаются возраст, ИМТ, отношение талии к&nbsp;росту и&nbsp;цель по&nbsp;воде — <strong>30&nbsp;мл на&nbsp;килограмм</strong>. Чего в&nbsp;профиле нет, того агент не&nbsp;знает и&nbsp;не&nbsp;выдумывает — так и&nbsp;скажет: «этих данных у&nbsp;меня нет».</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="prof-mission"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Написать свою большую цель: <code>/mission</code></div>
+            <div class="item__hint">Своими словами и&nbsp;<strong>на&nbsp;длинной дистанции</strong>: не&nbsp;«минус пять килограмм к&nbsp;лету», а&nbsp;то, ради чего вы&nbsp;вообще всё это затеяли — что вы&nbsp;хотите уметь через двадцать-тридцать лет. От&nbsp;цели агент выводит опоры: какие качества тела надо довезти до&nbsp;неё целыми.</div>
+          </div>
+        </div>
+
+        <div class="note note--info"><span class="note__icon">🧭</span><span><strong>Зачем это технически.</strong> Цель приходит в&nbsp;контекст каждого разбора и&nbsp;работает <strong>критерием</strong>: каждый совет отвечает на&nbsp;вопрос «приближает ли это к&nbsp;ней». Для&nbsp;марафона важны одни качества, для&nbsp;гор другие, для&nbsp;«дожить без болячек» третьи — и&nbsp;приоритеты агент берёт из&nbsp;вашей цели, а&nbsp;не&nbsp;из&nbsp;общего списка «что полезно».</span></div>
+
+        <div class="note note--green"><span class="note__icon">🗃</span><span>Долгосрочные факты — травмы, непереносимости, принципиальные решения — бот пишет <strong>по&nbsp;вашей явной команде</strong>, а&nbsp;не&nbsp;«запоминает» из&nbsp;разговора. Память модели ненадёжна; здесь это&nbsp;строки в&nbsp;вашей базе, которые можно посмотреть и&nbsp;удалить.</span></div>
+      </div>
+    </div>
+
+    <div class="section" id="part-9">
+      <div class="section__header"><div class="section__num">09</div><div class="section__title">Граница: агент не врач — и это в коде</div></div>
+      <div class="section__card">
+
+        <div class="note note--alert"><span class="note__icon">🚑</span><span><strong>Агент не&nbsp;ставит диагнозов, не&nbsp;назначает дозировок и&nbsp;рецептурного.</strong> Не&nbsp;трактует анализы как заключение. Отклонение в&nbsp;цифрах для&nbsp;него — повод понаблюдать или сходить к&nbsp;врачу, а&nbsp;не&nbsp;диагноз. Это&nbsp;не&nbsp;пожелание в&nbsp;инструкции, а&nbsp;правило, которое держат автотесты.</span></div>
+
+        <div class="note"><span class="note__icon">🏷</span><span><strong>Метки доказательности.</strong> Весомый совет несёт пометку: <code>[Д1]</code>&nbsp;доказано, <code>[Д2]</code>&nbsp;вероятно, <code>[Д3]</code>&nbsp;гипотеза, <code>[Д4]</code>&nbsp;фольклор. Смысл простой: <strong>[Д4] никогда не&nbsp;продаётся как [Д1]</strong>. Спорное помечается словами, а&nbsp;не&nbsp;выдаётся за&nbsp;факт.</span></div>
+
+        <div class="note note--green"><span class="note__icon">🫂</span><span><strong>Без языка стыда.</strong> «Переел», «сорвался», «нужна дисциплина» — таких слов в&nbsp;боте нет, и&nbsp;это&nbsp;тоже проверяется тестами. Трекинг — инструмент свободы, а&nbsp;не&nbsp;тюрьма: счётчик, который ругается, бросают через неделю.</span></div>
+
+        <div class="item" data-key="safe-data"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Понять, где лежат ваши данные тела</div>
+            <div class="item__hint">История — в&nbsp;базе Postgres <strong>на&nbsp;вашем сервере</strong>. Но&nbsp;«и&nbsp;больше нигде» было&nbsp;бы неправдой: по&nbsp;функции наружу уходят голос (Groq), фото (модель зрения), названия продуктов (USDA), контекст разборов (модель через OpenClaw) и&nbsp;проверка выводов (OpenRouter). Полный список — в&nbsp;<a href="#part-3">части&nbsp;3</a>. Секреты — в&nbsp;<code>.env</code> на&nbsp;сервере. Данные тела — особая категория: не&nbsp;выносите их&nbsp;в&nbsp;публичные репозитории и&nbsp;в&nbsp;чужие логи. Если решите показать кому-то свой код — сначала уберите из&nbsp;него всё, что описывает вас.</div>
+          </div>
+        </div>
+
+        <div class="note note--warn"><span class="note__icon">🔒</span><span>Токен бота — это&nbsp;пароль. С&nbsp;ним чужой человек сможет писать от&nbsp;имени вашего бота и&nbsp;читать то, что вы&nbsp;ему присылаете. Не&nbsp;выкладывайте его&nbsp;в&nbsp;общие чаты и&nbsp;репозитории; засветился — в&nbsp;@BotFather командой <code>/revoke</code> выпускаете новый.</span></div>
+      </div>
+    </div>
+
+
+    <div class="section" id="part-10">
+      <div class="section__header"><div class="section__num">10</div><div class="section__title">Что бот умеет: команды и голосовые правки</div></div>
+      <div class="section__card">
+
+        <div class="note note--info"><span class="note__icon">⌨️</span><span>Всё меню бота — одиннадцать команд.
+        Ничего запоминать не&nbsp;нужно: они лежат в&nbsp;кнопке «Меню» рядом с&nbsp;полем ввода.</span></div>
+
+        <table class="data-table">
+          <tr><th>Команда</th><th>Что показывает</th></tr>
+          <tr><td><code>/day</code></td><td>КБЖУ за день: калории, белки, жиры, углеводы, клетчатка и остаток до целей</td></tr>
+          <tr><td><code>/week</code></td><td>Неделя целиком и баланс съеденного против потраченного</td></tr>
+          <tr><td><code>/micro</code></td><td>21 микронутриент: что закрыто, а где дефицит</td></tr>
+          <tr><td><code>/water</code></td><td>Вода и напитки за день</td></tr>
+          <tr><td><code>/whoop</code></td><td>Восстановление, сон и нагрузка с браслета</td></tr>
+          <tr><td><code>/workouts</code></td><td>Тренировки и активности по дням недели</td></tr>
+          <tr><td><code>/plan</code></td><td>План недели по видам спорта и что из него сделано</td></tr>
+          <tr><td><code>/mission</code></td><td>Миссия, режим питания, цели по калориям и воде, счётчики трезвости</td></tr>
+          <tr><td><code>/profile</code></td><td>Пол, рост, дата рождения, замеры и их история</td></tr>
+          <tr><td><code>/dict</code></td><td>Личный словарь продуктов: что бот запомнил под вашими названиями</td></tr>
+          <tr><td><code>/help</code></td><td>Короткая справка по всему перечисленному</td></tr>
+        </table>
+
+        <div class="item" data-key="use-fix"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Поправить запись голосом, не&nbsp;открывая ничего</div>
+            <div class="item__hint">Ошиблись — скажите словами: «переименуй в&nbsp;творог», «поставь 200&nbsp;грамм»,
+            «это напиток», «удали последнее». Бот покажет, что собирается сделать, и&nbsp;<strong>дождётся
+            подтверждения</strong>. Отменить последнее действие можно тут&nbsp;же.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="use-water"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Понять разницу между водой и&nbsp;напитками</div>
+            <div class="item__hint">Это&nbsp;две разные сущности, и&nbsp;путать их&nbsp;дорого. <strong>Чай, кофе, сок и&nbsp;айран
+            идут в&nbsp;КБЖУ</strong> — со&nbsp;своими калориями. Но&nbsp;<strong>норму чистой воды они не&nbsp;закрывают</strong>:
+            в&nbsp;<code>/water</code> у&nbsp;них отдельная строка. Иначе литр сока выглядел&nbsp;бы как выполненная норма.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="use-ask"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Спросить бота про прошлое обычной фразой</div>
+            <div class="item__hint">«Что я&nbsp;ел вчера», «сколько белка было на&nbsp;той неделе», «покажи месяц» —
+            бот достаёт это&nbsp;из&nbsp;базы и&nbsp;отвечает текстом, а&nbsp;не&nbsp;карточкой. Данные берутся из&nbsp;вашей истории,
+            поэтому чем дольше ведёте, тем полезнее ответы.</div>
+          </div>
+        </div>
+
+        <div class="note note--green"><span class="note__icon">🤖</span><span><strong>Что приходит само, без команд:</strong>
+        утренний разбор вчерашнего дня (когда подключён браслет WHOOP), карточка после каждой тренировки, напоминание про воду, если день идёт
+        к&nbsp;концу&nbsp;с&nbsp;недобором, и&nbsp;план на&nbsp;новую неделю в&nbsp;воскресенье.</span></div>
+      </div>
+    </div>
+
+    <div class="section" id="part-11">
+      <div class="section__header"><div class="section__num">11</div><div class="section__title">Забрать и удалить свои данные</div></div>
+      <div class="section__card">
+
+        <div class="note note--info"><span class="note__icon">🗄</span><span>Это&nbsp;данные о&nbsp;вашем теле, поэтому вы&nbsp;должны
+        уметь их&nbsp;<strong>вынуть и&nbsp;стереть</strong> в&nbsp;любой момент, не&nbsp;спрашивая никого. Всё лежит в&nbsp;одной
+        базе Postgres на&nbsp;вашем сервере.</span></div>
+
+        <div class="item" data-key="data-dump"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Сделать дамп базы и&nbsp;проверить восстановление</div>
+            <div class="item__hint">Забрать всё одной командой:
+            <code>docker exec bio-postgres pg_dump -U bio bio &gt; bio-$(date +%F).sql</code>.
+            <strong>Дамп без проверенного восстановления — не&nbsp;бэкап:</strong> хотя&nbsp;бы раз залейте его
+            в&nbsp;<em>отдельную пустую</em> базу и&nbsp;убедитесь, что данные на&nbsp;месте.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="data-drop"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Знать, как стереть всё насовсем</div>
+            <div class="item__hint">Остановить бота, удалить контейнеры вместе с&nbsp;томом
+            (<code>docker compose down -v</code>) и&nbsp;снести каталог с&nbsp;данными на&nbsp;сервере.
+            ⚠️ Это&nbsp;необратимо и&nbsp;уносит всю историю: сначала дамп, потом удаление.</div>
+          </div>
+        </div>
+
+        <div class="note note--warn"><span class="note__icon">📆</span><span>Поставьте дамп на&nbsp;расписание
+        и&nbsp;решите, сколько копий храните. База на&nbsp;томе переживает пересборку контейнера, но&nbsp;не&nbsp;переживает
+        потерю сервера — это&nbsp;разные вещи.</span></div>
+      </div>
+    </div>
+
+    <div class="section" id="part-12">
+      <div class="section__header"><div class="section__num">12</div><div class="section__title">Проверьте, что всё работает</div></div>
+      <div class="section__card">
+
+        <div class="note note--info"><span class="note__icon">🧪</span><span>Проверка идёт двумя уровнями: автотесты и&nbsp;живые действия. Автотесты ловят поломки кода, живые — поломки настроек. Ни&nbsp;один не&nbsp;заменяет другой.</span></div>
+
+        <div class="item" data-key="t-tests"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Автотесты зелёные</div>
+            <div class="item__hint"><code>cd /root/bio/bot &amp;&amp; npm test</code> — 916&nbsp;проверок за&nbsp;пару секунд, без сети и&nbsp;без базы. Зелёные тесты при&nbsp;молчащем боте означают одно: дело в&nbsp;настройках, а&nbsp;не&nbsp;в&nbsp;коде.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="t-start"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Бот отвечает на <code>/start</code> и меню на месте</div>
+            <div class="item__hint">Проверьте заодно чужой доступ: попросите кого-нибудь написать вашему боту. В&nbsp;ответ должна прийти ровно одна строка «Это персональный бот» — и&nbsp;ничего больше: ни&nbsp;карточек, ни&nbsp;записи съеденного.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="t-voice"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Наговорить приём пищи голосом</div>
+            <div class="item__hint">Скажите живой фразой, с&nbsp;двумя-тремя продуктами и&nbsp;граммовкой хотя&nbsp;бы у&nbsp;одного. Бот должен разобрать речь, найти продукты и&nbsp;собрать карточку приёма с&nbsp;КБЖУ. Нет ключа Groq — напишите тот&nbsp;же приём пищи текстом. Это&nbsp;главная проверка связки: работают и&nbsp;Groq, и&nbsp;агент разбора, и&nbsp;база USDA разом.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="t-photo"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Прислать фото тарелки</div>
+            <div class="item__hint">Проверьте по&nbsp;двум признакам: блюдо названо тем, что реально на&nbsp;снимке, и&nbsp;вес порции похож на&nbsp;правду. Если бот описывает то, чего на&nbsp;фото нет, — у&nbsp;агента зрения модель без зрения.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="t-water"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Записать воду и убедиться, что она в базе</div>
+            <div class="item__hint">Напишите «выпил 500&nbsp;мл» и&nbsp;откройте карточку дня: счётчик должен вырасти ровно на&nbsp;пол-литра. <strong>Ответ бота — не&nbsp;доказательство записи</strong>: сверяйте по&nbsp;карточке, а&nbsp;не&nbsp;по&nbsp;фразе «принято».</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="t-day"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Прожить с ботом один полный день</div>
+            <div class="item__hint">Занесите всю еду и&nbsp;воду за&nbsp;день и&nbsp;дождитесь утреннего разбора (с&nbsp;браслетом WHOOP); без браслета посмотрите итог дня командой <code>/day</code>. Это&nbsp;единственная проверка, которая покажет реальную пользу: разовая карточка красива, а&nbsp;ценность появляется, когда виден день целиком.</div>
+          </div>
+        </div>
+
+        <div class="item" data-key="t-repeat"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Открыть вчерашний разбор второй раз</div>
+            <div class="item__hint">Текст должен быть <strong>тем&nbsp;же самым</strong>, а&nbsp;не&nbsp;новым. Разбор считается один раз и&nbsp;кладётся в&nbsp;кэш по&nbsp;отпечатку <strong>той самой строки фактов</strong>, которая ушла в&nbsp;модель, — не&nbsp;по&nbsp;списку полей, который легко забыть дополнить. Изменились входы (миссия, ограничения, тело, цели, еда дня, восстановление) — отпечаток другой, и&nbsp;сохранённый текст больше не&nbsp;подходит. <strong>Пересчитывается он&nbsp;не&nbsp;сам:</strong> устаревший короткий разбор приёма просто не&nbsp;показывается, а&nbsp;под карточкой загорается кнопка «🔄&nbsp;Обновить разбор» — иначе каждое открытие истории жгло&nbsp;бы токены. Часы и&nbsp;время суток из&nbsp;отпечатка вычеркнуты: иначе он&nbsp;протухал&nbsp;бы ежеминутно. И&nbsp;отдельно — <strong>утренний разбор</strong>: он&nbsp;про&nbsp;прошедшую ночь, поэтому сегодняшняя нагрузка из&nbsp;его отпечатка убрана целиком (тренировка в&nbsp;11&nbsp;утра не&nbsp;должна переписывать разбор сна), а&nbsp;ночь, тело и&nbsp;миссия — меняют.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="part-13">
+      <div class="section__header"><div class="section__num">13</div><div class="section__title">Если что-то пошло не так</div></div>
+      <div class="section__card">
+
+        <table class="data-table">
+          <tr><th>Что видите</th><th>Что делать</th></tr>
+          <tr><td>Бот молчит на&nbsp;любое сообщение</td><td>Контейнер упал или не&nbsp;стартовал. Попросите Codex показать журнал бота — причина будет в&nbsp;первых строках.</td></tr>
+          <tr><td>Бот молчит только вам, а&nbsp;раньше отвечал</td><td>Сменился числовой id в&nbsp;настройках. Сверьте <code>OWNER_CHAT_ID</code> с&nbsp;тем, что дал @userinfobot.</td></tr>
+          <tr><td>Бот не&nbsp;стартует, в&nbsp;логах «env … не&nbsp;задан»</td><td>В&nbsp;<code>.env</code> нет обязательного ключа. Бот честно падает на&nbsp;старте, а&nbsp;не&nbsp;работает наполовину — сверьте файл с&nbsp;<code>.env.example</code>.</td></tr>
+          <tr><td>Голосовые не&nbsp;распознаются, текст работает</td><td>Не&nbsp;записан или кончился ключ Groq. Попросите Codex поискать в&nbsp;журнале строки со&nbsp;словом groq и&nbsp;проверить ключ в&nbsp;.env на&nbsp;сервере.</td></tr>
+          <tr><td>Еда не&nbsp;находится или калории странные</td><td>Скорее всего работает <code>DEMO_KEY</code> и&nbsp;упёрся в&nbsp;лимит. Получите свой ключ USDA — <a href="#part-4">часть&nbsp;4</a>.</td></tr>
+          <tr><td>Фото описано неверно, названо не&nbsp;то&nbsp;блюдо</td><td>У&nbsp;агента <code>bio-vision</code> модель без зрения — она не&nbsp;сообщает об&nbsp;этом, а&nbsp;фантазирует. Смените модель агента.</td></tr>
+          <tr><td>Разборы приходят пустыми или не&nbsp;приходят</td><td>Не&nbsp;отвечает gateway OpenClaw либо не&nbsp;заведён нужный агент. Проверьте, что все пятеро реально отвечают, а&nbsp;не&nbsp;просто созданы.</td></tr>
+          <tr><td>Ответ «что съесть» идёт полторы минуты</td><td>Задача ушла к&nbsp;агенту с&nbsp;максимальной глубиной размышления. Проверьте, что <code>bio-eat</code> заведён и&nbsp;у&nbsp;него минимальная глубина.</td></tr>
+          <tr><td>Кнопки в&nbsp;боте «залипли» и&nbsp;не&nbsp;отвечают</td><td>Идёт долгий разбор. Telegram отдаёт обновления строго по&nbsp;одному — дождитесь конца, это&nbsp;не&nbsp;поломка.</td></tr>
+          <tr><td>Модель написала «записал», а&nbsp;в&nbsp;карточке пусто</td><td>Именно от&nbsp;этого стоит защита в&nbsp;коде. Если поймали такое — покажите Codex переписку целиком: запись обязана делать регулярка, а&nbsp;не&nbsp;модель.</td></tr>
+          <tr><td>Бот пишет утренний разбор дважды</td><td>Перезапустили контейнер посреди утреннего окна. Штатно защищено, но&nbsp;при&nbsp;ручных перезапусках бывает — просто игнорируйте второй.</td></tr>
+        </table>
+
+        <div class="note note--info"><span class="note__icon">💬</span><span>Любую ошибку отправляйте в&nbsp;Codex вместе с&nbsp;текстом из&nbsp;терминала, только сначала уберите из&nbsp;него ключи, токены и&nbsp;ссылки, в&nbsp;которых они есть. Он&nbsp;разберёт и&nbsp;починит.</span></div>
+
+        <div class="note note--green"><span class="note__icon">🛟</span><span><strong>Про сохранность честно.</strong> База лежит на&nbsp;диске сервера отдельным томом, поэтому пересборку контейнера история переживает. Но&nbsp;это&nbsp;<strong>не&nbsp;резервная копия</strong>: потеря сервера или диска уносит всё. Настройте <code>pg_dump</code> по&nbsp;расписанию и&nbsp;хотя&nbsp;бы раз проверьте восстановление из&nbsp;дампа — на&nbsp;пустой базе, а&nbsp;не&nbsp;на&nbsp;боевой.</span></div>
+
+        <div class="note note--green"><span class="note__icon">💡</span><span><strong>На&nbsp;будущее:</strong> это&nbsp;седьмой сотрудник вашего AI-офиса. Секретарь ведёт календарь, менеджер — задачи, финансист — деньги, консультант помнит документы, транскрибатор превращает разговоры в&nbsp;текст, продажник встречает клиента, а&nbsp;биохакер занимается тем единственным, что нельзя купить заново.</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <div class="footer__done" id="doneBlock">
+      <div class="footer__done-emoji">🎉</div>
+      <div class="footer__done-text">Биохакер на связи!</div>
+      <div class="footer__done-sub">Все пункты закрыты. Тело больше не чёрный ящик.</div>
+    </div>
+    <div class="footer__final-part3">
+      <div class="footer__final-emoji">🧬</div>
+      <div class="footer__final-text">Связка 7 собрана!</div>
+      <div class="footer__final-sub">Теперь одна фраза голосом — и&nbsp;еда посчитана по&nbsp;настоящей базе, вода в&nbsp;счётчике, тренировка разобрана, а&nbsp;утром приходит честный разбор: что вчера получилось, что нет и&nbsp;что с&nbsp;этим делать сегодня.</div>
+    </div>
+    <div class="footer__contact" id="contacts">
+      <p class="footer__q">Возникли вопросы?</p>
+      <p>Напишите в&nbsp;учебный чат потока или в&nbsp;личные сообщения<br><span class="footer__tg"><a href="https://t.me/stavzzz" target="_blank" rel="noopener">@stavzzz</a> или <a href="https://t.me/mariya_eliseeva_v" target="_blank" rel="noopener">@mariya_eliseeva_v</a></span> в&nbsp;Telegram</p>
+      <p class="footer__bye">Спасибо и&nbsp;на&nbsp;связи!</p>
+    </div>
+    <button class="btn-reset" onclick="resetProgress()">Сбросить прогресс</button>
+  </div>
+
+</div>
+<script>
+// ====== CONFETTI ======
+const C = document.getElementById('confetti-canvas');
+const ctx = C.getContext('2d');
+let particles = [];
+let confettiActive = false;
+function resizeCanvas() { C.width = window.innerWidth; C.height = window.innerHeight; }
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+const COLORS = ['#7c5bf5','#9d7cff','#34d399','#6ee7b7','#fbbf24','#f87171','#fb7185','#38bdf8','#facc15','#a78bfa','#f472b6','#4ade80'];
+function rand(a,b){ return Math.random()*(b-a)+a; }
+function createBurst(x, y, count) {
+  for(let i=0;i<count;i++){
+    const angle=rand(0,Math.PI*2),speed=rand(4,14),size=rand(4,10);
+    particles.push({x,y,vx:Math.cos(angle)*speed+rand(-2,2),vy:Math.sin(angle)*speed*-0.8-rand(2,6),size,color:COLORS[Math.floor(Math.random()*COLORS.length)],rotation:rand(0,Math.PI*2),rotSpeed:rand(-0.2,0.2),gravity:rand(0.12,0.25),friction:rand(0.97,0.995),opacity:1,fadeSpeed:rand(0.005,0.015),shape:Math.random()>0.4?'rect':'circle'});
+  }
+}
+function launchConfetti(){
+  if(confettiActive)return;confettiActive=true;particles=[];
+  const W=C.width,H=C.height;
+  [[W*0.5,H*0.3,120],[W*0.15,H*0.2,80],[W*0.85,H*0.2,80],[W*0.5,H*0.1,100],[W*0.3,H*0.5,60],[W*0.7,H*0.5,60],[0,H*0.6,50],[W,H*0.6,50],[W*0.5,H*0.6,80]].forEach(([x,y,c],i)=>{setTimeout(()=>createBurst(x,y,c),i*150)});
+  setTimeout(()=>{createBurst(W*0.2,H*0.15,90);createBurst(W*0.8,H*0.15,90);createBurst(W*0.5,H*0.05,100)},1500);
+  setTimeout(()=>{createBurst(W*0.5,H*0.25,120);createBurst(W*0.1,H*0.4,60);createBurst(W*0.9,H*0.4,60)},2500);
+  animate();setTimeout(()=>{confettiActive=false},8000);
+}
+function animate(){
+  ctx.clearRect(0,0,C.width,C.height);
+  for(let i=particles.length-1;i>=0;i--){
+    const p=particles[i];p.vx*=p.friction;p.vy*=p.friction;p.vy+=p.gravity;p.x+=p.vx;p.y+=p.vy;p.rotation+=p.rotSpeed;p.opacity-=p.fadeSpeed;
+    if(p.opacity<=0){particles.splice(i,1);continue}
+    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rotation);ctx.globalAlpha=p.opacity;ctx.fillStyle=p.color;
+    if(p.shape==='rect'){ctx.fillRect(-p.size/2,-p.size/4,p.size,p.size/2)}else{ctx.beginPath();ctx.arc(0,0,p.size/2,0,Math.PI*2);ctx.fill()}
+    ctx.restore();
+  }
+  if(particles.length>0||confettiActive){requestAnimationFrame(animate)}else{ctx.clearRect(0,0,C.width,C.height)}
+}
+
+// ====== CHECKLIST ======
+const STORAGE_KEY='iivizaciya_intensiv_svyazka7_codex_v1';
+const items=document.querySelectorAll('.item[data-key]');
+const totalCount=items.length;
+let wasComplete=false;
+function loadState(){
+  try{const s=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');let c=0;items.forEach(item=>{const cb=item.querySelector('input[type="checkbox"]');if(s[item.dataset.key]){cb.checked=true;item.classList.add('checked');c++}});wasComplete=c===totalCount}catch(e){}
+  updateProgress(false);
+}
+function saveState(){const s={};items.forEach(item=>{s[item.dataset.key]=item.querySelector('input[type="checkbox"]').checked});try{localStorage.setItem(STORAGE_KEY,JSON.stringify(s))}catch(e){}}
+function updateProgress(canCelebrate=true){
+  let c=0;items.forEach(item=>{if(item.querySelector('input[type="checkbox"]').checked)c++});
+  document.getElementById('progressCount').textContent=`${c} / ${totalCount}`;
+  document.getElementById('progressFill').style.width=(totalCount>0?(c/totalCount)*100:0)+'%';
+  const done=document.getElementById('doneBlock');
+  if(c===totalCount){done.classList.add('visible');if(canCelebrate&&!wasComplete){launchConfetti()}wasComplete=true}else{done.classList.remove('visible');wasComplete=false}
+}
+items.forEach(item=>{
+  const cb=item.querySelector('input[type="checkbox"]');
+  item.addEventListener('click',function(e){
+    if(e.target.closest('a'))return;
+    if(e.target!==cb){cb.checked=!cb.checked;cb.dispatchEvent(new Event('change'))}
+  });
+  cb.addEventListener('change',function(){item.classList.toggle('checked',this.checked);saveState();updateProgress(true)});
+});
+async function resetProgress(){if(!await window.askConfirm('Сбросить весь прогресс связки?','Все галочки на этой странице снимутся.'))return;items.forEach(item=>{const cb=item.querySelector('input[type="checkbox"]');cb.checked=false;item.classList.remove('checked')});wasComplete=false;saveState();updateProgress(false)}
+loadState();
+
+// ====== COPY ======
+function copyBlock(id, btn){
+  const text=document.getElementById(id).textContent;
+  navigator.clipboard.writeText(text).then(()=>{
+    const orig=btn.innerHTML;
+    btn.classList.add('copied');
+    btn.innerHTML='✅ Готово';
+    setTimeout(()=>{btn.classList.remove('copied');btn.innerHTML=orig;},2000);
+  });
+}
+</script>
+
+<script>
+(function() {
+  document.querySelectorAll('.item').forEach(function(item) {
+    var check = item.querySelector('.item__check');
+    if (!check) return;
+    item.addEventListener('click', function(e) {
+      if (e.target.closest('a, button')) return;
+      if (check.contains(e.target)) return;
+      e.preventDefault();
+      e.stopPropagation();
+    }, true);
+  });
+})();
+</script>
+
+<script>
+// Плавное появление блоков по мере скролла. Класс вешает сам скрипт:
+// если JS отключён, страница обычная — прятать контент стилями нельзя.
+// Проверяем положение блока, а не события пересечения: при прыжке в конец
+// страницы (Cmd+End, ссылка-якорь) наблюдатель пропускал бы блоки, и они
+// остались бы невидимыми.
+(function(){
+  var sel='.section,.module,.event,.stage,.card,.footer';
+  var els=Array.prototype.slice.call(document.querySelectorAll(sel)).filter(function(el){
+    if(el.parentElement && el.parentElement.closest('.reveal')) return false;  // вложенные не прячем дважды
+    if(getComputedStyle(el).position!=='static') return false;                 // липкий прогресс-бар не трогаем
+    el.classList.add('reveal'); return true;
+  });
+  if(!els.length) return;
+  var ticking=false;
+  function sweep(){
+    ticking=false;
+    var edge=window.innerHeight-60;
+    for(var i=els.length-1;i>=0;i--){
+      if(els[i].getBoundingClientRect().top<edge){ els[i].classList.add('is-in'); els.splice(i,1); }
+    }
+    if(!els.length){ window.removeEventListener('scroll',onMove); window.removeEventListener('resize',onMove); }
+  }
+  function onMove(){ if(!ticking){ ticking=true; requestAnimationFrame(sweep); } }
+  window.addEventListener('scroll',onMove,{passive:true});
+  window.addEventListener('resize',onMove);
+  requestAnimationFrame(sweep);   // первый экран проявляется тоже плавно
+})();
+</script>
+<script>
+// Якорь #part-N: часть встаёт сразу под липким прогресс-баром, и бар показывает именно её.
+// Отступ = высота бара + 16 px (бар меняет высоту на телефоне); пересчёт после загрузки и при смене якоря.
+(function(){
+  function fit(){var w=document.querySelector('.progress-wrap');if(!w)return;var m=(w.offsetHeight+16)+'px';
+    document.querySelectorAll('#sections > .section[id]').forEach(function(s){s.style.scrollMarginTop=m;});}
+  function go(){fit();var id=location.hash.slice(1);if(!/^part-\d+$/.test(id))return;var el=document.getElementById(id);if(el)el.scrollIntoView();}
+  addEventListener('load',function(){setTimeout(go,60);});
+  addEventListener('hashchange',go);
+  addEventListener('resize',fit);
+})();
+</script>
+</body>
+</html>
