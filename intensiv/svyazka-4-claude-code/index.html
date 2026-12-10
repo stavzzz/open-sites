@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ИИ-ВИЗАЦИЯ — Связка 4: ИИ-консультант по базе знаний бизнеса</title>
+<title>ИНТЕНСИВ ИИ-ВИЗАЦИЯ | СВЯЗКА №4. ИИ-КОНСУЛЬТАНТ ПО БАЗЕ ЗНАНИЙ БИЗНЕСА · CLAUDE CODE</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -195,15 +195,47 @@
   .reveal.is-in{opacity:1;transform:none;transition:opacity .55s ease,transform .55s ease;}
   @media (prefers-reduced-motion:reduce){.reveal,.reveal.is-in{opacity:1;transform:none;transition:none;}}
   @media print{.reveal{opacity:1;transform:none;}}
+
+/* --- оформление связок по образцу урока «Инфраструктура и вайб-кодинг» (10.12.2026) --- */
+.header__goal{max-width:640px;margin:20px auto 0;padding:18px 24px;background:var(--green-soft);border:1px solid rgba(52,211,153,0.25);border-radius:var(--radius);text-align:left;animation:fadeDown .6s ease .25s both;}
+.header__goal-label{display:block;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);margin-bottom:10px;}
+.header__goal-list{list-style:none;display:flex;flex-direction:column;gap:7px;margin:0;padding:0;}
+.header__goal-list li{font-size:17px;color:var(--text-primary);line-height:1.5;display:flex;align-items:flex-start;gap:9px;}
+.header__goal-list li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0;line-height:1.5;}
+.header__time{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:24px;font:500 14px/1.5 'Onest',sans-serif;color:#aaa5bb;animation:fadeDown .6s ease .35s both;}
+.route{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:24px 0 0;padding:0;animation:fadeDown .6s ease .3s both;}
+.route li{display:inline-flex;align-items:center;gap:8px;color:#aaa5bb;font:500 13px/1.5 'JetBrains Mono',monospace;}
+.route li > span{padding:6px 12px;border-radius:8px;border:1px solid var(--border-accent);background:var(--bg-card);}
+.route li + li::before{content:'➜';color:#aa90ff;}
+@media (prefers-reduced-motion:reduce){.route,.header__time,.header__goal{animation:none;}}
+.footer__contact { font-size:17.5px; color: var(--text-secondary); margin-bottom: 24px; }
+.footer__contact p { margin: 0 auto 12px; max-width: 640px; line-height: 1.6; text-wrap: balance; }
+.footer__contact .footer__q { color: var(--text-primary); font-weight: 700; font-size: 20px; }
+.footer__contact .footer__bye { margin-bottom: 0; }
+.footer__tg { white-space: nowrap; }
+@media (max-width: 360px) { .footer__tg { white-space: normal; } }
+.footer__contact a { color: #2dd4bf; text-decoration: underline; text-decoration-color: rgba(45,212,191,0.4); text-underline-offset: 2px; font-weight: 700; transition: color .2s, text-decoration-color .2s; }
+.footer__contact a:hover, .footer__contact a:focus-visible { color: #5eead4; text-decoration-color: #5eead4; }
+.item { user-select: text; -webkit-user-select: text; }
+.item__body { pointer-events: auto; user-select: text; -webkit-user-select: text; }
+.item__check { user-select: none; -webkit-user-select: none; }
+.setup-ref { display:block; margin-top:8px; }
+/* на телефоне липкий прогресс-бар выше: якорь #part-N не должен прятать заголовок части под ним */
+#sections > .section[id] { scroll-margin-top: 160px; }
+@media (max-width:480px){ #sections > .section[id] { scroll-margin-top: 250px; } }
 </style>
+<link rel="stylesheet" href="../../assets/intensiv/setup-extras.css?v=20261210e">
+<script src="../../assets/intensiv/setup-extras.js?v=20261210e" defer></script>
 </head>
 <body>
 <canvas id="confetti-canvas"></canvas>
 <div class="wrapper">
   <header class="header">
-    <div class="header__badge">ИИ-ВИЗАЦИЯ · СВЯЗКА 4</div>
+    <div class="header__badge">ИИ-ВИЗАЦИЯ · ПОТОК 5 · СВЯЗКА 4</div>
     <h1 class="header__title">ИИ-консультант по&nbsp;<span>базе знаний</span> бизнеса</h1>
-    <ul class="header__topics">
+    <div class="header__goal">
+      <span class="header__goal-label">Что получите в итоге</span>
+      <ul class="header__goal-list">
       <li>Вы&nbsp;загружаете в&nbsp;бота регламенты, прайсы, инструкции, брендбук — файлом, ссылкой или фотографией</li>
       <li>Сотрудник спрашивает словами: «сколько дней на&nbsp;возврат», «что делать с&nbsp;жалобой»</li>
       <li>Бот отвечает только по&nbsp;документам компании и&nbsp;показывает источник с&nbsp;версией</li>
@@ -212,13 +244,21 @@
       <li>Голосовые вопросы, фото документов и&nbsp;сканы бот распознаёт сам</li>
       <li>Раз в&nbsp;неделю вам приходит список вопросов, на&nbsp;которые ответа в&nbsp;базе не&nbsp;нашлось</li>
       <li>Вся база рисуется графом в&nbsp;Obsidian и&nbsp;живёт на&nbsp;вашем компьютере</li>
-    </ul>
-  <div class="header__time">⏳ Время прохождения: 3–4 часа</div>
+      </ul>
+    </div>
+    <ol class="route" aria-label="Маршрут связки">
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-1" aria-describedby="route-tip-1">Telegram</button><span class="term-definition" id="route-tip-1" role="tooltip" hidden>Сотрудники задают вопросы, вы загружаете документы.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-2" aria-describedby="route-tip-2">OpenClaw</button><span class="term-definition" id="route-tip-2" role="tooltip" hidden>Разбирает документы и ищет ответ по смыслу.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-3" aria-describedby="route-tip-3">Groq</button><span class="term-definition" id="route-tip-3" role="tooltip" hidden>Бесплатно переводит голосовые вопросы в текст.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-4" aria-describedby="route-tip-4">Google Диск</button><span class="term-definition" id="route-tip-4" role="tooltip" hidden>Отсюда бот забирает документы компании, если они лежат на Диске.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-5" aria-describedby="route-tip-5">Obsidian</button><span class="term-definition" id="route-tip-5" role="tooltip" hidden>Программа на вашем компьютере: показывает базу знаний графом.</span></span></li>
+    </ol>
+    <div class="header__time"><span aria-hidden="true">⏳</span> Время прохождения: 3–4 часа</div>
   </header>
 
   <div class="progress-wrap">
     <div class="progress-top">
-      <span class="progress-label">Прогресс</span>
+      <span class="progress-label">Прогресс по уроку: Связка №4. ИИ-консультант по базе знаний бизнеса · Claude Code</span>
       <span class="progress-count" id="progressCount">0 / 0</span>
     </div>
     <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
@@ -226,7 +266,7 @@
 
   <div id="sections">
 
-    <div class="section">
+    <div class="section" id="part-1">
       <div class="section__header"><div class="section__num">01</div><div class="section__title">Зачем это нужно</div></div>
       <div class="section__card">
         <div class="note note--info"><span class="note__icon">🎯</span><span>Знания компании перестают жить в&nbsp;голове у&nbsp;двух человек и&nbsp;в&nbsp;переписке. Регламент лежит в&nbsp;боте — сотрудник спрашивает словами и&nbsp;получает ответ с&nbsp;источником. Новичок перестаёт дёргать всех подряд, а&nbsp;вы&nbsp;видите, чего в&nbsp;базе не&nbsp;хватает.</span></div>
@@ -256,44 +296,38 @@
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-2">
       <div class="section__header"><div class="section__num">02</div><div class="section__title">Что нужно иметь до старта</div></div>
       <div class="section__card">
 
         <div class="note note--info"><span class="note__icon">💡</span><span>Всё из&nbsp;этого списка вы&nbsp;уже настраивали на&nbsp;курсе и&nbsp;в&nbsp;прошлых связках. Пробегитесь и&nbsp;отметьте, что живо.</span></div>
 
-        <div class="item" data-key="pre-vpn"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-          <div class="item__body">
-            <div class="item__text">VPN</div>
-            <div class="item__hint">Нужен для&nbsp;доступа к&nbsp;зарубежным сервисам.</div>
-          </div>
-        </div>
 
         <div class="item" data-key="pre-cc"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Claude Code</div>
-            <div class="item__hint">Установлен и&nbsp;запускается на&nbsp;вашем компьютере.</div>
+            <div class="item__hint">Работает в&nbsp;VS&nbsp;Code и&nbsp;открыт в&nbsp;папке вашего бизнеса: там лежит папка openclaw-bot с&nbsp;данными сервера.<span class="setup-ref">Настраивали в уроке «Инфраструктура и вайб-кодинг»: <a href="../setup-claude-code/#part-1">часть&nbsp;1</a>.</span></div>
           </div>
         </div>
 
         <div class="item" data-key="pre-vps"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Сервер VPS с&nbsp;установленным OpenClaw</div>
-            <div class="item__hint">Тот&nbsp;же, что и&nbsp;в&nbsp;прошлых связках. Здесь OpenClaw обязателен: через него бот разбирает документы и&nbsp;ищет по&nbsp;смыслу. Смысловой поиск считает встроенная в&nbsp;OpenClaw модель — она уже там, ставить и&nbsp;оплачивать её&nbsp;отдельно не&nbsp;нужно. Docker тоже нужен: бот живёт в&nbsp;контейнере, на&nbsp;вашем сервере он&nbsp;стоит с&nbsp;курса.</div>
+            <div class="item__hint">Тот&nbsp;же, что и&nbsp;в&nbsp;прошлых связках. Здесь OpenClaw обязателен: через него бот разбирает документы и&nbsp;ищет по&nbsp;смыслу. Смысловой поиск считает модель внутри OpenClaw на&nbsp;вашем сервере, бесплатно: Claude&nbsp;Code включит её для&nbsp;этой связки после вашего «да». Docker тоже нужен: бот живёт в&nbsp;контейнере. Если на&nbsp;сервере его нет, Claude&nbsp;Code поставит его после вашего «да».<span class="setup-ref">Настраивали в уроке «Инфраструктура и вайб-кодинг»: <a href="../setup-claude-code/#part-5">часть&nbsp;5</a> и <a href="../setup-claude-code/#part-6">часть&nbsp;6</a>.</span></div>
           </div>
         </div>
 
         <div class="item" data-key="pre-model"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Подписка ChatGPT</div>
-            <div class="item__hint">Подключается к&nbsp;OpenClaw так&nbsp;же, как в&nbsp;прошлых связках. <strong>Совет:</strong> здесь модель ещё и&nbsp;<strong>читает фото документов, сканы и&nbsp;брендбуки</strong>, поэтому нужна та, что умеет смотреть картинки. Слепая модель об&nbsp;этом не&nbsp;скажет — просто вернёт пустой текст, и&nbsp;это&nbsp;будет выглядеть как «бот не&nbsp;разобрал скан».</div>
+            <div class="item__hint">Подключается к&nbsp;OpenClaw так&nbsp;же, как в&nbsp;прошлых связках. <strong>Совет:</strong> здесь модель ещё и&nbsp;<strong>читает фото документов, сканы и&nbsp;брендбуки</strong>, поэтому нужна та, что умеет смотреть картинки. Слепая модель об&nbsp;этом не&nbsp;скажет — просто вернёт пустой текст, и&nbsp;это&nbsp;будет выглядеть как «бот не&nbsp;разобрал скан».<span class="setup-ref">Настраивали в уроке «Инфраструктура и вайб-кодинг»: <a href="../setup-claude-code/#part-6">часть&nbsp;6</a>.</span></div>
           </div>
         </div>
 
         <div class="item" data-key="pre-groq"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Ключ Groq для распознавания голосовых</div>
-            <div class="item__hint">Тот&nbsp;же ключ, что делали на&nbsp;курсе (console.groq.com). Держите под&nbsp;рукой: Claude&nbsp;Code сам попросит его. Без него бот работает, но&nbsp;голосовые вопросы не&nbsp;принимает.</div>
+            <div class="item__hint">Тот&nbsp;же ключ, что вы&nbsp;получили в&nbsp;уроке «Инфраструктура»: он&nbsp;уже лежит на&nbsp;сервере. Claude&nbsp;Code возьмёт его оттуда сам, вводить заново не&nbsp;нужно. Без него бот работает, но&nbsp;голосовые вопросы не&nbsp;принимает.<span class="setup-ref">Настраивали в уроке «Инфраструктура и вайб-кодинг»: <a href="../setup-claude-code/#part-6">часть&nbsp;6</a>.</span></div>
           </div>
         </div>
 
@@ -312,15 +346,15 @@
           </div>
         </div>
 
-        <div class="note note--green"><span class="note__icon">✅</span><span><strong>Это настроим дальше по&nbsp;чек-листу, заранее ничего делать не&nbsp;нужно:</strong><br>
-        •&nbsp;<strong>Telegram-бот</strong> — заводим нового, отдельно под&nbsp;базу знаний <span style="opacity:.6">(блок&nbsp;03, по&nbsp;промпту)</span><br>
-        •&nbsp;<strong>Агент-мозг в&nbsp;OpenClaw</strong> — лёгкий, без инструментов <span style="opacity:.6">(блок&nbsp;03, по&nbsp;промпту)</span><br>
-        •&nbsp;<strong>Почта бота и&nbsp;доступ к&nbsp;Google&nbsp;Диску</strong> — если Диском пользуетесь <span style="opacity:.6">(блок&nbsp;04, руками)</span><br>
-        •&nbsp;<strong>Граф и&nbsp;живая синхронизация на&nbsp;компьютер</strong> <span style="opacity:.6">(блок&nbsp;07, по&nbsp;промпту)</span></span></div>
+        <div class="note note--green"><span class="note__icon">📌</span><span><strong>Это настроим дальше по&nbsp;чек-листу, заранее ничего делать не&nbsp;нужно:</strong><br>
+        •&nbsp;<strong>Telegram-бот</strong> — заводим нового, отдельно под&nbsp;базу знаний <span style="opacity:.6">(<a href="#part-3">часть&nbsp;3</a>, по&nbsp;промпту)</span><br>
+        •&nbsp;<strong>Агент-мозг в&nbsp;OpenClaw</strong> — лёгкий, без инструментов <span style="opacity:.6">(<a href="#part-3">часть&nbsp;3</a>, по&nbsp;промпту)</span><br>
+        •&nbsp;<strong>Доступ к&nbsp;Google&nbsp;Диску</strong> — если Диском пользуетесь: вариант&nbsp;А или&nbsp;Б <span style="opacity:.6">(<a href="#part-4">часть&nbsp;4</a>)</span><br>
+        •&nbsp;<strong>Граф и&nbsp;живая синхронизация на&nbsp;компьютер</strong> <span style="opacity:.6">(<a href="#part-7">часть&nbsp;7</a>, по&nbsp;промпту)</span></span></div>
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-3">
       <div class="section__header"><div class="section__num">03</div><div class="section__title">Репозиторий и главный промпт</div></div>
       <div class="section__card">
 
@@ -336,33 +370,42 @@
 
         <div class="note note--info"><span class="note__icon">🧠</span><span><strong>Как устроен бот внутри.</strong><br><br>Сам бот — <strong>самописный код</strong> на&nbsp;вашем сервере. Модель нужна ровно для&nbsp;трёх вещей: разобрать документ и&nbsp;собрать его&nbsp;паспорт, прочитать фото или скан глазами и&nbsp;собрать ответ из&nbsp;найденных фрагментов. Искать, резать, считать похожесть и&nbsp;проверять права — работа кода.<br><br>Модель не&nbsp;помнит ваши документы, она их&nbsp;<strong>читает</strong>: в&nbsp;запрос уходят только те&nbsp;фрагменты, которые доступны этому человеку по&nbsp;правам и&nbsp;достаточно похожи на&nbsp;вопрос. Ничего похожего не&nbsp;нашлось — модель не&nbsp;зовётся вовсе, и&nbsp;бот отвечает «не&nbsp;нашёл».<br><br>Ещё три вещи бот делает сам, без вас:<br>•&nbsp;<strong>знакомится</strong> с&nbsp;новым человеком — просит настоящие имя и&nbsp;фамилию, потому что в&nbsp;профиле Telegram у&nbsp;людей бывает что угодно;<br>•&nbsp;<strong>следит за&nbsp;источниками</strong> — если Google&nbsp;Документ поменяли, заводит новую версию, а&nbsp;если доступ закрыли, убирает документ из&nbsp;базы и&nbsp;говорит об&nbsp;этом;<br>•&nbsp;<strong>копит пробелы</strong> — вопросы без ответа складываются в&nbsp;список, который приходит вам раз в&nbsp;неделю.</span></div>
 
-        <div class="note note--warn"><span class="note__icon">⚠</span><span>Если документы компании лежат на&nbsp;Google&nbsp;Диске — сначала пройдите блок&nbsp;04: заведите почту бота и&nbsp;получите файл ключей. Без них промпт остановится на&nbsp;шестом шаге. Если Диском не&nbsp;пользуетесь, блок&nbsp;04 пропускается целиком: файлы кидают прямо в&nbsp;чат.</span></div>
+        <div class="note note--warn"><span class="note__icon">⚠</span><span>Если документы компании лежат на&nbsp;Google&nbsp;Диске — сначала выберите в&nbsp;<a href="#part-4">части&nbsp;4</a> вариант доступа: из&nbsp;урока «Инфраструктура» или отдельная почта бота. Если Диском не&nbsp;пользуетесь, <a href="#part-4">часть&nbsp;4</a> пропускается целиком: файлы кидают прямо в&nbsp;чат.</span></div>
 
         <div class="prompt-block">
           <div class="prompt-block__title">📋 Промпт: собрать ИИ-консультанта (в Claude Code)</div>
-          <div class="prompt-block__text" id="promptMain">Ты разворачиваешь мне ИИ-консультанта по базе знаний компании в Telegram. Готовый код, тесты и документация лежат здесь: https://github.com/stavzzz/svyazka-4 — с нуля ничего не пиши, работай с этим репозиторием. Веди меня по шагам, после каждого шага показывай результат и жди подтверждения.
+          <div class="prompt-block__text" id="promptMain">Ты разворачиваешь мне ИИ-консультанта по базе знаний компании в Telegram. Готовый код, тесты и документация лежат здесь: https://github.com/stavzzz/svyazka-4 — с нуля ничего не пиши, работай с этим репозиторием.
 
-Шаг 1. Проверь, что сервер жив, Docker и OpenClaw на месте. Склонируй репозиторий в /root/kb-bot, прочитай docs/ целиком — там архитектура, путь документа от файла до фрагмента, права и отделы, все тексты экранов, реестр форматов, тест-план и отдельные инструкции по Google Диску и графу.
+МОЙ СЕРВЕР: его настроил скилл openclaw-install в уроке «Инфраструктура и вайб-кодинг». Данные установки лежат в папке openclaw-bot в этой папке проекта: SSH-алиас (SSH_ALIAS), мой Telegram ID (OWNER_TG_ID) и почта Google (OWNER_GMAIL) — в openclaw-bot/vars.env, история установки — в openclaw-bot/JOURNAL.md. Вход по ключу, пароль не нужен. OpenClaw работает от пользователя openclaw (/home/openclaw/.openclaw), его секреты лежат в /home/openclaw/.openclaw/.env. Команды OpenClaw запускай только от пользователя openclaw через помощник OC из /root/oc-install/server/lib.sh, никогда не как root. Подписка ChatGPT уже подключена, модель openai/gpt-6.2-sol: заново не логинь и модель не меняй. Основного бота не ломай: его модель, allowlist, правила и запреты (tools.deny, configWrites) не трогай; для связки заводи отдельного агента (и отдельный аккаунт канала, только если связке он нужен по шагам ниже), как требует документация, а перед правкой openclaw.json делай резервную копию. Пользуйся скиллами openclaw-install и openclaw-docs: команды и ключи конфигурации сверяй по документации, не выдумывай. README репозитория писался для прошлых потоков: если там другая модель (gpt-5.x), пути /root/.openclaw или gateway.auth.token прямо в конфиге — делай по-нашему: модель openai/gpt-6.2-sol, пути /home/openclaw/.openclaw, токен gateway бери из .env OpenClaw, переменная OPENCLAW_GATEWAY_TOKEN (в openclaw.json только ссылка на неё). HTTP-эндпоинт /v1/chat/completions у gateway на штатной установке выключен: если он нужен связке, включай его через OC после резервной копии, а gateway оставь слушать только 127.0.0.1.
 
-Шаг 2. Заведи Telegram-бота: нужен НОВЫЙ бот отдельно под базу знаний, даже если у меня уже есть другие. Продиктуй, что нажимать в @BotFather (/newbot, имя, username), забери у меня токен. Затем подскажи написать @userinfobot и забери мой Telegram id — это будет OWNER_CHAT_ID, то есть я, владелец базы.
+СЕКРЕТЫ: токены и ключи никогда не проходят через чат. Не проси их у меня и не выводи на экран ни значения, ни куски. Если нужно, чтобы я ввёл секрет, дай одну команду для терминала VS Code со скрытым вводом (macOS: read -rs, Windows PowerShell: Read-Host -AsSecureString): она передаёт значение через stdin ssh, обновляет в .env на сервере только нужную переменную (остальные строки не трогает, права 600) и показывает только число байт; в PowerShell SecureString преобразуй внутри самой команды, как в фазе 1 скилла openclaw-install.
 
-Шаг 3. Собери в OpenClaw отдельного лёгкого агента-мозг — того, чьё имя стоит в MODEL_NAME. Без инструментов и без скиллов: свои инструкции бот присылает в каждом запросе сам, писать агенту ничего не нужно. Модель — подписка ChatGPT через OpenClaw. Проверь, что у шлюза включена отдача /v1/chat/completions, иначе будет 404.
+Веди меня по шагам. Я новичок: перед каждым шагом одной фразой скажи, что делаешь. После каждого шага показывай результат и жди подтверждения.
 
-Шаг 4. Проверь зрение и вектора двумя живыми запросами, а не по документации:
-— Картинки. Рабочая модель агента бывает text-only: картинку она молча игнорирует и отвечает «не разобрал», без всякой ошибки. Поэтому на картинки подменяется зрячая модель из того же каталога (VISION_MODEL). Прогони scripts/vision-probe.mjs и покажи мне, что вернула модель.
-— Вектора. Запрос к /v1/embeddings обязан идти с заголовком x-openclaw-model: local, иначе придёт 400. В ответе — вектор из 768 чисел. Локальная модель считает бесплатно на моём сервере; платный OpenAI не подключай и командой openclaw infer embedding не пользуйся — она молча уходит в платный.
+Шаг 1. Проверь, что сервер жив и OpenClaw на месте, основной бот отвечает. Проверь, есть ли Docker: урок «Инфраструктура» его не ставил. Если Docker нет, покажи план установки из официального репозитория Docker для Ubuntu 24.04 и жди моего «да». Склонируй репозиторий в /root/kb-bot, прочитай docs/ целиком — там архитектура, путь документа от файла до фрагмента, права и отделы, все тексты экранов, реестр форматов, тест-план и отдельные инструкции по Google Диску и графу.
 
-Шаг 5. Заполни .env по образцу .env.example: токен бота, мой id, адрес и токен шлюза OpenClaw, имя агента, ключ Groq для голосовых, папка графа, порог поиска. Каждая строка в образце подписана — читай подписи, а не угадывай. Файл .env в git не коммить никогда.
+Шаг 2. Заведи Telegram-бота: нужен НОВЫЙ бот отдельно под базу знаний, даже если у меня уже есть другие. Продиктуй, что нажимать в @BotFather (/newbot, имя, username). Токен я введу командой со скрытым вводом прямо в .env бота. Мой Telegram id (OWNER_CHAT_ID, то есть я, владелец базы) возьми из openclaw-bot/vars.env (OWNER_TG_ID); если его там нет, подскажи написать @userinfobot.
 
-Шаг 6. Google Диск — пропусти этот шаг, если Диском мы не пользуемся. Я уже сделал руками почту бота, проект в консоли Google, опубликовал приложение и скачал файл ключей (блок 04). Спроси у меня путь к файлу ключей, проведи один вход через scripts/google-login.mjs, сохрани токен с правами 600 и пропиши в .env путь к нему и почту бота. Перед входом сверься, что приложение в статусе «В эксплуатации», а не «Тестирование»: в тестовом режиме доступ отвалится через семь дней. Проверь живьём: дай боту ссылку на документ из папки, которую я открыл на почту бота.
+Шаг 3. Собери в OpenClaw отдельного лёгкого агента-мозг — того, чьё имя стоит в MODEL_NAME, с моделью openai/gpt-6.2-sol. Без инструментов и без скиллов: свои инструкции бот присылает в каждом запросе сам, писать агенту ничего не нужно. У этого агента не должно быть инструментов: задай ему минимальный профиль и запрет всех инструментов по схеме установленной версии (сверь с openclaw-docs); до запуска бота проверь, что ему недоступны оболочка, файлы и MCP. Включи у шлюза отдачу /v1/chat/completions (иначе будет 404) и /v1/embeddings локальной моделью. Учти: установка урока «Инфраструктура» выключила эмбеддинги памяти основного агента, чтобы не тратить лимит; для основного агента их не включай. По openclaw-docs выясни, как отдать /v1/embeddings локальной моделью для этой связки, покажи мне план правки конфига и жди «да». Платный OpenAI не подключай и командой openclaw infer embedding не пользуйся — она молча уходит в платный.
 
-Шаг 7. Подними бота в докере: docker compose up -d --build. Покажи мне лог старта: там должно быть имя моего бота и строка про то, что он на связи. Контейнер, падающий по кругу, между падениями выглядит работающим — проверяй docker ps и логи, а не «сервис запущен».
+Шаг 4. Заполни .env по образцу .env.example: мой id, адрес шлюза OpenClaw, имя агента, папка графа, порог поиска. Токен бота, который я уже ввёл, не затирай. Токен шлюза (OPENCLAW_GATEWAY_TOKEN) и ключ Groq для голосовых скопируй на сервере из .env OpenClaw, не выводя на экран. Каждая строка в образце подписана — читай подписи, а не угадывай. Файл .env в git не коммить никогда.
 
-Шаг 8. Прогони автотесты из репозитория (npm test) и покажи результат таблицей. Падать не должно ничего.
+Шаг 5. Google Диск — пропусти этот шаг, если Диском мы не пользуемся. Спроси, какой вариант я выбрал в части 4. В обоих вариантах файл доступа храни вне клона репозитория с правами 600, в контейнер монтируй только его, только на чтение, как /app/google/token.json, и задай в .env GOOGLE_TOKEN_PATH=/app/google/token.json; папку google/ в git не коммить.
+— Вариант А, доступ из урока «Инфраструктура». Сначала предупреди меня: этот доступ даёт боту чтение, запись и удаление во всех подключённых сервисах моего Google, а не только чтение Диска; жди моего «да». Файл доступа Google Workspace MCP лежит в /home/openclaw/.google_workspace_mcp/credentials/: нужен файл с именем по моей почте OWNER_GMAIL из openclaw-bot/vars.env, по правилу установщика: quote(OWNER_GMAIL, safe="@._-") + ".json" (символ @ не кодируется). Содержимое не печатай.
+— Вариант Б, отдельная почта бота. Я сделал почту бота, проект и файл ключей client_secret_….json в «Загрузках» (часть 4). Дай команду, которая сама отправит этот файл на сервер и покажет только число байт; содержимое не открывай. Проведи один вход через scripts/google-login.mjs. Скрипт принимает код третьим аргументом, а я введу код или адрес возврата в своём терминале скрытым вводом: подготовь на сервере обёртку, которая читает его из stdin ssh и передаёт скрипту, — в чат и в видимую команду код не попадает. Перед входом сверься, что приложение в статусе «В эксплуатации».
 
-Шаг 9. Я нажимаю Start у бота — по id он узнает во мне владельца. Проведи меня по первому кругу: я завожу отделы так, как они называются в компании на самом деле, гружу первый документ файлом, смотрю паспорт — название, тип, отдел, уровень доступа — и жму «Добавить в базу». Руками в базу ничего не вписывай, всё только через бота.
+Шаг 6. Попроси меня открыть нового бота в Telegram и нажать Start. Подними бота в докере: docker compose up -d --build. Покажи мне лог старта: там должно быть имя моего бота и строка про то, что он на связи. Контейнер, падающий по кругу, между падениями выглядит работающим — проверяй docker ps и логи, а не «сервис запущен».
 
-Шаг 10. Проверь разбор форматов на моих настоящих документах, а не на выдуманных: PDF, Word, Excel, прайс таблицей, фото бумажного документа, брендбук или презентация в PDF, ZIP-архив, ссылка на Google Документ. Брендбук самый коварный: текста внутри почти нет, страницы приходится рисовать картинками и читать зрением. Если документ приехал двумя словами — это не «так вышло», а поломка, останавливайся и разбирайся.
+Шаг 7. Проверь зрение и вектора двумя живыми запросами, а не по документации:
+— Картинки. Рабочая модель агента бывает text-only: картинку она молча игнорирует и отвечает «не разобрал», без всякой ошибки. Поэтому на картинки подменяется зрячая модель из того же каталога (VISION_MODEL). Скопируй tester/fixtures/TEST-фото-документа.png в ./files/, прогони scripts/vision-probe.mjs на /app/files/TEST-фото-документа.png и покажи мне, что вернула модель.
+— Вектора. Запрос к /v1/embeddings обязан идти с заголовком x-openclaw-model: local, иначе придёт 400. В ответе — вектор из 768 чисел.
+Если подключали Диск — проверь его живьём: я пришлю боту ссылку на документ из нужной папки.
+
+Шаг 8. Прогони автотесты из репозитория (npm ci, затем npm test) и покажи результат таблицей. Падать не должно ничего.
+
+Шаг 9. По id бот узнаёт во мне владельца. Проведи меня по первому кругу: я завожу отделы так, как они называются в компании на самом деле, гружу первый документ файлом, смотрю паспорт — название, тип, отдел, уровень доступа — и жму «Добавить в базу». Руками в базу ничего не вписывай, всё только через бота.
+
+Шаг 10. Проверь разбор форматов на моих настоящих документах, а не на выдуманных: PDF, Word, Excel, прайс таблицей, фото бумажного документа, брендбук или презентация в PDF, ZIP-архив; ссылку на Google Документ проверяй, только если подключён Диск. Брендбук самый коварный: текста внутри почти нет, страницы приходится рисовать картинками и читать зрением. Если документ приехал двумя словами — это не «так вышло», а поломка, останавливайся и разбирайся.
 
 Шаг 11. Проверь права живьём. Пригласи по ссылке второго человека сотрудником одного отдела, положи документ в другой отдел с уровнем «видят выбранные отделы» и спроси про него с его аккаунта. Правильный ответ — «не нашёл», без намёка на то, что такой документ существует. Убедись, что права стоят в запросе к базе, а не просьбой в промпте модели.
 
@@ -370,9 +413,9 @@
 
 Шаг 13. Включи граф компании в Obsidian. Папка графа — ОТДЕЛЬНАЯ, а не мой личный vault: личный второй мозг обычно синхронизируется с репозиторием, и документы уровня «только руководству» уехали бы туда первым же push. Собери граф, покажи число заметок и сверку с базой: у каждого документа своя заметка, лишних заметок нет.
 
-Шаг 14. Настрой живую синхронизацию графа на мой компьютер по docs/ГРАФ-И-СИНХРОНИЗАЦИЯ.md: Syncthing на сервере, панель только на 127.0.0.1, папка графа с версионированием. Пропиши в .env адрес панели, ключ доступа к ней и Device ID сервера — тогда бот сам добавит мой компьютер прямо из чата. Внимание: служебную папку .stfolder внутри графа не удаляй никогда, без неё Syncthing молча перестаёт следить за папкой.
+Шаг 14. Настрой живую синхронизацию графа на мой компьютер по docs/ГРАФ-И-СИНХРОНИЗАЦИЯ.md: Syncthing на сервере, панель только на 127.0.0.1, папка графа с версионированием. Файрвол сервера открывает только SSH: порт Syncthing открывай только после моего «да», без него синхронизация пойдёт через релеи, медленнее. Пропиши в .env адрес панели, ключ доступа к ней и Device ID сервера — тогда бот сам добавит мой компьютер прямо из чата. Внимание: служебную папку .stfolder внутри графа не удаляй никогда, без неё Syncthing молча перестаёт следить за папкой.
 
-Шаг 15. Прогони со мной чек-лист приёмки из docs/ и покажи результат по каждому блоку.
+Шаг 15. Прогони со мной чек-лист приёмки из docs/ и покажи результат по каждому блоку. В конце допиши в openclaw-bot/JOURNAL.md короткую запись: что поставлено для связки 4 и где лежит.
 
 Важные правила, не нарушай их:
 — Все тексты бота живут в одном файле render.js. Новый экран — сначала шаблон в docs/СТИЛЬ-СООБЩЕНИЙ.md, потом код.
@@ -394,9 +437,11 @@
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-4">
       <div class="section__header"><div class="section__num">04</div><div class="section__title">Google Диск: доступ без паролей</div></div>
       <div class="section__card">
+
+        <div class="note note--green"><span class="note__icon">⏭</span><span><strong>Два варианта доступа к&nbsp;Диску.</strong><br><strong>А. Доступ из&nbsp;урока «Инфраструктура и&nbsp;вайб-кодинг»</strong> (<a href="../setup-claude-code/#part-7">часть&nbsp;7</a>): шаги&nbsp;1–7 ниже пропустите. Бот возьмёт доступ к&nbsp;вашему Google, а&nbsp;в&nbsp;базу попадёт только то, что вы&nbsp;сами ему пришлёте файлом или ссылкой. Быстро, но&nbsp;бот получит чтение, запись и&nbsp;удаление во&nbsp;всех подключённых сервисах вашего Google: Claude&nbsp;Code спросит ваше «да».<br><strong>Б. Отдельная почта бота</strong>: шаги&nbsp;1–7 ниже. Бот видит только папки, которые вы&nbsp;откроете на&nbsp;его почту. Дольше, зато ваш личный Диск ему недоступен.<br><br>Пропустили шаги? Чтобы прогресс дошёл до&nbsp;конца, наведите курсор на&nbsp;отрезок части&nbsp;4 (на&nbsp;телефоне коснитесь его) в&nbsp;прогресс-баре и&nbsp;нажмите «✓&nbsp;Отметить все».</span></div>
 
         <div class="note note--info"><span class="note__icon">🔗</span><span>Смысл в&nbsp;одном: бот получает документы <strong>как коллега, которому открыли доступ</strong>. Пароль от&nbsp;Google нигде не&nbsp;хранится, и&nbsp;доступ к&nbsp;аккаунту компании никому выдавать не&nbsp;нужно. Займёт минут пятнадцать, один раз.</span></div>
 
@@ -445,7 +490,7 @@
 
         <div class="note note--alert"><span class="note__icon">🚫</span><span>Не&nbsp;пропускайте этот шаг. Если приложение останется в&nbsp;режиме «Тестирование», доступ к&nbsp;Диску отвалится ровно через семь дней, и&nbsp;бот молча перестанет забирать документы по&nbsp;ссылкам. Это&nbsp;самая частая причина поломки — та&nbsp;же, что и&nbsp;в&nbsp;связке&nbsp;3.</span></div>
 
-        <div class="note note--info"><span class="note__icon">🛡</span><span>Google может показать экран <strong>«Приложение не&nbsp;проверено»</strong>: нажмите «Дополнительные настройки» → «Перейти к&nbsp;проекту». Экран пугает, но&nbsp;вы&nbsp;разрешаете <strong>своему&nbsp;же приложению</strong> читать <strong>свой&nbsp;же</strong> Диск. Если Google всё&nbsp;таки потребует проверку приложения — не&nbsp;проходите её: оставьте «Тестирование», добавьте почту бота в&nbsp;«Тестовые пользователи» и&nbsp;повторяйте вход раз в&nbsp;неделю, это&nbsp;две минуты и&nbsp;один шаг промпта.</span></div>
+        <div class="note note--info"><span class="note__icon">🛡</span><span>Google может показать экран <strong>«Приложение не&nbsp;проверено»</strong>: нажмите «Дополнительные настройки» → «Перейти к&nbsp;проекту». Экран пугает, но&nbsp;вы&nbsp;разрешаете <strong>своему&nbsp;же приложению</strong> читать <strong>свой&nbsp;же</strong> Диск. Если Google потребует проверку приложения, не&nbsp;проходите её: напишите в&nbsp;учебный чат, подскажем.</span></div>
 
         <div class="item" data-key="gd-client"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
@@ -464,18 +509,18 @@
           </div>
         </div>
 
-        <div class="note note--green"><span class="note__icon">📝</span><span><strong>К&nbsp;концу блока у&nbsp;вас есть:</strong><br>
+        <div class="note note--green"><span class="note__icon">📝</span><span><strong>Для&nbsp;варианта&nbsp;Б к&nbsp;концу блока у&nbsp;вас есть:</strong><br>
         •&nbsp;почта бота<br>
         •&nbsp;приложение в&nbsp;статусе «В&nbsp;эксплуатации»<br>
         •&nbsp;файл <code>client_secret_….json</code> на&nbsp;компьютере<br>
         •&nbsp;хотя&nbsp;бы одна папка Диска, открытая на&nbsp;эту почту<br><br>
-        Первое и&nbsp;второе спросит Claude&nbsp;Code на&nbsp;шестом шаге промпта из&nbsp;блока&nbsp;03.</span></div>
+        На&nbsp;пятом шаге промпта из&nbsp;<a href="#part-3">части&nbsp;3</a> Claude&nbsp;Code спросит почту бота и&nbsp;даст команду, которая сама отправит файл ключей на&nbsp;сервер. В&nbsp;чат файл не&nbsp;вставляйте.</span></div>
 
         <div class="note note--info"><span class="note__icon">💡</span><span><strong>Если Google&nbsp;Диском компания не&nbsp;пользуется</strong> — весь этот блок пропускается. Бот работает файлами прямо в&nbsp;чат, а&nbsp;ссылки на&nbsp;обычные сайты открываются и&nbsp;без Google.</span></div>
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-5">
       <div class="section__header"><div class="section__num">05</div><div class="section__title">Компания: отделы, люди и права</div></div>
       <div class="section__card">
 
@@ -527,7 +572,7 @@
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-6">
       <div class="section__header"><div class="section__num">06</div><div class="section__title">Наполняем базу знаний</div></div>
       <div class="section__card">
 
@@ -596,7 +641,7 @@
         <div class="item" data-key="kb-drive-folder"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Прислать ссылку на папку Google Диска</div>
-            <div class="item__hint">Заберёт папку целиком, одним уровнем. Вложенные папки не&nbsp;разворачивает намеренно: ссылка на&nbsp;корень Диска утащила&nbsp;бы в&nbsp;базу знаний всё личное.</div>
+            <div class="item__hint">Только если подключили Диск; иначе отметьте пункт как пройденный. Заберёт папку целиком, одним уровнем. Вложенные папки не&nbsp;разворачивает намеренно: ссылка на&nbsp;корень Диска утащила&nbsp;бы в&nbsp;базу знаний всё личное.</div>
           </div>
         </div>
 
@@ -618,7 +663,7 @@
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-7">
       <div class="section__header"><div class="section__num">07</div><div class="section__title">Граф компании в Obsidian</div></div>
       <div class="section__card">
 
@@ -662,7 +707,7 @@
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-8">
       <div class="section__header"><div class="section__num">08</div><div class="section__title">Проверьте, что всё работает</div></div>
       <div class="section__card">
 
@@ -699,7 +744,7 @@
         <div class="item" data-key="t-getfile"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Забрать документ обратно файлом</div>
-            <div class="item__hint">Нажмите «📥&nbsp;Прислать файл». Документ придёт в&nbsp;чат, под&nbsp;ним будет ссылка на&nbsp;оригинал. Спросите что-нибудь по&nbsp;Google&nbsp;Документу и&nbsp;проверьте: он&nbsp;обязан прийти файлом&nbsp;Word, а&nbsp;Таблица — файлом&nbsp;Excel.</div>
+            <div class="item__hint">Нажмите «📥&nbsp;Прислать файл». Документ придёт в&nbsp;чат, под&nbsp;ним будет ссылка на&nbsp;оригинал. Если подключили Диск, спросите что-нибудь по&nbsp;Google&nbsp;Документу и&nbsp;проверьте: он&nbsp;обязан прийти файлом&nbsp;Word, а&nbsp;Таблица — файлом&nbsp;Excel.</div>
           </div>
         </div>
 
@@ -740,7 +785,7 @@
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-9">
       <div class="section__header"><div class="section__num">09</div><div class="section__title">Если что-то пошло не так</div></div>
       <div class="section__card">
 
@@ -751,9 +796,9 @@
           <tr><td>Документ висит «обрабатываю» и&nbsp;не&nbsp;доходит</td><td>Шлюз OpenClaw не&nbsp;отвечает. Документ не&nbsp;потерян: бот дочитает его&nbsp;сам при&nbsp;следующем запуске.</td></tr>
           <tr><td>Всё «не&nbsp;нашёл», хотя документы загружены</td><td>Проверьте, что документы дошли до&nbsp;конца индексации: пока она&nbsp;идёт, документ в&nbsp;поиске не&nbsp;участвует намеренно.</td></tr>
           <tr><td>Брендбук приехал двумя словами</td><td>Так выглядит PDF без текстового слоя: страницы нужно рисовать картинками. Отдайте Claude&nbsp;Code — он&nbsp;проверит, что в&nbsp;образе есть чем рисовать.</td></tr>
-          <tr><td>Фото документа приходит пустым</td><td>Модель не&nbsp;умеет смотреть картинки и&nbsp;не&nbsp;говорит об&nbsp;этом. Переключитесь на&nbsp;ту, что умеет (блок&nbsp;02).</td></tr>
-          <tr><td>Голосовые не&nbsp;распознаются</td><td>Проверьте, что ключ Groq вписан в&nbsp;настройки.</td></tr>
-          <tr><td>Бот перестал забирать ссылки с&nbsp;Google&nbsp;Диска</td><td>Почти всегда приложение осталось в&nbsp;режиме «Тестирование» — тогда доступ живёт семь дней. Опубликуйте его&nbsp;(блок&nbsp;04, шаг&nbsp;5) и&nbsp;попросите Claude&nbsp;Code повторить вход из&nbsp;шага&nbsp;6 промпта.</td></tr>
+          <tr><td>Фото документа приходит пустым</td><td>Модель для&nbsp;картинок не&nbsp;видит их&nbsp;и&nbsp;не&nbsp;говорит об&nbsp;этом. Попросите Claude&nbsp;Code проверить <code>VISION_MODEL</code> и&nbsp;пробу зрения из&nbsp;промпта <a href="#part-3">части&nbsp;3</a>; основную модель не&nbsp;меняйте.</td></tr>
+          <tr><td>Голосовые не&nbsp;распознаются</td><td>Попросите Claude&nbsp;Code проверить, что ключ Groq есть в&nbsp;.env бота на&nbsp;сервере.</td></tr>
+          <tr><td>Бот перестал забирать ссылки с&nbsp;Google&nbsp;Диска</td><td>Попросите Claude&nbsp;Code проверить доступ к&nbsp;Google у&nbsp;бота. При отдельной почте бота почти всегда приложение осталось в&nbsp;режиме «Тестирование»: тогда доступ живёт семь дней. Опубликуйте его&nbsp;(<a href="#part-4">часть&nbsp;4</a>, шаг&nbsp;5) и&nbsp;попросите Claude&nbsp;Code повторить вход из&nbsp;шага&nbsp;6 промпта.</td></tr>
           <tr><td>«Нет доступа к&nbsp;документу» на&nbsp;ссылку</td><td>Папку не&nbsp;открыли на&nbsp;почту бота. Бот сам назовёт эту почту в&nbsp;сообщении — откройте ей&nbsp;доступ «Читатель».</td></tr>
           <tr><td>Бот отвечает по&nbsp;старой версии документа</td><td>Новая версия ещё индексируется. Старые версии остаются в&nbsp;истории, но&nbsp;в&nbsp;поиск не&nbsp;идут.</td></tr>
           <tr><td>Сервер уходит в&nbsp;перезагрузки при&nbsp;большой заливке</td><td>Кончается память на&nbsp;подсчёте векторов. Грузите пачками поменьше и&nbsp;отдайте Claude&nbsp;Code раздел про&nbsp;эксплуатацию из&nbsp;<code>docs/</code>.</td></tr>
@@ -761,7 +806,7 @@
           <tr><td>Граф на&nbsp;компьютере перестал обновляться</td><td>Чаще всего из&nbsp;папки пропала служебная папка <code>.stfolder</code> — без неё Syncthing молча перестаёт следить. Не&nbsp;удаляйте её&nbsp;при&nbsp;уборке.</td></tr>
         </table>
 
-        <div class="note note--info"><span class="note__icon">💬</span><span>Любую ошибку отправляйте в&nbsp;Claude&nbsp;Code целиком, вместе с&nbsp;текстом из&nbsp;терминала. Он&nbsp;разберёт и&nbsp;починит.</span></div>
+        <div class="note note--info"><span class="note__icon">💬</span><span>Любую ошибку отправляйте в&nbsp;Claude&nbsp;Code вместе с&nbsp;текстом из&nbsp;терминала, только сначала уберите из&nbsp;него ключи, токены и&nbsp;ссылки, в&nbsp;которых они есть. Он&nbsp;разберёт и&nbsp;починит.</span></div>
 
         <div class="note note--green"><span class="note__icon">🛟</span><span><strong>Вся база — это&nbsp;один файл.</strong> Перед любым экспериментом скопируйте его&nbsp;— и&nbsp;возвращайтесь к&nbsp;копии, если что-то пошло не&nbsp;так.</span></div>
 
@@ -782,7 +827,11 @@
       <div class="footer__final-text">Связка 4 собрана!</div>
       <div class="footer__final-sub">Теперь знания компании лежат не&nbsp;в&nbsp;голове у&nbsp;двух человек и&nbsp;не&nbsp;в&nbsp;переписке, а&nbsp;в&nbsp;боте — с&nbsp;правами по&nbsp;отделам, источником под&nbsp;каждым ответом и&nbsp;честным «не&nbsp;нашёл» там, где ответа нет.</div>
     </div>
-    <div class="footer__contact">Возникли вопросы? Напишите <a href="https://t.me/stavzzz" target="_blank" class="tg">@stavzzz</a> в&nbsp;Telegram</div>
+    <div class="footer__contact" id="contacts">
+      <p class="footer__q">Возникли вопросы?</p>
+      <p>Напишите в&nbsp;учебный чат потока или в&nbsp;личные сообщения<br><span class="footer__tg"><a href="https://t.me/stavzzz" target="_blank" rel="noopener">@stavzzz</a> или <a href="https://t.me/mariya_eliseeva_v" target="_blank" rel="noopener">@mariya_eliseeva_v</a></span> в&nbsp;Telegram</p>
+      <p class="footer__bye">Спасибо и&nbsp;на&nbsp;связи!</p>
+    </div>
     <button class="btn-reset" onclick="resetProgress()">Сбросить прогресс</button>
   </div>
 
@@ -825,7 +874,7 @@ function animate(){
 }
 
 // ====== CHECKLIST ======
-const STORAGE_KEY='iivizaciya_checklist_svyazka4_v1';
+const STORAGE_KEY='iivizaciya_intensiv_svyazka4_claude_code_v1';
 const items=document.querySelectorAll('.item[data-key]');
 const totalCount=items.length;
 let wasComplete=false;
@@ -849,7 +898,7 @@ items.forEach(item=>{
   });
   cb.addEventListener('change',function(){item.classList.toggle('checked',this.checked);saveState();updateProgress(true)});
 });
-function resetProgress(){if(!confirm('Сбросить весь прогресс?'))return;items.forEach(item=>{const cb=item.querySelector('input[type="checkbox"]');cb.checked=false;item.classList.remove('checked')});wasComplete=false;saveState();updateProgress(false)}
+async function resetProgress(){if(!await window.askConfirm('Сбросить весь прогресс связки?','Все галочки на этой странице снимутся.'))return;items.forEach(item=>{const cb=item.querySelector('input[type="checkbox"]');cb.checked=false;item.classList.remove('checked')});wasComplete=false;saveState();updateProgress(false)}
 loadState();
 
 // ====== COPY (промпты и команды) ======
@@ -871,7 +920,7 @@ function copyBlock(id, btn){
     var check = item.querySelector('.item__check');
     if (!check) return;
     item.addEventListener('click', function(e) {
-      if (e.target.closest('a')) return;
+      if (e.target.closest('a, button')) return;
       if (check.contains(e.target)) return;
       e.preventDefault();
       e.stopPropagation();
@@ -907,6 +956,18 @@ function copyBlock(id, btn){
   window.addEventListener('scroll',onMove,{passive:true});
   window.addEventListener('resize',onMove);
   requestAnimationFrame(sweep);   // первый экран проявляется тоже плавно
+})();
+</script>
+<script>
+// Якорь #part-N: часть встаёт сразу под липким прогресс-баром, и бар показывает именно её.
+// Отступ = высота бара + 16 px (бар меняет высоту на телефоне); пересчёт после загрузки и при смене якоря.
+(function(){
+  function fit(){var w=document.querySelector('.progress-wrap');if(!w)return;var m=(w.offsetHeight+16)+'px';
+    document.querySelectorAll('#sections > .section[id]').forEach(function(s){s.style.scrollMarginTop=m;});}
+  function go(){fit();var id=location.hash.slice(1);if(!/^part-\d+$/.test(id))return;var el=document.getElementById(id);if(el)el.scrollIntoView();}
+  addEventListener('load',function(){setTimeout(go,60);});
+  addEventListener('hashchange',go);
+  addEventListener('resize',fit);
 })();
 </script>
 </body>

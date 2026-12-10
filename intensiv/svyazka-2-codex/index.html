@@ -727,5 +727,17 @@ function copyBlock(id, btn){
   requestAnimationFrame(sweep);   // первый экран проявляется тоже плавно
 })();
 </script>
+<script>
+// Якорь #part-N: часть встаёт сразу под липким прогресс-баром, и бар показывает именно её.
+// Отступ = высота бара + 16 px (бар меняет высоту на телефоне); пересчёт после загрузки и при смене якоря.
+(function(){
+  function fit(){var w=document.querySelector('.progress-wrap');if(!w)return;var m=(w.offsetHeight+16)+'px';
+    document.querySelectorAll('#sections > .section[id]').forEach(function(s){s.style.scrollMarginTop=m;});}
+  function go(){fit();var id=location.hash.slice(1);if(!/^part-\d+$/.test(id))return;var el=document.getElementById(id);if(el)el.scrollIntoView();}
+  addEventListener('load',function(){setTimeout(go,60);});
+  addEventListener('hashchange',go);
+  addEventListener('resize',fit);
+})();
+</script>
 </body>
 </html>
