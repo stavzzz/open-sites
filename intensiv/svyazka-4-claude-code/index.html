@@ -964,7 +964,7 @@ function copyBlock(id, btn){
 (function(){
   function fit(){var w=document.querySelector('.progress-wrap');if(!w)return;var m=(w.offsetHeight+16)+'px';
     document.querySelectorAll('#sections > .section[id]').forEach(function(s){s.style.scrollMarginTop=m;});}
-  function go(){fit();var id=location.hash.slice(1);if(!/^part-\d+$/.test(id))return;var el=document.getElementById(id);if(el)el.scrollIntoView();}
+  function go(){fit();var id=location.hash.slice(1);if(!/^part-\d+$/.test(id))return;var el=document.getElementById(id);if(!el)return;el.scrollIntoView();setTimeout(function(){fit();el.scrollIntoView();},180);}
   addEventListener('load',function(){setTimeout(go,60);});
   addEventListener('hashchange',go);
   addEventListener('resize',fit);

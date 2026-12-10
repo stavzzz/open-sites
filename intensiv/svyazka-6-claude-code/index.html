@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ИИ-ВИЗАЦИЯ — Связка 6: Suvvy, ИИ-менеджер по продажам</title>
+<title>ИНТЕНСИВ ИИ-ВИЗАЦИЯ | СВЯЗКА №6. SUVVY: ИИ-МЕНЕДЖЕР ПО ПРОДАЖАМ · CLAUDE CODE</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -186,28 +186,66 @@
   .reveal.is-in{opacity:1;transform:none;transition:opacity .55s ease,transform .55s ease;}
   @media (prefers-reduced-motion:reduce){.reveal,.reveal.is-in{opacity:1;transform:none;transition:none;}}
   @media print{.reveal{opacity:1;transform:none;}}
+
+/* --- оформление связок по образцу урока «Инфраструктура и вайб-кодинг» (10.12.2026) --- */
+.header__goal{max-width:640px;margin:20px auto 0;padding:18px 24px;background:var(--green-soft);border:1px solid rgba(52,211,153,0.25);border-radius:var(--radius);text-align:left;animation:fadeDown .6s ease .25s both;}
+.header__goal-label{display:block;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);margin-bottom:10px;}
+.header__goal-list{list-style:none;display:flex;flex-direction:column;gap:7px;margin:0;padding:0;}
+.header__goal-list li{font-size:17px;color:var(--text-primary);line-height:1.5;display:flex;align-items:flex-start;gap:9px;}
+.header__goal-list li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0;line-height:1.5;}
+.header__time{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:24px;font:500 14px/1.5 'Onest',sans-serif;color:#aaa5bb;animation:fadeDown .6s ease .35s both;}
+.route{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:24px 0 0;padding:0;animation:fadeDown .6s ease .3s both;}
+.route li{display:inline-flex;align-items:center;gap:8px;color:#aaa5bb;font:500 13px/1.5 'JetBrains Mono',monospace;}
+.route li > span{padding:6px 12px;border-radius:8px;border:1px solid var(--border-accent);background:var(--bg-card);}
+.route li + li::before{content:'➜';color:#aa90ff;}
+@media (prefers-reduced-motion:reduce){.route,.header__time,.header__goal{animation:none;}}
+.footer__contact { font-size:17.5px; color: var(--text-secondary); margin-bottom: 24px; }
+.footer__contact p { margin: 0 auto 12px; max-width: 640px; line-height: 1.6; text-wrap: balance; }
+.footer__contact .footer__q { color: var(--text-primary); font-weight: 700; font-size: 20px; }
+.footer__contact .footer__bye { margin-bottom: 0; }
+.footer__tg { white-space: nowrap; }
+@media (max-width: 360px) { .footer__tg { white-space: normal; } }
+.footer__contact a { color: #2dd4bf; text-decoration: underline; text-decoration-color: rgba(45,212,191,0.4); text-underline-offset: 2px; font-weight: 700; transition: color .2s, text-decoration-color .2s; }
+.footer__contact a:hover, .footer__contact a:focus-visible { color: #5eead4; text-decoration-color: #5eead4; }
+.item { user-select: text; -webkit-user-select: text; }
+.item__body { pointer-events: auto; user-select: text; -webkit-user-select: text; }
+.item__check { user-select: none; -webkit-user-select: none; }
+.setup-ref { display:block; margin-top:8px; }
+/* на телефоне липкий прогресс-бар выше: якорь #part-N не должен прятать заголовок части под ним */
+#sections > .section[id] { scroll-margin-top: 160px; }
+@media (max-width:480px){ #sections > .section[id] { scroll-margin-top: 250px; } }
 </style>
+<link rel="stylesheet" href="../../assets/intensiv/setup-extras.css?v=20261210e">
+<script src="../../assets/intensiv/setup-extras.js?v=20261210e" defer></script>
 </head>
 <body>
 <canvas id="confetti-canvas"></canvas>
 <div class="wrapper">
   <header class="header">
-    <div class="header__badge">ИИ-ВИЗАЦИЯ · СВЯЗКА 6</div>
+    <div class="header__badge">ИИ-ВИЗАЦИЯ · ПОТОК 5 · СВЯЗКА 6</div>
     <h1 class="header__title">Suvvy: ИИ-менеджер по&nbsp;<span>продажам</span></h1>
-    <ul class="header__topics">
+    <div class="header__goal">
+      <span class="header__goal-label">Что получите в итоге</span>
+      <ul class="header__goal-list">
       <li>Бот отвечает клиентам в&nbsp;Telegram круглосуточно — сразу, а&nbsp;не&nbsp;через час</li>
       <li>Ведёт диалог по&nbsp;вашей базе знаний и&nbsp;скрипту продаж</li>
       <li>Квалифицирует лида и&nbsp;зовёт живого человека, когда нужен человек</li>
       <li>Проверить агента можно ещё до&nbsp;подключения бота — по&nbsp;демо-ссылке</li>
       <li>Настраивать агента можно прямо из&nbsp;Claude&nbsp;Code: у&nbsp;Suvvy есть MCP</li>
       <li>Никакого кода, своего сервера и&nbsp;VPN — всё в&nbsp;браузере</li>
-    </ul>
-  <div class="header__time">⏳ Время прохождения: 1–2 часа</div>
+      </ul>
+    </div>
+    <ol class="route" aria-label="Маршрут связки">
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-1" aria-describedby="route-tip-1">Suvvy</button><span class="term-definition" id="route-tip-1" role="tooltip" hidden>Российский сервис ИИ-продавца: всё настраивается в браузере, VPN не нужен.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-2" aria-describedby="route-tip-2">Telegram</button><span class="term-definition" id="route-tip-2" role="tooltip" hidden>Канал, в котором агент отвечает вашим клиентам.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-3" aria-describedby="route-tip-3">MCP · по желанию</button><span class="term-definition" id="route-tip-3" role="tooltip" hidden>Настройка агента Suvvy прямо из Claude Code.</span></span></li>
+    </ol>
+    <div class="header__time"><span aria-hidden="true">⏳</span> Время прохождения: 1–2 часа</div>
   </header>
 
   <div class="progress-wrap">
     <div class="progress-top">
-      <span class="progress-label">Прогресс</span>
+      <span class="progress-label">Прогресс по уроку: Связка №6. Suvvy: ИИ-менеджер по продажам · Claude Code</span>
       <span class="progress-count" id="progressCount">0 / 0</span>
     </div>
     <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
@@ -215,7 +253,7 @@
 
   <div id="sections">
 
-    <div class="section">
+    <div class="section" id="part-1">
       <div class="section__header"><div class="section__num">01</div><div class="section__title">Зачем это нужно</div></div>
       <div class="section__card">
         <div class="note note--info"><span class="note__icon">🎯</span><span>Первичные запросы приходят круглосуточно, а&nbsp;отвечают на&nbsp;них через часы. Лиды остывают и&nbsp;уходят к&nbsp;конкурентам. Suvvy — ИИ-сотрудник на&nbsp;базе языковой модели и&nbsp;вашей базы знаний: отвечает сразу, ведёт диалог по&nbsp;скрипту и&nbsp;квалифицирует лида.</span></div>
@@ -232,7 +270,7 @@
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-2">
       <div class="section__header"><div class="section__num">02</div><div class="section__title">Что нужно до старта</div></div>
       <div class="section__card">
 
@@ -241,7 +279,7 @@
         <div class="item" data-key="pre-account"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Аккаунт в Suvvy</div>
-            <div class="item__hint">Регистрация — блок&nbsp;03. Российский сервис, VPN не&nbsp;нужен.</div>
+            <div class="item__hint">Регистрация — <a href="#part-3">часть&nbsp;3</a>. Российский сервис, VPN не&nbsp;нужен.</div>
           </div>
         </div>
 
@@ -258,7 +296,7 @@
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-3">
       <div class="section__header"><div class="section__num">03</div><div class="section__title">Регистрация и создание агента</div></div>
       <div class="section__card">
 
@@ -275,7 +313,7 @@
         <div class="item" data-key="reg-newagent"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Шаг 2. Создать агента</div>
-            <div class="item__hint">Кнопка <strong>«Новый агент»</strong> вверху страницы. Задайте <strong>название агента</strong> — оно&nbsp;только для&nbsp;вас, клиент его&nbsp;не&nbsp;видит. Внутри уже будет лежать заготовка инструкции, её&nbsp;и&nbsp;будем править в&nbsp;блоке&nbsp;04.</div>
+            <div class="item__hint">Кнопка <strong>«Новый агент»</strong> вверху страницы. Задайте <strong>название агента</strong> — оно&nbsp;только для&nbsp;вас, клиент его&nbsp;не&nbsp;видит. Внутри уже будет лежать заготовка инструкции, её&nbsp;и&nbsp;будем править в&nbsp;<a href="#part-4">части&nbsp;4</a>.</div>
             <a href="https://docs.suvvy.ai/ru/bystryi-start" target="_blank" class="item__link" onclick="event.stopPropagation()">Документация: быстрый старт</a>
           </div>
         </div>
@@ -284,11 +322,11 @@
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-4">
       <div class="section__header"><div class="section__num">04</div><div class="section__title">Инструкция агента — главный файл</div></div>
       <div class="section__card">
 
-        <div class="note note--info"><span class="note__icon">📜</span><span>Инструкция задаёт <strong>поведение</strong>: кто агент, что делает, как разговаривает. Всё, что касается <strong>правил общения</strong>, живёт здесь. Всё, что касается <strong>фактов</strong> — цены, услуги, условия — уходит в&nbsp;базу знаний (блок&nbsp;05).</span></div>
+        <div class="note note--info"><span class="note__icon">📜</span><span>Инструкция задаёт <strong>поведение</strong>: кто агент, что делает, как разговаривает. Всё, что касается <strong>правил общения</strong>, живёт здесь. Всё, что касается <strong>фактов</strong> — цены, услуги, условия — уходит в&nbsp;базу знаний (<a href="#part-5">часть&nbsp;5</a>).</span></div>
 
         <div class="note"><span class="note__icon">🧱</span><span><strong>Официальная структура: пять разделов, каждый начинается со&nbsp;знака&nbsp;<code>#</code></strong> — так модель понимает, где кончается один смысловой кусок и&nbsp;начинается другой.</span></div>
 
@@ -335,7 +373,7 @@
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-5">
       <div class="section__header"><div class="section__num">05</div><div class="section__title">База знаний — факты о продукте</div></div>
       <div class="section__card">
 
@@ -364,7 +402,7 @@
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-6">
       <div class="section__header"><div class="section__num">06</div><div class="section__title">Проверка агента — ещё без Telegram</div></div>
       <div class="section__card">
 
@@ -386,14 +424,14 @@
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-7">
       <div class="section__header"><div class="section__num">07</div><div class="section__title">Подключение Telegram-бота</div></div>
       <div class="section__card">
 
         <div class="item" data-key="tg-botfather"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Шаг 1. Завести бота в @BotFather</div>
-            <div class="item__hint">Команда <code>/newbot</code>&nbsp;→ придумать имя&nbsp;→ придумать username (обязан заканчиваться на&nbsp;<code>bot</code>). В&nbsp;ответ придёт <strong>токен</strong> — длинная строка через двоеточие. Скопируйте её&nbsp;в&nbsp;блокнот. Если бот у&nbsp;вас уже есть, токен достаётся командой <code>/token</code>.</div>
+            <div class="item__hint">Команда <code>/newbot</code>&nbsp;→ придумать имя&nbsp;→ придумать username (обязан заканчиваться на&nbsp;<code>bot</code>). В&nbsp;ответ придёт <strong>токен</strong> — длинная строка через двоеточие. Сохраните её в&nbsp;менеджер паролей и&nbsp;в&nbsp;чат не&nbsp;вставляйте: токен вставляется только в&nbsp;Suvvy. Для&nbsp;Suvvy создайте отдельного бота: основной бот OpenClaw и&nbsp;боты других связок сюда не&nbsp;подходят, иначе они перестанут получать сообщения. Если у&nbsp;вас уже есть бот, который нигде не&nbsp;подключён, токен достаётся командой <code>/token</code>.</div>
             <a href="https://t.me/BotFather" target="_blank" class="item__link" onclick="event.stopPropagation()">t.me/BotFather</a>
           </div>
         </div>
@@ -435,7 +473,7 @@
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-8">
       <div class="section__header"><div class="section__num">08</div><div class="section__title">Страховка от слитого баланса</div></div>
       <div class="section__card">
 
@@ -452,7 +490,7 @@
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-9">
       <div class="section__header"><div class="section__num">09</div><div class="section__title">Когда нужен живой человек</div></div>
       <div class="section__card">
 
@@ -471,7 +509,7 @@
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-10">
       <div class="section__header"><div class="section__num">10</div><div class="section__title">Сколько это стоит на самом деле</div></div>
       <div class="section__card">
 
@@ -502,7 +540,7 @@
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-11">
       <div class="section__header"><div class="section__num">11</div><div class="section__title">Suvvy прямо из Claude Code — по желанию</div></div>
       <div class="section__card">
 
@@ -517,13 +555,13 @@
           <div class="prompt-block__text" style="margin-top:12px;margin-bottom:0">Две команды подряд прямо в Claude Code — поставится и MCP-сервер, и навык работы с ним. Дальше введите /mcp, выберите сервер suvvy и нажмите Authenticate.</div>
         </div>
 
-        <div class="note note--warn"><span class="note__icon">⚠️</span><span><strong>Каналы через MCP не&nbsp;настраиваются.</strong> Дословно: «Каналы (Telegram, WhatsApp, amoCRM и&nbsp;другие) и&nbsp;интеграции агент не&nbsp;настраивает — это&nbsp;делается вручную в&nbsp;личном кабинете». То&nbsp;есть блок&nbsp;07 всё равно руками. И&nbsp;если увидите ошибку <code>Tool call failed: 403</code> — попробуйте включить или сменить VPN.</span></div>
+        <div class="note note--warn"><span class="note__icon">⚠️</span><span><strong>Каналы через MCP не&nbsp;настраиваются.</strong> Дословно: «Каналы (Telegram, WhatsApp, amoCRM и&nbsp;другие) и&nbsp;интеграции агент не&nbsp;настраивает — это&nbsp;делается вручную в&nbsp;личном кабинете». То&nbsp;есть <a href="#part-7">часть&nbsp;7</a> всё равно руками. Если MCP не&nbsp;подключился, продолжайте в&nbsp;веб-интерфейсе Suvvy.</span></div>
 
         <a href="https://docs.suvvy.ai/ru/mcp/rabota-cherez-ii-agentov" target="_blank" class="lnk" style="margin:0 20px 16px;display:inline-flex">Документация: работа через ИИ-агентов</a>
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-12">
       <div class="section__header"><div class="section__num">12</div><div class="section__title">Куда расти дальше — обзорно</div></div>
       <div class="section__card">
 
@@ -542,7 +580,7 @@
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-13">
       <div class="section__header"><div class="section__num">13</div><div class="section__title">Если что-то пошло не так</div></div>
       <div class="section__card">
 
@@ -579,7 +617,11 @@
       <div class="footer__final-text">Связка 6 собрана!</div>
       <div class="footer__final-sub">Бот-продажник отвечает клиентам круглосуточно по&nbsp;вашей базе знаний, квалифицирует лида и&nbsp;зовёт вас, когда нужен живой человек. Без единой строчки кода и&nbsp;без своего сервера.</div>
     </div>
-    <div class="footer__contact">Возникли вопросы? Напишите <a href="https://t.me/stavzzz" target="_blank" class="tg">@stavzzz</a> в&nbsp;Telegram</div>
+    <div class="footer__contact" id="contacts">
+      <p class="footer__q">Возникли вопросы?</p>
+      <p>Напишите в&nbsp;учебный чат потока или в&nbsp;личные сообщения<br><span class="footer__tg"><a href="https://t.me/stavzzz" target="_blank" rel="noopener">@stavzzz</a> или <a href="https://t.me/mariya_eliseeva_v" target="_blank" rel="noopener">@mariya_eliseeva_v</a></span> в&nbsp;Telegram</p>
+      <p class="footer__bye">Спасибо и&nbsp;на&nbsp;связи!</p>
+    </div>
     <button class="btn-reset" onclick="resetProgress()">Сбросить прогресс</button>
   </div>
 
@@ -622,7 +664,7 @@ function animate(){
 }
 
 // ====== CHECKLIST ======
-const STORAGE_KEY='iivizaciya_checklist_svyazka6_v2';
+const STORAGE_KEY='iivizaciya_intensiv_svyazka6_claude_code_v1';
 const items=document.querySelectorAll('.item[data-key]');
 const totalCount=items.length;
 let wasComplete=false;
@@ -646,7 +688,7 @@ items.forEach(item=>{
   });
   cb.addEventListener('change',function(){item.classList.toggle('checked',this.checked);saveState();updateProgress(true)});
 });
-function resetProgress(){if(!confirm('Сбросить весь прогресс?'))return;items.forEach(item=>{const cb=item.querySelector('input[type="checkbox"]');cb.checked=false;item.classList.remove('checked')});wasComplete=false;saveState();updateProgress(false)}
+async function resetProgress(){if(!await window.askConfirm('Сбросить весь прогресс связки?','Все галочки на этой странице снимутся.'))return;items.forEach(item=>{const cb=item.querySelector('input[type="checkbox"]');cb.checked=false;item.classList.remove('checked')});wasComplete=false;saveState();updateProgress(false)}
 loadState();
 
 // ====== COPY ======
@@ -667,7 +709,7 @@ function copyBlock(id, btn){
     var check = item.querySelector('.item__check');
     if (!check) return;
     item.addEventListener('click', function(e) {
-      if (e.target.closest('a')) return;
+      if (e.target.closest('a, button')) return;
       if (check.contains(e.target)) return;
       e.preventDefault();
       e.stopPropagation();
@@ -703,6 +745,18 @@ function copyBlock(id, btn){
   window.addEventListener('scroll',onMove,{passive:true});
   window.addEventListener('resize',onMove);
   requestAnimationFrame(sweep);   // первый экран проявляется тоже плавно
+})();
+</script>
+<script>
+// Якорь #part-N: часть встаёт сразу под липким прогресс-баром, и бар показывает именно её.
+// Отступ = высота бара + 16 px (бар меняет высоту на телефоне); пересчёт после загрузки и при смене якоря.
+(function(){
+  function fit(){var w=document.querySelector('.progress-wrap');if(!w)return;var m=(w.offsetHeight+16)+'px';
+    document.querySelectorAll('#sections > .section[id]').forEach(function(s){s.style.scrollMarginTop=m;});}
+  function go(){fit();var id=location.hash.slice(1);if(!/^part-\d+$/.test(id))return;var el=document.getElementById(id);if(!el)return;el.scrollIntoView();setTimeout(function(){fit();el.scrollIntoView();},180);}
+  addEventListener('load',function(){setTimeout(go,60);});
+  addEventListener('hashchange',go);
+  addEventListener('resize',fit);
 })();
 </script>
 </body>
