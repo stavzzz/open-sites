@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ИИ-ВИЗАЦИЯ — Связка 5: Транскрибатор аудио, видео и YouTube</title>
+<title>ИНТЕНСИВ ИИ-ВИЗАЦИЯ | СВЯЗКА №5. ТРАНСКРИБАТОР: АУДИО, ВИДЕО И YOUTUBE В ТЕКСТ · CLAUDE CODE</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -195,15 +195,47 @@
   .reveal.is-in{opacity:1;transform:none;transition:opacity .55s ease,transform .55s ease;}
   @media (prefers-reduced-motion:reduce){.reveal,.reveal.is-in{opacity:1;transform:none;transition:none;}}
   @media print{.reveal{opacity:1;transform:none;}}
+
+/* --- оформление связок по образцу урока «Инфраструктура и вайб-кодинг» (10.12.2026) --- */
+.header__goal{max-width:640px;margin:20px auto 0;padding:18px 24px;background:var(--green-soft);border:1px solid rgba(52,211,153,0.25);border-radius:var(--radius);text-align:left;animation:fadeDown .6s ease .25s both;}
+.header__goal-label{display:block;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);margin-bottom:10px;}
+.header__goal-list{list-style:none;display:flex;flex-direction:column;gap:7px;margin:0;padding:0;}
+.header__goal-list li{font-size:17px;color:var(--text-primary);line-height:1.5;display:flex;align-items:flex-start;gap:9px;}
+.header__goal-list li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0;line-height:1.5;}
+.header__time{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:24px;font:500 14px/1.5 'Onest',sans-serif;color:#aaa5bb;animation:fadeDown .6s ease .35s both;}
+.route{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:24px 0 0;padding:0;animation:fadeDown .6s ease .3s both;}
+.route li{display:inline-flex;align-items:center;gap:8px;color:#aaa5bb;font:500 13px/1.5 'JetBrains Mono',monospace;}
+.route li > span{padding:6px 12px;border-radius:8px;border:1px solid var(--border-accent);background:var(--bg-card);}
+.route li + li::before{content:'➜';color:#aa90ff;}
+@media (prefers-reduced-motion:reduce){.route,.header__time,.header__goal{animation:none;}}
+.footer__contact { font-size:17.5px; color: var(--text-secondary); margin-bottom: 24px; }
+.footer__contact p { margin: 0 auto 12px; max-width: 640px; line-height: 1.6; text-wrap: balance; }
+.footer__contact .footer__q { color: var(--text-primary); font-weight: 700; font-size: 20px; }
+.footer__contact .footer__bye { margin-bottom: 0; }
+.footer__tg { white-space: nowrap; }
+@media (max-width: 360px) { .footer__tg { white-space: normal; } }
+.footer__contact a { color: #2dd4bf; text-decoration: underline; text-decoration-color: rgba(45,212,191,0.4); text-underline-offset: 2px; font-weight: 700; transition: color .2s, text-decoration-color .2s; }
+.footer__contact a:hover, .footer__contact a:focus-visible { color: #5eead4; text-decoration-color: #5eead4; }
+.item { user-select: text; -webkit-user-select: text; }
+.item__body { pointer-events: auto; user-select: text; -webkit-user-select: text; }
+.item__check { user-select: none; -webkit-user-select: none; }
+.setup-ref { display:block; margin-top:8px; }
+/* на телефоне липкий прогресс-бар выше: якорь #part-N не должен прятать заголовок части под ним */
+#sections > .section[id] { scroll-margin-top: 160px; }
+@media (max-width:480px){ #sections > .section[id] { scroll-margin-top: 250px; } }
 </style>
+<link rel="stylesheet" href="../../assets/intensiv/setup-extras.css?v=20261210e">
+<script src="../../assets/intensiv/setup-extras.js?v=20261210e" defer></script>
 </head>
 <body>
 <canvas id="confetti-canvas"></canvas>
 <div class="wrapper">
   <header class="header">
-    <div class="header__badge">ИИ-ВИЗАЦИЯ · СВЯЗКА 5</div>
+    <div class="header__badge">ИИ-ВИЗАЦИЯ · ПОТОК 5 · СВЯЗКА 5</div>
     <h1 class="header__title">Транскрибатор: аудио, видео и&nbsp;YouTube&nbsp;<span>в текст</span></h1>
-    <ul class="header__topics">
+    <div class="header__goal">
+      <span class="header__goal-label">Что получите в итоге</span>
+      <ul class="header__goal-list">
       <li>Кидаете боту голосовое, запись встречи или файл — через минуту готовый текст</li>
       <li>Или перетаскиваете аудио и&nbsp;видео на&nbsp;свой сайт под&nbsp;логином, если запись длинная</li>
       <li>По&nbsp;кнопкам поверх расшифровки: резюме, чистовик, протокол встречи, задачи, теги</li>
@@ -211,13 +243,21 @@
       <li>Каждая расшифровка ложится во&nbsp;второй мозг в&nbsp;нужный проект — с&nbsp;заголовком и&nbsp;связями</li>
       <li>Полнотекстовый поиск по&nbsp;всему архиву: по&nbsp;тексту, задачам, протоколам и&nbsp;тегам</li>
       <li>Всё живёт на&nbsp;вашем сервере, аудио удаляется сразу после расшифровки</li>
-    </ul>
-  <div class="header__time">⏳ Время прохождения: около 2 часов</div>
+      </ul>
+    </div>
+    <ol class="route" aria-label="Маршрут связки">
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-1" aria-describedby="route-tip-1">Telegram</button><span class="term-definition" id="route-tip-1" role="tooltip" hidden>Кидаете боту голосовые, записи встреч и ссылки на YouTube.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-2" aria-describedby="route-tip-2">Groq</button><span class="term-definition" id="route-tip-2" role="tooltip" hidden>Превращает звук в текст моделью Whisper.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-3" aria-describedby="route-tip-3">OpenAI</button><span class="term-definition" id="route-tip-3" role="tooltip" hidden>По ключу делает заголовок, резюме, протокол, задачи и теги.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-4" aria-describedby="route-tip-4">YouTube</button><span class="term-definition" id="route-tip-4" role="tooltip" hidden>Расшифровка видео по ссылке: из субтитров получается чистый текст.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-5" aria-describedby="route-tip-5">Obsidian</button><span class="term-definition" id="route-tip-5" role="tooltip" hidden>Второй мозг: расшифровки ложатся туда сами.</span></span></li>
+    </ol>
+    <div class="header__time"><span aria-hidden="true">⏳</span> Время прохождения: около 2 часов</div>
   </header>
 
   <div class="progress-wrap">
     <div class="progress-top">
-      <span class="progress-label">Прогресс</span>
+      <span class="progress-label">Прогресс по уроку: Связка №5. Транскрибатор: аудио, видео и YouTube в текст · Claude Code</span>
       <span class="progress-count" id="progressCount">0 / 0</span>
     </div>
     <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
@@ -225,7 +265,7 @@
 
   <div id="sections">
 
-    <div class="section">
+    <div class="section" id="part-1">
       <div class="section__header"><div class="section__num">01</div><div class="section__title">Зачем это нужно</div></div>
       <div class="section__card">
         <div class="note note--info"><span class="note__icon">🎯</span><span>Записи встреч, интервью и&nbsp;голосовые копятся часами. Слушать заново некогда, расшифровка руками стоит денег, и&nbsp;договорённости остаются внутри аудио. Транскрибатор превращает любую запись в&nbsp;текст, а&nbsp;текст — в&nbsp;протокол, задачи и&nbsp;заметку во&nbsp;втором мозге.</span></div>
@@ -255,37 +295,31 @@
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-2">
       <div class="section__header"><div class="section__num">02</div><div class="section__title">Что нужно иметь до старта</div></div>
       <div class="section__card">
 
-        <div class="note note--info"><span class="note__icon">💡</span><span>Почти всё из&nbsp;этого списка вы&nbsp;уже настраивали на&nbsp;курсе и&nbsp;в&nbsp;прошлых связках. Пробегитесь и&nbsp;отметьте, что живо. Новый здесь только один пункт — ключ OpenAI, им&nbsp;занимается блок&nbsp;04.</span></div>
+        <div class="note note--info"><span class="note__icon">💡</span><span>Почти всё из&nbsp;этого списка вы&nbsp;уже настраивали на&nbsp;курсе и&nbsp;в&nbsp;прошлых связках. Пробегитесь и&nbsp;отметьте, что живо. Новый здесь только один пункт — ключ OpenAI, им&nbsp;занимается <a href="#part-4">часть&nbsp;4</a>.</span></div>
 
-        <div class="item" data-key="pre-vpn"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-          <div class="item__body">
-            <div class="item__text">VPN</div>
-            <div class="item__hint">Нужен для&nbsp;доступа к&nbsp;зарубежным сервисам.</div>
-          </div>
-        </div>
 
         <div class="item" data-key="pre-cc"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Claude Code</div>
-            <div class="item__hint">Установлен и&nbsp;запускается на&nbsp;вашем компьютере.</div>
+            <div class="item__hint">Работает в&nbsp;VS&nbsp;Code и&nbsp;открыт в&nbsp;папке вашего бизнеса: там лежит папка openclaw-bot с&nbsp;данными сервера.<span class="setup-ref">Настраивали в уроке «Инфраструктура и вайб-кодинг»: <a href="../setup-claude-code/#part-1">часть&nbsp;1</a>.</span></div>
           </div>
         </div>
 
         <div class="item" data-key="pre-vps"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Сервер VPS с Docker</div>
-            <div class="item__hint">Тот&nbsp;же, что и&nbsp;в&nbsp;прошлых связках. <strong>OpenClaw здесь не&nbsp;нужен вовсе</strong>: транскрибатор ходит в&nbsp;Groq и&nbsp;OpenAI напрямую по&nbsp;ключам. Видеокарта тоже не&nbsp;нужна — расшифровка считается не&nbsp;на&nbsp;вашем сервере. Хватит 2&nbsp;ГБ памяти.</div>
+            <div class="item__hint">Тот&nbsp;же, что и&nbsp;в&nbsp;прошлых связках. <strong>OpenClaw здесь не&nbsp;нужен вовсе</strong>: транскрибатор ходит в&nbsp;Groq и&nbsp;OpenAI напрямую по&nbsp;ключам. Видеокарта тоже не&nbsp;нужна — расшифровка считается не&nbsp;на&nbsp;вашем сервере. Используйте тот&nbsp;же сервер из&nbsp;урока «Инфраструктура». Docker тоже нужен: если на&nbsp;сервере его нет, Claude&nbsp;Code поставит его после вашего «да».<span class="setup-ref">Настраивали в уроке «Инфраструктура и вайб-кодинг»: <a href="../setup-claude-code/#part-5">часть&nbsp;5</a>.</span></div>
           </div>
         </div>
 
         <div class="item" data-key="pre-groq"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Ключ Groq — им расшифровывается речь</div>
-            <div class="item__hint">Тот&nbsp;же ключ, что делали на&nbsp;курсе (console.groq.com). Здесь он&nbsp;<strong>главный</strong>: именно Groq превращает звук в&nbsp;текст моделью Whisper. Бесплатного тарифа хватает на&nbsp;личное использование. Держите ключ под&nbsp;рукой — Claude&nbsp;Code попросит его.</div>
+            <div class="item__hint">Тот&nbsp;же ключ, что делали на&nbsp;курсе (console.groq.com). Здесь он&nbsp;<strong>главный</strong>: именно Groq превращает звук в&nbsp;текст моделью Whisper. Бесплатного тарифа хватает на&nbsp;личное использование. Ключ уже лежит на&nbsp;сервере с&nbsp;урока «Инфраструктура»: Claude&nbsp;Code возьмёт его оттуда сам, вводить заново не&nbsp;нужно.<span class="setup-ref">Настраивали в уроке «Инфраструктура и вайб-кодинг»: <a href="../setup-claude-code/#part-6">часть&nbsp;6</a>.</span></div>
             <a href="https://console.groq.com/keys" target="_blank" class="item__link" onclick="event.stopPropagation()">console.groq.com/keys</a>
           </div>
         </div>
@@ -293,26 +327,26 @@
         <div class="item" data-key="pre-openai"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Ключ OpenAI Platform — им делаются заголовки и разборы</div>
-            <div class="item__hint">Единственный новый пункт связки. Расшифровка сама по&nbsp;себе — просто полотно текста; заголовок, резюме, протокол, задачи и&nbsp;теги делает модель по&nbsp;этому ключу. Как его&nbsp;получить и&nbsp;пополнить баланс — <strong>блок&nbsp;04</strong>, там всё по&nbsp;шагам.</div>
+            <div class="item__hint">Единственный новый пункт связки. Расшифровка сама по&nbsp;себе — просто полотно текста; заголовок, резюме, протокол, задачи и&nbsp;теги делает модель по&nbsp;этому ключу. Как его&nbsp;получить и&nbsp;пополнить баланс — <strong><a href="#part-4">часть&nbsp;4</a></strong>, там всё по&nbsp;шагам. В&nbsp;чат ключ не&nbsp;вставляйте: Claude&nbsp;Code даст команду со&nbsp;скрытым вводом.</div>
           </div>
         </div>
 
         <div class="item" data-key="pre-obsidian"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Второй мозг в Obsidian и приватный репозиторий к нему</div>
-            <div class="item__hint">Тот&nbsp;же второй мозг, что вы&nbsp;собирали на&nbsp;курсе. Расшифровки будут ложиться в&nbsp;него сами. Проверьте главное: репозиторий второго мозга <strong>приватный</strong>. Подробности — блок&nbsp;05. Без второго мозга связка тоже работает: есть режим «не&nbsp;грузить в&nbsp;Obsidian», записи остаются на&nbsp;сервере.</div>
+            <div class="item__hint">Тот&nbsp;же второй мозг, что вы&nbsp;собирали на&nbsp;курсе. Расшифровки будут ложиться в&nbsp;него сами. Проверьте главное: репозиторий второго мозга <strong>приватный</strong>. Подробности — <a href="#part-5">часть&nbsp;5</a>. Без второго мозга связка тоже работает: есть режим «не&nbsp;грузить в&nbsp;Obsidian», записи остаются на&nbsp;сервере.</div>
             <a href="https://obsidian.md/download" target="_blank" class="item__link" onclick="event.stopPropagation()">obsidian.md/download</a>
           </div>
         </div>
 
-        <div class="note note--green"><span class="note__icon">✅</span><span><strong>Это настроим дальше по&nbsp;чек-листу, заранее ничего делать не&nbsp;нужно:</strong><br>
-        •&nbsp;<strong>Telegram-бот</strong> — заводим нового, отдельно под&nbsp;транскрибатор <span style="opacity:.6">(блок&nbsp;03, по&nbsp;промпту)</span><br>
-        •&nbsp;<strong>Ключ доступа второму мозгу</strong> — чтобы бот дописывал заметки <span style="opacity:.6">(блок&nbsp;05, по&nbsp;промпту)</span><br>
-        •&nbsp;<strong>Домен, HTTPS и&nbsp;сайт-витрина</strong> — по&nbsp;желанию <span style="opacity:.6">(блок&nbsp;06)</span></span></div>
+        <div class="note note--green"><span class="note__icon">📌</span><span><strong>Это настроим дальше по&nbsp;чек-листу, заранее ничего делать не&nbsp;нужно:</strong><br>
+        •&nbsp;<strong>Telegram-бот</strong> — заводим нового, отдельно под&nbsp;транскрибатор <span style="opacity:.6">(<a href="#part-3">часть&nbsp;3</a>, по&nbsp;промпту)</span><br>
+        •&nbsp;<strong>Ключ доступа второму мозгу</strong> — чтобы бот дописывал заметки <span style="opacity:.6">(<a href="#part-5">часть&nbsp;5</a>, по&nbsp;промпту)</span><br>
+        •&nbsp;<strong>Домен, HTTPS и&nbsp;сайт-витрина</strong> — по&nbsp;желанию <span style="opacity:.6">(<a href="#part-6">часть&nbsp;6</a>)</span></span></div>
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-3">
       <div class="section__header"><div class="section__num">03</div><div class="section__title">Репозиторий и главный промпт</div></div>
       <div class="section__card">
 
@@ -328,31 +362,37 @@
 
         <div class="note note--info"><span class="note__icon">🧠</span><span><strong>Как устроен транскрибатор внутри.</strong><br><br>Это&nbsp;<strong>самописный код</strong> на&nbsp;вашем сервере: сайт и&nbsp;Телеграм-бот работают на&nbsp;одном и&nbsp;том&nbsp;же конвейере. Нейросети зовутся ровно дважды. Первая — <strong>Whisper в&nbsp;Groq</strong>: превращает звук в&nbsp;текст. Вторая — <strong>gpt-5-mini в&nbsp;OpenAI</strong>: придумывает заголовок, пишет резюме и&nbsp;делает обработки по&nbsp;кнопкам.<br><br>Всё остальное считает код: достаёт звук из&nbsp;видео, режет длинную запись на&nbsp;куски и&nbsp;собирает обратно, показывает прогресс по&nbsp;стадиям, пишет заметку с&nbsp;фронтматтером, обновляет индекс, ищет по&nbsp;архиву и&nbsp;складывает всё в&nbsp;git второго мозга.<br><br>Модель <strong>не&nbsp;хранит</strong> ваши записи — она получает текст, отдаёт заголовок и&nbsp;резюме и&nbsp;забывает. Аудио на&nbsp;сервере временное: расшифровал — удалил. Постоянно хранится только текст.</span></div>
 
-        <div class="note note--warn"><span class="note__icon">⚠</span><span>Перед промптом получите ключ OpenAI (блок&nbsp;04) и&nbsp;проверьте, что репозиторий второго мозга приватный (блок&nbsp;05). Без ключа промпт остановится на&nbsp;третьем шаге.</span></div>
+        <div class="note note--warn"><span class="note__icon">⚠</span><span>Перед промптом получите ключ OpenAI (<a href="#part-4">часть&nbsp;4</a>) и&nbsp;проверьте, что репозиторий второго мозга приватный (<a href="#part-5">часть&nbsp;5</a>). Без ключа промпт остановится на&nbsp;третьем шаге.</span></div>
 
         <div class="prompt-block">
           <div class="prompt-block__title">📋 Промпт: собрать транскрибатор (в Claude Code)</div>
-          <div class="prompt-block__text" id="promptMain">Ты разворачиваешь мне транскрибатор аудио и видео: сайт под логином плюс Телеграм-бот на одном коде. Готовый код, тесты и документация лежат здесь: https://github.com/stavzzz/svyazka-5 — с нуля ничего не пиши, работай с этим репозиторием. Веди меня по шагам, после каждого шага показывай результат и жди подтверждения.
+          <div class="prompt-block__text" id="promptMain">Ты разворачиваешь мне транскрибатор аудио и видео: сайт под логином плюс Телеграм-бот на одном коде. Готовый код, тесты и документация лежат здесь: https://github.com/stavzzz/svyazka-5 — с нуля ничего не пиши, работай с этим репозиторием.
 
-Шаг 1. Проверь, что сервер жив и на нём есть Docker. Склонируй репозиторий в /root/transcribator, прочитай PROJECT.md и папку docs/ целиком — там архитектура, деплой, формат заметки, рунбук по безопасности и спеки фич. OpenClaw для этой связки не нужен: транскрибатор ходит в Groq и OpenAI напрямую по ключам.
+МОЙ СЕРВЕР: его настроил скилл openclaw-install в уроке «Инфраструктура и вайб-кодинг». Данные установки лежат в папке openclaw-bot в этой папке проекта: SSH-алиас (SSH_ALIAS) и мой Telegram ID (OWNER_TG_ID) — в openclaw-bot/vars.env, история установки — в openclaw-bot/JOURNAL.md. Вход по ключу, пароль не нужен. На сервере работает мой основной бот OpenClaw (пользователь openclaw, /home/openclaw/.openclaw): этой связке он не нужен, его настройки и файлы не трогай. Файрвол сервера открывает только SSH: любой новый порт открывай только после моего «да». README репозитория писался для прошлых потоков: если он расходится с этим описанием, делай по этому описанию.
 
-Шаг 2. Заведи Telegram-бота: нужен НОВЫЙ бот отдельно под транскрибатор, даже если у меня уже есть другие. Продиктуй, что нажимать в @BotFather (/newbot, имя, username), забери у меня токен. Затем подскажи написать @userinfobot и забери мой Telegram id — это будет OWNER_TELEGRAM_ID. Задай его явно: тогда писать боту смогу только я, остальных бот молча игнорирует.
+СЕКРЕТЫ: токены, ключи и пароли никогда не проходят через чат. Не проси их у меня и не выводи на экран ни значения, ни куски. Если нужно, чтобы я ввёл секрет, дай одну команду для терминала VS Code со скрытым вводом (macOS: read -rs, Windows PowerShell: Read-Host -AsSecureString): она передаёт токен или ключ через stdin ssh, обновляет в .env на сервере только нужную переменную (остальные строки не трогает, права 600) и показывает только число байт. Пароли в .env не пишутся: только их хеш.
 
-Шаг 3. Собери .env по образцу .env.example: ключ Groq для расшифровки, ключ OpenAI для заголовков и обработок, токен бота, мой id, логин и пароль для сайта, лимит на размер загрузки. Пароль в открытом виде нигде не хранится — сгенерируй bcrypt-хеш и положи в DASHBOARD_PASSWORD_HASH, а SESSION_SECRET сделай длинной случайной строкой. Каждая строка в образце подписана — читай подписи, а не угадывай. Файл .env в git не коммить никогда.
+Веди меня по шагам. Я новичок: перед каждым шагом одной фразой скажи, что делаешь. После каждого шага показывай результат и жди подтверждения.
 
-Шаг 4. Подключи мой второй мозг. Спроси у меня ssh-адрес приватного репозитория с vault и сделай для него отдельный ключ доступа: сгенерируй ssh-ключ на сервере, покажи мне публичную часть и продиктуй, куда её вставить в настройках репозитория (Deploy keys, обязательно с правом записи). Приватную часть положи в /root/transcribator/deploy_key_ed25519 с правами 600 — сборка монтирует этот файл в контейнеры сама, путь менять не нужно. Склонируй vault в data/vault и включи GIT_PUSH=true. Проверь живьём: сделай тестовый коммит и push в vault, потом откати его. Если второй мозг подключать не хотим — скажи мне об этом и оставь GIT_PUSH выключенным: записи будут храниться только на сервере, в data/local.
+Шаг 1. Проверь, что сервер жив. Проверь, есть ли Docker: урок «Инфраструктура» его не ставил. Если Docker нет, покажи план установки из официального репозитория Docker для Ubuntu 24.04 и жди моего «да». Склонируй репозиторий в /root/svyazka-5: само приложение лежит во вложенной папке /root/svyazka-5/transcribator, все команды дальше выполняй оттуда. Прочитай transcribator/PROJECT.md и папку transcribator/docs/ целиком — там архитектура, деплой, формат заметки, рунбук по безопасности и спеки фич. OpenClaw для этой связки не нужен: транскрибатор ходит в Groq и OpenAI напрямую по ключам.
 
-Шаг 5. Подними всё в докере: docker compose up -d --build. Поднимутся три контейнера: сайт, бот и сайдкар WARP для YouTube. Покажи мне лог старта бота — там должно быть имя моего бота и строка про то, что он на связи. Контейнер, падающий по кругу, между падениями выглядит работающим: проверяй docker ps и логи, а не «сервис запущен».
+Шаг 2. Заведи Telegram-бота: нужен НОВЫЙ бот отдельно под транскрибатор, даже если у меня уже есть другие. Продиктуй, что нажимать в @BotFather (/newbot, имя, username). Сначала создай .env из .env.example с правами 600, потом дай мне команду со скрытым вводом для токена: она обновит в .env только эту переменную. Мой Telegram id (OWNER_TELEGRAM_ID) возьми из openclaw-bot/vars.env (OWNER_TG_ID); если его там нет, подскажи написать @userinfobot. Задай его явно: тогда писать боту смогу только я, остальных бот молча игнорирует.
 
-Шаг 6. Прогони автотесты из репозитория (PYTHONPATH=. pytest -q) и покажи результат таблицей. Ожидается 130 зелёных, падать не должно ничего.
+Шаг 3. Обнови существующий .env по именам переменных по образцу .env.example и сохрани токен из шага 2. Ключ Groq для расшифровки уже лежит в .env OpenClaw на сервере: скопируй его на сервере, не выводя на экран. Ключ OpenAI для заголовков и обработок (я сделал его в части 4) я введу командой со скрытым вводом. Пароль для сайта нигде не хранится в открытом виде: дай отдельную команду со скрытым вводом, которая через stdin ssh сразу превратит его на сервере в bcrypt-хеш и запишет в .env только хеш, в одинарных кавычках: DASHBOARD_PASSWORD_HASH='&lt;bcrypt-хеш&gt;' (иначе Docker Compose примет части хеша после $ за переменные); SESSION_SECRET сделай длинной случайной строкой. Остальное — логин для сайта и лимит на размер загрузки — спроси у меня. Каждая строка в образце подписана — читай подписи, а не угадывай. Файл .env в git не коммить никогда.
 
-Шаг 7. Проверим бота живьём. Я пишу ему /start, потом присылаю голосовое. Проведи меня по кругу: расшифровка с прогрессом, выбор проекта, сохранение, кнопки обработок — резюме, чистовик, протокол, задачи, теги — и «Прислать .md». Затем проверь, что заметка появилась в моём втором мозге: заголовок, резюме, связи и текст на месте.
+Шаг 4. Подключи мой второй мозг. Спроси у меня ssh-адрес приватного репозитория с vault и сделай для него отдельный ключ доступа: сгенерируй ssh-ключ на сервере, покажи мне публичную часть и продиктуй, куда её вставить в настройках репозитория (Deploy keys, обязательно с правом записи). Приватную часть положи в /root/svyazka-5/transcribator/deploy_key_ed25519 с правами 600 — сборка монтирует этот файл в контейнеры сама. Git на самом сервере этот ключ сам не возьмёт: для клонирования и пробного push задавай GIT_SSH_COMMAND="ssh -i /root/svyazka-5/transcribator/deploy_key_ed25519 -o IdentitiesOnly=yes". Склонируй vault в data/vault, задай в нём автора коммитов (git -C data/vault config --local user.name и user.email) и включи GIT_PUSH=true. Проверь живьём: сделай тестовый коммит и push в vault, потом откати его. Если второй мозг подключать не хотим — скажи мне об этом и оставь GIT_PUSH выключенным: записи будут храниться только на сервере, в data/local.
+
+Шаг 5. Подними бота и WARP: docker compose up -d --build transcribator-bot warp. Сайт (сервис transcribator) ждёт сеть caddy_default от Caddy, поэтому его запускаем только в шаге 9. Покажи мне лог старта бота — там должно быть имя моего бота и строка про то, что он на связи. Контейнер, падающий по кругу, между падениями выглядит работающим: проверяй docker ps и логи, а не «сервис запущен».
+
+Шаг 6. Прогони автотесты из репозитория (PYTHONPATH=. pytest -q) и покажи результат таблицей. Падать не должно ничего.
+
+Шаг 7. Проверим бота живьём. Я пишу ему /start, потом присылаю голосовое. Проведи меня по кругу: расшифровка с прогрессом, выбор проекта (без второго мозга — «Без Obsidian»), сохранение, кнопки обработок — резюме, чистовик, протокол, задачи, теги — и «Прислать .md». Затем проверь, что заметка появилась во втором мозге — в удалённом репозитории на GitHub, а не только на сервере: заголовок, резюме, связи и текст на месте; без второго мозга — в data/local.
 
 Шаг 8. Проверь YouTube по ссылке. Пришли боту ссылку на ролик с субтитрами: должен прийти текст, а по кнопке «Транскрипт» — вычищенная русская версия. Если приходит «временно недоступно», проверь сайдкар WARP командой docker exec transcribator-warp curl -s https://www.cloudflare.com/cdn-cgi/trace | grep warp= — должно быть warp=on. Серверные адреса YouTube часто просит подтвердить, WARP это и лечит.
 
-Шаг 9. Сайт — этот шаг только если у меня есть домен, спроси. Пропиши A-запись домена на IP сервера, добавь блок из deploy/Caddyfile.snippet в Caddyfile моего Caddy и перезагрузи его. Проверь: домен открывается по https, отдаёт форму входа, мой логин и пароль подходят. Наружу порт приложения не публикуй — только через Caddy. Если домена нет, пропусти шаг целиком: бот работает и без него.
+Шаг 9. Сайт — этот шаг только если у меня есть домен, спроси. Урок «Инфраструктура» Caddy не ставил, а файрвол пускает только SSH. Покажи план: установить Caddy, открыть в файрволе порты 80 и 443, создать общую сеть caddy_default и подключить к ней Caddy, добавить блок из deploy/Caddyfile.snippet, запустить сервис transcribator — и жди моего «да». Пропиши A-запись домена на IP сервера (продиктуй мне, что нажать у регистратора). Проверь: домен открывается по https, отдаёт форму входа, мой логин и пароль подходят. Наружу порт приложения не публикуй — только через Caddy. Если домена нет, пропусти шаг целиком: бот работает и без него.
 
-Шаг 10. Прогони со мной приёмку: длинная запись через сайт, голосовое в боте, поиск по архиву, скачивание .md, удаление записи. Покажи, что аудио после расшифровки на сервере не осталось.
+Шаг 10. Прогони со мной приёмку: голосовое в боте, поиск по архиву и скачивание .md в боте, удаление записи; длинная запись через сайт — только если сайт есть. Покажи, что аудио после расшифровки на сервере не осталось. В конце допиши в openclaw-bot/JOURNAL.md короткую запись: что поставлено для связки 5 и где лежит.
 
 Важные правила, не нарушай их:
 — Модель gpt-5-mini не меняй на другую: под неё откалиброваны промпты и тесты.
@@ -374,7 +414,7 @@
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-4">
       <div class="section__header"><div class="section__num">04</div><div class="section__title">Ключ OpenAI: платформа и оплата</div></div>
       <div class="section__card">
 
@@ -385,7 +425,7 @@
         <div class="item" data-key="oa-signup"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Шаг 1. Зайти на платформу OpenAI</div>
-            <div class="item__hint">Включите VPN и&nbsp;откройте platform.openai.com. Войти можно тем&nbsp;же аккаунтом, которым вы&nbsp;пользуетесь в&nbsp;ChatGPT — заводить новый не&nbsp;нужно. Если аккаунта нет, регистрация обычная: почта и&nbsp;подтверждение.</div>
+            <div class="item__hint">Откройте platform.openai.com. Войти можно тем&nbsp;же аккаунтом, которым вы&nbsp;пользуетесь в&nbsp;ChatGPT — заводить новый не&nbsp;нужно. Если аккаунта нет, регистрация обычная: почта и&nbsp;подтверждение.</div>
             <a href="https://platform.openai.com/" target="_blank" class="item__link" onclick="event.stopPropagation()">platform.openai.com</a>
           </div>
         </div>
@@ -393,7 +433,7 @@
         <div class="item" data-key="oa-pay"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Шаг 2. Привязать карту и пополнить баланс</div>
-            <div class="item__hint">Раздел <strong>Billing</strong> → «Add payment method» → зарубежная карта, та&nbsp;же, которой платите за&nbsp;Claude&nbsp;Code. Затем «Add to credit balance» и&nbsp;сумма: <strong>минимум 5&nbsp;долларов, и&nbsp;этого хватит надолго</strong>. Автопополнение включать не&nbsp;нужно — деньги списываются только за&nbsp;фактические запросы.</div>
+            <div class="item__hint">Раздел <strong>Billing</strong> → «Add payment method» → зарубежная карта, та&nbsp;же, которой оплачиваете подписку. Затем «Add to credit balance» и&nbsp;сумма: <strong>минимум 5&nbsp;долларов, и&nbsp;этого хватит надолго</strong>. Автопополнение включать не&nbsp;нужно — деньги списываются только за&nbsp;фактические запросы.</div>
             <a href="https://platform.openai.com/settings/organization/billing/overview" target="_blank" class="item__link" onclick="event.stopPropagation()">Billing → пополнить баланс</a>
           </div>
         </div>
@@ -401,7 +441,7 @@
         <div class="item" data-key="oa-key"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Шаг 3. Создать ключ и сразу его скопировать</div>
-            <div class="item__hint">Раздел <strong>API keys</strong> → «Create new secret key». Имя любое, например «Транскрибатор». Ключ начинается на&nbsp;<code>sk-</code> и&nbsp;<strong>показывается ровно один раз</strong>: закрыли окно — придётся делать новый. Скопируйте в&nbsp;блокнот, Claude&nbsp;Code попросит его&nbsp;на&nbsp;третьем шаге промпта.</div>
+            <div class="item__hint">Раздел <strong>API keys</strong> → «Create new secret key». Имя любое, например «Транскрибатор». Ключ начинается на&nbsp;<code>sk-</code> и&nbsp;<strong>показывается ровно один раз</strong>: закрыли окно — придётся делать новый. Сохраните его в&nbsp;менеджер паролей. На&nbsp;третьем шаге промпта Claude&nbsp;Code даст команду со&nbsp;скрытым вводом: ключ вводите только в&nbsp;неё.</div>
             <a href="https://platform.openai.com/api-keys" target="_blank" class="item__link" onclick="event.stopPropagation()">platform.openai.com/api-keys</a>
           </div>
         </div>
@@ -420,7 +460,7 @@
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-5">
       <div class="section__header"><div class="section__num">05</div><div class="section__title">Второй мозг: куда ложатся расшифровки</div></div>
       <div class="section__card">
 
@@ -462,11 +502,11 @@
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-6">
       <div class="section__header"><div class="section__num">06</div><div class="section__title">Сайт и домен — по желанию</div></div>
       <div class="section__card">
 
-        <div class="note note--green"><span class="note__icon">🤷</span><span><strong>Этот блок можно пропустить целиком.</strong> Бот работает без домена и&nbsp;без сайта: он&nbsp;сам ходит в&nbsp;Телеграм, внешний адрес ему&nbsp;не&nbsp;нужен. Сайт нужен ровно для&nbsp;двух вещей — <strong>длинные записи</strong> и&nbsp;<strong>архив с&nbsp;поиском</strong>.</span></div>
+        <div class="note note--green"><span class="note__icon">🤷</span><span><strong>Этот блок можно пропустить целиком</strong> (чтобы прогресс дошёл до&nbsp;конца, наведите курсор на&nbsp;отрезок части&nbsp;6 в&nbsp;прогресс-баре или коснитесь его и&nbsp;нажмите «✓&nbsp;Отметить все»). Бот работает без домена и&nbsp;без сайта: он&nbsp;сам ходит в&nbsp;Телеграм, внешний адрес ему&nbsp;не&nbsp;нужен. Сайт нужен ровно для&nbsp;двух вещей — <strong>длинные записи</strong> и&nbsp;<strong>архив с&nbsp;поиском</strong>.</span></div>
 
         <table class="data-table">
           <tr><th>Что умеет</th><th>Бот</th><th>Сайт</th></tr>
@@ -487,7 +527,7 @@
         <div class="item" data-key="web-caddy"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Шаг 2. Сказать Claude Code, что домен есть</div>
-            <div class="item__hint">Девятый шаг промпта из&nbsp;блока&nbsp;03 — как раз про&nbsp;это. Заготовка настроек лежит в&nbsp;репозитории (<code>deploy/Caddyfile.snippet</code>), сертификат HTTPS выпишется сам и&nbsp;будет продлеваться сам. Вручную ничего писать не&nbsp;нужно.</div>
+            <div class="item__hint">Девятый шаг промпта из&nbsp;<a href="#part-3">части&nbsp;3</a> — как раз про&nbsp;это. Заготовка настроек лежит в&nbsp;репозитории (<code>deploy/Caddyfile.snippet</code>), сертификат HTTPS выпишется сам и&nbsp;будет продлеваться сам. Вручную ничего писать не&nbsp;нужно.</div>
           </div>
         </div>
 
@@ -504,7 +544,7 @@
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-7">
       <div class="section__header"><div class="section__num">07</div><div class="section__title">Проверьте, что всё работает</div></div>
       <div class="section__card">
 
@@ -568,7 +608,7 @@
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-8">
       <div class="section__header"><div class="section__num">08</div><div class="section__title">Если что-то пошло не так</div></div>
       <div class="section__card">
 
@@ -576,7 +616,7 @@
           <tr><th>Что видите</th><th>Что делать</th></tr>
           <tr><td>Бот молчит на&nbsp;любое сообщение</td><td>Контейнер упал или не&nbsp;стартовал. Попросите Claude&nbsp;Code показать журнал бота — причина будет в&nbsp;первых строках.</td></tr>
           <tr><td>Бот молчит только вам, а&nbsp;раньше отвечал</td><td>Сменился числовой id в&nbsp;настройках либо бот застолбил чужой. Сверьте <code>OWNER_TELEGRAM_ID</code> с&nbsp;тем, что дал @userinfobot.</td></tr>
-          <tr><td>Расшифровка не&nbsp;начинается</td><td>Кончился или не&nbsp;вписан ключ Groq. Ищите в&nbsp;журнале строки со&nbsp;словом groq.</td></tr>
+          <tr><td>Расшифровка не&nbsp;начинается</td><td>Кончился или не&nbsp;записан ключ Groq. Попросите Claude&nbsp;Code поискать в&nbsp;журнале строки со&nbsp;словом groq и&nbsp;проверить ключ в&nbsp;.env на&nbsp;сервере.</td></tr>
           <tr><td>Текст пришёл, а&nbsp;заголовок и&nbsp;резюме пустые</td><td>Ключ OpenAI не&nbsp;работает или на&nbsp;балансе ноль. Проверьте баланс в&nbsp;Billing и&nbsp;что ключ не&nbsp;удалён.</td></tr>
           <tr><td>«Файл слишком большой»</td><td>Telegram отдаёт боту максимум 20&nbsp;МБ, это&nbsp;не&nbsp;лечится. Длинную запись загружайте через сайт.</td></tr>
           <tr><td>Заметка не&nbsp;появилась во&nbsp;втором мозге</td><td>Чаще всего у&nbsp;ключа доступа не&nbsp;стоит «Allow write access» либо выключен <code>GIT_PUSH</code>. Проверьте оба.</td></tr>
@@ -587,7 +627,7 @@
           <tr><td>Расшифровка обрывается на&nbsp;середине длинной записи</td><td>Кончилось место или память на&nbsp;сервере. Отдайте Claude&nbsp;Code вывод <code>df -h</code> и&nbsp;журнал контейнера.</td></tr>
         </table>
 
-        <div class="note note--info"><span class="note__icon">💬</span><span>Любую ошибку отправляйте в&nbsp;Claude&nbsp;Code целиком, вместе с&nbsp;текстом из&nbsp;терминала. Он&nbsp;разберёт и&nbsp;починит.</span></div>
+        <div class="note note--info"><span class="note__icon">💬</span><span>Любую ошибку отправляйте в&nbsp;Claude&nbsp;Code вместе с&nbsp;текстом из&nbsp;терминала, только сначала уберите из&nbsp;него ключи, токены и&nbsp;ссылки, в&nbsp;которых они есть. Он&nbsp;разберёт и&nbsp;починит.</span></div>
 
         <div class="note note--green"><span class="note__icon">🛟</span><span><strong>Терять тут почти нечего.</strong> Все расшифровки — обычные файлы <code>.md</code> в&nbsp;вашем втором мозге. Даже если сервер придётся собрать заново, тексты останутся у&nbsp;вас на&nbsp;компьютере.</span></div>
 
@@ -608,7 +648,11 @@
       <div class="footer__final-text">Связка 5 собрана!</div>
       <div class="footer__final-sub">Теперь любая запись — голосовое, созвон, интервью или ролик с&nbsp;YouTube — за&nbsp;минуту превращается в&nbsp;текст с&nbsp;протоколом и&nbsp;задачами и&nbsp;ложится во&nbsp;второй мозг, где найдётся и&nbsp;через год.</div>
     </div>
-    <div class="footer__contact">Возникли вопросы? Напишите <a href="https://t.me/stavzzz" target="_blank" class="tg">@stavzzz</a> в&nbsp;Telegram</div>
+    <div class="footer__contact" id="contacts">
+      <p class="footer__q">Возникли вопросы?</p>
+      <p>Напишите в&nbsp;учебный чат потока или в&nbsp;личные сообщения<br><span class="footer__tg"><a href="https://t.me/stavzzz" target="_blank" rel="noopener">@stavzzz</a> или <a href="https://t.me/mariya_eliseeva_v" target="_blank" rel="noopener">@mariya_eliseeva_v</a></span> в&nbsp;Telegram</p>
+      <p class="footer__bye">Спасибо и&nbsp;на&nbsp;связи!</p>
+    </div>
     <button class="btn-reset" onclick="resetProgress()">Сбросить прогресс</button>
   </div>
 
@@ -651,7 +695,7 @@ function animate(){
 }
 
 // ====== CHECKLIST ======
-const STORAGE_KEY='iivizaciya_checklist_svyazka5_v1';
+const STORAGE_KEY='iivizaciya_intensiv_svyazka5_claude_code_v1';
 const items=document.querySelectorAll('.item[data-key]');
 const totalCount=items.length;
 let wasComplete=false;
@@ -675,7 +719,7 @@ items.forEach(item=>{
   });
   cb.addEventListener('change',function(){item.classList.toggle('checked',this.checked);saveState();updateProgress(true)});
 });
-function resetProgress(){if(!confirm('Сбросить весь прогресс?'))return;items.forEach(item=>{const cb=item.querySelector('input[type="checkbox"]');cb.checked=false;item.classList.remove('checked')});wasComplete=false;saveState();updateProgress(false)}
+async function resetProgress(){if(!await window.askConfirm('Сбросить весь прогресс связки?','Все галочки на этой странице снимутся.'))return;items.forEach(item=>{const cb=item.querySelector('input[type="checkbox"]');cb.checked=false;item.classList.remove('checked')});wasComplete=false;saveState();updateProgress(false)}
 loadState();
 
 // ====== COPY (промпты и команды) ======
@@ -697,7 +741,7 @@ function copyBlock(id, btn){
     var check = item.querySelector('.item__check');
     if (!check) return;
     item.addEventListener('click', function(e) {
-      if (e.target.closest('a')) return;
+      if (e.target.closest('a, button')) return;
       if (check.contains(e.target)) return;
       e.preventDefault();
       e.stopPropagation();
