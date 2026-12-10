@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ИИ-ВИЗАЦИЯ — Связка 1: Личный ИИ-секретарь в Telegram</title>
+<title>ИНТЕНСИВ ИИ-ВИЗАЦИЯ | СВЯЗКА №1. ЛИЧНЫЙ ИИ-СЕКРЕТАРЬ В TELEGRAM НА CLAUDE CODE</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -195,29 +195,69 @@
   .reveal.is-in{opacity:1;transform:none;transition:opacity .55s ease,transform .55s ease;}
   @media (prefers-reduced-motion:reduce){.reveal,.reveal.is-in{opacity:1;transform:none;transition:none;}}
   @media print{.reveal{opacity:1;transform:none;}}
+
+/* --- оформление связок по образцу урока «Инфраструктура и вайб-кодинг» (10.12.2026) --- */
+.header__goal{max-width:640px;margin:20px auto 0;padding:18px 24px;background:var(--green-soft);border:1px solid rgba(52,211,153,0.25);border-radius:var(--radius);text-align:left;animation:fadeDown .6s ease .25s both;}
+.header__goal-label{display:block;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);margin-bottom:10px;}
+.header__goal-list{list-style:none;display:flex;flex-direction:column;gap:7px;margin:0;padding:0;}
+.header__goal-list li{font-size:17px;color:var(--text-primary);line-height:1.5;display:flex;align-items:flex-start;gap:9px;}
+.header__goal-list li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0;line-height:1.5;}
+.header__time{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:24px;font:500 14px/1.5 'Onest',sans-serif;color:#aaa5bb;animation:fadeDown .6s ease .35s both;}
+.route{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:24px 0 0;padding:0;animation:fadeDown .6s ease .3s both;}
+.route li{display:inline-flex;align-items:center;gap:8px;color:#aaa5bb;font:500 13px/1.5 'JetBrains Mono',monospace;}
+.route li > span{padding:6px 12px;border-radius:8px;border:1px solid var(--border-accent);background:var(--bg-card);}
+.route li + li::before{content:'➜';color:#aa90ff;}
+@media (prefers-reduced-motion:reduce){.route,.header__time,.header__goal{animation:none;}}
+.footer__contact { font-size:17.5px; color: var(--text-secondary); margin-bottom: 24px; }
+.footer__contact p { margin: 0 auto 12px; max-width: 640px; line-height: 1.6; text-wrap: balance; }
+.footer__contact .footer__q { color: var(--text-primary); font-weight: 700; font-size: 20px; }
+.footer__contact .footer__bye { margin-bottom: 0; }
+.footer__tg { white-space: nowrap; }
+@media (max-width: 360px) { .footer__tg { white-space: normal; } }
+.footer__contact a { color: #2dd4bf; text-decoration: underline; text-decoration-color: rgba(45,212,191,0.4); text-underline-offset: 2px; font-weight: 700; transition: color .2s, text-decoration-color .2s; }
+.footer__contact a:hover, .footer__contact a:focus-visible { color: #5eead4; text-decoration-color: #5eead4; }
+.item { user-select: text; -webkit-user-select: text; }
+.item__body { pointer-events: auto; user-select: text; -webkit-user-select: text; }
+.item__check { user-select: none; -webkit-user-select: none; }
+.setup-ref { display:block; margin-top:8px; }
+/* на телефоне липкий прогресс-бар выше: якорь #part-N не должен прятать заголовок части под ним */
+@media (max-width:480px){ #sections > .section[id] { scroll-margin-top: 200px; } }
 </style>
+<link rel="stylesheet" href="../../assets/intensiv/setup-extras.css?v=20261210e">
+<script src="../../assets/intensiv/setup-extras.js?v=20261210e" defer></script>
 </head>
 <body>
 <canvas id="confetti-canvas"></canvas>
 <div class="wrapper">
 
   <header class="header">
-    <div class="header__badge">ИИ-ВИЗАЦИЯ · СВЯЗКА 1</div>
+    <div class="header__badge">ИИ-ВИЗАЦИЯ · ПОТОК 5 · СВЯЗКА 1</div>
     <h1 class="header__title">Личный <span>ИИ-секретарь</span> в&nbsp;Telegram</h1>
-    <ul class="header__topics">
+    <div class="header__goal">
+      <span class="header__goal-label">Что получите в итоге</span>
+      <ul class="header__goal-list">
       <li>Ведёт Google Календарь голосом и&nbsp;текстом: ставит, переносит, отменяет</li>
       <li>Вшивает в&nbsp;каждую встречу ссылку Google&nbsp;Meet (Zoom — по&nbsp;желанию, если дадите его ключи), приглашает участников по&nbsp;email</li>
       <li>Понимает повторяющиеся серии: «йога каждый ПН и&nbsp;ПТ на&nbsp;8&nbsp;недель»</li>
       <li>Считает часовые пояса, ловит накладки и&nbsp;сразу предлагает свободные окна</li>
       <li>Напоминает перед встречей, утром присылает план дня, в&nbsp;понедельник — план недели</li>
       <li>Массовые команды одной фразой, всё опасное — только после подтверждения кнопками</li>
-    </ul>
-  <div class="header__time">⏳ Время прохождения: 3–4 часа</div>
+      </ul>
+    </div>
+    <ol class="route" aria-label="Маршрут связки">
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-1" aria-describedby="route-tip-1">Telegram</button><span class="term-definition" id="route-tip-1" role="tooltip" hidden>Здесь вы говорите с секретарём текстом и голосом.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-2" aria-describedby="route-tip-2">OpenClaw</button><span class="term-definition" id="route-tip-2" role="tooltip" hidden>Платформа на вашем сервере: через неё бот думает моделью ChatGPT.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-3" aria-describedby="route-tip-3">Groq</button><span class="term-definition" id="route-tip-3" role="tooltip" hidden>Бесплатно переводит ваши голосовые в текст.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-4" aria-describedby="route-tip-4">Google Календарь</button><span class="term-definition" id="route-tip-4" role="tooltip" hidden>Здесь живут ваши встречи: секретарь ставит, переносит и отменяет их.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-5" aria-describedby="route-tip-5">Google Meet</button><span class="term-definition" id="route-tip-5" role="tooltip" hidden>Ссылка на видеовстречу, которую секретарь добавляет в каждое событие.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-6" aria-describedby="route-tip-6">Zoom · по желанию</button><span class="term-definition" id="route-tip-6" role="tooltip" hidden>Вместо Meet или вместе с ним, если дадите секретарю ключи Zoom.</span></span></li>
+    </ol>
+    <div class="header__time"><span aria-hidden="true">⏳</span> Время прохождения: 3–4 часа</div>
   </header>
 
   <div class="progress-wrap">
     <div class="progress-top">
-      <span class="progress-label">Прогресс</span>
+      <span class="progress-label">Прогресс по уроку: Связка №1 на Claude Code</span>
       <span class="progress-count" id="progressCount">0 / 0</span>
     </div>
     <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
@@ -225,7 +265,7 @@
 
   <div id="sections">
 
-    <div class="section">
+    <div class="section" id="part-1">
       <div class="section__header"><div class="section__num">01</div><div class="section__title">Зачем это нужно</div></div>
       <div class="section__card">
 
@@ -285,50 +325,50 @@
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-2">
       <div class="section__header"><div class="section__num">02</div><div class="section__title">Что нужно иметь до старта</div></div>
       <div class="section__card">
 
         <div class="note note--info"><span class="note__icon">💡</span><span>Всё из&nbsp;этого списка вы&nbsp;уже настраивали на&nbsp;курсе. Пробегитесь и&nbsp;отметьте, что живо. Если чего-то нет, сначала закройте этот пункт, иначе сборка встанет посередине.</span></div>
-        <div class="item" data-key="pre-vpn"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-          <div class="item__body">
-            <div class="item__text">VPN</div>
-            <div class="item__hint">Нужен для&nbsp;доступа к&nbsp;зарубежным сервисам.</div>
-          </div>
-        </div>
         <div class="item" data-key="pre-cc"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Claude Code</div>
-            <div class="item__hint">Установлен и&nbsp;запускается на&nbsp;вашем компьютере. Для&nbsp;регистрации нужны почта, зарубежный номер для&nbsp;СМС и&nbsp;зарубежная карта — вы&nbsp;это уже проходили на&nbsp;курсе.</div>
+            <div class="item__hint">Работает в&nbsp;VS&nbsp;Code и&nbsp;открыт в&nbsp;папке вашего бизнеса: там лежит папка openclaw-bot с&nbsp;данными сервера.<span class="setup-ref">Настраивали в уроке «Инфраструктура и вайб-кодинг»: <a href="../setup-claude-code/#part-1">часть&nbsp;1</a>.</span></div>
           </div>
         </div>
         <div class="item" data-key="pre-vps"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Сервер VPS с&nbsp;установленным OpenClaw</div>
-            <div class="item__hint">OpenClaw обязателен: через него бот подключается к&nbsp;вашей подписке ChatGPT.</div>
+            <div class="item__hint">OpenClaw обязателен: через него бот подключается к&nbsp;вашей подписке ChatGPT. Claude&nbsp;Code заходит на&nbsp;сервер по&nbsp;ключу, пароль не&nbsp;нужен.<span class="setup-ref">Настраивали в уроке «Инфраструктура и вайб-кодинг»: <a href="../setup-claude-code/#part-5">часть&nbsp;5</a> и <a href="../setup-claude-code/#part-6">часть&nbsp;6</a>.</span></div>
           </div>
         </div>
         <div class="item" data-key="pre-gpt"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Подписка ChatGPT</div>
-            <div class="item__hint">Подключается к&nbsp;боту через OpenClaw, отдельно за&nbsp;токены не&nbsp;платите.</div>
+            <div class="item__hint">Подключается к&nbsp;боту через OpenClaw, отдельно за&nbsp;токены не&nbsp;платите.<span class="setup-ref">Настраивали в уроке «Инфраструктура и вайб-кодинг»: <a href="../setup-claude-code/#part-6">часть&nbsp;6</a>.</span></div>
           </div>
         </div>
         <div class="item" data-key="pre-voice"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Ключ Groq для распознавания голосовых</div>
-            <div class="item__hint">Тот&nbsp;же ключ, что делали на&nbsp;курсе (console.groq.com). Держите под&nbsp;рукой: Claude&nbsp;Code сам попросит его, когда будет собирать секретаря. Без&nbsp;него секретарь не&nbsp;поймёт голосовые.</div>
+            <div class="item__hint">Тот&nbsp;же ключ, что вы&nbsp;получили в&nbsp;уроке «Инфраструктура»: он&nbsp;уже лежит на&nbsp;сервере. Claude&nbsp;Code возьмёт его оттуда сам, вводить заново не&nbsp;нужно. Без&nbsp;него секретарь не&nbsp;поймёт голосовые.<span class="setup-ref">Настраивали в уроке «Инфраструктура и вайб-кодинг»: <a href="../setup-claude-code/#part-6">часть&nbsp;6</a>.</span></div>
+          </div>
+        </div>
+        <div class="item" data-key="pre-google"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="item__body">
+            <div class="item__text">Google подключён к&nbsp;основному боту</div>
+            <div class="item__hint">Спросите основного бота в&nbsp;Telegram: «Какие у&nbsp;меня встречи завтра?». Ответил по&nbsp;вашему календарю, значит доступ к&nbsp;Google есть, секретарь возьмёт его оттуда.<span class="setup-ref">Настраивали в уроке «Инфраструктура и вайб-кодинг»: <a href="../setup-claude-code/#part-7">часть&nbsp;7</a>.</span></div>
           </div>
         </div>
 
         <div class="note note--green"><span class="note__icon">✅</span><span><strong>Это настроим дальше по&nbsp;чек-листу, заранее ничего делать не&nbsp;нужно:</strong><br>
-        •&nbsp;<strong>Telegram-бот</strong> — заводим нового у&nbsp;@BotFather, отдельно под&nbsp;секретаря <span style="opacity:.6">(блок&nbsp;03, по&nbsp;промпту)</span><br>
-        •&nbsp;<strong>Google&nbsp;OAuth и&nbsp;Calendar&nbsp;API</strong> <span style="opacity:.6">(блок&nbsp;04, руками)</span><br>
-        •&nbsp;<strong>Ключи API от&nbsp;Zoom</strong> — по&nbsp;желанию <span style="opacity:.6">(блок&nbsp;06)</span></span></div>
+        •&nbsp;<strong>Telegram-бот</strong> — заводим нового у&nbsp;@BotFather, отдельно под&nbsp;секретаря <span style="opacity:.6">(<a href="#part-3">часть&nbsp;3</a>, по&nbsp;промпту)</span><br>
+        •&nbsp;<strong>Google Календарь</strong>: доступ из&nbsp;урока «Инфраструктура» <span style="opacity:.6">(если Google не&nbsp;подключали, <a href="../setup-claude-code/#part-7">часть&nbsp;7</a> урока «Инфраструктура»)</span><br>
+        •&nbsp;<strong>Ключи API от&nbsp;Zoom</strong> — по&nbsp;желанию <span style="opacity:.6">(<a href="#part-6">часть&nbsp;6</a>)</span></span></div>
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-3">
       <div class="section__header"><div class="section__num">03</div><div class="section__title">Репозиторий и главный промпт</div></div>
       <div class="section__card">
 
@@ -343,39 +383,40 @@
 
         <div class="note note--info"><span class="note__icon">🧠</span><span><strong>Как устроен секретарь внутри.</strong><br><br>Сам агент — <strong>самописный код</strong> в&nbsp;докер-контейнере на&nbsp;вашем VPS. Модель (LLM) нужна, чтобы понять вашу фразу и&nbsp;превратить её&nbsp;в&nbsp;команду. Если фраза не&nbsp;про календарь, бот отдаёт её&nbsp;модели и&nbsp;присылает свободный ответ — эти ответы каждый раз свои. А&nbsp;вот все календарные сценарии считает код: там одна и&nbsp;та&nbsp;же фраза даёт побайтово одинаковый ответ.<br><br>Всё остальное делает программный код: считает часовые пояса, проверяет накладки, собирает ответы по&nbsp;готовым шаблонам. Поэтому секретарь отвечает всегда одинаково и&nbsp;не&nbsp;фантазирует.<br><br><strong>Модель — подписка ChatGPT (Codex) через OpenClaw.</strong> У&nbsp;подписки нет своего API, поэтому мостом работает OpenClaw: он&nbsp;авторизуется в&nbsp;вашу подписку и&nbsp;выдаёт боту обычный API-эндпоинт. OpenClaw на&nbsp;сервере обязателен, зато за&nbsp;токены отдельно платить не&nbsp;нужно.</span></div>
 
-        <div class="note note--warn"><span class="note__icon">⚠</span><span>Сначала пройдите блок&nbsp;04 и&nbsp;настройте доступ к&nbsp;Google. Без этого промпт остановится на&nbsp;втором шаге.</span></div>
+        <div class="note note--warn"><span class="note__icon">⚠</span><span>Перед промптом проверьте, что Google подключён к&nbsp;основному боту (пункт выше в&nbsp;<a href="#part-2">части&nbsp;2</a>). Не&nbsp;подключён: сначала пройдите <a href="../setup-claude-code/#part-7">часть&nbsp;7</a> урока «Инфраструктура».</span></div>
 
         <div class="prompt-block">
           <div class="prompt-block__title">📋 Промпт: собрать ИИ-секретаря (в Claude Code)</div>
           <div class="prompt-block__text" id="promptMain">Ты разворачиваешь мне личного ИИ-секретаря в Telegram. Готовый код, тесты и документация лежат здесь: https://github.com/stavzzz/svyazka-1 — с нуля ничего не пиши, работай с этим репозиторием.
 
-ВАЖНО: при любой работе с OpenClaw используй скилл openclaw-docs. Команды и ключи конфигурации не выдумывай из памяти, сверяй по документации.
+МОЙ СЕРВЕР: его настроил скилл openclaw-install в уроке «Инфраструктура и вайб-кодинг». SSH-алиас, мой Telegram ID и история установки лежат в папке openclaw-bot в этой папке проекта: начни с openclaw-bot/JOURNAL.md. Вход по ключу, пароль не нужен. OpenClaw работает от пользователя openclaw (/home/openclaw/.openclaw), его секреты лежат в /home/openclaw/.openclaw/.env. Команды OpenClaw запускай только от пользователя openclaw через помощник OC из /root/oc-install/server/lib.sh, никогда не как root. Подписка ChatGPT уже подключена, модель openai/gpt-6.2-sol: заново не логинь и модель не меняй. Основного бота не ломай: его модель, allowlist, правила и запреты (tools.deny, configWrites) не трогай; для связки заводи отдельного агента (и отдельный аккаунт канала, только если связке он нужен по шагам ниже), как требует документация, а перед правкой openclaw.json делай резервную копию. Пользуйся скиллами openclaw-install и openclaw-docs: команды и ключи конфигурации сверяй по документации, не выдумывай. README репозитория писался для прошлых потоков: если там другая модель (gpt-5.x), пути /root/.openclaw или gateway.auth.token прямо в конфиге — делай по-нашему: модель openai/gpt-6.2-sol, пути /home/openclaw/.openclaw, токен gateway бери из .env OpenClaw (в openclaw.json только ссылка на переменную).
+
+СЕКРЕТЫ: токены и ключи никогда не проходят через чат. Не проси их у меня и не выводи на экран ни значения, ни куски. Если нужно, чтобы я ввёл секрет, дай одну команду для терминала VS Code со скрытым вводом (macOS: read -rs, Windows PowerShell: Read-Host -AsSecureString): она пишет значение прямо в .env на сервере и показывает только число байт.
 
 АРХИТЕКТУРА (не нарушать): модель превращает мою фразу в строгий JSON с командой, а если фраза не про календарь — отвечает свободным текстом (freeAnswer). Всё календарное делает программный код из репозитория: часовые пояса, конфликты, шаблоны сообщений, кнопки, напоминания. Проверка: одна и та же КАЛЕНДАРНАЯ фраза, отправленная несколько раз, даёт побайтово одинаковый ответ.
 
-Веди меня по шагам. После каждого шага показывай результат и жди моего «дальше».
+Веди меня по шагам. Я новичок: перед каждым шагом одной фразой скажи, что делаешь. После каждого шага показывай результат и жди моего «дальше».
 
-Шаг 1. Модель-классификатор — подписка ChatGPT (Codex) через OpenClaw. OpenClaw на сервере ОБЯЗАТЕЛЕН (он — мост к подписке, отдельно за токены платить не нужно). Проверь, что OpenClaw на сервере установлен и gateway работает.
+Шаг 1. Проверь сервер: OpenClaw и gateway работают, основной бот отвечает. Проверь, есть ли Docker: урок «Инфраструктура» его не ставил. Если Docker нет, покажи план установки из официального репозитория Docker для Ubuntu 24.04 и жди моего «да».
 
-Шаг 2. Проверь, что сервер жив и Docker установлен. Склонируй репозиторий, поставь зависимости и прогони тесты: npm install и npm test. Все 191 тест должны быть зелёными.
+Шаг 2. Склонируй репозиторий на сервер, поставь зависимости и прогони тесты: npm install и npm test. Все тесты должны пройти: команда завершается без ошибок (число тестов в README могло устареть).
 
-Шаг 3. Настрой модель через OpenClaw (образец — .env.example, подробности — README репозитория, раздел «Модель-классификатор»): (а) подключи мою подписку командой openclaw models auth login --provider openai — я залогинюсь в браузере; (б) в ~/.openclaw/openclaw.json включи gateway.http.endpoints.chatCompletions.enabled: true и добавь лёгкого агента-классификатора secretary-clf по готовому образцу из README; (в) скопируй docs/SOUL-classifier.md из репозитория в воркспейс этого агента как SOUL.md; (г) перезапусти gateway: openclaw gateway restart; (д) в .env: MODEL_FORMAT=openai, MODEL_BASE_URL=http://127.0.0.1:18789/v1 (контейнер работает в host-сети, это уже настроено в docker-compose.yml), MODEL_API_KEY=gateway-токен (gateway.auth.token из ~/.openclaw/openclaw.json), MODEL_NAME=openclaw/secretary-clf. Проверь мост тестовым запросом: в ответ должен прийти строгий JSON.
+Шаг 3. Мост к модели через OpenClaw (образец — .env.example, подробности — README репозитория, раздел «Модель-классификатор»). README писался для OpenClaw под root: у меня пути /home/openclaw/.openclaw, ключи конфигурации сверяй с openclaw-docs. Перед правкой сделай резервную копию openclaw.json. (а) Включи HTTP-эндпоинт chatCompletions у gateway и добавь лёгкого агента-классификатора secretary-clf по образцу из README, но с моделью openai/gpt-6.2-sol (в README указана старая модель). (б) Положи docs/SOUL-classifier.md в воркспейс этого агента как SOUL.md (файлы в /home/openclaw пишет сам пользователь openclaw). (в) Перезапусти gateway и убедись, что основной бот по-прежнему отвечает. (г) В .env секретаря: MODEL_FORMAT=openai, MODEL_BASE_URL=http://127.0.0.1:18789/v1 (контейнер работает в host-сети, это уже настроено в docker-compose.yml), MODEL_API_KEY = токен gateway: в openclaw.json у меня только ссылка на переменную, само значение лежит в .env OpenClaw; скопируй его на сервере, не выводя на экран, MODEL_NAME=openclaw/secretary-clf. Проверь мост тестовым запросом: в ответ должен прийти строгий JSON.
 
-Шаг 4. Заведи Telegram-бота и распознавание голоса, веди меня по шагам:
-— Бот: нужен НОВЫЙ бот отдельно под секретаря, даже если у меня уже есть другие боты. Продиктуй, что нажимать в @BotFather (/newbot, имя, username). Токен в чат не проси — скажи, в какую строку .env его вписать, я сделаю это сам.
-— Мой Telegram id: подскажи написать @userinfobot и пришли мне, что оттуда скопировать (OWNER_CHAT_ID).
-— Голосовые: ключ Groq у меня уже есть с курса — попроси его и впиши. Если я его потерял, проведи меня по шагам на console.groq.com (вход, раздел API Keys, создать ключ) — он бесплатный.
-Затем впиши всё это в .env.
+Шаг 4. Telegram и голос:
+— Бот: нужен НОВЫЙ бот отдельно под секретаря, даже если у меня уже есть другие боты. Продиктуй, что нажимать в @BotFather (/newbot, имя, username). Токен я введу командой со скрытым вводом прямо в .env секретаря (TG_TOKEN). В OpenClaw этого бота не добавляй: сообщения забирает сам контейнер секретаря, второй опрос того же токена даст ошибку 409 и потерю сообщений.
+— Мой Telegram id (OWNER_CHAT_ID): возьми из openclaw-bot/JOURNAL.md. Если его там нет, подскажи написать @userinfobot.
+— Голосовые: ключ Groq уже лежит в .env OpenClaw на сервере. Скопируй его в .env секретаря на сервере, не выводя на экран.
 
-Шаг 5. Подключи Google Календарь: возьми креды (client_id, client_secret, refresh_token) — например, из файла кредов Google Workspace MCP — и пропиши путь к этому файлу в docker-compose.yml. OAuth Client ID я уже создал и Calendar API включил (блок 04).
+Шаг 5. Google Календарь. Google уже подключён к основному боту в уроке «Инфраструктура» (Google Workspace MCP): файл доступа с client_id, client_secret и refresh_token лежит в /home/openclaw/.google_workspace_mcp/credentials/. Подключи его секретарю только на чтение (путь в docker-compose.yml), содержимое не печатай. Если контейнер не может прочитать файл, сделай закрытую копию рядом с ботом (права 600). Проверь, что доступ к Календарю есть. Если Google к основному боту не подключён, остановись и отправь меня в часть 7 урока «Инфраструктура и вайб-кодинг» (подключить Google к боту), потом продолжим.
 
-Шаг 6. Zoom (опционально): скажи, какие строки .env заполнить (ZOOM_ACCOUNT_ID, ZOOM_CLIENT_ID, ZOOM_CLIENT_SECRET) — значения от Server-to-Server приложения я впишу сам, в чат их не присылаю. Если пропускаем — во встречах будет только Google Meet, он ставится всегда.
+Шаг 6. Zoom (по желанию). Если я хочу Zoom, дай команду со скрытым вводом, которая спросит ZOOM_ACCOUNT_ID, ZOOM_CLIENT_ID и ZOOM_CLIENT_SECRET и допишет их в .env секретаря. Если пропускаем — во встречах будет только Google Meet, он ставится всегда.
 
-Шаг 7. Запусти бота: docker compose up -d --build. В логах должно появиться «calendar tz: …» и «menu registered». Учти: содержания переписки в логах нет — только технические события вида «msg len=42», «intent today», «done today». Если для отладки понадобится сам текст фраз, поставь LOG_DIALOG=1 в .env и верни обратно, когда закончишь. Затем прогони живую проверку: docker compose run --rm secretary-bot node scripts/live-smoke.js — все пункты зелёные. Кстати, в docker logs secretary-bot виден ход работы без содержания переписки: msg len=… → intent <название> → done — этого хватает, чтобы дебажить.
+Шаг 7. Попроси меня открыть нового бота в Telegram и нажать Start. Затем запусти бота: docker compose up -d --build. В логах должно появиться «calendar tz: …» и «menu registered». Содержания переписки в логах нет — только технические события вида «msg len=42», «intent today», «done today». Если для отладки понадобится сам текст фраз, поставь LOG_DIALOG=1 в .env и верни обратно, когда закончишь. Скрипт scripts/live-smoke.js не запускай: он написан под старую модель и проверяет Zoom всегда. Вместо него проверь мост запросом к /v1/chat/completions и попроси меня поставить через бота тестовую встречу: в Google Календаре должно появиться событие со ссылкой Meet (и Zoom, если подключён).
 
-Шаг 8. Я нажимаю Start у бота. Покажи мне, что проверить руками: меню из 13 кнопок, создание встречи голосом, вопрос «Как назвать встречу?» если название не сказано, поиск «найди встречу …», конфликт с тремя кнопками и свободными окнами, настройки /reminders, день недели в каждой карточке.
+Шаг 8. Покажи мне, что проверить руками: меню из 13 кнопок, создание встречи голосом, вопрос «Как назвать встречу?» если название не сказано, поиск «найди встречу …», конфликт с тремя кнопками и свободными окнами, настройки /reminders, день недели в каждой карточке.
 
-Шаг 9. Прогони со мной чек-лист приёмки docs/ТЕСТЫ-ПРИЁМКИ.md из репозитория и покажи результат по каждому блоку.</div>
+Шаг 9. Прогони со мной чек-лист приёмки docs/ТЕСТЫ-ПРИЁМКИ.md из репозитория и покажи результат по каждому блоку. В конце допиши в openclaw-bot/JOURNAL.md короткую запись: что поставлено для связки 1 и где лежит.</div>
           <button class="btn-copy" onclick="copyBlock('promptMain', this)">📋 Скопировать промпт</button>
         </div>
         <div class="item" data-key="prompt-main-done"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
@@ -387,9 +428,11 @@
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-4">
       <div class="section__header"><div class="section__num">04</div><div class="section__title">Доступ к Google: делаем руками</div></div>
       <div class="section__card">
+
+        <div class="note note--green"><span class="note__icon">⏭</span><span><strong>Если в&nbsp;уроке «Инфраструктура и&nbsp;вайб-кодинг» вы&nbsp;подключили Google (<a href="../setup-claude-code/#part-7">часть&nbsp;7</a>), этот блок пропустите:</strong> секретарь возьмёт доступ к&nbsp;Календарю оттуда. Не&nbsp;подключали Google к&nbsp;боту? Пройдите <a href="../setup-claude-code/#part-7">часть&nbsp;7</a> урока «Инфраструктура»: это быстрее, чем шаги ниже, и&nbsp;секретарю нужен именно этот доступ. Шаги ниже оставлены для&nbsp;сверки с&nbsp;видео. Чтобы прогресс дошёл до&nbsp;конца, наведите на&nbsp;отрезок части&nbsp;4 в&nbsp;прогресс-баре и&nbsp;нажмите «✓&nbsp;Отметить все».</span></div>
 
         <div class="note note--warn"><span class="note__icon">⚠</span><span>Единственная часть, которую нельзя поручить Claude&nbsp;Code: он&nbsp;не&nbsp;может зайти в&nbsp;вашу консоль Google. Дальше каждый шаг со&nbsp;ссылкой, которая открывает сразу нужный экран. Займёт минут пятнадцать.</span></div>
 
@@ -399,7 +442,7 @@
         <div class="item" data-key="g-project"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Шаг 1. Открыть консоль и выбрать проект</div>
-            <div class="item__hint">Слева сверху выпадающий список проектов. Если проект уже заводили в&nbsp;уроке&nbsp;5, выберите его и&nbsp;ничего не&nbsp;создавайте. Если проекта нет, нажмите «Создать проект», имя любое, например&nbsp;secretary.</div>
+            <div class="item__hint">Слева сверху выпадающий список проектов. Если проект уже заводили в&nbsp;уроке «Инфраструктура», выберите его и&nbsp;ничего не&nbsp;создавайте. Если проекта нет, нажмите «Создать проект», имя любое, например&nbsp;secretary.</div>
             <a href="https://console.cloud.google.com/" target="_blank" class="item__link" onclick="event.stopPropagation()">console.cloud.google.com</a>
           </div>
         </div>
@@ -433,7 +476,7 @@
         <div class="item" data-key="g-client"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Шаг 6. Создать OAuth Client ID</div>
-            <div class="item__hint">Нажмите «Создать учётные данные», выберите «Идентификатор клиента OAuth». Тип приложения: <strong>Веб-приложение</strong>. В&nbsp;разделе «Разрешённые URI перенаправления» добавьте адрес, который даст Claude&nbsp;Code на&nbsp;втором шаге промпта. Нажмите «Создать».</div>
+            <div class="item__hint">Нажмите «Создать учётные данные», выберите «Идентификатор клиента OAuth». Тип приложения: <strong>Веб-приложение</strong>. В&nbsp;разделе «Разрешённые URI перенаправления» добавьте адрес обратного вызова. В&nbsp;потоке&nbsp;5 этот шаг не&nbsp;нужен: доступ к&nbsp;Google даёт <a href="../setup-claude-code/#part-7">часть&nbsp;7</a> урока «Инфраструктура». Нажмите «Создать».</div>
             <a href="https://console.cloud.google.com/apis/credentials" target="_blank" class="item__link" onclick="event.stopPropagation()">Учётные данные</a>
           </div>
         </div>
@@ -450,11 +493,11 @@
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-5">
       <div class="section__header"><div class="section__num">05</div><div class="section__title">Настройка секретаря</div></div>
       <div class="section__card">
 
-        <div class="note note--info"><span class="note__icon">💡</span><span>Всё в&nbsp;этом блоке делает Claude&nbsp;Code по&nbsp;промпту из&nbsp;блока&nbsp;03. Ваша задача: подтверждать шаги и&nbsp;проверять результат.</span></div>
+        <div class="note note--info"><span class="note__icon">💡</span><span>Всё в&nbsp;этом блоке делает Claude&nbsp;Code по&nbsp;промпту из&nbsp;<a href="#part-3">части&nbsp;3</a>. Ваша задача: подтверждать шаги и&nbsp;проверять результат.</span></div>
         <div class="item" data-key="setup-mcp"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Подключить Google Календарь</div>
@@ -463,8 +506,8 @@
         </div>
         <div class="item" data-key="setup-auth"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
-            <div class="item__text">Войти в свой Google-аккаунт по ссылке</div>
-            <div class="item__hint">Секретарь пришлёт ссылку. Открываете, входите, разрешаете доступ. Больше ничего вводить не&nbsp;нужно.</div>
+            <div class="item__text">Проверить готовый доступ к&nbsp;Google Календарю</div>
+            <div class="item__hint">Входить заново не&nbsp;нужно: секретарь берёт доступ к&nbsp;Google, который вы&nbsp;дали основному боту в&nbsp;уроке «Инфраструктура».</div>
           </div>
         </div>
         <div class="item" data-key="setup-rules"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
@@ -508,11 +551,11 @@
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-6">
       <div class="section__header"><div class="section__num">06</div><div class="section__title">Zoom дополнительно к Google Meet</div></div>
       <div class="section__card">
 
-        <div class="note note--info"><span class="note__icon">💡</span><span>Google&nbsp;Meet подключается сам и&nbsp;работает сразу. Этот блок нужен, только если вы&nbsp;проводите встречи в&nbsp;Zoom. Можно пропустить и&nbsp;вернуться позже.</span></div>
+        <div class="note note--info"><span class="note__icon">💡</span><span>Google&nbsp;Meet подключается сам и&nbsp;работает сразу. Этот блок нужен, только если вы&nbsp;проводите встречи в&nbsp;Zoom. Можно пропустить и&nbsp;вернуться позже: чтобы прогресс дошёл до&nbsp;конца, наведите на&nbsp;отрезок части&nbsp;6 в&nbsp;прогресс-баре и&nbsp;нажмите «✓&nbsp;Отметить все».</span></div>
 
         <div class="note note--warn"><span class="note__icon">💰</span><span><strong>Бесплатного тарифа Zoom хватает для&nbsp;этой связки.</strong> Приложение создаётся бесплатно, агент создаёт встречи и&nbsp;получает ссылку, ссылка вшивается в&nbsp;календарь.<br><br>Деньги нужны не&nbsp;за&nbsp;доступ к&nbsp;API, а&nbsp;за&nbsp;саму встречу: на&nbsp;бесплатном тарифе групповой созвон выключается на&nbsp;40-й&nbsp;минуте, и&nbsp;одновременно вести две встречи нельзя.</span></div>
 
@@ -552,25 +595,23 @@
           </div>
         </div>
 
-        <div class="note note--warn"><span class="note__icon">⚠</span><span><strong>Client&nbsp;Secret работает как пароль от&nbsp;вашего Zoom.</strong> Не&nbsp;вставляйте ключи в&nbsp;чат, не&nbsp;выкладывайте в&nbsp;репозиторий и&nbsp;не&nbsp;пересылайте в&nbsp;общие чаты. Вписывайте их&nbsp;в&nbsp;файл настроек сами.</span></div>
+        <div class="note note--warn"><span class="note__icon">⚠</span><span><strong>Client&nbsp;Secret работает как пароль от&nbsp;вашего Zoom.</strong> Не&nbsp;вставляйте ключи в&nbsp;чат, не&nbsp;выкладывайте в&nbsp;репозиторий и&nbsp;не&nbsp;пересылайте в&nbsp;общие чаты. Вводите их&nbsp;только командой со&nbsp;скрытым вводом из&nbsp;промпта ниже.</span></div>
 
         <div class="prompt-block">
           <div class="prompt-block__title">📋 Промпт: подключить Zoom к&nbsp;секретарю (в&nbsp;Claude Code)</div>
-          <div class="prompt-block__text" id="promptZoom">Подключи Zoom к моему ИИ-секретарю из связки 1. Сервер: ssh my-server.
+          <div class="prompt-block__text" id="promptZoom">Подключи Zoom к моему ИИ-секретарю из связки 1. Сервер и история установки описаны в openclaw-bot/JOURNAL.md в этой папке проекта, вход по SSH-ключу.
 
-1. Ключи Zoom в чат не проси. Открой .env секретаря и скажи, в какие строки я впишу их сам: ZOOM_ACCOUNT_ID, ZOOM_CLIENT_ID, ZOOM_CLIENT_SECRET.
-2. Когда я напишу «вписал», перезапусти контейнер секретаря.
-3. Попроси меня поставить в боте тестовую встречу. После этого проверь логи секретаря: строки «zoom create failed» быть не должно.
-4. Если строка есть, объясни простыми словами, что не так: приложение не активировано, не хватает права meeting:write:meeting:admin или неверный ключ.
-
-Ключи никуда не выводи.</div>
+1. Ключи Zoom в чат не проси и не выводи. Дай мне одну команду для терминала VS Code со скрытым вводом (macOS: read -rs, Windows PowerShell: Read-Host -AsSecureString): она спросит ZOOM_ACCOUNT_ID, ZOOM_CLIENT_ID и ZOOM_CLIENT_SECRET, допишет их в .env секретаря на сервере и покажет только число байт.
+2. Когда я напишу «готово», пересоздай контейнер секретаря, чтобы он прочитал новые ключи: docker compose up -d --force-recreate secretary-bot.
+3. Попроси меня поставить в боте тестовую встречу. Проверь, что в карточке встречи и в Google Календаре есть ссылка Zoom, а в логах секретаря нет строки «zoom create failed».
+4. Если строка есть, объясни простыми словами, что не так: приложение не активировано, не хватает права meeting:write:meeting:admin или неверный ключ.</div>
           <button class="btn-copy" onclick="copyBlock('promptZoom', this)">📋 Скопировать промпт</button>
         </div>
 
         <div class="item" data-key="zoom-connect"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Подключить Zoom к&nbsp;секретарю</div>
-            <div class="item__hint">Отправьте промпт выше в&nbsp;Claude&nbsp;Code. Он&nbsp;покажет, куда вписать ключи, перезапустит бота и&nbsp;после тестовой встречи проверит, что Zoom не&nbsp;вернул ошибку.</div>
+            <div class="item__hint">Отправьте промпт выше в&nbsp;Claude&nbsp;Code. Он&nbsp;даст команду со&nbsp;скрытым вводом для&nbsp;трёх ключей, перезапустит бота и&nbsp;после тестовой встречи проверит, что Zoom не&nbsp;вернул ошибку.</div>
           </div>
         </div>
 
@@ -583,7 +624,7 @@
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-7">
       <div class="section__header"><div class="section__num">07</div><div class="section__title">Проверьте, что всё работает</div></div>
       <div class="section__card">
 
@@ -753,15 +794,15 @@
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-8">
       <div class="section__header"><div class="section__num">08</div><div class="section__title">Если что-то пошло не так</div></div>
       <div class="section__card">
 
         <table class="data-table">
           <tr><th>Что видите</th><th>Что делать</th></tr>
           <tr><td>Секретарь не&nbsp;видит календарь</td><td>Попросите Claude&nbsp;Code проверить подключение календаря и&nbsp;переподключить его</td></tr>
-          <tr><td>Работал неделю и&nbsp;перестал</td><td>Приложение осталось в&nbsp;режиме Testing. Переведите в&nbsp;Production и&nbsp;войдите в&nbsp;Google заново</td></tr>
-          <tr><td>Голосовые не&nbsp;понимает</td><td>Проверьте, что ключ Groq вписан в&nbsp;.env</td></tr>
+          <tr><td>Работал неделю и&nbsp;перестал</td><td>Попросите Claude&nbsp;Code проверить доступ Google у&nbsp;основного бота и&nbsp;у&nbsp;секретаря. Если доступ к&nbsp;Google у&nbsp;основного бота пропал, Claude&nbsp;Code проведёт повторный вход по&nbsp;части&nbsp;7 урока «Инфраструктура»</td></tr>
+          <tr><td>Голосовые не&nbsp;понимает</td><td>Попросите Claude&nbsp;Code проверить, что ключ Groq есть в&nbsp;.env секретаря на&nbsp;сервере</td></tr>
           <tr><td>Встречи встают не&nbsp;в&nbsp;то&nbsp;время</td><td>Не&nbsp;задан часовой пояс. Попросите дописать его в&nbsp;правила секретаря</td></tr>
           <tr><td>Удаляет или двигает поверх занятого времени, ничего не&nbsp;спросив</td><td>Потерялись подтверждения на&nbsp;опасных действиях. Обычное создание без вопроса — это норма</td></tr>
           <tr><td>Zoom не&nbsp;создаёт конференции</td><td>Проверьте, что приложение активировано и&nbsp;выданы права на&nbsp;встречи</td></tr>
@@ -788,7 +829,11 @@
       <div class="footer__final-text">Связка 1 собрана!</div>
       <div class="footer__final-sub">У&nbsp;вас работает личный секретарь: ведёт календарь голосом, считает часовые пояса, ловит накладки, напоминает и&nbsp;присылает план дня. Календарь больше не&nbsp;нужно держать в&nbsp;голове.</div>
     </div>
-    <div class="footer__contact">Возникли вопросы? Напишите <a href="https://t.me/stavzzz" target="_blank" class="tg">@stavzzz</a> в&nbsp;Telegram</div>
+    <div class="footer__contact" id="contacts">
+      <p class="footer__q">Возникли вопросы?</p>
+      <p>Напишите в&nbsp;учебный чат потока или в&nbsp;личные сообщения<br><span class="footer__tg"><a href="https://t.me/stavzzz" target="_blank" rel="noopener">@stavzzz</a> или <a href="https://t.me/mariya_eliseeva_v" target="_blank" rel="noopener">@mariya_eliseeva_v</a></span> в&nbsp;Telegram</p>
+      <p class="footer__bye">Спасибо и&nbsp;на&nbsp;связи!</p>
+    </div>
     <button class="btn-reset" onclick="resetProgress()">Сбросить прогресс</button>
   </div>
 
@@ -832,7 +877,7 @@ function animate(){
 }
 
 // ====== CHECKLIST ======
-const STORAGE_KEY='iivizaciya_checklist_svyazka1_v1';
+const STORAGE_KEY='iivizaciya_intensiv_svyazka1_claude_code_v1';
 const items=document.querySelectorAll('.item[data-key]');
 const totalCount=items.length;
 let wasComplete=false;
@@ -856,7 +901,7 @@ items.forEach(item=>{
   });
   cb.addEventListener('change',function(){item.classList.toggle('checked',this.checked);saveState();updateProgress(true)});
 });
-function resetProgress(){if(!confirm('Сбросить весь прогресс?'))return;items.forEach(item=>{const cb=item.querySelector('input[type="checkbox"]');cb.checked=false;item.classList.remove('checked')});wasComplete=false;saveState();updateProgress(false)}
+async function resetProgress(){if(!await window.askConfirm('Сбросить весь прогресс связки?','Все галочки на этой странице снимутся.'))return;items.forEach(item=>{const cb=item.querySelector('input[type="checkbox"]');cb.checked=false;item.classList.remove('checked')});wasComplete=false;saveState();updateProgress(false)}
 loadState();
 
 // ====== COPY (промпты и команды) ======
@@ -878,7 +923,7 @@ function copyBlock(id, btn){
     var check = item.querySelector('.item__check');
     if (!check) return;
     item.addEventListener('click', function(e) {
-      if (e.target.closest('a')) return;
+      if (e.target.closest('a, button')) return;
       if (check.contains(e.target)) return;
       e.preventDefault();
       e.stopPropagation();
