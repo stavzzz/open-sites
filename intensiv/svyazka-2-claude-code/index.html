@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ИИ-ВИЗАЦИЯ — Связка 2: Бот-менеджер задач в Telegram</title>
+<title>ИНТЕНСИВ ИИ-ВИЗАЦИЯ | СВЯЗКА №2. БОТ-МЕНЕДЖЕР ЗАДАЧ В TELEGRAM · CLAUDE CODE</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -195,16 +195,48 @@
   .reveal.is-in{opacity:1;transform:none;transition:opacity .55s ease,transform .55s ease;}
   @media (prefers-reduced-motion:reduce){.reveal,.reveal.is-in{opacity:1;transform:none;transition:none;}}
   @media print{.reveal{opacity:1;transform:none;}}
+
+/* --- оформление связок по образцу урока «Инфраструктура и вайб-кодинг» (10.12.2026) --- */
+.header__goal{max-width:640px;margin:20px auto 0;padding:18px 24px;background:var(--green-soft);border:1px solid rgba(52,211,153,0.25);border-radius:var(--radius);text-align:left;animation:fadeDown .6s ease .25s both;}
+.header__goal-label{display:block;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);margin-bottom:10px;}
+.header__goal-list{list-style:none;display:flex;flex-direction:column;gap:7px;margin:0;padding:0;}
+.header__goal-list li{font-size:17px;color:var(--text-primary);line-height:1.5;display:flex;align-items:flex-start;gap:9px;}
+.header__goal-list li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0;line-height:1.5;}
+.header__time{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:24px;font:500 14px/1.5 'Onest',sans-serif;color:#aaa5bb;animation:fadeDown .6s ease .35s both;}
+.route{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:24px 0 0;padding:0;animation:fadeDown .6s ease .3s both;}
+.route li{display:inline-flex;align-items:center;gap:8px;color:#aaa5bb;font:500 13px/1.5 'JetBrains Mono',monospace;}
+.route li > span{padding:6px 12px;border-radius:8px;border:1px solid var(--border-accent);background:var(--bg-card);}
+.route li + li::before{content:'➜';color:#aa90ff;}
+@media (prefers-reduced-motion:reduce){.route,.header__time,.header__goal{animation:none;}}
+.footer__contact { font-size:17.5px; color: var(--text-secondary); margin-bottom: 24px; }
+.footer__contact p { margin: 0 auto 12px; max-width: 640px; line-height: 1.6; text-wrap: balance; }
+.footer__contact .footer__q { color: var(--text-primary); font-weight: 700; font-size: 20px; }
+.footer__contact .footer__bye { margin-bottom: 0; }
+.footer__tg { white-space: nowrap; }
+@media (max-width: 360px) { .footer__tg { white-space: normal; } }
+.footer__contact a { color: #2dd4bf; text-decoration: underline; text-decoration-color: rgba(45,212,191,0.4); text-underline-offset: 2px; font-weight: 700; transition: color .2s, text-decoration-color .2s; }
+.footer__contact a:hover, .footer__contact a:focus-visible { color: #5eead4; text-decoration-color: #5eead4; }
+.item { user-select: text; -webkit-user-select: text; }
+.item__body { pointer-events: auto; user-select: text; -webkit-user-select: text; }
+.item__check { user-select: none; -webkit-user-select: none; }
+.setup-ref { display:block; margin-top:8px; }
+/* на телефоне липкий прогресс-бар выше: якорь #part-N не должен прятать заголовок части под ним */
+#sections > .section[id] { scroll-margin-top: 160px; }
+@media (max-width:480px){ #sections > .section[id] { scroll-margin-top: 250px; } }
 </style>
+<link rel="stylesheet" href="../../assets/intensiv/setup-extras.css?v=20261210e">
+<script src="../../assets/intensiv/setup-extras.js?v=20261210e" defer></script>
 </head>
 <body>
 <canvas id="confetti-canvas"></canvas>
 <div class="wrapper">
 
   <header class="header">
-    <div class="header__badge">ИИ-ВИЗАЦИЯ · СВЯЗКА 2</div>
+    <div class="header__badge">ИИ-ВИЗАЦИЯ · ПОТОК 5 · СВЯЗКА 2</div>
     <h1 class="header__title">Бот-<span>менеджер задач</span> в&nbsp;Telegram</h1>
-    <ul class="header__topics">
+    <div class="header__goal">
+      <span class="header__goal-label">Что получите в итоге</span>
+      <ul class="header__goal-list">
       <li>Вы&nbsp;ставите задачи голосом: «Поставь Ивану подготовить отчёт, срок завтра к&nbsp;шести»</li>
       <li>Задачи живут на&nbsp;доске Trello и&nbsp;двигаются по&nbsp;колонкам сами</li>
       <li>Исполнитель отчитывается кнопками: «Взял в&nbsp;работу» · «Сделал» · «Не&nbsp;получается»</li>
@@ -212,13 +244,20 @@
       <li>Дальше бот сам знакомится: спрашивает имя и&nbsp;фамилию, берёт почту и&nbsp;приглашает человека на&nbsp;доску</li>
       <li>Двигаете карточку руками в&nbsp;Trello — уведомление уходит и&nbsp;исполнителю, и&nbsp;вам</li>
       <li>Спрашивайте голосом: «что по&nbsp;задачам», «что у&nbsp;Ивана», «что просрочено»</li>
-    </ul>
-  <div class="header__time">⏳ Время прохождения: 2–3 часа</div>
+      </ul>
+    </div>
+    <ol class="route" aria-label="Маршрут связки">
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-1" aria-describedby="route-tip-1">Telegram</button><span class="term-definition" id="route-tip-1" role="tooltip" hidden>Здесь вы ставите задачи голосом, а исполнители отчитываются кнопками.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-2" aria-describedby="route-tip-2">OpenClaw</button><span class="term-definition" id="route-tip-2" role="tooltip" hidden>Распознаёт вашу речь и зовёт нужный инструмент.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-3" aria-describedby="route-tip-3">Groq</button><span class="term-definition" id="route-tip-3" role="tooltip" hidden>Бесплатно переводит голосовые в текст.</span></span></li>
+      <li><span><button type="button" class="term-trigger" aria-expanded="false" aria-controls="route-tip-4" aria-describedby="route-tip-4">Trello</button><span class="term-definition" id="route-tip-4" role="tooltip" hidden>Доска, на которой живут задачи и двигаются по колонкам.</span></span></li>
+    </ol>
+    <div class="header__time"><span aria-hidden="true">⏳</span> Время прохождения: 2–3 часа</div>
   </header>
 
   <div class="progress-wrap">
     <div class="progress-top">
-      <span class="progress-label">Прогресс</span>
+      <span class="progress-label">Прогресс по уроку: Связка №2. Бот-менеджер задач в Telegram · Claude Code</span>
       <span class="progress-count" id="progressCount">0 / 0</span>
     </div>
     <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
@@ -226,7 +265,7 @@
 
   <div id="sections">
 
-    <div class="section">
+    <div class="section" id="part-1">
       <div class="section__header"><div class="section__num">01</div><div class="section__title">Зачем это нужно</div></div>
       <div class="section__card">
         <div class="note note--info"><span class="note__icon">🎯</span><span>Задачи перестают теряться в&nbsp;переписке. Вы&nbsp;говорите голосом — задача появляется на&nbsp;доске, у&nbsp;неё есть исполнитель и&nbsp;срок. Человек отчитывается кнопкой, вы&nbsp;видите статус, не&nbsp;спрашивая «ну&nbsp;что там».</span></div>
@@ -252,49 +291,43 @@
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-2">
       <div class="section__header"><div class="section__num">02</div><div class="section__title">Что нужно иметь до старта</div></div>
       <div class="section__card">
 
         <div class="note note--info"><span class="note__icon">💡</span><span>Всё из&nbsp;этого списка вы&nbsp;уже настраивали на&nbsp;курсе и&nbsp;в&nbsp;связке&nbsp;1. Пробегитесь и&nbsp;отметьте, что живо.</span></div>
-        <div class="item" data-key="pre-vpn"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-          <div class="item__body">
-            <div class="item__text">VPN</div>
-            <div class="item__hint">Нужен для&nbsp;доступа к&nbsp;зарубежным сервисам.</div>
-          </div>
-        </div>
         <div class="item" data-key="pre-cc"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Claude Code</div>
-            <div class="item__hint">Установлен и&nbsp;запускается на&nbsp;вашем компьютере.</div>
+            <div class="item__hint">Работает в&nbsp;VS&nbsp;Code и&nbsp;открыт в&nbsp;папке вашего бизнеса: там лежит папка openclaw-bot с&nbsp;данными сервера.<span class="setup-ref">Настраивали в уроке «Инфраструктура и вайб-кодинг»: <a href="../setup-claude-code/#part-1">часть&nbsp;1</a>.</span></div>
           </div>
         </div>
         <div class="item" data-key="pre-vps"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Сервер VPS с&nbsp;установленным OpenClaw</div>
-            <div class="item__hint">Тот&nbsp;же, что и&nbsp;в&nbsp;связке&nbsp;1. Здесь OpenClaw обязателен: он&nbsp;распознаёт вашу речь и&nbsp;зовёт нужный инструмент. Docker тоже нужен — бот живёт в&nbsp;двух контейнерах; на&nbsp;вашем сервере он&nbsp;уже стоит с&nbsp;курса.</div>
+            <div class="item__hint">Тот&nbsp;же, что и&nbsp;в&nbsp;связке&nbsp;1. Здесь OpenClaw обязателен: он&nbsp;распознаёт вашу речь и&nbsp;зовёт нужный инструмент. Docker тоже нужен: бот живёт в&nbsp;двух контейнерах. Если на&nbsp;сервере его нет, Claude&nbsp;Code поставит его после вашего «да».<span class="setup-ref">Настраивали в уроке «Инфраструктура и вайб-кодинг»: <a href="../setup-claude-code/#part-5">часть&nbsp;5</a> и <a href="../setup-claude-code/#part-6">часть&nbsp;6</a>.</span></div>
           </div>
         </div>
         <div class="item" data-key="pre-model"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Подписка ChatGPT</div>
-            <div class="item__hint">Подключается к&nbsp;OpenClaw так&nbsp;же, как в&nbsp;связке&nbsp;1. Здесь модель разбирает имена и&nbsp;падежи («Ивану», «Анне»).</div>
+            <div class="item__hint">Подключается к&nbsp;OpenClaw так&nbsp;же, как в&nbsp;связке&nbsp;1. Здесь модель разбирает имена и&nbsp;падежи («Ивану», «Анне»).<span class="setup-ref">Настраивали в уроке «Инфраструктура и вайб-кодинг»: <a href="../setup-claude-code/#part-6">часть&nbsp;6</a>.</span></div>
           </div>
         </div>
         <div class="item" data-key="pre-groq"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Ключ Groq для распознавания голосовых</div>
-            <div class="item__hint">Тот&nbsp;же ключ, что делали на&nbsp;курсе (console.groq.com). Держите под&nbsp;рукой: Claude&nbsp;Code сам попросит его.</div>
+            <div class="item__hint">Тот&nbsp;же ключ, что вы&nbsp;получили в&nbsp;уроке «Инфраструктура»: он&nbsp;уже лежит на&nbsp;сервере. Claude&nbsp;Code возьмёт его оттуда сам, вводить заново не&nbsp;нужно.<span class="setup-ref">Настраивали в уроке «Инфраструктура и вайб-кодинг»: <a href="../setup-claude-code/#part-6">часть&nbsp;6</a>.</span></div>
           </div>
         </div>
 
-        <div class="note note--green"><span class="note__icon">✅</span><span><strong>Это настроим дальше по&nbsp;чек-листу, заранее ничего делать не&nbsp;нужно:</strong><br>
-        •&nbsp;<strong>Аккаунт Trello и&nbsp;доска задач</strong> <span style="opacity:.6">(блок&nbsp;04, руками)</span><br>
-        •&nbsp;<strong>Telegram-бот</strong> — заводим нового, отдельно под&nbsp;менеджера <span style="opacity:.6">(блок&nbsp;03, по&nbsp;промпту)</span></span></div>
+        <div class="note note--green"><span class="note__icon">📌</span><span><strong>Это настроим дальше по&nbsp;чек-листу, заранее ничего делать не&nbsp;нужно:</strong><br>
+        •&nbsp;<strong>Аккаунт Trello и&nbsp;доска задач</strong> <span style="opacity:.6">(<a href="#part-4">часть&nbsp;4</a>, руками)</span><br>
+        •&nbsp;<strong>Telegram-бот</strong> — заводим нового, отдельно под&nbsp;менеджера <span style="opacity:.6">(<a href="#part-3">часть&nbsp;3</a>, по&nbsp;промпту)</span></span></div>
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-3">
       <div class="section__header"><div class="section__num">03</div><div class="section__title">Репозиторий и главный промпт</div></div>
       <div class="section__card">
 
@@ -310,35 +343,41 @@
 
         <div class="note note--info"><span class="note__icon">🧠</span><span><strong>Как устроен бот внутри.</strong><br><br>Сам бот — <strong>самописный код</strong> на&nbsp;вашем сервере. Модель нужна ровно для&nbsp;одного: понять вашу фразу и&nbsp;превратить её&nbsp;в&nbsp;команду. Все тексты, кнопки и&nbsp;бланки рисует код по&nbsp;готовым шаблонам, поэтому бот отвечает всегда одинаково и&nbsp;не&nbsp;фантазирует.<br><br>Между Telegram и&nbsp;ботом стоит <strong>привратник</strong>: он&nbsp;решает, кого пускать, перехватывает частые команды и&nbsp;отвечает на&nbsp;них мгновенно, не&nbsp;тратя токены. К&nbsp;модели уходит только живая речь.<br><br>Ещё две вещи бот делает сам, без вас:<br>•&nbsp;<strong>знакомится</strong> с&nbsp;новым человеком — просит настоящие имя и&nbsp;фамилию, потому что в&nbsp;профиле Telegram у&nbsp;людей бывает что угодно, а&nbsp;задачи вы&nbsp;ставите по&nbsp;имени;<br>•&nbsp;<strong>следит за&nbsp;доской</strong> — если карточку перетащили руками в&nbsp;Trello, исполнитель узнает об&nbsp;этом в&nbsp;течение полминуты.</span></div>
 
-        <div class="note note--warn"><span class="note__icon">⚠</span><span>Сначала пройдите блок&nbsp;04 и&nbsp;заведите доску Trello с&nbsp;ключами. Без них промпт остановится на&nbsp;третьем шаге.</span></div>
+        <div class="note note--warn"><span class="note__icon">⚠</span><span>Сначала пройдите <a href="#part-4">часть&nbsp;4</a> и&nbsp;заведите доску Trello с&nbsp;ключами. Без них промпт остановится на&nbsp;третьем шаге.</span></div>
 
         <div class="prompt-block">
           <div class="prompt-block__title">📋 Промпт: собрать бота-менеджера (в Claude Code)</div>
-          <div class="prompt-block__text" id="promptMain">Ты разворачиваешь мне бота-менеджера задач в Telegram. Готовый код, тесты и документация лежат здесь: https://github.com/stavzzz/svyazka-2 — с нуля ничего не пиши, работай с этим репозиторием. Веди меня по шагам, после каждого шага показывай результат и жди подтверждения.
+          <div class="prompt-block__text" id="promptMain">Ты разворачиваешь мне бота-менеджера задач в Telegram. Готовый код, тесты и документация лежат здесь: https://github.com/stavzzz/svyazka-2 — с нуля ничего не пиши, работай с этим репозиторием.
 
-Шаг 1. Проверь, что сервер жив, Python 3 и OpenClaw на месте. Склонируй репозиторий в /root/taskbot, прочитай docs/ целиком — там ТЗ, роли, тест-план и инструкция агента.
+МОЙ СЕРВЕР: его настроил скилл openclaw-install в уроке «Инфраструктура и вайб-кодинг». Данные установки лежат в папке openclaw-bot в этой папке проекта: SSH-алиас (SSH_ALIAS), мой Telegram ID (OWNER_TG_ID) и почта Google (OWNER_GMAIL) — в openclaw-bot/vars.env, история установки — в openclaw-bot/JOURNAL.md. Вход по ключу, пароль не нужен. OpenClaw работает от пользователя openclaw (/home/openclaw/.openclaw), его секреты лежат в /home/openclaw/.openclaw/.env. Команды OpenClaw запускай только от пользователя openclaw через помощник OC из /root/oc-install/server/lib.sh, никогда не как root. Подписка ChatGPT уже подключена, модель openai/gpt-6.2-sol: заново не логинь и модель не меняй. Основного бота не ломай: его модель, allowlist, правила и запреты (tools.deny, configWrites) не трогай; для связки заводи отдельного агента (и отдельный аккаунт канала, только если связке он нужен по шагам ниже), как требует документация, а перед правкой openclaw.json делай резервную копию. Пользуйся скиллами openclaw-install и openclaw-docs: команды и ключи конфигурации сверяй по документации, не выдумывай. README репозитория писался для прошлых потоков: если там другая модель (gpt-5.x), пути /root/.openclaw или gateway.auth.token прямо в конфиге — делай по-нашему: модель openai/gpt-6.2-sol, пути /home/openclaw/.openclaw, токен gateway бери из .env OpenClaw, переменная OPENCLAW_GATEWAY_TOKEN (в openclaw.json только ссылка на неё). HTTP-эндпоинт /v1/chat/completions у gateway на штатной установке выключен: если он нужен связке, включай его через OC после резервной копии, а gateway оставь слушать только 127.0.0.1.
 
-Шаг 2. Заведи Telegram-бота: нужен НОВЫЙ бот отдельно под менеджера задач, даже если у меня уже есть другие. Продиктуй, что нажимать в @BotFather (/newbot, имя, username), забери у меня токен. Затем подскажи написать @userinfobot и забери мой Telegram id — это будет GK_REVIEWER, то есть я, руководитель.
+СЕКРЕТЫ: токены и ключи никогда не проходят через чат. Не проси их у меня и не выводи на экран ни значения, ни куски. Если нужно, чтобы я ввёл секрет, дай одну команду для терминала VS Code со скрытым вводом (macOS: read -rs, Windows PowerShell: Read-Host -AsSecureString): она передаёт значение через stdin ssh, обновляет в .env на сервере только нужную переменную (остальные строки не трогает, права 600) и показывает только число байт; в PowerShell SecureString преобразуй внутри самой команды, как в фазе 1 скилла openclaw-install.
 
-Шаг 3. Спроси у меня ключ Trello, токен Trello и адрес доски — я их уже сделал руками (блок 04). Из адреса вида trello.com/b/XXXXXXXX/название сам достань идентификатор доски. Проверь связку запросом к Trello API: убедись, что доска открывается и что на ней ровно пять колонок — БЭКЛОГ, СДЕЛАТЬ, В ПРОЦЕССЕ, СДЕЛАНО, ОТМЕНА. Если какой-то колонки нет или она названа иначе — скажи мне, какую именно поправить, дальше не иди.
+Веди меня по шагам. Я новичок: перед каждым шагом одной фразой скажи, что делаешь. После каждого шага показывай результат и жди подтверждения.
 
-Шаг 4. Заполни .env по образцу .env.example: токен бота, мой id, ключ и токен Trello, идентификатор доски, ключ Groq для голосовых (спроси у меня). Файл .env в git не коммить.
+Шаг 1. Проверь, что сервер жив, Python 3 и OpenClaw на месте, основной бот отвечает. Проверь, есть ли Docker: урок «Инфраструктура» его не ставил. Если Docker нет, покажи план установки из официального репозитория Docker для Ubuntu 24.04 и жди моего «да». Склонируй репозиторий в /root/taskbot, прочитай docs/ целиком — там ТЗ, роли, тест-план и инструкция агента.
 
-Шаг 5. Подключи модель-классификатор в OpenClaw — это мозг, который разбирает мою речь. Модель — подписка ChatGPT через OpenClaw. Заведи отдельного лёгкого агента без лишних инструментов, скопируй ему инструкцию из docs/AGENTS-instrukcija-agenta.md, поставь уровень рассуждений high — здесь важно правильно разбирать имена и падежи («Ивану», «Анне»).
+Шаг 2. Заведи Telegram-бота: нужен НОВЫЙ бот отдельно под менеджера задач, даже если у меня уже есть другие. Продиктуй, что нажимать в @BotFather (/newbot, имя, username). Токен я введу командой со скрытым вводом прямо в .env бота. Мой Telegram id возьми из openclaw-bot/vars.env (OWNER_TG_ID) (если его там нет, подскажи написать @userinfobot) и запиши его в обе переменные: GK_REVIEWER (мне приходят заявки) и GK_ADMINS (меня пропускает привратник).
 
-Шаг 6. Подними бота в докере: docker compose up -d --build. Это два контейнера — привратник и движок Trello. Покажи мне docker compose ps: оба должны быть healthy. Проверяй именно порты 8003 и 8002 (ss -ltnp), а не «сервис запущен»: контейнер, падающий по кругу, между падениями выглядит работающим.
+Шаг 3. Trello: ключ и токен я сделал руками (часть 4) и введу их командой со скрытым вводом, адрес доски пришлю в чат. Из адреса вида trello.com/b/XXXXXXXX/название сам достань идентификатор доски. Проверь связку запросом к Trello API, не выводя ключ и токен: доска открывается, на ней ровно пять колонок — БЭКЛОГ, СДЕЛАТЬ, В ПРОЦЕССЕ, СДЕЛАНО, ОТМЕНА. Если какой-то колонки нет или она названа иначе — скажи мне, какую именно поправить, дальше не иди.
+
+Шаг 4. Заполни остальное в .env по образцу .env.example: мой id и идентификатор доски. Ключ Groq для голосовых уже лежит в .env OpenClaw на сервере: скопируй его в .env бота на сервере, не выводя на экран. Файл .env в git не коммить.
+
+Шаг 5. Подключи модель-классификатор в OpenClaw — это мозг, который разбирает мою речь. Модель — подписка ChatGPT через OpenClaw (openai/gpt-6.2-sol). Заведи отдельного лёгкого агента без лишних инструментов, скопируй ему инструкцию из docs/AGENTS-instrukcija-agenta.md, поставь уровень рассуждений high — здесь важно правильно разбирать имена и падежи («Ивану», «Анне»). Канал taskbot и MCP-сервер trello добавь по README отдельным аккаунтом и привяжи к этому агенту. Допуск: основной бот пускает только меня (channels.telegram.allowFrom), а taskbot должен пускать всех — посторонних отсекает привратник. По openclaw-docs настрой допуск по аккаунтам так, чтобы у основного бота остался только я и он по-прежнему шёл к агенту main, а taskbot пускал всех; покажи мне план и жди «да». Токен нового бота нужен и привратнику, и OpenClaw: запиши его на сервере из .env бота в /home/openclaw/.openclaw/.env под отдельным именем, в конфиге оставь только ссылку на эту переменную. Порядок как в скилле openclaw-install: записать переменную в .env OpenClaw, остановить шлюз, применить и проверить конфиг, запустить шлюз. Привратник по README пишет в общий openclaw.json (commands.allowFrom.telegram, путь OPENCLAW_CONFIG_HOST; в .env.example устаревший /root/...). Общий конфиг основного бота ему на запись не давай: смонтируй только на чтение. Если без этого у одобренного сотрудника не работает /new, по openclaw-docs найди настройку команд только для аккаунта taskbot; если её нет — остановись и скажи мне.
+
+Шаг 6. Подними бота в докере: docker compose up -d --build. Это два контейнера — привратник и движок Trello. Покажи мне docker compose ps: оба должны быть healthy. Проверь оба канала OpenClaw: статус каналов с проверкой (channels status --probe через OC) должен показать works и у основного бота, и у taskbot. Проверяй именно порты 8003 и 8002 (ss -ltnp), а не «сервис запущен»: контейнер, падающий по кругу, между падениями выглядит работающим.
 
 Шаг 7. Поставь сторожа: скопируй systemd/taskbot-watchdog.service и .timer в /etc/systemd/system, включи таймер. Он раз в 5 минут стучится в порты, поднимает упавшее и пишет мне в Telegram. Проверь разок вручную: останови движок, дождись сторожа, покажи, что он поднял его и прислал сообщение.
 
-Шаг 8. Прогони автотесты из репозитория и покажи результат. Падать не должно ничего. Три теста ходят в живой Trello и сами пропускаются, пока на доске нет открытых задач — это нормально, вернись к ним после шага 9, когда первая задача уже поставлена.
+Шаг 8. Прогони автотесты из репозитория и покажи результат. Падать не должно ничего. Три теста ходят в живой Trello и сами пропускаются, пока на доске нет открытых задач — это нормально, вернись к ним после шага 10, когда первая задача уже поставлена.
 
-Шаг 9. Я нажимаю Start у бота. Проведи меня по живой проверке: поставить задачу голосом, посмотреть её на доске Trello, отчитаться кнопкой от лица исполнителя, спросить «что по задачам».
+Шаг 9. Я нажимаю Start у бота. Сначала проверь доступы: я приглашаю второго человека, ему приходит заявка, я одобряю кнопкой. Дальше бот сам просит у него настоящие имя и фамилию (в профиле Telegram у людей бывает что угодно, а задачи ищутся по имени), потом почту — и зовёт его на доску Trello. Убедись, что имя записалось в реестр, письмо пришло, доска у человека открывается, а команда /new у него работает.
 
-Шаг 10. Проверь доступы целиком: я приглашаю второго человека, ему приходит заявка, я одобряю кнопкой. Дальше бот сам просит у него настоящие имя и фамилию (в профиле Telegram у людей бывает что угодно, а задачи ищутся по имени), потом почту — и зовёт его на доску Trello. Убедись, что имя записалось в реестр, письмо пришло и доска у человека открывается.
+Шаг 10. Проведи меня по живой проверке: поставить задачу голосом этому человеку, посмотреть её на доске Trello, отчитаться кнопкой от его лица, спросить «что по задачам».
 
 Шаг 11. Проверь, что бот замечает ручные перемещения: я перетаскиваю карточку на доске Trello из колонки в колонку, а в течение полминуты уведомление приходит и исполнителю, и мне — в моём видно, кто двигал. И наоборот: когда карточку двигает сам бот по кнопке, второго сообщения быть не должно.
 
-Шаг 12. Прогони со мной чек-лист приёмки docs/05-ТЕСТ-ПЛАН.md и покажи результат по каждому блоку.</div>
+Шаг 12. Пройди со мной сценарии блоков 1–8 из docs/05-ТЕСТ-ПЛАН.md с моими участниками и покажи результат по каждому блоку. Раздел «Служебное» и сброс доски пропусти. В конце допиши в openclaw-bot/JOURNAL.md короткую запись: что поставлено для связки 2 и где лежит.</div>
           <button class="btn-copy" onclick="copyBlock('promptMain', this)">📋 Копировать промпт</button>
         </div>
 
@@ -351,7 +390,7 @@
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-4">
       <div class="section__header"><div class="section__num">04</div><div class="section__title">Trello: доска и ключи</div></div>
       <div class="section__card">
 
@@ -396,7 +435,7 @@
         <div class="item" data-key="tr-key"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Шаг 5. Взять ключ (API Key)</div>
-            <div class="item__hint">В&nbsp;созданном приложении — вкладка <strong>API Key</strong> → кнопка <strong>Generate a new API Key</strong>. Появится строка из&nbsp;32&nbsp;символов. Скопируйте её&nbsp;в&nbsp;блокнот, это <strong>ключ</strong>.</div>
+            <div class="item__hint">В&nbsp;созданном приложении — вкладка <strong>API Key</strong> → кнопка <strong>Generate a new API Key</strong>. Появится строка из&nbsp;32&nbsp;символов. Это <strong>ключ</strong>: сохраните его в&nbsp;менеджер паролей.</div>
           </div>
         </div>
 
@@ -405,7 +444,7 @@
         <div class="item" data-key="tr-token"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">Шаг 6. Выдать токен и сделать его вечным</div>
-            <div class="item__hint">Возьмите ссылку ниже, <strong>вместо ВАШ_КЛЮЧ подставьте ключ из&nbsp;шага&nbsp;5</strong> и&nbsp;откройте в&nbsp;браузере. Появится экран «приложение просит доступ» → внизу зелёная кнопка <strong>Allow</strong> → откроется страница с&nbsp;длинной строкой. Это <strong>токен</strong>, скопируйте его.</div>
+            <div class="item__hint">Возьмите ссылку ниже, <strong>вместо ВАШ_КЛЮЧ подставьте ключ из&nbsp;шага&nbsp;5</strong> и&nbsp;откройте в&nbsp;браузере. Появится экран «приложение просит доступ» → внизу зелёная кнопка <strong>Allow</strong> → откроется страница с&nbsp;длинной строкой. Это <strong>токен</strong>: сохраните его в&nbsp;менеджер паролей.</div>
           </div>
         </div>
 
@@ -420,15 +459,15 @@
           </div>
         </div>
 
-        <div class="note note--green"><span class="note__icon">📝</span><span><strong>К концу блока у&nbsp;вас в&nbsp;блокноте три строки:</strong><br>
+        <div class="note note--green"><span class="note__icon">📝</span><span><strong>К концу блока у&nbsp;вас три вещи:</strong><br>
         •&nbsp;ключ (32&nbsp;символа)<br>
         •&nbsp;токен (длинный, начинается с&nbsp;ATTA)<br>
         •&nbsp;адрес доски<br><br>
-        Их спросит Claude&nbsp;Code на&nbsp;третьем шаге промпта из&nbsp;блока&nbsp;03. В&nbsp;чат никому не&nbsp;пересылайте.</span></div>
+        На&nbsp;третьем шаге промпта из&nbsp;<a href="#part-3">части&nbsp;3</a> Claude&nbsp;Code даст команду со&nbsp;скрытым вводом: ключ и&nbsp;токен вводите только в&nbsp;неё, в&nbsp;чат не&nbsp;вставляйте. Адрес доски можно написать в&nbsp;чат: это не&nbsp;секрет.</span></div>
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-5">
       <div class="section__header"><div class="section__num">05</div><div class="section__title">Проверьте, что всё работает</div></div>
       <div class="section__card">
 
@@ -437,7 +476,7 @@
         <div class="item" data-key="t-create"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           <div class="item__body">
             <div class="item__text">🎙 «Поставь задачу подготовить отчёт, срок завтра к шести»</div>
-            <div class="item__hint">Бот спросит, кому ставим (пока в&nbsp;команде никого) — выберите себя. Придёт бланк «ЗАДАЧА ПОСТАВЛЕНА» со&nbsp;сроком.</div>
+            <div class="item__hint">Поставьте задачу по&nbsp;имени сотруднику, который представился боту на&nbsp;шаге&nbsp;9 промпта из&nbsp;<a href="#part-3">части&nbsp;3</a>. Придёт бланк «ЗАДАЧА ПОСТАВЛЕНА» со&nbsp;сроком.</div>
           </div>
         </div>
         <div class="item" data-key="t-board"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
@@ -519,7 +558,7 @@
       </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="part-6">
       <div class="section__header"><div class="section__num">06</div><div class="section__title">Если что-то пошло не так</div></div>
       <div class="section__card">
         <table class="data-table">
@@ -527,16 +566,16 @@
           <tr><td>Бот не&nbsp;отвечает вообще</td><td>Попросите Claude&nbsp;Code проверить <strong>порты</strong> 8003 и&nbsp;8002 и&nbsp;показать последние строки журнала: <code>docker compose ps</code> и&nbsp;<code>docker compose logs</code></td></tr>
           <tr><td>Кнопки и&nbsp;списки работают, а&nbsp;на&nbsp;задачу бот молчит</td><td>Упал движок Trello — привратник-то живой, он&nbsp;и&nbsp;рисует кнопки. Проверьте порт&nbsp;8002 и&nbsp;поднимите движок; сторож сделает это сам в&nbsp;течение пяти минут</td></tr>
           <tr><td>После пересборки перестало запускаться</td><td>Почти всегда — обновилась внешняя библиотека. Версии в&nbsp;<code>requirements.txt</code> закреплены намеренно, не&nbsp;снимайте верхнюю границу «чтобы посвежее»</td></tr>
-          <tr><td>Задачи не&nbsp;появляются на&nbsp;доске</td><td>Проверьте ключ и&nbsp;токен Trello в&nbsp;.env и&nbsp;что доска та&nbsp;самая</td></tr>
+          <tr><td>Задачи не&nbsp;появляются на&nbsp;доске</td><td>Попросите Claude&nbsp;Code проверить ключ и&nbsp;токен Trello в&nbsp;.env на&nbsp;сервере и&nbsp;что доска та&nbsp;самая</td></tr>
           <tr><td>«Не&nbsp;нашёл такую колонку»</td><td>Названия колонок должны совпадать буква в&nbsp;букву: БЭКЛОГ, СДЕЛАТЬ, В&nbsp;ПРОЦЕССЕ, СДЕЛАНО, ОТМЕНА</td></tr>
-          <tr><td>Доступ к&nbsp;доске внезапно пропал</td><td>Токен Trello был выдан не&nbsp;навсегда. Выпустите заново по&nbsp;ссылке из&nbsp;блока&nbsp;04 — с&nbsp;кусочком expiration=never</td></tr>
+          <tr><td>Доступ к&nbsp;доске внезапно пропал</td><td>Токен Trello был выдан не&nbsp;навсегда. Выпустите заново по&nbsp;ссылке из&nbsp;<a href="#part-4">части&nbsp;4</a> — с&nbsp;кусочком expiration=never</td></tr>
           <tr><td>Бот не&nbsp;находит человека по&nbsp;имени</td><td>Откройте <code>/team</code>: если у&nbsp;него пометка «не&nbsp;представился», нажмите «Вписать имя» и&nbsp;продиктуйте имя и&nbsp;фамилию за&nbsp;него</td></tr>
           <tr><td>Человек не&nbsp;отвечает на&nbsp;просьбу назваться</td><td>Так бывает — задачи ему при&nbsp;этом приходят как обычно. Бот напомнит сам раз в&nbsp;10&nbsp;минут, а&nbsp;вы&nbsp;можете вписать имя из&nbsp;<code>/team</code></td></tr>
-          <tr><td>Голосовые не&nbsp;понимает</td><td>Проверьте, что ключ Groq вписан в&nbsp;.env</td></tr>
+          <tr><td>Голосовые не&nbsp;понимает</td><td>Попросите Claude&nbsp;Code проверить, что ключ Groq есть в&nbsp;.env бота на&nbsp;сервере</td></tr>
           <tr><td>Долго думает над&nbsp;командой</td><td>Так и&nbsp;должно быть: разбор живой речи занимает 15–25&nbsp;секунд. Быстрые ответы даёт код</td></tr>
         </table>
 
-        <div class="note note--info"><span class="note__icon">💬</span><span>Любую ошибку отправляйте в&nbsp;Claude&nbsp;Code целиком, вместе с&nbsp;текстом из&nbsp;терминала. Он&nbsp;разберёт и&nbsp;починит.</span></div>
+        <div class="note note--info"><span class="note__icon">💬</span><span>Любую ошибку отправляйте в&nbsp;Claude&nbsp;Code вместе с&nbsp;текстом из&nbsp;терминала, только сначала уберите из&nbsp;него ключи, токены и&nbsp;ссылки, в&nbsp;которых они есть. Он&nbsp;разберёт и&nbsp;починит.</span></div>
 
         <div class="note note--green"><span class="note__icon">💡</span><span><strong>На будущее:</strong> это второй сотрудник вашего AI-офиса. Секретарь ведёт ваш календарь, менеджер — задачи команды. Дальше тем&nbsp;же приёмом собираются финансы, почта и&nbsp;отчёты.</span></div>
       </div>
@@ -556,7 +595,11 @@
       <div class="footer__final-text">Связка 2 собрана!</div>
       <div class="footer__final-sub">У&nbsp;вас работает бот-менеджер: вы&nbsp;ставите задачи голосом, команда отчитывается кнопками, всё видно на&nbsp;доске. Больше не&nbsp;нужно спрашивать «ну&nbsp;что там по&nbsp;задачам».</div>
     </div>
-    <div class="footer__contact">Возникли вопросы? Напишите <a href="https://t.me/stavzzz" target="_blank" class="tg">@stavzzz</a> в&nbsp;Telegram</div>
+    <div class="footer__contact" id="contacts">
+      <p class="footer__q">Возникли вопросы?</p>
+      <p>Напишите в&nbsp;учебный чат потока или в&nbsp;личные сообщения<br><span class="footer__tg"><a href="https://t.me/stavzzz" target="_blank" rel="noopener">@stavzzz</a> или <a href="https://t.me/mariya_eliseeva_v" target="_blank" rel="noopener">@mariya_eliseeva_v</a></span> в&nbsp;Telegram</p>
+      <p class="footer__bye">Спасибо и&nbsp;на&nbsp;связи!</p>
+    </div>
     <button class="btn-reset" onclick="resetProgress()">Сбросить прогресс</button>
   </div>
 
@@ -600,7 +643,7 @@ function animate(){
 }
 
 // ====== CHECKLIST ======
-const STORAGE_KEY='iivizaciya_checklist_svyazka2_v1';
+const STORAGE_KEY='iivizaciya_intensiv_svyazka2_claude_code_v1';
 const items=document.querySelectorAll('.item[data-key]');
 const totalCount=items.length;
 let wasComplete=false;
@@ -624,7 +667,7 @@ items.forEach(item=>{
   });
   cb.addEventListener('change',function(){item.classList.toggle('checked',this.checked);saveState();updateProgress(true)});
 });
-function resetProgress(){if(!confirm('Сбросить весь прогресс?'))return;items.forEach(item=>{const cb=item.querySelector('input[type="checkbox"]');cb.checked=false;item.classList.remove('checked')});wasComplete=false;saveState();updateProgress(false)}
+async function resetProgress(){if(!await window.askConfirm('Сбросить весь прогресс связки?','Все галочки на этой странице снимутся.'))return;items.forEach(item=>{const cb=item.querySelector('input[type="checkbox"]');cb.checked=false;item.classList.remove('checked')});wasComplete=false;saveState();updateProgress(false)}
 loadState();
 
 // ====== COPY (промпты и команды) ======
@@ -646,7 +689,7 @@ function copyBlock(id, btn){
     var check = item.querySelector('.item__check');
     if (!check) return;
     item.addEventListener('click', function(e) {
-      if (e.target.closest('a')) return;
+      if (e.target.closest('a, button')) return;
       if (check.contains(e.target)) return;
       e.preventDefault();
       e.stopPropagation();

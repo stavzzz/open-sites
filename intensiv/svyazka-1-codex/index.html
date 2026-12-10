@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ИНТЕНСИВ ИИ-ВИЗАЦИЯ | СВЯЗКА №1. ЛИЧНЫЙ ИИ-СЕКРЕТАРЬ В TELEGRAM НА CODEX</title>
+<title>ИНТЕНСИВ ИИ-ВИЗАЦИЯ | СВЯЗКА №1. ЛИЧНЫЙ ИИ-СЕКРЕТАРЬ В TELEGRAM · CODEX</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -362,7 +362,7 @@
           </div>
         </div>
 
-        <div class="note note--green"><span class="note__icon">✅</span><span><strong>Это настроим дальше по&nbsp;чек-листу, заранее ничего делать не&nbsp;нужно:</strong><br>
+        <div class="note note--green"><span class="note__icon">📌</span><span><strong>Это настроим дальше по&nbsp;чек-листу, заранее ничего делать не&nbsp;нужно:</strong><br>
         •&nbsp;<strong>Telegram-бот</strong> — заводим нового у&nbsp;@BotFather, отдельно под&nbsp;секретаря <span style="opacity:.6">(<a href="#part-3">часть&nbsp;3</a>, по&nbsp;промпту)</span><br>
         •&nbsp;<strong>Google Календарь</strong>: доступ из&nbsp;урока «Инфраструктура» <span style="opacity:.6">(если Google не&nbsp;подключали, <a href="../setup-codex/#part-7">часть&nbsp;7</a> урока «Инфраструктура»)</span><br>
         •&nbsp;<strong>Ключи API от&nbsp;Zoom</strong> — по&nbsp;желанию <span style="opacity:.6">(<a href="#part-6">часть&nbsp;6</a>)</span></span></div>
@@ -390,7 +390,7 @@
           <div class="prompt-block__title">📋 Промпт: собрать ИИ-секретаря (в Codex)</div>
           <div class="prompt-block__text" id="promptMain">Ты разворачиваешь мне личного ИИ-секретаря в Telegram. Готовый код, тесты и документация лежат здесь: https://github.com/stavzzz/svyazka-1 — с нуля ничего не пиши, работай с этим репозиторием.
 
-МОЙ СЕРВЕР: его настроил скилл openclaw-install в уроке «Инфраструктура и вайб-кодинг». SSH-алиас, мой Telegram ID и история установки лежат в папке openclaw-bot в этой папке проекта: начни с openclaw-bot/JOURNAL.md. Вход по ключу, пароль не нужен. OpenClaw работает от пользователя openclaw (/home/openclaw/.openclaw), его секреты лежат в /home/openclaw/.openclaw/.env. Команды OpenClaw запускай только от пользователя openclaw через помощник OC из /root/oc-install/server/lib.sh, никогда не как root. Подписка ChatGPT уже подключена, модель openai/gpt-6.2-sol: заново не логинь и модель не меняй. Основного бота не ломай: его модель, allowlist, правила и запреты (tools.deny, configWrites) не трогай; для связки заводи отдельного агента (и отдельный аккаунт канала, только если связке он нужен по шагам ниже), как требует документация, а перед правкой openclaw.json делай резервную копию. Пользуйся скиллами openclaw-install и openclaw-docs: команды и ключи конфигурации сверяй по документации, не выдумывай. README репозитория писался для прошлых потоков: если там другая модель (gpt-5.x), пути /root/.openclaw или gateway.auth.token прямо в конфиге — делай по-нашему: модель openai/gpt-6.2-sol, пути /home/openclaw/.openclaw, токен gateway бери из .env OpenClaw (в openclaw.json только ссылка на переменную).
+МОЙ СЕРВЕР: его настроил скилл openclaw-install в уроке «Инфраструктура и вайб-кодинг». Данные установки лежат в папке openclaw-bot в этой папке проекта: SSH-алиас (SSH_ALIAS), мой Telegram ID (OWNER_TG_ID) и почта Google (OWNER_GMAIL) — в openclaw-bot/vars.env, история установки — в openclaw-bot/JOURNAL.md. Вход по ключу, пароль не нужен. OpenClaw работает от пользователя openclaw (/home/openclaw/.openclaw), его секреты лежат в /home/openclaw/.openclaw/.env. Команды OpenClaw запускай только от пользователя openclaw через помощник OC из /root/oc-install/server/lib.sh, никогда не как root. Подписка ChatGPT уже подключена, модель openai/gpt-6.2-sol: заново не логинь и модель не меняй. Основного бота не ломай: его модель, allowlist, правила и запреты (tools.deny, configWrites) не трогай; для связки заводи отдельного агента (и отдельный аккаунт канала, только если связке он нужен по шагам ниже), как требует документация, а перед правкой openclaw.json делай резервную копию. Пользуйся скиллами openclaw-install и openclaw-docs: команды и ключи конфигурации сверяй по документации, не выдумывай. README репозитория писался для прошлых потоков: если там другая модель (gpt-5.x), пути /root/.openclaw или gateway.auth.token прямо в конфиге — делай по-нашему: модель openai/gpt-6.2-sol, пути /home/openclaw/.openclaw, токен gateway бери из .env OpenClaw, переменная OPENCLAW_GATEWAY_TOKEN (в openclaw.json только ссылка на неё). HTTP-эндпоинт /v1/chat/completions у gateway на штатной установке выключен: если он нужен связке, включай его через OC после резервной копии, а gateway оставь слушать только 127.0.0.1.
 
 СЕКРЕТЫ: токены и ключи никогда не проходят через чат. Не проси их у меня и не выводи на экран ни значения, ни куски. Если нужно, чтобы я ввёл секрет, дай одну команду для терминала VS Code со скрытым вводом (macOS: read -rs, Windows PowerShell: Read-Host -AsSecureString): она передаёт значение через stdin ssh, обновляет в .env на сервере только нужную переменную (остальные строки не трогает, права 600) и показывает только число байт; в PowerShell SecureString преобразуй внутри самой команды, как в фазе 1 скилла openclaw-install.
 
@@ -406,10 +406,10 @@
 
 Шаг 4. Telegram и голос:
 — Бот: нужен НОВЫЙ бот отдельно под секретаря, даже если у меня уже есть другие боты. Продиктуй, что нажимать в @BotFather (/newbot, имя, username). Токен я введу командой со скрытым вводом прямо в .env секретаря (TG_TOKEN). В OpenClaw этого бота не добавляй: сообщения забирает сам контейнер секретаря, второй опрос того же токена даст ошибку 409 и потерю сообщений.
-— Мой Telegram id (OWNER_CHAT_ID): возьми из openclaw-bot/JOURNAL.md. Если его там нет, подскажи написать @userinfobot.
+— Мой Telegram id (OWNER_CHAT_ID): возьми из openclaw-bot/vars.env (OWNER_TG_ID). Если его там нет, подскажи написать @userinfobot.
 — Голосовые: ключ Groq уже лежит в .env OpenClaw на сервере. Скопируй его в .env секретаря на сервере, не выводя на экран.
 
-Шаг 5. Google Календарь. Google уже подключён к основному боту в уроке «Инфраструктура» (Google Workspace MCP): файл доступа с client_id, client_secret и refresh_token лежит в /home/openclaw/.google_workspace_mcp/credentials/. Подключи его секретарю только на чтение (путь в docker-compose.yml), содержимое не печатай. Если контейнер не может прочитать файл, сделай закрытую копию рядом с ботом (права 600). Проверь, что доступ к Календарю есть. Если Google к основному боту не подключён, остановись и отправь меня в часть 7 урока «Инфраструктура и вайб-кодинг» (подключить Google к боту), потом продолжим.
+Шаг 5. Google Календарь. Google уже подключён к основному боту в уроке «Инфраструктура» (Google Workspace MCP): файл доступа с client_id, client_secret и refresh_token лежит в /home/openclaw/.google_workspace_mcp/credentials/: нужен файл с именем по моей почте OWNER_GMAIL из openclaw-bot/vars.env. Подключи его секретарю только на чтение (путь в docker-compose.yml), содержимое не печатай. Если контейнер не может прочитать файл, сделай закрытую копию рядом с ботом (права 600). Проверь, что доступ к Календарю есть. Если Google к основному боту не подключён, остановись и отправь меня в часть 7 урока «Инфраструктура и вайб-кодинг» (подключить Google к боту), потом продолжим.
 
 Шаг 6. Zoom (по желанию). Если я хочу Zoom, дай команду со скрытым вводом, которая спросит ZOOM_ACCOUNT_ID, ZOOM_CLIENT_ID и ZOOM_CLIENT_SECRET и допишет их в .env секретаря. Если пропускаем — во встречах будет только Google Meet, он ставится всегда.
 
@@ -600,7 +600,7 @@
 
         <div class="prompt-block">
           <div class="prompt-block__title">📋 Промпт: подключить Zoom к&nbsp;секретарю (в&nbsp;Codex)</div>
-          <div class="prompt-block__text" id="promptZoom">Подключи Zoom к моему ИИ-секретарю из связки 1. Сервер и история установки описаны в openclaw-bot/JOURNAL.md в этой папке проекта, вход по SSH-ключу.
+          <div class="prompt-block__text" id="promptZoom">Подключи Zoom к моему ИИ-секретарю из связки 1. SSH-алиас сервера (SSH_ALIAS) лежит в openclaw-bot/vars.env в этой папке проекта, история установки — в openclaw-bot/JOURNAL.md, вход по SSH-ключу.
 
 1. Ключи Zoom в чат не проси и не выводи. Дай мне одну команду для терминала VS Code со скрытым вводом (macOS: read -rs, Windows PowerShell: Read-Host -AsSecureString): она спросит ZOOM_ACCOUNT_ID, ZOOM_CLIENT_ID и ZOOM_CLIENT_SECRET, допишет их в .env секретаря на сервере и покажет только число байт.
 2. Когда я напишу «готово», пересоздай контейнер секретаря, чтобы он прочитал новые ключи: docker compose up -d --force-recreate secretary-bot.
