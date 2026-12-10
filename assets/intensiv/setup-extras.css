@@ -131,3 +131,6 @@ body:has(#shot-viewer[open]) { overflow: hidden; }
 
 /* No fade-in while jumping to a part: blocks appear at once instead of flashing */
 html.is-jumping .reveal { transition: none !important; }
+
+/* Long unbroken strings in prompts (gh scopes) wrap instead of widening the box */
+.cmd-copy__text { overflow-wrap: anywhere; min-width: 0; }

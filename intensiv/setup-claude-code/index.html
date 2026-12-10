@@ -213,8 +213,8 @@
   .code-block .btn-copy{margin-top:12px;}
   @media (max-width:480px){ .part-tag{display:none;} .cmd-copy{margin:12px 16px;} .code-block{margin:12px 16px;padding:14px 16px;} }
 </style>
-<link rel="stylesheet" href="../../assets/intensiv/setup-extras.css?v=20261210b">
-<script src="../../assets/intensiv/setup-extras.js?v=20261210b" defer></script>
+<link rel="stylesheet" href="../../assets/intensiv/setup-extras.css?v=20261210c">
+<script src="../../assets/intensiv/setup-extras.js?v=20261210c" defer></script>
 
 
 <body>
@@ -878,85 +878,102 @@ Base rules for every project. Project-specific rules live in each project's own 
     <span class="part-tag">видео 4</span>
   </div>
   <div class="section__card">
-    <div class="note note--green"><span class="note__icon">🎯</span><span><strong>Что получите в этой части:</strong> понимание контекста и того, когда начинать новую сессию, аккаунт GitHub с токеном доступа, набор скиллов Superpowers и два подключённых сервиса — GitHub и браузер. Через GitHub вы забираете код связок, браузером агент открывает сайты и делает скриншоты.</span></div>
-
+    <div class="note note--green"><span class="note__icon">🎯</span><span><strong>Что получите в этой части:</strong> понимание контекста и того, когда начинать новую сессию, пять скиллов (четыре скилла интенсива и набор Superpowers), GitHub, подключённый к агенту через вход в браузере, и браузер Playwright для агента.</span></div>
     <div class="note note--info"><span class="note__icon">🧠</span><span><strong>Контекст</strong> — память диалога: всё, что Claude держит в голове в этой сессии. Ваши сообщения и его ответы, прочитанные файлы, CLAUDE.md, инструкции скиллов и подключённых сервисов. Её размер называют <strong>окном контекста</strong>, и оно ограничено.</span></div>
     <div class="item" data-key="context-watch"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
         <div class="item__text">Понять, как контекст влияет на качество</div>
-        <div class="item__hint">Пока окно заполнено меньше чем на 70–80%, модель держит всё в голове и отвечает в полную силу. Дальше она начинает терять начало диалога, путаться в деталях и ошибаться, и качество падает почти до нуля.<figure class="lesson-shot"><button type="button" class="shot-preview" aria-haspopup="dialog" aria-label="Увеличить скриншот: Схема: качество ответов держится до 70–80% заполненности контекста, потом резко падает"><img src="../../assets/intensiv/setup-img/cc4-context-chart.svg" alt="Схема: качество ответов держится до 70–80% заполненности контекста, потом резко падает" loading="lazy"></button><figcaption>Схема, а не замер: до 70–80% заполненности модель работает ровно, дальше качество ответов резко падает. Нажмите, чтобы увеличить</figcaption></figure><ul class="hint-list"><li><strong>Кольцо в поле ввода</strong> показывает, сколько контекста осталось до автосжатия. Наведите мышь — увидите процент, нажмите — подробности.</li><li><strong>Автосжатие (auto-compact):</strong> когда окно почти заполнено, Claude сам пересказывает старую часть диалога коротким резюме. Работа продолжается, но детали теряются.</li><li><strong>Что делать:</strong> одна задача — одна сессия. Кольцо дошло до красной зоны — попросите Claude записать итог в файл и начните новую сессию (плюс в шапке или /clear).</li><li>Подключённые сервисы (MCP) и скиллы тоже занимают контекст: держите включённым только нужное.</li></ul></div>
+        <div class="item__hint">Пока окно заполнено меньше чем на 70–80%, модель держит всё в голове и отвечает в полную силу. Дальше она начинает терять начало диалога, путаться в деталях и ошибаться, и качество падает почти до нуля.<figure class="lesson-shot"><button type="button" class="shot-preview" aria-haspopup="dialog" aria-label="Увеличить скриншот: Схема: качество ответов держится до 70–80% заполненности контекста, потом резко падает"><img src="../../assets/intensiv/setup-img/cc4-context-chart.svg" alt="Схема: качество ответов держится до 70–80% заполненности контекста, потом резко падает" loading="lazy"></button><figcaption>Схема, а не замер: до 70–80% заполненности модель работает ровно, дальше качество ответов резко падает. Нажмите, чтобы увеличить</figcaption></figure><ul class="hint-list"><li><strong>Кольцо в поле ввода</strong> показывает, сколько контекста осталось до автосжатия. Наведите мышь — увидите процент, нажмите — подробности.</li><li><strong>Автосжатие (auto-compact):</strong> когда окно почти заполнено, Claude сам пересказывает старую часть диалога коротким резюме. Работа продолжается, но детали теряются.</li><li><strong>Что делать:</strong> одна задача — одна сессия. Кольцо дошло до красной зоны — напишите «заверши сессию»: скилл session-handoff из этой части запишет итог в файл и даст промпт для новой сессии.</li><li>Подключённые сервисы (MCP) и скиллы тоже занимают контекст: держите включённым только нужное.</li></ul></div>
         <figure class="lesson-shot"><button type="button" class="shot-preview" aria-haspopup="dialog" aria-label="Увеличить скриншот: Кольцо заполненности контекста в поле ввода и подсказка про auto-compact"><img src="../../assets/intensiv/setup-img/cc4-context-ring.png" alt="Кольцо заполненности контекста в поле ввода и подсказка про auto-compact" loading="lazy"></button><figcaption>Кольцо в поле ввода: «49% of context remaining until auto-compact»</figcaption></figure>
       </div>
     </div>
-
-    <div class="item" data-key="gh-account"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <div class="note note--info"><span class="note__icon">🧩</span><span><strong>Скилл</strong> — навык агента: папка с файлом SKILL.md, где записано, как делать определённую работу. Claude видит короткое описание каждого скилла и сам подключает нужный, когда задача подходит. Полный текст загружается только в этот момент, поэтому скиллы почти не занимают память.<ul class="hint-list"><li><strong>Сам:</strong> просто ставите задачу, Claude подхватывает подходящий скилл.</li><li><strong>Вручную:</strong> в Claude Code наберите <strong>/</strong> и имя скилла, например <strong>/humanizer</strong>, и после него задачу.</li></ul></span></div>
+    <div class="item" data-key="skills-pack"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
-        <div class="item__text">Создать аккаунт на GitHub</div>
-        <div class="item__hint">GitHub — облако для проектов и кода. Оттуда вы будете забирать готовый код каждой связки.</div>
-        <a href="https://github.com/" target="_blank" class="item__link" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v2.69a.75.75 0 0 0 1.5 0V3a.75.75 0 0 0-.75-.75H9a.75.75 0 0 0 0 1.5h2.69L6.22 8.72Z"/><path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z"/></svg> github.com — регистрация</a>
+        <div class="item__text">Установить четыре скилла интенсива</div>
+        <div class="item__hint">На них ссылается общий CLAUDE.md из части 3. Все четыре — в одном архиве.<table class="os-table"><tr><th>Скилл</th><th>Что делает</th></tr><tr><td>i-have-adhd</td><td>Формат ответов: первая строка — результат или следующий шаг, шаги списком до 5 пунктов, конкретное время, одно действие в конце</td></tr><tr><td>ub-mode</td><td>Правила для правок кода: сначала чтобы работало, потом чтобы было правильно, маленькими проверенными шагами</td></tr><tr><td>humanizer</td><td>Живой текст без канцелярита и следов нейросети. Для постов, писем, описаний</td></tr><tr><td>session-handoff</td><td>Аккуратно завершает сессию: итог в HANDOFF.md, уборка, планы и промпт для новой сессии. Вызывается словами «заверши сессию»</td></tr></table><ol class="hint-list"><li>Нажмите <strong>Скачать архив скиллов</strong> ниже. Архив попадёт в «Загрузки».</li><li>Отправьте промпт ниже в Claude Code.</li><li>Начните новую сессию (Cmd + N или Ctrl + N) и наберите <strong>/</strong>: в списке должны появиться четыре скилла.</li></ol>Хотите посмотреть файлы до установки — они лежат и по отдельности, ссылка ниже.</div>
+        <a href="https://drive.google.com/uc?export=download&id=1qXKhPmcj_YPgtMoXhmjbll_Xh1YG9HfH" target="_blank" rel="noopener" class="item__link" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v2.69a.75.75 0 0 0 1.5 0V3a.75.75 0 0 0-.75-.75H9a.75.75 0 0 0 0 1.5h2.69L6.22 8.72Z"/><path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z"/></svg> Скачать архив скиллов</a>
+        <a href="https://drive.google.com/drive/folders/164eWBff8dlBhxVqqt0wa2gTakeEq_wG0" target="_blank" rel="noopener" class="item__link" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v2.69a.75.75 0 0 0 1.5 0V3a.75.75 0 0 0-.75-.75H9a.75.75 0 0 0 0 1.5h2.69L6.22 8.72Z"/><path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z"/></svg> Скиллы по отдельности</a>
       </div>
     </div>
-
-    <div class="item" data-key="gh-2fa"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="item__body">
-        <div class="item__text">Включить двухфакторную защиту (2FA)</div>
-        <div class="item__hint">Это вход по второму коду с телефона. Без неё часть установок не проходит.<br>1. Settings → Password and authentication<br>2. Раздел Two-factor authentication → Enable<br>3. Выберите приложение-аутентификатор, отсканируйте QR-код, введите 6-значный код<br>4. Сохраните резервные коды в надёжном месте<br><br>Нет приложения на телефоне — поставьте бесплатное Google Authenticator.</div>
-      </div>
-    </div>
-
-    <div class="item" data-key="gh-token"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="item__body">
-        <div class="item__text">Выпустить токен доступа (Classic PAT)</div>
-        <div class="item__hint">Токен — ключ-пароль, которым Claude заходит в ваш GitHub: создаёт репозитории, заливает файлы, включает публикацию сайтов. Нужен <strong>Classic</strong>-токен.<br>1. Tokens (classic) → Generate new token (classic)<br>2. <strong>Note:</strong> напишите <strong>Claude Code</strong><br>3. <strong>Expiration:</strong> поставьте <strong>90 дней</strong><br>4. <strong>Scopes:</strong> отметьте все галочки верхнего уровня<br>5. Кроме одной: <strong>delete_repo не ставьте</strong> — тогда Claude не сможет удалить ваш репозиторий<br>6. Generate token → скопируйте сразу, второй раз GitHub его не покажет</div>
-      </div>
-    </div>
-
-    <div class="note note--alert"><span class="note__icon">🔒</span><span><strong>Токен — это ключ.</strong> Не выкладывайте его в чат, скриншот или git. Утёк — сразу отзовите и выпустите новый.</span></div>
-
-    <div class="note note--info"><span class="note__icon">🔌</span><span><strong>MCP</strong> — способ подключить к Claude внешние сервисы: GitHub, браузер, таблицы. Подключили — и агент умеет с ними работать.<br>Подключаем два: <strong>GitHub</strong> и <strong>Playwright</strong>. Команды руками не набираете — копируете промпт, вставляете в чат, агент делает и проверяет сам.</span></div>
-
     <div class="cmd-copy">
-      <span class="cmd-copy__text" id="promptGh">Подключи к Claude Code официальный GitHub MCP. Спроси у меня токен (PAT) и выполни, подставив его:
-claude mcp add --transport http github https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer МОЙ_ТОКЕН"
-Проверь claude mcp list: github должен быть в статусе Connected. Токен больше нигде не показывай.</span>
-      <button class="btn-copy" onclick="copyBlock('promptGh',this)">📋 Копировать промпт</button>
+      <span class="cmd-copy__text" id="promptSkills">В папке «Загрузки» лежит архив intensiv-skills.zip (имя может быть intensiv-skills (1).zip). Распакуй его во временную папку. Внутри четыре папки скиллов: i-have-adhd, ub-mode, humanizer, session-handoff. Скопируй их в ~/.claude/skills/ (на Windows это папка .claude\skills в моей домашней папке), создай папку, если её нет. Если скилл с таким именем уже есть, покажи разницу и спроси, заменить ли. Проверь, что в каждой папке лежит SKILL.md. Временную папку удали. В конце покажи список скиллов в ~/.claude/skills и напомни мне начать новую сессию.</span>
+      <button class="btn-copy" onclick="copyBlock('promptSkills',this)">📋 Копировать промпт</button>
     </div>
-
-    <div class="item" data-key="mcp-github"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <div class="item" data-key="skills-try"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
-        <div class="item__text">Подключить GitHub — статус Connected</div>
-        <div class="item__hint">Вставьте промпт выше. Агент спросит токен, подключит сервис и покажет статус.</div>
+        <div class="item__text">Вызвать скилл вручную</div>
+        <div class="item__hint">Отправьте промпт ниже: он вызывает humanizer через <strong>/</strong>. Claude перепишет текст живым языком и покажет, что поменял. Так же вызывается любой скилл: /session-handoff, /ub-mode.</div>
       </div>
     </div>
-
     <div class="cmd-copy">
-      <span class="cmd-copy__text" id="promptPw">Подключи к Claude Code Playwright MCP:
-claude mcp add --scope user playwright -- npx -y @playwright/mcp@latest
-Проверь claude mcp list: playwright должен быть в статусе Connected.</span>
-      <button class="btn-copy" onclick="copyBlock('promptPw',this)">📋 Копировать промпт</button>
+      <span class="cmd-copy__text" id="promptSkillTry">/humanizer Перепиши живым языком: «В современном мире наша компания является надёжным партнёром, предоставляющим широкий спектр высококачественных услуг для удовлетворения потребностей каждого клиента».</span>
+      <button class="btn-copy" onclick="copyBlock('promptSkillTry',this)">📋 Копировать промпт</button>
     </div>
-
-    <div class="item" data-key="mcp-playwright"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="item__body">
-        <div class="item__text">Подключить Playwright — статус Connected</div>
-        <div class="item__hint">Playwright даёт агенту браузер: он открывает сайты, делает скриншоты, кликает и заполняет формы. Пригодится, когда будете проверять свои страницы.</div>
-      </div>
-    </div>
-
-    <div class="note note--warn"><span class="note__icon">⚠️</span><span><strong>MCP расходуют память диалога.</strong> Держите включённым только то, чем пользуетесь. Остальное отключайте.</span></div>
-
-    <div class="cmd-copy">
-      <span class="cmd-copy__text" id="promptSp">Установи набор скиллов Superpowers: https://github.com/obra/superpowers. Возьми инструкцию для Claude Code из README и после установки напомни мне перезапустить сессию.</span>
-      <button class="btn-copy" onclick="copyBlock('promptSp',this)">📋 Копировать промпт</button>
-    </div>
-
     <div class="item" data-key="skill-superpowers"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
         <div class="item__text">Установить набор скиллов Superpowers</div>
-        <div class="item__hint">Скилл — готовая инструкция-навык, которую Claude подхватывает сам под задачу. Не нужно каждый раз объяснять, как делать рутину.<br>Superpowers даёт 20 с лишним проверенных скиллов и команды <strong>/brainstorm</strong>, <strong>/write-plan</strong>, <strong>/execute-plan</strong>.</div>
-        <a href="https://github.com/obra/superpowers" target="_blank" class="item__link" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v2.69a.75.75 0 0 0 1.5 0V3a.75.75 0 0 0-.75-.75H9a.75.75 0 0 0 0 1.5h2.69L6.22 8.72Z"/><path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z"/></svg> github.com/obra/superpowers</a>
+        <div class="item__hint"><strong>Superpowers</strong> — открытый набор скиллов, который учит агента работать как опытный разработчик. Скиллы включаются сами по ходу задачи:<ul class="hint-list"><li><strong>brainstorming:</strong> перед новой работой обсуждает с вами идею и записывает договорённости.</li><li><strong>writing-plans</strong> и <strong>executing-plans:</strong> разбивает работу на маленькие шаги и выполняет их по плану.</li><li><strong>test-driven-development</strong> и <strong>systematic-debugging:</strong> сначала проверка, потом код; ошибку ищет по причине, а не наугад.</li><li><strong>verification-before-completion:</strong> не говорит «готово», пока не проверил.</li></ul>Ставится как плагин из официального магазина плагинов Claude Code. Отправьте промпт ниже, потом начните новую сессию и наберите <strong>/</strong>: появятся скиллы с приставкой superpowers.</div>
+        <a href="https://github.com/obra/superpowers" target="_blank" rel="noopener" class="item__link" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v2.69a.75.75 0 0 0 1.5 0V3a.75.75 0 0 0-.75-.75H9a.75.75 0 0 0 0 1.5h2.69L6.22 8.72Z"/><path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z"/></svg> github.com/obra/superpowers</a>
       </div>
     </div>
+    <div class="cmd-copy">
+      <span class="cmd-copy__text" id="promptSp">Установи плагин Superpowers из официального магазина плагинов Claude Code. Я новичок: перед каждым шагом одной фразой скажи, что делаешь.
+1. Команды claude в терминале может не быть: расширение VS Code её не добавляет. Проверь claude --version. Нет — установи Claude Code CLI: на macOS brew install --cask claude-code, на Windows winget install Anthropic.ClaudeCode (после установки открой новый терминал).
+2. Выполни claude plugin marketplace add anthropics/claude-plugins-official. Если магазин уже добавлен, переходи дальше.
+3. Выполни claude plugin install superpowers@claude-plugins-official.
+4. Проверь claude plugin list: superpowers должен быть в списке и включён.
+5. Напомни мне начать новую сессию: плагин подхватится в ней.</span>
+      <button class="btn-copy" onclick="copyBlock('promptSp',this)">📋 Копировать промпт</button>
+    </div>
+    <div class="note note--info"><span class="note__icon">🐙</span><span><strong>GitHub</strong> — облако для проектов и кода. Оттуда вы будете забирать готовый код каждой связки, туда Claude будет сохранять ваши проекты и публиковать сайты.</span></div>
+    <div class="item" data-key="gh-account"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Создать аккаунт на GitHub</div>
+        <div class="item__hint">Зарегистрируйтесь на github.com. Почту возьмите ту, которой пользуетесь каждый день: на неё придут коды подтверждения.</div>
+        <a href="https://github.com/signup" target="_blank" rel="noopener" class="item__link" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v2.69a.75.75 0 0 0 1.5 0V3a.75.75 0 0 0-.75-.75H9a.75.75 0 0 0 0 1.5h2.69L6.22 8.72Z"/><path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z"/></svg> github.com — регистрация</a>
+      </div>
+    </div>
+    <div class="item" data-key="gh-2fa"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Включить двухфакторную защиту (2FA)</div>
+        <div class="item__hint">Это вход по второму коду с телефона. Без неё GitHub ограничит аккаунт.<ol class="hint-list"><li>Settings → <strong>Password and authentication</strong>.</li><li>Раздел <strong>Two-factor authentication</strong> → <strong>Enable</strong>.</li><li>Выберите приложение-аутентификатор, отсканируйте QR-код, введите 6-значный код.</li><li>Сохраните резервные коды в надёжном месте.</li></ol>Нет приложения на телефоне — поставьте бесплатное Google Authenticator.</div>
+      </div>
+    </div>
+    <div class="item" data-key="gh-login"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Подключить GitHub к Claude через браузер</div>
+        <div class="item__hint">Claude будет работать с GitHub через официальную программу <strong>GitHub CLI</strong> (команда gh). Вход — через браузер, как на сайте: пароли и ключи никуда копировать не нужно. Доступ полный, кроме удаления репозиториев: удалить ваш проект агент не сможет.<ol class="hint-list"><li>Отправьте промпт ниже. Claude установит GitHub CLI и даст команду для входа.</li><li>Откройте терминал в VS Code: <strong>Ctrl + `</strong> (обратная кавычка, клавиша под Esc), или меню Terminal → New Terminal.</li><li>Вставьте команду и нажмите Enter. На вопрос <strong>Authenticate Git with your GitHub credentials?</strong> нажмите Enter (Yes).</li><li>Терминал покажет одноразовый код из 8 символов. Нажмите Enter: откроется браузер. Введите код и нажмите <strong>Authorize</strong>.</li><li>Вернитесь в чат и напишите «готово»: Claude проверит вход и покажет ваш логин на GitHub.</li></ol></div>
+      </div>
+    </div>
+    <div class="cmd-copy">
+      <span class="cmd-copy__text" id="promptGh">Подключи меня к GitHub через официальный GitHub CLI (команда gh). Я новичок: перед каждым шагом одной фразой скажи, что делаешь.
+1. Проверь gh --version. Нет gh — установи: на macOS brew install gh, на Windows winget install --id GitHub.cli --source winget.
+2. Вход я сделаю сам в терминале VS Code: он ждёт браузер. Дай мне ровно эту команду одной строкой, ничего в ней не меняя:
+gh auth login --hostname github.com --git-protocol https --web --scopes "repo,workflow,write:packages,delete:packages,admin:org,admin:org_hook,admin:repo_hook,admin:public_key,admin:gpg_key,gist,notifications,user,project,codespace"
+Это полный доступ, кроме delete_repo: удалять репозитории ты не сможешь.
+3. Когда я напишу «готово», выполни gh auth status и gh api user --jq .login. Покажи мой логин и список выданных прав (scopes), проверь, что delete_repo среди них нет.
+4. Выполни gh auth setup-git, чтобы git тоже работал с GitHub через этот вход.
+Токен из gh никогда не показывай и никуда не копируй.</span>
+      <button class="btn-copy" onclick="copyBlock('promptGh',this)">📋 Копировать промпт</button>
+    </div>
+    <div class="note note--info"><span class="note__icon">🔌</span><span><strong>MCP</strong> — способ подключить к Claude внешние сервисы: браузер, таблицы, почту. Подключили — и агент умеет с ними работать. Первым подключаем <strong>Playwright</strong>: он даёт агенту браузер.</span></div>
+    <div class="item" data-key="mcp-playwright"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Подключить Playwright — браузер для агента</div>
+        <div class="item__hint">С Playwright Claude сам открывает сайты, делает скриншоты, кликает и заполняет формы. Пригодится, когда будете проверять свои страницы.<ol class="hint-list"><li>Отправьте промпт ниже.</li><li>Начните новую сессию (Cmd + N или Ctrl + N) и наберите <strong>/mcp</strong>: в списке должен быть playwright.</li><li>Проверьте: попросите Claude «открой github.com в Playwright и сделай скриншот». Агент покажет снимок страницы.</li></ol></div>
+      </div>
+    </div>
+    <div class="cmd-copy">
+      <span class="cmd-copy__text" id="promptPw">Подключи к Claude Code Playwright MCP — браузер для агента. Я новичок: перед каждым шагом одной фразой скажи, что делаешь.
+1. Команды claude в терминале может не быть: расширение VS Code её не добавляет. Проверь claude --version. Нет — установи Claude Code CLI: на macOS brew install --cask claude-code, на Windows winget install Anthropic.ClaudeCode (после установки открой новый терминал).
+2. Проверь node --version: нужна версия 20 или новее.
+3. Выполни claude mcp add --transport stdio --scope user playwright -- npx -y @playwright/mcp@latest
+4. Проверь claude mcp list: playwright должен быть в статусе Connected.
+5. Напомни мне начать новую сессию.</span>
+      <button class="btn-copy" onclick="copyBlock('promptPw',this)">📋 Копировать промпт</button>
+    </div>
+    <div class="note note--warn"><span class="note__icon">⚠️</span><span><strong>MCP расходуют память диалога.</strong> Держите включённым только то, чем пользуетесь. Остальное отключайте.</span></div>
 
   </div>
 </div>
