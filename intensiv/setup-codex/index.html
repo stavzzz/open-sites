@@ -856,7 +856,7 @@ Base rules for every project. Project-specific rules live in each project's own 
     <div class="item" data-key="context-watch"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
         <div class="item__text">Понять, как контекст влияет на качество</div>
-        <div class="item__hint">Пока окно заполнено меньше чем на 70–80%, модель держит всё в голове и отвечает в полную силу. Дальше она начинает терять начало диалога, путаться в деталях и ошибаться, и качество резко падает.<figure class="lesson-shot"><button type="button" class="shot-preview" aria-haspopup="dialog" aria-label="Увеличить скриншот: Схема: качество ответов держится до 70–80% заполненности контекста, потом резко падает"><img src="../../assets/intensiv/setup-img/cc4-context-chart.svg" alt="Схема: качество ответов держится до 70–80% заполненности контекста, потом резко падает" loading="lazy"></button><figcaption>Схема, а не замер: до 70–80% заполненности модель работает ровно, дальше качество ответов резко падает. Нажмите, чтобы увеличить</figcaption></figure><ul class="hint-list"><li><strong>Счётчик в поле ввода</strong> (Show context usage из части 3) и команда <strong>/status</strong> показывают, насколько заполнена память чата.</li><li><strong>Сжатие:</strong> когда окно почти заполнено, Codex пересказывает старую часть диалога коротким резюме, сам или по команде /compact. Работа продолжается, но детали теряются.</li><li><strong>Что делать:</strong> одна задача — один чат. Память почти кончилась — напишите «заверши сессию»: скилл session-handoff из этой части запишет итог в файл и даст промпт для нового чата.</li><li>Подключённые сервисы (MCP) и скиллы тоже занимают контекст: держите включённым только нужное.</li></ul></div>
+        <div class="item__hint">Пока окно заполнено меньше чем на 70–80%, модель держит всё в голове и отвечает в полную силу. Дальше она начинает терять начало диалога, путаться в деталях и ошибаться, и качество резко падает.<figure class="lesson-shot"><button type="button" class="shot-preview" aria-haspopup="dialog" aria-label="Увеличить скриншот: Схема: качество ответов держится до 70–80% заполненности контекста, потом резко падает"><img src="../../assets/intensiv/setup-img/cc4-context-chart.svg" alt="Схема: качество ответов держится до 70–80% заполненности контекста, потом резко падает" loading="lazy"></button><figcaption>Схема, а не замер: до 70–80% заполненности модель работает ровно, дальше качество ответов резко падает. Нажмите, чтобы увеличить</figcaption></figure><ul class="hint-list"><li><strong>Счётчик в поле ввода</strong> (Show context usage из части 3) и команда <strong>/status</strong> показывают, насколько заполнена память чата.</li><li><strong>Сжатие:</strong> когда окно почти заполнено, Codex пересказывает старую часть диалога коротким резюме, сам или по команде /compact. Работа продолжается, но детали теряются.</li><li><strong>Что делать:</strong> одна задача — один чат. Память почти кончилась — напишите «заверши сессию»: скилл session-handoff (ставим ниже в этой части) запишет итог в файл и даст промпт для нового чата.</li><li>Подключённые сервисы (MCP) и скиллы тоже занимают контекст: держите включённым только нужное.</li></ul></div>
         <figure class="lesson-shot"><button type="button" class="shot-preview" aria-haspopup="dialog" aria-label="Увеличить скриншот: Окно Status: Context 86% left"><img src="../../assets/intensiv/setup-img/cx3-status.png" alt="Окно Status: Context 86% left" loading="lazy"></button><figcaption>Строка Context в /status: сколько памяти чата осталось</figcaption></figure>
       </div>
     </div>
@@ -897,7 +897,7 @@ Base rules for every project. Project-specific rules live in each project's own 
     <div class="item" data-key="skill-superpowers"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
         <div class="item__text">Установить набор скиллов Superpowers</div>
-        <div class="item__hint"><strong>Superpowers</strong> — открытый набор скиллов, который учит агента работать как опытный разработчик. Скиллы включаются сами по ходу задачи:<ul class="hint-list"><li><strong>brainstorming:</strong> перед новой работой обсуждает с вами идею и записывает договорённости.</li><li><strong>writing-plans</strong> и <strong>executing-plans:</strong> разбивает работу на маленькие шаги и выполняет их по плану.</li><li><strong>test-driven-development</strong> и <strong>systematic-debugging:</strong> сначала проверка, потом код; ошибку ищет по причине, а не наугад.</li><li><strong>verification-before-completion:</strong> не говорит «готово», пока не проверил.</li></ul>Отправьте промпт ниже. Codex прочитает официальную инструкцию Superpowers для Codex и поставит скиллы. Потом перезагрузите окно (Cmd + Shift + P → <strong>Reload Window</strong>), откройте новый чат и наберите <strong>/skills</strong>: появятся brainstorming, writing-plans и другие скиллы Superpowers.</div>
+        <div class="item__hint"><strong>Superpowers</strong> — открытый набор скиллов, который учит агента работать как опытный разработчик. Скиллы включаются сами по ходу задачи:<ul class="hint-list"><li><strong>brainstorming:</strong> перед новой работой обсуждает с вами идею и записывает договорённости.</li><li><strong>writing-plans</strong> и <strong>executing-plans:</strong> разбивает работу на маленькие шаги и выполняет их по плану.</li><li><strong>test-driven-development</strong> и <strong>systematic-debugging:</strong> сначала проверка, потом код; ошибку ищет по причине, а не наугад.</li><li><strong>verification-before-completion:</strong> не говорит «готово», пока не проверил.</li></ul>Отправьте промпт ниже. Codex прочитает официальную инструкцию Superpowers для Codex и поставит скиллы. Потом перезагрузите окно (Cmd + Shift + P, на Windows Ctrl + Shift + P → <strong>Reload Window</strong>), откройте новый чат и наберите <strong>/skills</strong>: появятся brainstorming, writing-plans и другие скиллы Superpowers.</div>
         <a href="https://github.com/obra/superpowers" target="_blank" rel="noopener" class="item__link" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v2.69a.75.75 0 0 0 1.5 0V3a.75.75 0 0 0-.75-.75H9a.75.75 0 0 0 0 1.5h2.69L6.22 8.72Z"/><path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z"/></svg> github.com/obra/superpowers</a>
       </div>
     </div>
@@ -906,7 +906,7 @@ Base rules for every project. Project-specific rules live in each project's own 
 1. Прочитай в репозитории официальную инструкцию для Codex: раздел про Codex в README и файлы .codex/INSTALL.md или docs/README.codex.md, если они есть. Делай по ней, ничего не выдумывай.
 2. Плагины в расширении VS Code не работают. Если инструкция ставит Superpowers только через /plugins в приложении или терминальном Codex, поставь скиллы вручную: клонируй репозиторий в ~/.codex/superpowers, создай папку ~/.agents/skills, если её нет, и сделай в ней ссылку superpowers на папку skills из репозитория (на Windows вместо ссылки скопируй папку).
 3. Проверь, что в ~/.agents/skills/superpowers видны папки скиллов с файлами SKILL.md, например brainstorming и writing-plans.
-4. Напомни мне перезагрузить окно VS Code (Cmd+Shift+P → Developer: Reload Window) и открыть новый чат.</span>
+4. Напомни мне перезагрузить окно VS Code (Cmd+Shift+P, на Windows Ctrl+Shift+P → Developer: Reload Window) и открыть новый чат.</span>
       <button class="btn-copy" onclick="copyBlock('promptSp',this)">📋 Копировать промпт</button>
     </div>
     <div class="item" data-key="skill-frontend"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
@@ -953,22 +953,22 @@ gh auth login --hostname github.com --git-protocol https --web --scopes "repo,wo
 3. Когда я напишу «готово», выполни gh auth status и gh api user --jq .login. Покажи мой логин и список выданных прав (scopes), проверь, что delete_repo среди них нет.
 4. Выполни gh auth setup-git, чтобы git тоже работал с GitHub через этот вход.
 5. Сделай мне первый сайт. Создай публичный репозиторий ai-automation в моём аккаунте.
-6. Через скилл frontend-design сделай в нём одностраничный сайт про мой бизнес: что в нём можно автоматизировать с помощью ИИ — 5–7 идей, для каждой: какая рутина уходит, что делает агент, сколько времени экономит. Факты о бизнесе бери из PROJECT.md в папке «1. Мой бизнес» (или «1. Моя работа»), ничего не выдумывай. Сайт публичный: не публикуй клиентов, цены, финансы, контакты и всё, что помечено как конфиденциальное. Покажи мне план сайта и дождись моего одобрения.
-7. После одобрения залей сайт в ветку main, включи для репозитория GitHub Pages (ветка main, корень), дождись публикации и проверь, что адрес https://МОЙ_ЛОГИН.github.io/ai-automation/ открывается (код 200). Дай мне ссылку.
+6. Через скилл frontend-design сделай в нём одностраничный сайт про мой бизнес: что в нём можно автоматизировать с помощью ИИ — 5–7 идей, для каждой: какая рутина уходит, что делает агент, сколько времени экономит. Факты о бизнесе бери из PROJECT.md в папке «1. Мой бизнес» (или «1. Моя работа»), ничего не выдумывай: нет данных об экономии времени — напиши, что стоит измерить. Сайт публичный: не публикуй клиентов, цены, финансы, контакты и всё, что помечено как конфиденциальное. Покажи мне готовый текст сайта и список файлов и дождись моего «публикуй».
+7. После «публикуй» залей только файлы сайта в ветку main, включи для репозитория GitHub Pages (ветка main, корень), дождись публикации и проверь, что адрес https://МОЙ_ЛОГИН.github.io/ai-automation/ открывается (код 200). Дай мне ссылку.
 Токен из gh никогда не показывай и никуда не копируй.</span>
       <button class="btn-copy" onclick="copyBlock('promptGh',this)">📋 Копировать промпт</button>
     </div>
     <div class="item" data-key="gh-site"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
         <div class="item__text">Получить свой сайт на GitHub Pages</div>
-        <div class="item__hint">Это продолжение промпта выше: после входа Codex создаёт публичный репозиторий ai-automation, включает GitHub Pages и через скилл frontend-design делает одностраничный сайт про ваш бизнес — что в нём можно автоматизировать с помощью ИИ.<ul class="hint-list"><li>Факты Codex берёт из PROJECT.md из части 3, поэтому сайт про ваш бизнес, а не шаблон.</li><li>Сайт виден всем: клиенты, цены, финансы и контакты на него не попадут — это записано в промпте.</li><li>Сначала Codex покажет план сайта. Поправьте или одобрите.</li></ul>Готово, когда по ссылке вида <strong>https://ваш-логин.github.io/ai-automation/</strong> открывается ваш сайт. GitHub публикует сайт до 10 минут: если ссылка пока не открывается, подождите.</div>
+        <div class="item__hint">Это продолжение промпта выше: после входа Codex создаёт публичный репозиторий ai-automation, включает GitHub Pages и через скилл frontend-design делает одностраничный сайт про ваш бизнес — что в нём можно автоматизировать с помощью ИИ.<ul class="hint-list"><li>Факты Codex берёт из PROJECT.md из части 3, поэтому сайт про ваш бизнес, а не шаблон.</li><li>Сайт виден всем: клиенты, цены, финансы и контакты на него не попадут — это записано в промпте.</li><li>Сначала Codex покажет готовый текст и список файлов. Поправьте или напишите «публикуй».</li></ul>Готово, когда по ссылке вида <strong>https://ваш-логин.github.io/ai-automation/</strong> открывается ваш сайт. GitHub публикует сайт до 10 минут: если ссылка пока не открывается, подождите.</div>
       </div>
     </div>
     <div class="note note--info"><span class="note__icon">🔌</span><span><strong>MCP</strong> — способ подключить к Codex внешние сервисы: браузер, таблицы, почту. Подключили — и агент умеет с ними работать. Первым подключаем <strong>Playwright</strong>: он даёт агенту браузер.</span></div>
     <div class="item" data-key="mcp-playwright"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
         <div class="item__text">Подключить Playwright — браузер для агента</div>
-        <div class="item__hint">С Playwright Codex сам открывает сайты, делает скриншоты, кликает и заполняет формы. Пригодится, когда будете проверять свои страницы.<ol class="hint-list"><li>Отправьте промпт ниже.</li><li>Перезагрузите окно VS Code (Cmd + Shift + P → <strong>Reload Window</strong>), откройте новый чат и наберите <strong>/mcp</strong>: в списке должен быть playwright.</li><li>Проверьте: попросите Codex «открой github.com в Playwright и сделай скриншот». Агент покажет снимок страницы.</li></ol>Агент пишет, что браузер не найден, — попросите: «установи браузер через инструмент browser_install из Playwright».</div>
+        <div class="item__hint">С Playwright Codex сам открывает сайты, делает скриншоты, кликает и заполняет формы. Пригодится, когда будете проверять свои страницы.<ol class="hint-list"><li>Отправьте промпт ниже.</li><li>Перезагрузите окно VS Code (Cmd + Shift + P, на Windows Ctrl + Shift + P → <strong>Reload Window</strong>), откройте новый чат и наберите <strong>/mcp</strong>: в списке должен быть playwright.</li><li>Проверьте: попросите Codex «открой мой сайт ai-automation в Playwright и сделай скриншот». На снимке должен быть заголовок вашей страницы.</li></ol>Агент пишет, что браузер не найден, — попросите: «установи браузер через инструмент browser_install из Playwright».</div>
       </div>
     </div>
     <div class="cmd-copy">
@@ -976,7 +976,7 @@ gh auth login --hostname github.com --git-protocol https --web --scopes "repo,wo
 1. Проверь codex --version и node --version: нужен Codex CLI из части 2 и Node.js 20 или новее.
 2. Выполни npx -y @playwright/mcp@latest --help, чтобы пакет скачался заранее: иначе первый запуск не успеет стартовать.
 3. Выполни codex mcp add playwright -- npx -y @playwright/mcp@latest и проверь codex mcp list: playwright должен быть в списке.
-4. Напомни мне перезагрузить окно VS Code (Cmd+Shift+P → Developer: Reload Window) и открыть новый чат.</span>
+4. Напомни мне перезагрузить окно VS Code (Cmd+Shift+P, на Windows Ctrl+Shift+P → Developer: Reload Window) и открыть новый чат.</span>
       <button class="btn-copy" onclick="copyBlock('promptPw',this)">📋 Копировать промпт</button>
     </div>
     <div class="note note--warn"><span class="note__icon">⚠️</span><span><strong>MCP расходуют память диалога.</strong> Держите включённым только то, чем пользуетесь. Остальное отключайте.</span></div>
@@ -1005,7 +1005,7 @@ gh auth login --hostname github.com --git-protocol https --web --scopes "repo,wo
     <div class="item" data-key="vps-order"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
         <div class="item__text">Заказать сервер с нужными параметрами</div>
-        <div class="item__hint">Меньше брать нельзя: на 2 ядрах и 4 ГБ агент тормозит и падает. Больше — можно.<table class="os-table"><tr><th>Параметр</th><th>Минимум</th></tr><tr><td>Процессор</td><td>4 ядра</td></tr><tr><td>Память</td><td>8 ГБ</td></tr><tr><td>Диск</td><td>120 ГБ NVMe</td></tr><tr><td>Система</td><td>Ubuntu 24.04</td></tr><tr><td>Цена</td><td>от ≈ €15 (netcup) до ≈ $50 в месяц у других провайдеров</td></tr></table>Локация — США или Европа. Ближе к вам — меньше задержка.</div>
+        <div class="item__hint">Меньше брать нельзя: на 2 ядрах и 4 ГБ агент тормозит и падает. Больше — можно.<table class="os-table"><tr><th>Параметр</th><th>Минимум</th></tr><tr><td>Процессор</td><td>4 ядра</td></tr><tr><td>Память</td><td>8 ГБ</td></tr><tr><td>Диск</td><td>120 ГБ NVMe</td></tr><tr><td>Система</td><td>Ubuntu 24.04</td></tr><tr><td>Цена</td><td>от ≈ €15 (netcup) до ≈ $50 в месяц у других провайдеров</td></tr></table><ul class="hint-list"><li>Локация — США или Европа. Ближе к вам — меньше задержка.</li><li>Перед оплатой сверьте в заказе: Ubuntu 24.04, от 4 ядер, 8 ГБ памяти, от 120 ГБ диска, итоговую цену и срок оплаты.</li><li>Хостинг предлагает выбрать способ входа — выберите <strong>Password</strong> и задайте пароль root сами, сразу сохранив его в менеджер паролей.</li></ul></div>
       </div>
     </div>
     <div class="note note--warn"><span class="note__icon">⚠️</span><span><strong>Про 2 ядра и 4 ГБ.</strong> Формально на таком сервере запуститься можно, и кто-то так делает — но на свой страх и риск. К концу интенсива на сервере работают шесть связок одновременно: агент начнёт тормозить, а боты — падать без понятной причины. Лучше не экономить на этом шаге.</span></div>
@@ -1025,408 +1025,254 @@ gh auth login --hostname github.com --git-protocol https --web --scopes "repo,wo
   </div>
 </div>
 
-<!-- ====== 06 ВХОД НА СЕРВЕР ПО КЛЮЧУ ====== -->
+<!-- ====== 06 УСТАНОВКА OPENCLAW ====== -->
 <div class="section" id="part-6">
   <div class="section__header">
     <div class="section__num">06</div>
-    <div class="section__title">Вход на сервер по ключу</div>
+    <div class="section__title">Установка OpenClaw</div>
     <span class="part-tag">видео 6</span>
   </div>
   <div class="section__card">
-    <div class="note note--green"><span class="note__icon">🎯</span><span><strong>Что получите в этой части:</strong> вход на сервер одной короткой командой, без пароля. Дальше Codex сам подключается к серверу и ставит на него OpenClaw.</span></div>
-
-    <div class="note note--info"><span class="note__icon">🔑</span><span><strong>Подключение по ключу.</strong> Вместо пароля ваш компьютер предъявляет серверу криптографический ключ. Это быстрее и безопаснее: пароль к такому серверу подобрать нельзя.<br><br><strong>Алиас</strong> — короткое имя сервера. Вместо длинной команды с IP и вводом пароля каждый раз получается одна: <strong>ssh my-server</strong>.</span></div>
-
-    <div class="note note--warn"><span class="note__icon">📋</span><span><strong>Порядок действий:</strong><br>1. Скопируйте промпт ниже.<br>2. Впишите в него реальный IP вашего сервера вместо подсказки в скобках.<br>3. Откройте новый чат Codex.<br>4. Включите режим Full access.<br>5. Отправьте промпт и выполняйте указания агента.<br><br>Что-то непонятно — спрашивайте прямо там же, присылайте скриншоты и текст из терминала.</span></div>
-
+    <div class="note note--green"><span class="note__icon">🎯</span><span><strong>Что получите в этой части:</strong> OpenClaw на вашем сервере и главного агента в Telegram. Он работает на вашей подписке ChatGPT, понимает голосовые и отвечает голосом, а изменить свои настройки сам не может.</span></div>
+    <div class="note note--info"><span class="note__icon">🤖</span><span><strong>Как устроена установка.</strong> Всё ставит скилл <strong>openclaw-install</strong>: это проверенная схема установки, собранная на живых серверах. Codex сам подключается к серверу, ставит OpenClaw и настраивает защиту, голос и Telegram. От вас пять вещей:<ul class="hint-list"><li>создать бота в Telegram и узнать свой ID;</li><li>получить бесплатный ключ Groq для голоса;</li><li>один раз ввести пароль root в терминал;</li><li>ввести ключи командой со скрытым вводом: в чат они не попадают;</li><li>войти в ChatGPT и GitHub одноразовыми кодами.</li></ul>На части 6–8 заложите около 2,5 часа, ваше участие — примерно 40 минут: агент позовёт, когда нужны вы. Команды на сервере набирать не нужно.</span></div>
+    <div class="item" data-key="oc-skills"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Установить скиллы openclaw-install и openclaw-docs</div>
+        <div class="item__hint"><ul class="hint-list"><li><strong>openclaw-install</strong> — сама установка: шаги, скрипты для сервера, настройки бота и проверки.</li><li><strong>openclaw-docs</strong> — полная официальная документация OpenClaw. С ней агент не выдумывает команды и настройки, а сверяется с документацией.</li></ul><ol class="hint-list"><li>Нажмите <strong>Скачать скиллы OpenClaw</strong> ниже: откроется папка на Google Диске. Скачайте из неё <strong>openclaw-skills.zip</strong> — архив попадёт в «Загрузки».</li><li>Отправьте промпт ниже в Codex.</li><li>Откройте новый чат и наберите <strong>$openclaw</strong>: в списке должны появиться оба скилла.</li></ol></div>
+        <a href="https://drive.google.com/drive/folders/1iD-zBLuAf8EODLXSvTz_aqQuY2P8Gyx0" target="_blank" rel="noopener" class="item__link" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v2.69a.75.75 0 0 0 1.5 0V3a.75.75 0 0 0-.75-.75H9a.75.75 0 0 0 0 1.5h2.69L6.22 8.72Z"/><path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z"/></svg> Скачать скиллы OpenClaw</a>
+      </div>
+    </div>
     <div class="cmd-copy">
-      <span class="cmd-copy__text" id="promptSsh">Мой новый сервер: IP (ВПИШИТЕ IP ВАШЕГО СЕРВЕРА), пользователь root.
-Настрой вход по SSH-ключу без пароля с коротким именем my-server:
-1. Проверь, есть ли у меня SSH-ключ. Если нет — создай ed25519.
-2. Положи ключ на сервер: пароль root я введу один раз.
-3. Пропиши алиас my-server в ~/.ssh/config и проверь вход без пароля.
-4. Попроси меня открыть второй терминал с сервером и только потом отключи вход по паролю.
-Я новичок: объясняй каждый шаг простыми словами и жди моего «готово».</span>
-      <button class="btn-copy" onclick="copyBlock('promptSsh',this)">📋 Копировать промпт</button>
+      <span class="cmd-copy__text" id="promptOcSkills">В папке «Загрузки» лежит архив openclaw-skills.zip (имя может быть openclaw-skills (1).zip) или уже распакованная папка openclaw-skills. Архив распакуй в новую папку внутри системной временной папки ($TMPDIR на macOS, %TEMP% на Windows; на Windows через PowerShell Expand-Archive). Внутри две папки скиллов: openclaw-install и openclaw-docs. Скопируй их в ~/.agents/skills/ (на Windows это папка .agents\skills в моей домашней папке), создай папку, если её нет. Если скилл с таким именем уже есть, покажи разницу и спроси, заменить ли. Проверь, что в каждой папке лежит SKILL.md. В конце покажи список скиллов в ~/.agents/skills и напомни мне открыть новый чат.</span>
+      <button class="btn-copy" onclick="copyBlock('promptOcSkills',this)">📋 Копировать промпт</button>
     </div>
-
-    <div class="item" data-key="ssh-key"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="item__body">
-        <div class="item__text">Создать SSH-ключ и положить его на сервер</div>
-        <div class="item__hint">Агент проверит, есть ли ключ, создаст новый при необходимости и скопирует публичную часть на сервер. Пароль root вы введёте один раз — последний.</div>
-      </div>
-    </div>
-
-    <div class="item" data-key="ssh-alias"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="item__body">
-        <div class="item__text">Настроить короткое имя и зайти без пароля</div>
-        <div class="item__hint">Проверка простая: выполните <strong>ssh my-server</strong> — вы должны попасть на сервер, и пароль не спросят.<br>Команда работает в любом терминале, включая встроенный в Visual Studio Code.</div>
-      </div>
-    </div>
-
-    <div class="note note--alert"><span class="note__icon">⚠️</span><span><strong>Второй терминал держите открытым.</strong> Перед отключением парольного входа откройте вторую сессию к серверу и не закрывайте её. Если в настройках окажется ошибка, вы почините её из этого окна, а не потеряете доступ к серверу.</span></div>
-
-    <div class="item" data-key="ssh-hardening"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="item__body">
-        <div class="item__text">Отключить вход по паролю</div>
-        <div class="item__hint">После этого на сервер пускает только ваш ключ. Подобрать пароль перебором станет невозможно.</div>
-      </div>
-    </div>
-
-  </div>
-</div>
-
-<!-- ====== 07 СТАВИМ OPENCLAW ====== -->
-<div class="section" id="part-7">
-  <div class="section__header">
-    <div class="section__num">07</div>
-    <div class="section__title">Ставим OpenClaw</div>
-    <span class="part-tag">видео 7</span>
-  </div>
-  <div class="section__card">
-    <div class="note note--green"><span class="note__icon">🎯</span><span><strong>Что получите в этой части:</strong> OpenClaw на вашем сервере и панель управления в браузере.</span></div>
-
-    <div class="note note--info"><span class="note__icon">📦</span><span><strong>Куда ставится OpenClaw.</strong> Прямо на сервер, одной командой. По официальной документации Docker для этого <strong>не нужен</strong> — он там помечен как необязательный. Ставить его сейчас не будем: понадобится позже, на связках, и тогда Codex поставит его сам.</span></div>
-
-    <div class="item" data-key="skill-openclaw-docs"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="item__body">
-        <div class="item__text">Скачать скилл openclaw-docs и перенести в проект</div>
-        <div class="item__hint">Это полная документация OpenClaw внутри Codex. С ней агент не выдумывает команды и параметры, а ставит всё строго по официальной доке.<br>1. Скачайте архив и распакуйте двойным кликом — получится папка <strong>openclaw-docs</strong>.<br>2. Перетащите её в проект, открытый в Codex.</div>
-        <a href="https://drive.google.com/file/d/1j5Kb_IbYrB65IQJejHWFwP0YK7Ge_Lp9/view?usp=sharing" target="_blank" class="item__link" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v2.69a.75.75 0 0 0 1.5 0V3a.75.75 0 0 0-.75-.75H9a.75.75 0 0 0 0 1.5h2.69L6.22 8.72Z"/><path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z"/></svg> Скачать openclaw-docs.zip</a>
-      </div>
-    </div>
-
-    <div class="cmd-copy">
-      <span class="cmd-copy__text" id="promptSkillDocs">В папке моего проекта появилась папка openclaw-docs — это скилл с документацией OpenClaw. Установи его как пользовательский скилл Codex (папка ~/.agents/skills), чтобы он работал у меня во всех проектах. Потом проверь, что всё на месте, и напомни мне перезапустить редактор.</span>
-      <button class="btn-copy" onclick="copyBlock('promptSkillDocs',this)">📋 Копировать промпт</button>
-    </div>
-
-    <div class="item" data-key="skill-docs-install"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="item__body">
-        <div class="item__text">Установить скилл и перезапустить редактор</div>
-        <div class="item__hint">После перезапуска скилл активен. Вызывать его вручную не нужно: агент подхватывает документацию сам, когда речь про OpenClaw.</div>
-      </div>
-    </div>
-
-    <div class="cmd-copy">
-      <span class="cmd-copy__text" id="promptInstallOc">Поставь OpenClaw на мой сервер: ssh my-server. Команды бери только из скилла openclaw-docs, ничего не выдумывай. Docker не ставь.
-1. Обнови систему без интерактивных вопросов. Если SSH на минуту отвалится — подожди и переподключись. Сервер сам не перезагружай.
-2. Скачай официальный установщик файлом и запусти его с --no-onboard.
-3. Подними Gateway постоянным сервисом: режим local, постоянный токен, linger для root, порт 18789 только на 127.0.0.1.
-4. Проверь и покажи мне: openclaw --version, openclaw gateway status, openclaw doctor.
-В конце скажи, что осталось пройти в мастере настройки.</span>
-      <button class="btn-copy" onclick="copyBlock('promptInstallOc',this)">📋 Копировать промпт</button>
-    </div>
-
-    <div class="item" data-key="oc-install"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="item__body">
-        <div class="item__text">Установить OpenClaw на сервер</div>
-        <div class="item__hint">Агент подключится сам, обновит систему, поставит OpenClaw и покажет версию с результатом проверки.</div>
-      </div>
-    </div>
-
-    <div class="note note--warn"><span class="note__icon">🖐</span><span><strong>Следующий шаг делаем руками.</strong> Мастер настройки — меню со стрелочками, агенты с ним справляются плохо. Откройте обычный терминал, не чат с агентом.</span></div>
-
-    <div class="item" data-key="oc-onboard"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="item__body">
-        <div class="item__text">Пройти мастер настройки вручную</div>
-        <div class="item__hint">1. В обычном терминале подключитесь: <strong>ssh my-server</strong><br>2. Запустите мастер: <strong>openclaw onboard</strong><br>3. В меню: <strong>Security → Yes</strong>, <strong>Mode → QuickStart</strong><br>4. Дойдёте до выбора модели — остановитесь здесь, это часть 8.</div>
-      </div>
-    </div>
-
-    <div class="note note--info"><span class="note__icon">🖥️</span><span><strong>Панель управления и защищённый туннель.</strong> Панель живёт на сервере и наружу закрыта, чтобы её не открыл кто-то чужой. Туннель — зашифрованный канал между вашим компьютером и сервером: пока окно открыто, панель доступна в браузере; закрыли — канал закрылся.</span></div>
-
-    <div class="cmd-copy">
-      <span class="cmd-copy__text" id="promptWebui">Открой мне панель OpenClaw в браузере, сверяясь со скиллом openclaw-docs:
-1. Подними SSH-туннель с my-server на порт 18789 и оставь его запущенным.
-2. Возьми токен панели из конфига и пришли ссылку вида http://localhost:18789/#token=ТОКЕН.
-3. Дай команду, которой я сам открою туннель, если панель перестанет отвечать.
-Токен нигде, кроме ссылки, не показывай.</span>
-      <button class="btn-copy" onclick="copyBlock('promptWebui',this)">📋 Копировать промпт</button>
-    </div>
-
-    <div class="item" data-key="oc-webui"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="item__body">
-        <div class="item__text">Открыть панель управления в браузере</div>
-        <div class="item__hint">Агент поднимет туннель и пришлёт готовую ссылку. Перейдите по ней — откроется панель.<br>Панель перестала открываться — значит отвалился туннель. Попросите агента открыть его снова или выполните команду, которую он дал. Данные при этом не теряются.</div>
-      </div>
-    </div>
-
-  </div>
-</div>
-
-<!-- ====== 08 ПОДКЛЮЧАЕМ CHATGPT ====== -->
-<div class="section" id="part-8">
-  <div class="section__header">
-    <div class="section__num">08</div>
-    <div class="section__title">Подключаем ChatGPT</div>
-    <span class="part-tag">видео 8</span>
-  </div>
-  <div class="section__card">
-    <div class="note note--green"><span class="note__icon">🎯</span><span><strong>Что получите в этой части:</strong> подключённую модель — бот начинает отвечать. Работает на вашей подписке ChatGPT из подготовки, отдельно за токены платить не нужно.</span></div>
-
-    <div class="note note--info"><span class="note__icon">🧠</span><span><strong>Модель у бота одна.</strong> Берём ChatGPT: OpenAI официально разрешает использовать подписку в OpenClaw. Подойдёт и Plus, и Pro.<br>Актуальная модель — <strong>GPT-6 Astra</strong>. Доступ к ней открывают аккаунтам постепенно, поэтому у части людей её пока может не быть: тогда агент подберёт другую доступную модель.</span></div>
-
-    <div class="note note--green"><span class="note__icon">🤖</span><span><strong>Команды в терминал вводить не нужно.</strong> Всё подключает Codex: копируете промпт, вставляете в чат, отвечаете на его вопросы.</span></div>
-
-    <div class="cmd-copy">
-      <span class="cmd-copy__text" id="promptLlm">Подключи к OpenClaw на my-server мою подписку ChatGPT, сверяясь со скиллом openclaw-docs:
-1. Дай мне ссылку для входа и дождись, пока я войду.
-2. Выбери модель openai/gpt-6-astra. Если её нет — лучшую доступную, и объясни выбор.
-3. Поставь уровень размышления high.
-4. Проверь, что бот отвечает.</span>
-      <button class="btn-copy" onclick="copyBlock('promptLlm',this)">📋 Копировать промпт</button>
-    </div>
-
-    <div class="item" data-key="llm-connect"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="item__body">
-        <div class="item__text">Подключить подписку ChatGPT</div>
-        <div class="item__hint">Отправьте промпт выше. Агент даст ссылку на авторизацию — войдите в браузере в аккаунт ChatGPT и вернитесь в чат.</div>
-      </div>
-    </div>
-
-    <div class="item" data-key="llm-effort"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="item__body">
-        <div class="item__text">Выставить уровень размышления</div>
-        <div class="item__hint">Чем выше уровень, тем глубже бот думает — и тем быстрее расходуется лимит подписки.<br>
-          <table class="os-table">
-            <tr><th>Уровень</th><th>Когда брать</th></tr>
-            <tr><td>low</td><td>Стоит по умолчанию. Экономит лимит, годится для простых задач</td></tr>
-            <tr><td>medium</td><td>Середина</td></tr>
-            <tr><td>high</td><td>Рабочий выбор для связок: ответы заметно точнее</td></tr>
-            <tr><td>xhigh · max</td><td>Самые тяжёлые задачи. Долго и расходует лимит быстрее всего</td></tr>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <div class="note note--warn"><span class="note__icon">⏱</span><span><strong>Лимиты подписки.</strong> На тарифе Plus бот активно работает около 5 часов в неделю. На Pro лимит заметно выше, но он тоже есть.<br>Поэтому OpenClaw и ставит по умолчанию низкий уровень размышления: чтобы обычные вопросы не съедали недельный запас.</span></div>
-
-    <div class="item" data-key="llm-check"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="item__body">
-        <div class="item__text">Проверить, что бот отвечает</div>
-        <div class="item__hint">Задайте боту любой вопрос через панель управления из части 7. Ответ пришёл — модель подключена.</div>
-      </div>
-    </div>
-
-  </div>
-</div>
-
-<!-- ====== 09 TELEGRAM И ГОЛОС ====== -->
-<div class="section" id="part-9">
-  <div class="section__header">
-    <div class="section__num">09</div>
-    <div class="section__title">Telegram и голос</div>
-    <span class="part-tag">видео 9</span>
-  </div>
-  <div class="section__card">
-    <div class="note note--green"><span class="note__icon">🎯</span><span><strong>Что получите в этой части:</strong> главного агента в Telegram: он отвечает на текст, понимает голосовые и отвечает вам голосом.</span></div>
-
+    <div class="note note--info"><span class="note__icon">🧰</span><span><strong>Подготовьте заранее.</strong> Агент попросит это в начале установки. Ключи и токен держите в менеджере паролей и в чат не отправляйте: вы введёте их сами командой со скрытым вводом.</span></div>
     <div class="item" data-key="tg-newbot"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
         <div class="item__text">Создать бота в @BotFather</div>
-        <div class="item__hint">Откройте Telegram и найдите @BotFather. Напишите ему <strong>/newbot</strong>, придумайте имя и username, который заканчивается на «bot». В ответ придёт HTTP API токен, скопируйте и сохраните его.</div>
-        <a href="https://t.me/BotFather" target="_blank" class="item__link tg" onclick="event.stopPropagation()">@BotFather в Telegram</a>
+        <div class="item__hint"><ol class="hint-list"><li>Откройте Telegram и найдите <strong>@BotFather</strong> с синей галочкой.</li><li>Напишите <strong>/newbot</strong>, придумайте имя и адрес, который заканчивается на «bot».</li><li>BotFather пришлёт <strong>токен</strong> — длинную строку с двоеточием. Сохраните его в менеджер паролей.</li></ol>Агенту понадобится только адрес бота (@…). Токен — это ключ от бота: кто его знает, тот управляет ботом.</div>
+        <a href="https://t.me/BotFather" target="_blank" rel="noopener" class="item__link" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v2.69a.75.75 0 0 0 1.5 0V3a.75.75 0 0 0-.75-.75H9a.75.75 0 0 0 0 1.5h2.69L6.22 8.72Z"/><path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z"/></svg> @BotFather в Telegram</a>
       </div>
     </div>
-
-    <div class="note note--alert"><span class="note__icon">⚠️</span><span><strong>Проверьте синюю галочку у @BotFather.</strong> Существуют мошеннические клоны с похожими именами. Они крадут токены и получают доступ к вашему серверу.</span></div>
-
-    <div class="item" data-key="tg-token"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <div class="note note--alert"><span class="note__icon">⚠️</span><span><strong>Проверьте синюю галочку у @BotFather.</strong> Существуют мошеннические клоны с похожими именами. Они крадут токены и получают доступ к вашему боту.</span></div>
+    <div class="item" data-key="tg-id"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
-        <div class="item__text">Вставить токен в панель управления</div>
-        <div class="item__hint">Откройте панель из части 7, найдите раздел с интеграциями и вставьте туда токен от BotFather.</div>
+        <div class="item__text">Узнать свой Telegram ID</div>
+        <div class="item__hint">Откройте <strong>@userinfobot</strong> и нажмите Start. В ответе строка <strong>Id</strong> — это число, например 123456789. По нему бот узнаёт, что хозяин — вы, и отвечает только вам.</div>
+        <a href="https://t.me/userinfobot" target="_blank" rel="noopener" class="item__link" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v2.69a.75.75 0 0 0 1.5 0V3a.75.75 0 0 0-.75-.75H9a.75.75 0 0 0 0 1.5h2.69L6.22 8.72Z"/><path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z"/></svg> @userinfobot в Telegram</a>
       </div>
     </div>
-
-    <div class="item" data-key="tg-pairing"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="item__body">
-        <div class="item__text">Привязать свой аккаунт к боту</div>
-        <div class="item__hint">Так система поймёт, что администратор бота именно вы, а не случайный человек, который его нашёл. Панель выдаст код подтверждения или ссылку: отправьте код своему боту в Telegram либо перейдите по ссылке.</div>
-      </div>
-    </div>
-
-    <div class="item" data-key="tg-test"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="item__body">
-        <div class="item__text">Написать боту первое сообщение</div>
-        <div class="item__hint">Откройте своего бота, нажмите Start и напишите: «Привет, ты на связи?». Ответил — Telegram подключён.</div>
-      </div>
-    </div>
-
-    <div class="note note--info"><span class="note__icon">🎙️</span><span><strong>Теперь голос.</strong> Чтобы бот понимал голосовые, ему нужна модель, которая переводит речь в текст. Берём бесплатную от Groq, её хватает почти всем.</span></div>
-
     <div class="item" data-key="groq-key"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
         <div class="item__text">Получить бесплатный ключ Groq</div>
-        <div class="item__hint">Зарегистрируйтесь, откройте раздел API Keys и нажмите Create API Key. Ключ начинается с <strong>gsk_</strong>, скопируйте и сохраните его.</div>
-        <a href="https://console.groq.com/" target="_blank" class="item__link" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v2.69a.75.75 0 0 0 1.5 0V3a.75.75 0 0 0-.75-.75H9a.75.75 0 0 0 0 1.5h2.69L6.22 8.72Z"/><path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z"/></svg> console.groq.com — регистрация и ключ</a>
+        <div class="item__hint">Groq переводит ваши голосовые в текст, бесплатно.<ol class="hint-list"><li>Зарегистрируйтесь на console.groq.com.</li><li>Откройте <strong>API Keys</strong> → <strong>Create API Key</strong>.</li><li>Ключ начинается с gsk_. Сохраните его в менеджер паролей.</li></ol></div>
+        <a href="https://console.groq.com/keys" target="_blank" rel="noopener" class="item__link" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v2.69a.75.75 0 0 0 1.5 0V3a.75.75 0 0 0-.75-.75H9a.75.75 0 0 0 0 1.5h2.69L6.22 8.72Z"/><path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z"/></svg> console.groq.com — ключи</a>
       </div>
     </div>
-
+    <div class="note note--info"><span class="note__icon">🚀</span><span><strong>Запуск установки.</strong> Откройте новый чат в папке бизнеса, проверьте режим <strong>Full access</strong> и отправьте промпт ниже, вписав IP сервера из части 5.</span></div>
     <div class="cmd-copy">
-      <span class="cmd-copy__text" id="promptVoice">Научи моего бота на my-server голосу, сверяясь со скиллом openclaw-docs:
-1. Распознавание голосовых — через Groq, модель whisper-large-v3. Ключ Groq спроси у меня и сохрани в переменных окружения OpenClaw.
-2. Ответы голосом — через бесплатный Microsoft TTS без ключа, русский голос. Пусть бот отвечает голосом, когда я пишу ему голосом.
-3. Перезапусти шлюз и проверь логи.
-Ключ в ответах не показывай.</span>
-      <button class="btn-copy" onclick="copyBlock('promptVoice',this)">📋 Копировать промпт</button>
+      <span class="cmd-copy__text" id="promptOcInstall">Установи OpenClaw на мой сервер по скиллу openclaw-install. IP сервера: (ВПИШИТЕ IP СЕРВЕРА). Пароль root я введу сам в терминал, когда попросишь. Токен бота и ключ Groq в чат не пиши и у меня не проси: дай команду со скрытым вводом. Я новичок: перед каждым шагом коротко говори, что делаешь и что нужно от меня.</span>
+      <button class="btn-copy" onclick="copyBlock('promptOcInstall',this)">📋 Копировать промпт</button>
     </div>
-
-    <div class="item" data-key="voice-on"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <div class="item" data-key="oc-plan"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
-        <div class="item__text">Включить распознавание и голосовые ответы</div>
-        <div class="item__hint">Отправьте промпт выше в Codex. Он спросит ключ Groq, настроит распознавание и голос бота и перезапустит его.</div>
+        <div class="item__text">Ответить на вопросы агента и одобрить план</div>
+        <div class="item__hint">Codex проверит программы на вашем компьютере и спросит то, чего не хватает: тариф ChatGPT (Plus или Pro), @адрес бота, ваш Telegram ID, почту Gmail и город. Потом покажет план: что поставит, что не даст боту менять самому, какой GitHub-логин возьмёт. Проверьте логин и ответьте «да».</div>
       </div>
     </div>
-
-    <div class="item" data-key="voice-test"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <div class="item" data-key="ssh-key"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
-        <div class="item__text">Записать боту голосовое</div>
-        <div class="item__hint">Зажмите микрофон в чате с ботом и скажите что-нибудь простое, например «Привет, какая сегодня погода?». В ответ бот должен прислать голосовое сообщение.</div>
+        <div class="item__text">Ввести пароль root один раз</div>
+        <div class="item__hint"><ul class="hint-list"><li>Codex даст две команды для терминала: создать ключ для входа на сервер и положить его на сервер.</li><li>Откройте терминал в VS Code: меню <strong>Terminal → New Terminal</strong>. Вставьте команды по очереди.</li><li>На вопрос про <strong>passphrase</strong> дважды нажмите Enter. Потом терминал спросит пароль root: введите его из менеджера паролей. Символы не видны — так и задумано.</li></ul>Готово, когда агент напишет, что вошёл на сервер по ключу. Дальше вход только по ключу: вход по паролю агент отключит, и подобрать пароль к серверу станет невозможно.</div>
       </div>
     </div>
-
-    <details class="spoiler">
-      <summary>Если Groq не справился с голосом</summary>
-      <div class="spoiler__content">
-        <p>Бывает, что распознавание не заработало или разбирает речь плохо. Тогда добавьте платный OpenAI Whisper вторым вариантом, а Groq оставьте основным.</p>
-        <p>Нужен ключ с платформы OpenAI (создаётся под тем же логином, что и ChatGPT) и баланс хотя бы на 10 долларов. Дальше попросите Codex добавить openai с моделью whisper-1 вторым провайдером распознавания и перезапустить шлюз.</p>
-        <p>Если Groq устраивает, этот шаг можно пропустить.</p>
+    <div class="note note--alert"><span class="note__icon">🔐</span><span><strong>.env — сейф для ключей.</strong> Это обычный текстовый файл с именем .env, в котором лежат секреты: токен бота, ключ Groq, Client Secret Google. Каждая строка — имя и значение, например GROQ_API_KEY=gsk_…. Программы берут ключи оттуда, а в настройках и коде стоит только имя ключа.<ul class="hint-list"><li><strong>Почему важно:</strong> ключ, попавший в чат, скриншот, запись экрана или GitHub, считается украденным. С ним чужой человек управляет вашим ботом или тратит ваши деньги.</li><li><strong>Как мы работаем:</strong> ключи и токены прописываем в .env только командой со скрытым вводом в терминале. Агент даёт команду, вы вставляете её и вводите ключ — на экране ничего не видно, агент видит только число записанных байт.</li><li><strong>Никогда:</strong> не вставляйте ключ в чат с агентом, не просите агента «запомнить ключ», не храните ключи в документах и заметках. Только менеджер паролей и .env.</li><li><strong>Файл закрыт:</strong> .env читает только его владелец, и он не попадает в git и на GitHub.</li><li><strong>Ключ утёк</strong> — сразу выпустите новый на сайте сервиса, старый удалите, и попросите агента заменить его в .env той же скрытой командой.</li></ul></span></div>
+    <div class="item" data-key="oc-secrets"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Ввести ключи командой со скрытым вводом</div>
+        <div class="item__hint">Codex даст одну команду. Вставьте её в терминал: она по очереди спросит токен бота и ключ Groq и запишет их в .env на сервере. Ввод не виден на экране, ключи уходят прямо на сервер, а на экране только число байт. Ни Codex, ни запись экрана ключей не увидят.</div>
       </div>
-    </details>
+    </div>
+    <div class="item" data-key="llm-connect"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Войти в ChatGPT одноразовым кодом</div>
+        <div class="item__hint">Codex пришлёт ссылку и короткий код. Откройте ссылку, войдите в аккаунт ChatGPT с подпиской и введите код. Бот будет работать на вашей подписке: отдельно за токены платить не нужно.</div>
+      </div>
+    </div>
+    <div class="note note--info"><span class="note__icon">🧠</span><span><strong>Модель — GPT-6.2 Sol с уровнем размышления high.</strong> Это рабочий выбор для связок: ответы точные, а лимит подписки тратится разумно. Более сильная модель тратит лимит в несколько раз быстрее, поэтому скилл ставит Sol всегда.</span></div>
+    <div class="item" data-key="gh-server"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Войти в GitHub на сервере</div>
+        <div class="item__hint">Боту тоже нужен GitHub: он будет публиковать сайты в вашем аккаунте. Codex пришлёт код для github.com/login/device. Введите его и нажмите <strong>Authorize</strong>. Доступ, как и у вас на компьютере, полный, кроме удаления репозиториев.</div>
+      </div>
+    </div>
+    <div class="item" data-key="oc-live"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Дождаться, пока агент включит бота</div>
+        <div class="item__hint">Дальше Codex работает сам: записывает правила бота, ставит голос, футер с остатком лимита, сторожа и включает Telegram. Около 15 минут.<ul class="hint-list"><li>Не пишите боту, пока агент не скажет: первое сообщение запускает знакомство, а к нему всё должно быть готово.</li><li>Не закрывайте этот чат: в нём же агент перейдёт к Google — это часть 7.</li></ul></div>
+      </div>
+    </div>
+    <div class="note note--warn"><span class="note__icon">🛡️</span><span><strong>Что бот не может.</strong> Менять свои настройки, перезапускаться и обновляться через свои инструменты; прав администратора на сервере у него нет. Терминал у бота есть: он нужен для сайтов и GitHub. Поэтому все изменения настроек делайте через агента на компьютере, а не просьбой к боту.</span></div>
 
   </div>
 </div>
 
-<!-- ====== 10 GOOGLE WORKSPACE MCP ====== -->
-<div class="section" id="part-10">
+<!-- ====== 07 УСТАНОВКА OPENCLAW: GOOGLE WORKSPACE MCP ====== -->
+<div class="section" id="part-7">
   <div class="section__header">
-    <div class="section__num">10</div>
-    <div class="section__title">Google Workspace MCP</div>
-    <span class="part-tag">видео 10</span>
+    <div class="section__num">07</div>
+    <div class="section__title">Установка OpenClaw: Google Workspace MCP</div>
+    <span class="part-tag">видео 7</span>
   </div>
   <div class="section__card">
-    <div class="note note--green"><span class="note__icon">🎯</span><span><strong>Что получите в этой части:</strong> главный агент работает с вашей почтой, календарём, Диском, Документами и Таблицами Google.</span></div>
-    <div class="note note--info"><span class="note__icon">🔌</span><span><strong>Google Workspace MCP</strong> — набор инструментов Google для агента. Он ставится на сервер рядом с OpenClaw.<br>Подключаем по новой схеме Google: личный клиент для ИИ-агента. Настраивать экран согласия и публиковать приложение не нужно.</span></div>
-    <div class="note note--warn"><span class="note__icon">👤</span><span><strong>Все шаги в браузере делайте в том аккаунте Google, с которым будет работать бот.</strong> Агент получит доступ именно к нему.</span></div>
+    <div class="note note--green"><span class="note__icon">🎯</span><span><strong>Что получите в этой части:</strong> главный агент работает с вашей почтой, календарём, Диском, Документами, Таблицами и задачами Google.</span></div>
+    <div class="note note--info"><span class="note__icon">🔌</span><span><strong>Google Workspace MCP</strong> — набор инструментов Google для бота, 111 штук. Codex ставит его на сервер рядом с OpenClaw по скиллу openclaw-install: после части 6 он сам перейдёт к этому шагу.<br>Подключаем по новой быстрой схеме Google: личный клиент для ИИ-агента. Настраивать экран согласия и публиковать приложение не нужно.</span></div>
+    <div class="note note--alert"><span class="note__icon">👤</span><span><strong>Все шаги в браузере делайте в том аккаунте Google, с которым будет работать бот.</strong> Агент получит доступ именно к нему. Сначала проверьте аккаунт в правом верхнем углу страницы.</span></div>
     <div class="item" data-key="gws-client"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
         <div class="item__text">Создать личный клиент Google для агента</div>
-        <div class="item__hint">1. Откройте ссылку ниже → <strong>Select project</strong> → <strong>Create a new project</strong>, имя можно оставить.<br>2. Тип клиента — <strong>Desktop app</strong>. Галочку <strong>Use this client for an AI-powered agent</strong> оставьте.<br>3. Согласитесь с правилами → <strong>Continue</strong>.<br>4. Сохраните <strong>Client ID</strong> и <strong>Client Secret</strong> в менеджер паролей.</div>
-        <a href="https://console.cloud.google.com/auth/overview/personal?apis=ws,wsmcp,tasksmcp&amp;clientType=desktop&amp;isAgent=true" target="_blank" class="item__link" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v2.69a.75.75 0 0 0 1.5 0V3a.75.75 0 0 0-.75-.75H9a.75.75 0 0 0 0 1.5h2.69L6.22 8.72Z"/><path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z"/></svg> console.cloud.google.com — личный клиент</a>
+        <div class="item__hint"><ol class="hint-list"><li>Откройте ссылку ниже → Select project → <strong>Create a new project</strong>, имя можно оставить.</li><li>Тип клиента — <strong>Desktop app</strong>. Галочку <strong>Use this client for an AI-powered agent</strong> оставьте.</li><li>Согласитесь с правилами → <strong>Continue</strong>.</li><li>Client ID и Client Secret не копируйте в чат: введёте их в следующем пункте.</li></ol></div>
+        <a href="https://console.cloud.google.com/auth/overview/personal?apis=ws,wsmcp,tasksmcp&clientType=desktop&isAgent=true" target="_blank" rel="noopener" class="item__link" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v2.69a.75.75 0 0 0 1.5 0V3a.75.75 0 0 0-.75-.75H9a.75.75 0 0 0 0 1.5h2.69L6.22 8.72Z"/><path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z"/></svg> console.cloud.google.com — личный клиент</a>
+      </div>
+    </div>
+    <div class="item" data-key="gws-secrets"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Ввести Client ID и Client Secret скрытой командой</div>
+        <div class="item__hint">Оставьте вкладку с Client ID и Client Secret открытой. Codex даст команду для терминала: вставьте её, она спросит оба значения, ввод не виден, значения уходят прямо на сервер. Потом сделайте два следующих пункта и напишите агенту «готово».</div>
       </div>
     </div>
     <div class="item" data-key="gws-apis"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
         <div class="item__text">Включить сервисы Google одной ссылкой</div>
         <div class="item__hint">Ссылка включает сразу Gmail, Календарь, Диск, Документы, Таблицы, Презентации, Формы, Задачи, Контакты и Apps Script. Выберите проект из прошлого шага и нажмите <strong>Enable</strong>.</div>
-        <a href="https://console.cloud.google.com/flows/enableapi?apiid=gmail.googleapis.com,calendar-json.googleapis.com,drive.googleapis.com,docs.googleapis.com,sheets.googleapis.com,slides.googleapis.com,forms.googleapis.com,tasks.googleapis.com,people.googleapis.com,script.googleapis.com" target="_blank" class="item__link" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v2.69a.75.75 0 0 0 1.5 0V3a.75.75 0 0 0-.75-.75H9a.75.75 0 0 0 0 1.5h2.69L6.22 8.72Z"/><path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z"/></svg> console.cloud.google.com — включить сервисы</a>
+        <a href="https://console.cloud.google.com/flows/enableapi?apiid=gmail.googleapis.com,calendar-json.googleapis.com,drive.googleapis.com,docs.googleapis.com,sheets.googleapis.com,slides.googleapis.com,forms.googleapis.com,tasks.googleapis.com,people.googleapis.com,script.googleapis.com" target="_blank" rel="noopener" class="item__link" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v2.69a.75.75 0 0 0 1.5 0V3a.75.75 0 0 0-.75-.75H9a.75.75 0 0 0 0 1.5h2.69L6.22 8.72Z"/><path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z"/></svg> console.cloud.google.com — включить сервисы</a>
       </div>
     </div>
     <div class="item" data-key="gws-script"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
         <div class="item__text">Разрешить Apps Script</div>
         <div class="item__hint">Откройте настройки Apps Script и включите <strong>Google Apps Script API</strong>. Без этого часть инструментов Google не заработает.</div>
-        <a href="https://script.google.com/home/usersettings" target="_blank" class="item__link" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v2.69a.75.75 0 0 0 1.5 0V3a.75.75 0 0 0-.75-.75H9a.75.75 0 0 0 0 1.5h2.69L6.22 8.72Z"/><path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z"/></svg> script.google.com — настройки</a>
-      </div>
-    </div>
-    <div class="cmd-copy">
-      <span class="cmd-copy__text" id="promptGws">Подключи к OpenClaw на my-server Google Workspace MCP, сверяясь со скиллом openclaw-docs:
-1. Спроси у меня Client ID и Client Secret Google и сохрани их в переменных окружения OpenClaw.
-2. Поставь на сервер workspace-mcp версии 2.1.0 в отдельное окружение Python.
-3. Запусти вход в Google через туннель на порт 8000 и пришли мне ссылку.
-4. Когда я войду, проверь, что доступ сохранился, и закрой временный сервер и туннель.
-5. Добавь workspace-mcp в OpenClaw как MCP-сервер, перезапусти шлюз и проверь, что бот видит инструменты Google.
-Ключи в ответах и в конфиге открытым текстом не показывай.</span>
-      <button class="btn-copy" onclick="copyBlock('promptGws',this)">📋 Копировать промпт</button>
-    </div>
-    <div class="item" data-key="gws-install"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="item__body">
-        <div class="item__text">Подключить Google к агенту промптом</div>
-        <div class="item__hint">Отправьте промпт выше в Codex. Он спросит Client ID и Client Secret, поставит сервис на сервер и пришлёт ссылку для входа в Google.</div>
+        <a href="https://script.google.com/home/usersettings" target="_blank" rel="noopener" class="item__link" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v2.69a.75.75 0 0 0 1.5 0V3a.75.75 0 0 0-.75-.75H9a.75.75 0 0 0 0 1.5h2.69L6.22 8.72Z"/><path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z"/></svg> script.google.com — настройки</a>
       </div>
     </div>
     <div class="item" data-key="gws-consent"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
         <div class="item__text">Разрешить доступ в Google</div>
-        <div class="item__hint">Откройте ссылку от агента в этом же браузере. Google напишет <strong>Google hasn't verified this app</strong> — для личного клиента это нормально: <strong>Advanced</strong> → перейти дальше.<br>На экране доступов отметьте <strong>Select all</strong>: без этого Диск будет только на чтение. Пока открыт этот экран, не просите вторую ссылку — она отменит первую.</div>
+        <div class="item__hint"><ul class="hint-list"><li>Codex пришлёт ссылку для входа. Откройте её в том же браузере и войдите в нужный аккаунт.</li><li><strong>Google hasn’t verified this app</strong> — для личного клиента это нормально: Advanced → перейти дальше.</li><li>На экране доступов отметьте <strong>Select all</strong>: без этого Диск будет только на чтение.</li><li>Пока открыт этот экран, не просите вторую ссылку: она отменит первую.</li></ul>Codex даст команду для второго терминала: нажмите + в панели терминала и выполните её <strong>до</strong> открытия ссылки, держите терминал открытым до конца шага. Браузер покажет сообщение об успехе — напишите агенту «готово». Адрес последней страницы в чат не копируйте. Готово, когда Codex напишет, что подключил инструменты Google к боту и пора знакомиться с ботом.</div>
       </div>
     </div>
-    <div class="item" data-key="gws-test"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="item__body">
-        <div class="item__text">Проверить Google в Telegram</div>
-        <div class="item__hint">Спросите бота: «Какие у меня встречи завтра?» или «Найди последнее письмо от Google». Ответил данными из вашего аккаунта — Google подключён.</div>
-      </div>
-    </div>
+
   </div>
 </div>
 
-<!-- ====== 11 ФИНАЛЬНАЯ ПРОВЕРКА ====== -->
-<div class="section" id="part-11">
+<!-- ====== 08 ВСЁ РАБОТАЕТ ====== -->
+<div class="section" id="part-8">
   <div class="section__header">
-    <div class="section__num">11</div>
+    <div class="section__num">08</div>
     <div class="section__title">Всё работает?</div>
-    <span class="part-tag">видео 11</span>
+    <span class="part-tag">видео 8</span>
   </div>
   <div class="section__card">
-    <div class="note note--green"><span class="note__icon">🎯</span><span><strong>Что получите в этой части:</strong> уверенность, что контур собран целиком и готов к связкам, плюс понимание, что делать, когда бот замолчал.</span></div>
-
-    <div class="note note--info"><span class="note__icon">🤝</span><span><strong>Самый простой способ починки.</strong> Не помните команду или что-то сломалось: опишите проблему словами в Codex. У него стоит скилл openclaw-docs с полной документацией, он сам подберёт команду, подключится к серверу и починит.<br>Таблица ниже нужна тем, кто хочет разобраться руками.</span></div>
-
+    <div class="note note--green"><span class="note__icon">🎯</span><span><strong>Что получите в этой части:</strong> бот знает вас, отвечает голосом и ставит напоминания, а вы знаете, что делать, если он замолчит.</span></div>
+    <div class="note note--info"><span class="note__icon">👋</span><span><strong>Знакомство с ботом.</strong> Пока вы его не прошли, бот не знает, кто вы и как к вам обращаться. Агент на компьютере подскажет, когда начинать.</span></div>
+    <div class="item" data-key="oc-onboard"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Пройти знакомство с ботом в Telegram</div>
+        <div class="item__hint"><ol class="hint-list"><li>Когда агент скажет, откройте своего бота и нажмите <strong>Start</strong>.</li><li>Бот задаст вопросы: как вас зовут, чем занимаетесь, как к вам обращаться, как назвать его самого. Отвечайте обычными словами, можно голосом.</li><li>Бот подтвердит, что всё записал (около 10 минут). Вернитесь в VS Code и напишите агенту «знакомство пройдено».</li></ol></div>
+      </div>
+    </div>
+    <div class="item" data-key="alert-test"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Получить тестовую тревогу</div>
+        <div class="item__hint">Codex отправит от имени сторожа тестовое сообщение в ваш Telegram. Пришло — напишите агенту «пришла»: теперь вы точно узнаете, если бот однажды замолчит.</div>
+      </div>
+    </div>
+    <div class="item" data-key="voice-test"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Проверить голос и календарь</div>
+        <div class="item__hint"><ul class="hint-list"><li>Зажмите микрофон и скажите: «Что у меня в календаре на завтра?».</li><li>Бот должен ответить голосовым, и ответ должен совпасть с вашим календарём Google.</li><li>Внизу текстовых ответов бота — футер с остатком лимита подписки.</li></ul></div>
+      </div>
+    </div>
+    <div class="item" data-key="reminder-test"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Проверить напоминания и часовой пояс</div>
+        <div class="item__hint"><ul class="hint-list"><li>Напишите боту: «Напомни через 3 минуты выпить воды, а завтра в 10 утра — проверить почту».</li><li>Первое напоминание должно прийти через 3 минуты.</li><li>Спросите агента в VS Code, на какое местное время назначено второе: должно быть 10:00 по вашему времени.</li></ul></div>
+      </div>
+    </div>
+    <div class="item" data-key="oc-checklist"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Дождаться итогового чек-листа от агента</div>
+        <div class="item__hint">Codex прогонит на сервере итоговый чек-лист, удалит с сервера временные файлы установки и пришлёт короткое резюме: что стоит, что проверено и что делать, если бот замолчит.</div>
+      </div>
+    </div>
+    <div class="note note--info"><span class="note__icon">🤝</span><span><strong>Если бот замолчал или ведёт себя странно</strong>, не лезьте на сервер руками. Откройте в VS Code ту же папку бизнеса, что в части 6, начните новый чат и отправьте промпт ниже: у Codex есть скиллы openclaw-install и openclaw-docs, он сам подключится к серверу, найдёт причину и починит.</span></div>
+    <div class="cmd-copy">
+      <span class="cmd-copy__text" id="promptOcFix">Мой бот OpenClaw (ОПИШИТЕ, ЧТО ПРОИСХОДИТ: молчит, отвечает с ошибкой, не понимает голосовые). Сервер и история установки — в папке openclaw-bot: начни с openclaw-bot/JOURNAL.md. Проверь по скиллу openclaw-install и документации openclaw-docs: статус шлюза, логи, лимиты подписки. Найди причину, объясни простыми словами и почини. Пароли, ключи и полные логи в чат не выводи. Настройки бота меняй только после моего «да».</span>
+      <button class="btn-copy" onclick="copyBlock('promptOcFix',this)">📋 Копировать промпт</button>
+    </div>
     <div class="item" data-key="diag-commands"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
-        <div class="item__text">Посмотреть команды диагностики</div>
-        <div class="item__hint">Выполняются на сервере, сначала подключитесь к нему командой ssh my-server.
-          <table class="os-table">
-            <tr><th>Команда</th><th>Что делает</th></tr>
-            <tr><td>openclaw doctor --fix</td><td>Проверяет настройки и чинит частые проблемы. Запускать первой</td></tr>
-            <tr><td>openclaw status</td><td>Общий статус: что включено, какие модели подключены</td></tr>
-            <tr><td>openclaw logs --follow</td><td>Что бот делает прямо сейчас и где ошибка. Выход по Ctrl+C</td></tr>
-            <tr><td>openclaw models status</td><td>Какие модели авторизованы и сколько осталось лимитов</td></tr>
-            <tr><td>openclaw gateway restart</td><td>Перезапуск. Помогает, когда бот завис или молчит</td></tr>
-            <tr><td>openclaw health</td><td>Быстрая проверка, жив ли бот прямо сейчас</td></tr>
-          </table>
-        </div>
+        <div class="item__text">Сохранить промпт для починки</div>
+        <div class="item__hint">Сохраните промпт выше в заметки: он понадобится, если бот замолчит. Обычно помогает за пару минут. Частые причины:<ul class="hint-list"><li><strong>Кончился лимит подписки ChatGPT</strong> — футер под ответами показывает остаток; дождитесь обновления.</li><li><strong>Слетел вход в ChatGPT</strong> — агент пришлёт новый код, войдите заново.</li><li><strong>Сервер перезагрузился или не оплачен</strong> — проверьте панель хостинга.</li></ul></div>
+      </div>
+    </div>
+    <div class="note note--info"><span class="note__icon">🏁</span><span><strong>Финальная проверка контура.</strong> Отметьте пункты ниже. Если все зелёные, инфраструктура готова и к связкам можно приступать.</span></div>
+    <div class="item" data-key="final-1"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Редактор открывается, Codex отвечает</div>
+      </div>
+    </div>
+    <div class="item" data-key="final-2"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Папка VIBE CODING создана, проект открыт из неё</div>
+      </div>
+    </div>
+    <div class="item" data-key="final-3"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Node.js и Codex CLI стоят, DCG установлен и проверен</div>
+      </div>
+    </div>
+    <div class="item" data-key="final-4"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Общий AGENTS.md установлен (часть 3)</div>
+      </div>
+    </div>
+    <div class="item" data-key="final-5"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Скиллы стоят: четыре скилла интенсива, Superpowers, frontend-design, openclaw-install и openclaw-docs</div>
+      </div>
+    </div>
+    <div class="item" data-key="final-6"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">GitHub подключён, сайт ai-automation открывается, Playwright подключён</div>
+      </div>
+    </div>
+    <div class="item" data-key="final-7"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Сервер куплен, система Ubuntu 24.04, вход только по ключу</div>
+      </div>
+    </div>
+    <div class="item" data-key="final-8"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">OpenClaw установлен, подписка ChatGPT подключена</div>
+      </div>
+    </div>
+    <div class="item" data-key="final-9"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Бот прошёл знакомство, понимает текст и голосовые и отвечает голосом</div>
+      </div>
+    </div>
+    <div class="item" data-key="final-10"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Google Workspace подключён, бот видит почту и календарь</div>
+      </div>
+    </div>
+    <div class="item" data-key="final-11"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Агент прислал итоговый чек-лист: все пункты зелёные</div>
       </div>
     </div>
 
-    <div class="note note--warn"><span class="note__icon">🔧</span><span><strong>Бот молчит.</strong> Выполните по порядку: ssh my-server, затем openclaw doctor --fix, затем openclaw gateway restart, в конце openclaw status. Это лечит большинство случаев. Не помогло — опишите проблему в Codex и пришлите ему то, что показал status.</span></div>
-
-    <div class="note note--info"><span class="note__icon">🏁</span><span><strong>Финальная проверка контура.</strong> Отметьте пункты ниже. Если все зелёные, инфраструктура готова и к связкам можно приступать.</span></div>
-
-    <div class="item" data-key="final-1"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="item__body"><div class="item__text">Редактор открывается, Codex отвечает</div></div>
-    </div>
-    <div class="item" data-key="final-2"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="item__body"><div class="item__text">Папка VIBE CODING создана, проект открыт из неё</div></div>
-    </div>
-    <div class="item" data-key="final-3"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="item__body"><div class="item__text">Node.js и Codex CLI стоят, DCG установлен и проверен</div></div>
-    </div>
-    <div class="item" data-key="final-4"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="item__body"><div class="item__text">AGENTS.md лежит в папке проекта</div></div>
-    </div>
-    <div class="item" data-key="final-5"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="item__body"><div class="item__text">GitHub подключён, Playwright подключён, Superpowers стоит</div></div>
-    </div>
-    <div class="item" data-key="final-6"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="item__body"><div class="item__text">Сервер куплен, система Ubuntu 24.04</div></div>
-    </div>
-    <div class="item" data-key="final-7"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="item__body"><div class="item__text">Вход на сервер работает без пароля</div></div>
-    </div>
-    <div class="item" data-key="final-8"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="item__body"><div class="item__text">OpenClaw установлен, панель открывается</div></div>
-    </div>
-    <div class="item" data-key="final-9"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="item__body"><div class="item__text">Подписка ChatGPT подключена, бот отвечает</div></div>
-    </div>
-    <div class="item" data-key="final-10"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="item__body"><div class="item__text">Telegram-бот понимает текст и голосовые и отвечает голосом</div></div>
-    </div>
-    <div class="item" data-key="final-11"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="item__body"><div class="item__text">Google Workspace подключён, бот видит почту и календарь</div></div>
-    </div>
   </div>
 </div>
 
