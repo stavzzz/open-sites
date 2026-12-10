@@ -213,8 +213,8 @@
   .code-block .btn-copy{margin-top:12px;}
   @media (max-width:480px){ .part-tag{display:none;} .cmd-copy{margin:12px 16px;} .code-block{margin:12px 16px;padding:14px 16px;} }
 </style>
-<link rel="stylesheet" href="../../assets/intensiv/setup-extras.css?v=20261210d">
-<script src="../../assets/intensiv/setup-extras.js?v=20261210d" defer></script>
+<link rel="stylesheet" href="../../assets/intensiv/setup-extras.css?v=20261210e">
+<script src="../../assets/intensiv/setup-extras.js?v=20261210e" defer></script>
 
 
 <body>
@@ -998,58 +998,32 @@ gh auth login --hostname github.com --git-protocol https --web --scopes "repo,wo
   </div>
   <div class="section__card">
     <div class="note note--green"><span class="note__icon">🎯</span><span><strong>Что получите в этой части:</strong> сервер под OpenClaw, его IP-адрес и пароль. Это ваш первый и единственный сервер в интенсиве: на нём дальше будут работать все ваши боты.</span></div>
-
     <div class="note note--alert"><span class="note__icon">🚫</span><span><strong>Сервер не должен принадлежать российской компании.</strong> Дело не в том, где физически стоит железо: IP у вас будет зарубежный. Дело в том, чьей компании принадлежат стойки и этот IP.<br>Российские хостеры (Aeza, Timeweb, Reg.ru и подобные) сдают зарубежные локации, но владелец — российское юрлицо, и его диапазоны IP известны. OpenAI, Anthropic и Google такие диапазоны часто режут по гео или блокируют.<br>Итог: модели то работают, то нет, бот молчит, а причину не видно.</span></div>
-
     <div class="item" data-key="vps-provider"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
         <div class="item__text">Выбрать зарубежного провайдера</div>
-        <div class="item__hint">
-          <table class="os-table">
-            <tr><th>Провайдер</th><th>Тариф под наши параметры</th><th>Цена/мес</th></tr>
-            <tr><td><a href="https://www.netcup.com/en/server/vps" target="_blank" rel="noopener">netcup ⭐</a><br><span class="cell-note">Лучшая цена под наши параметры, есть сервер в США</span></td><td>VPS 1000 G12: 4 ядра, 8 ГБ, 128 ГБ</td><td>≈ €15–17 при оплате за год</td></tr>
-            <tr><td><a href="https://www.hetzner.com/cloud/" target="_blank" rel="noopener">Hetzner</a><br><span class="cell-note">Надёжный, но под наши параметры в 2 раза дороже netcup</span></td><td>CPX32: 4 ядра, 8 ГБ, 160 ГБ</td><td>≈ €30–36 в Европе, ≈ €63 в США</td></tr>
-            <tr><td><a href="https://www.digitalocean.com/pricing/droplets" target="_blank" rel="noopener">DigitalOcean</a><br><span class="cell-note">Самый понятный сайт для новичка</span></td><td>Basic 8 ГБ: 4 ядра, 160 ГБ</td><td>$48</td></tr>
-            <tr><td><a href="https://www.vultr.com/pricing/" target="_blank" rel="noopener">Vultr</a><br><span class="cell-note">Серверы во многих городах США. Объём диска проверьте при заказе</span></td><td>Cloud Compute 4 ядра, 8 ГБ</td><td>≈ $40</td></tr>
-            <tr><td><a href="https://www.linode.com/pricing/" target="_blank" rel="noopener">Linode</a><br><span class="cell-note">Крупный надёжный провайдер</span></td><td>Shared 8 ГБ: 4 ядра, 160 ГБ</td><td>$48</td></tr>
-          </table>
-          Цены — за тариф под наши параметры, сняты с сайтов провайдеров 10 декабря 2026, без учёта налога. Они меняются: смотрите итог на странице заказа. Новичку проще всего netcup: дешевле всех и есть сервер в США. Месячная оплата у netcup дороже годовой.
-        </div>
+        <div class="item__hint">Пять проверенных зарубежных провайдеров. Цена — за тариф под наши параметры из следующего пункта.<ul class="price-list"><li><a href="https://www.netcup.com/en/server/vps" target="_blank" rel="noopener" class="price-name">netcup ⭐</a> <span class="price-tag">≈ €15–17 / мес</span><span class="price-plan">VPS 1000 G12: 4 ядра, 8 ГБ, 128 ГБ. Цена при оплате за год</span><span class="price-why">Лучшая цена, есть сервер в США</span></li><li><a href="https://www.hetzner.com/cloud/" target="_blank" rel="noopener" class="price-name">Hetzner</a> <span class="price-tag">≈ €30–36 / мес</span><span class="price-plan">CPX32: 4 ядра, 8 ГБ, 160 ГБ. Цена в Европе, в США ≈ €63</span><span class="price-why">Надёжный, но вдвое дороже netcup</span></li><li><a href="https://www.digitalocean.com/pricing/droplets" target="_blank" rel="noopener" class="price-name">DigitalOcean</a> <span class="price-tag">$48 / мес</span><span class="price-plan">Basic 8 ГБ: 4 ядра, 160 ГБ</span><span class="price-why">Самый понятный сайт для новичка</span></li><li><a href="https://www.vultr.com/pricing/" target="_blank" rel="noopener" class="price-name">Vultr</a> <span class="price-tag">≈ $40 / мес</span><span class="price-plan">Cloud Compute: 4 ядра, 8 ГБ. Объём диска проверьте при заказе</span><span class="price-why">Серверы во многих городах США</span></li><li><a href="https://www.linode.com/pricing/" target="_blank" rel="noopener" class="price-name">Linode</a> <span class="price-tag">$48 / мес</span><span class="price-plan">Shared 8 ГБ: 4 ядра, 160 ГБ</span><span class="price-why">Крупный надёжный провайдер</span></li></ul>Новичку проще всего <strong>netcup</strong>: дешевле всех и есть сервер в США.</div>
       </div>
     </div>
-
+    <div class="note note--info"><span class="note__icon">💶</span><span><strong>Цены на тарифы.</strong><ul class="hint-list"><li>Сняты с сайтов провайдеров 10 декабря 2026, без учёта налога.</li><li>Цены меняются: точную сумму смотрите на странице заказа перед оплатой.</li><li>У netcup оплата помесячно дороже, чем за год сразу.</li><li>У Hetzner тот же сервер в США стоит вдвое дороже, чем в Европе.</li></ul></span></div>
     <div class="note note--info"><span class="note__icon">📞</span><span><strong>netcup при регистрации просит телефон, но SMS не приходит.</strong> Зарубежный номер для покупки сервера не нужен.</span></div>
-
     <div class="item" data-key="vps-order"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
         <div class="item__text">Заказать сервер с нужными параметрами</div>
-        <div class="item__hint">Меньше брать нельзя: на 2 ядрах и 4 ГБ агент тормозит и падает. Больше — можно.
-          <table class="os-table">
-            <tr><th>Параметр</th><th>Минимум</th></tr>
-            <tr><td>Процессор</td><td>4 ядра</td></tr>
-            <tr><td>Память</td><td>8 ГБ</td></tr>
-            <tr><td>Диск</td><td>120 ГБ NVMe</td></tr>
-            <tr><td>Система</td><td>Ubuntu 24.04</td></tr>
-            <tr><td>Цена</td><td>от ≈ €15 (netcup) до ≈ $50 в месяц у других провайдеров</td></tr>
-          </table>
-          Локация — США или Европа. Ближе к вам — меньше задержка.
-        </div>
+        <div class="item__hint">Меньше брать нельзя: на 2 ядрах и 4 ГБ агент тормозит и падает. Больше — можно.<table class="os-table"><tr><th>Параметр</th><th>Минимум</th></tr><tr><td>Процессор</td><td>4 ядра</td></tr><tr><td>Память</td><td>8 ГБ</td></tr><tr><td>Диск</td><td>120 ГБ NVMe</td></tr><tr><td>Система</td><td>Ubuntu 24.04</td></tr><tr><td>Цена</td><td>от ≈ €15 (netcup) до ≈ $50 в месяц у других провайдеров</td></tr></table>Локация — США или Европа. Ближе к вам — меньше задержка.</div>
       </div>
     </div>
-
     <div class="note note--warn"><span class="note__icon">⚠️</span><span><strong>Про 2 ядра и 4 ГБ.</strong> Формально на таком сервере запуститься можно, и кто-то так делает — но на свой страх и риск. К концу интенсива на сервере работают шесть связок одновременно: агент начнёт тормозить, а боты — падать без понятной причины. Лучше не экономить на этом шаге.</span></div>
-
     <div class="item" data-key="vps-pay"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
-        <div class="item__text">Оплатить сервер картой из подготовки</div>
-        <div class="item__hint">Той же виртуальной картой, которой оплачивали подписки. Списание будет каждый месяц, пока сервер работает.</div>
+        <div class="item__text">Оплатить сервер зарубежной картой</div>
+        <div class="item__hint">Российские карты зарубежные хостинги не принимают. Подойдёт один из двух вариантов:<ul class="hint-list"><li><strong>Виртуальная зарубежная карта из подготовки</strong> — та же, которой вы оплачивали подписки. При оплате укажите платёжный адрес (billing address), сохранённый для этой карты, буква в букву: с другим адресом банк отклонит платёж.</li><li><strong>Своя личная зарубежная карта</strong>, если она у вас есть. Адрес — тот, что указан в банке.</li></ul>Списание будет каждый месяц (или раз в год, если оплатили год), пока сервер работает. Держите на карте запас на 2–3 месяца: не прошло списание — хостинг остановит сервер, и боты замолчат.</div>
       </div>
     </div>
-
     <div class="item" data-key="vps-credentials"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
-        <div class="item__text">Сохранить IP-адрес и root-пароль</div>
-        <div class="item__hint">После активации хостинг покажет IP и пароль root. Скопируйте их в менеджер паролей: они понадобятся на каждом следующем шаге.</div>
+        <div class="item__text">Сохранить IP-адрес, логин root и пароль</div>
+        <div class="item__hint">После активации хостинг покажет три вещи в личном кабинете или пришлёт их на почту:<ul class="hint-list"><li><strong>IP-адрес</strong> — адрес сервера в интернете, четыре числа через точки, например 203.0.113.25. По нему ваш компьютер находит сервер.</li><li><strong>root</strong> — главный пользователь сервера, администратор: ему можно всё, в том числе удалить всё.</li><li><strong>Пароль root</strong> — ключ от сервера. Кто его знает, тот входит на сервер как администратор.</li></ul><strong>Почему это важно.</strong> IP и пароль вместе — полный доступ к серверу. С ними чужой человек удалит ваших ботов, прочитает их переписку и ключи, запустит на сервере что угодно от вашего имени.<ul class="hint-list"><li>Сохраните все три в менеджер паролей: Bitwarden, 1Password или Связку ключей.</li><li>Никому не давайте и не показывайте пароль: ни в чате потока, ни «поддержке» в Telegram, ни на скриншоте или записи экрана.</li><li>Не вставляйте пароль в чат с агентом. В части 6 вы введёте его один раз в терминал, а потом вход по паролю отключим.</li><li>Пароль мог утечь — сразу смените его в панели хостинга.</li></ul></div>
       </div>
     </div>
 

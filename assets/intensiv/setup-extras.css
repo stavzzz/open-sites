@@ -135,5 +135,13 @@ html.is-jumping .reveal { transition: none !important; }
 /* Long unbroken strings in prompts (gh scopes) wrap instead of widening the box */
 .cmd-copy__text { overflow-wrap: anywhere; min-width: 0; }
 
-/* Second line under a table cell (provider notes in part 5) */
-.os-table .cell-note { color: var(--text-secondary); font-size: 14px; line-height: 1.45; }
+/* Provider price cards in part 5: coloured bullet, price pill, plan and why on their own lines */
+.price-list { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 8px; }
+.price-list li { position: relative; padding: 10px 14px 10px 32px; border: 1px solid var(--border); border-radius: 10px; background: rgba(255,255,255,.02); }
+.price-list li::before { content: ''; position: absolute; left: 13px; top: 19px; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+.price-name { color: var(--accent-glow); font-weight: 700; text-decoration: none; }
+.price-name:hover { text-decoration: underline; }
+.price-tag { display: inline-block; margin-left: 8px; padding: 1px 10px; border-radius: 100px; background: rgba(52,211,153,.14); color: var(--green-glow); font: 600 14px/1.6 'JetBrains Mono', monospace; white-space: nowrap; }
+.price-plan, .price-why { display: block; }
+.price-plan { margin-top: 4px; color: var(--text-primary); font-size: 15px; line-height: 1.45; }
+.price-why { color: var(--text-secondary); font-size: 14px; line-height: 1.45; }
