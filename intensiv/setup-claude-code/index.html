@@ -878,7 +878,7 @@ Base rules for every project. Project-specific rules live in each project's own 
     <span class="part-tag">видео 4</span>
   </div>
   <div class="section__card">
-    <div class="note note--green"><span class="note__icon">🎯</span><span><strong>Что получите в этой части:</strong> понимание контекста и того, когда начинать новую сессию, четыре скилла интенсива и набор Superpowers, GitHub, подключённый к агенту через вход в браузере, и браузер Playwright для агента.</span></div>
+    <div class="note note--green"><span class="note__icon">🎯</span><span><strong>Что получите в этой части:</strong> понимание контекста и того, когда начинать новую сессию, четыре скилла интенсива, набор Superpowers и скилл дизайна frontend-design, GitHub, подключённый к агенту через вход в браузере, ваш первый сайт на GitHub Pages и браузер Playwright для агента.</span></div>
     <div class="note note--info"><span class="note__icon">🧠</span><span><strong>Контекст</strong> — память диалога: всё, что Claude держит в голове в этой сессии. Ваши сообщения и его ответы, прочитанные файлы, CLAUDE.md, инструкции скиллов и подключённых сервисов. Её размер называют <strong>окном контекста</strong>, и оно ограничено.</span></div>
     <div class="item" data-key="context-watch"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
@@ -937,6 +937,21 @@ Base rules for every project. Project-specific rules live in each project's own 
 5. Напомни мне начать новую сессию: плагин подхватится в ней.</span>
       <button class="btn-copy" onclick="copyBlock('promptSp',this)">📋 Копировать промпт</button>
     </div>
+    <div class="item" data-key="skill-frontend"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Установить скилл frontend-design от Anthropic</div>
+        <div class="item__hint"><strong>frontend-design</strong> — официальный скилл Anthropic для дизайна сайтов и страниц. С ним агент не собирает шаблонную страницу «как у всех», а выбирает стиль под задачу: шрифты, цвета, сетку, анимацию. Срабатывает сам, когда вы просите сделать сайт или страницу. Отправьте промпт ниже. Скилл понадобится через два пункта, когда агент сделает вам сайт.</div>
+        <a href="https://github.com/anthropics/skills/tree/main/skills/frontend-design" target="_blank" rel="noopener" class="item__link" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v2.69a.75.75 0 0 0 1.5 0V3a.75.75 0 0 0-.75-.75H9a.75.75 0 0 0 0 1.5h2.69L6.22 8.72Z"/><path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z"/></svg> github.com/anthropics/skills — frontend-design</a>
+      </div>
+    </div>
+    <div class="cmd-copy">
+      <span class="cmd-copy__text" id="promptFd">Установи официальный скилл frontend-design от Anthropic. Я новичок: перед каждым шагом одной фразой скажи, что делаешь.
+1. Команда claude должна быть установлена в пункте про Superpowers. Нет её — установи так же, как там.
+2. Выполни claude plugin install frontend-design@claude-plugins-official.
+3. Проверь claude plugin list: frontend-design должен быть в списке и включён.
+4. Напомни мне начать новую сессию.</span>
+      <button class="btn-copy" onclick="copyBlock('promptFd',this)">📋 Копировать промпт</button>
+    </div>
     <div class="note note--info"><span class="note__icon">🐙</span><span><strong>GitHub</strong> — облако для проектов и кода. Оттуда вы будете забирать готовый код каждой связки, туда Claude будет сохранять ваши проекты и публиковать сайты.</span></div>
     <div class="item" data-key="gh-account"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
@@ -954,7 +969,7 @@ Base rules for every project. Project-specific rules live in each project's own 
     <div class="item" data-key="gh-login"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="item__body">
         <div class="item__text">Подключить GitHub к Claude через браузер</div>
-        <div class="item__hint">Claude будет работать с GitHub через официальную программу <strong>GitHub CLI</strong> (команда gh). Вход — через браузер, как на сайте: пароли и ключи никуда копировать не нужно. Доступ полный, кроме удаления репозиториев: удалить репозиторий целиком агент не сможет.<ol class="hint-list"><li>Отправьте промпт ниже. Claude установит GitHub CLI и даст команду для входа.</li><li>Откройте терминал в VS Code: меню <strong>Terminal → New Terminal</strong>.</li><li>Вставьте команду и нажмите Enter. На вопрос <strong>Authenticate Git with your GitHub credentials?</strong> нажмите Enter (Yes).</li><li>Терминал покажет одноразовый код из 8 символов. Нажмите Enter: откроется браузер. Введите код и нажмите <strong>Authorize</strong>.</li><li>Вернитесь в чат и напишите «готово»: Claude проверит вход и покажет ваш логин на GitHub.</li></ol>На Windows терминал пишет, что gh не найден, — закройте VS Code целиком и откройте снова.</div>
+        <div class="item__hint">Claude будет работать с GitHub через официальную программу <strong>GitHub CLI</strong> (команда gh). Вход — через браузер, как на сайте: пароли и ключи никуда копировать не нужно. Доступ полный, кроме удаления репозиториев: удалить репозиторий целиком агент не сможет.<ol class="hint-list"><li>Отправьте промпт ниже. Claude установит GitHub CLI и даст команду для входа.</li><li>Откройте терминал в VS Code: меню <strong>Terminal → New Terminal</strong>.</li><li>Вставьте команду и нажмите Enter. На вопрос <strong>Authenticate Git with your GitHub credentials?</strong> нажмите Enter (Yes).</li><li>Терминал покажет одноразовый код из 8 символов. Нажмите Enter: откроется браузер. Введите код и нажмите <strong>Authorize</strong>.</li><li>Вернитесь в чат и напишите «готово»: Claude проверит вход, покажет ваш логин на GitHub и перейдёт к сайту из следующего пункта.</li></ol>На Windows терминал пишет, что gh не найден, — закройте VS Code целиком и откройте снова.</div>
       </div>
     </div>
     <div class="cmd-copy">
@@ -965,8 +980,17 @@ gh auth login --hostname github.com --git-protocol https --web --scopes "repo,wo
 Это полный доступ, кроме delete_repo: удалять репозитории ты не сможешь.
 3. Когда я напишу «готово», выполни gh auth status и gh api user --jq .login. Покажи мой логин и список выданных прав (scopes), проверь, что delete_repo среди них нет.
 4. Выполни gh auth setup-git, чтобы git тоже работал с GitHub через этот вход.
+5. Сделай мне первый сайт. Создай публичный репозиторий ai-automation в моём аккаунте.
+6. Через скилл frontend-design сделай в нём одностраничный сайт про мой бизнес: что в нём можно автоматизировать с помощью ИИ — 5–7 идей, для каждой: какая рутина уходит, что делает агент, сколько времени экономит. Факты о бизнесе бери из PROJECT.md в папке «1. Мой бизнес» (или «1. Моя работа»), ничего не выдумывай. Сайт публичный: не публикуй клиентов, цены, финансы, контакты и всё, что помечено как конфиденциальное. Покажи мне план сайта и дождись моего одобрения.
+7. После одобрения залей сайт в ветку main, включи для репозитория GitHub Pages (ветка main, корень), дождись публикации и проверь, что адрес https://МОЙ_ЛОГИН.github.io/ai-automation/ открывается (код 200). Дай мне ссылку.
 Токен из gh никогда не показывай и никуда не копируй.</span>
       <button class="btn-copy" onclick="copyBlock('promptGh',this)">📋 Копировать промпт</button>
+    </div>
+    <div class="item" data-key="gh-site"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="item__body">
+        <div class="item__text">Получить свой сайт на GitHub Pages</div>
+        <div class="item__hint">Это продолжение промпта выше: после входа Claude создаёт публичный репозиторий ai-automation, включает GitHub Pages и через скилл frontend-design делает одностраничный сайт про ваш бизнес — что в нём можно автоматизировать с помощью ИИ.<ul class="hint-list"><li>Факты Claude берёт из PROJECT.md из части 3, поэтому сайт про ваш бизнес, а не шаблон.</li><li>Сайт виден всем: клиенты, цены, финансы и контакты на него не попадут — это записано в промпте.</li><li>Сначала Claude покажет план сайта. Поправьте или одобрите.</li></ul>Готово, когда по ссылке вида <strong>https://ваш-логин.github.io/ai-automation/</strong> открывается ваш сайт. GitHub публикует сайт до 10 минут: если ссылка пока не открывается, подождите.</div>
+      </div>
     </div>
     <div class="note note--info"><span class="note__icon">🔌</span><span><strong>MCP</strong> — способ подключить к Claude внешние сервисы: браузер, таблицы, почту. Подключили — и агент умеет с ними работать. Первым подключаем <strong>Playwright</strong>: он даёт агенту браузер.</span></div>
     <div class="item" data-key="mcp-playwright"><div class="item__check"><input type="checkbox"><span class="cm"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
