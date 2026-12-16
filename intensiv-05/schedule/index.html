@@ -27,6 +27,9 @@
     --amber: #fbbf24;
     --amber-glow: #fcd34d;
     --amber-soft: rgba(251, 191, 36, 0.1);
+    --orange: #f97316;
+    --orange-glow: #fdba74;
+    --orange-soft: rgba(249, 115, 22, 0.14);
     --radius: 14px;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -82,6 +85,7 @@
   .legend__dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
   .legend__dot--video { background: var(--accent); }
   .legend__dot--meet { background: var(--green); }
+  .legend__dot--workshop { background: var(--orange); }
   .module { margin-bottom: 32px; }
   .module__header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
   .module__num {
@@ -107,6 +111,8 @@
   .event__indicator { width: 4px; min-height: 36px; border-radius: 4px; flex-shrink: 0; align-self: stretch; }
   .event__indicator--video { background: var(--accent); }
   .event__indicator--meet { background: var(--green); }
+  .event__indicator--workshop { background: var(--orange); }
+  .event__indicator--vip { background: var(--amber); }
   .event__date { flex-shrink: 0; width: 52px; text-align: center; }
   .event__day-num { font-family: 'JetBrains Mono', monospace; font-size:25px; font-weight: 700; line-height: 1.1; }
   .event__day-name { font-family: 'JetBrains Mono', monospace; font-size:14px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
@@ -128,6 +134,7 @@
   }
   .event__tag--video { color: var(--accent-glow); background: var(--accent-soft); }
   .event__tag--meet { color: var(--green-glow); background: var(--green-soft); }
+  .event__tag--workshop { color: var(--orange-glow); background: var(--orange-soft); }
   .summary {
     background: var(--bg-card); border: 1px solid var(--border);
     border-radius: var(--radius); padding: 24px; margin-bottom: 24px;
@@ -295,6 +302,7 @@
   <div class="legend">
     <div class="legend__item"><div class="legend__dot legend__dot--video"></div>Видеоурок</div>
     <div class="legend__item"><div class="legend__dot legend__dot--meet"></div>Онлайн-разбор</div>
+    <div class="legend__item"><div class="legend__dot legend__dot--workshop"></div>Онлайн-воркшоп</div>
   </div>
 
   <div class="summary">
@@ -320,7 +328,7 @@
         <div class="summary__item-num summary__item-num--green">3</div>
         <div class="summary__item-label">онлайн-сессии</div>
       </div>
-      <div class="summary__item" data-tip="Офлайн-воркшоп в Дубае на два дня и финальный день, в январе">
+      <div class="summary__item" data-tip="Дубай: офлайн-воркшоп ВТ 12 и СР 13 января, финальный день ВС 24 января">
         <div class="summary__item-num summary__item-num--amber">3</div>
         <div class="summary__item-label">офлайн-дня для VIP</div>
       </div>
@@ -527,41 +535,41 @@
   <!-- ═══ РАСШИРЕННАЯ ПРОГРАММА: даты уточняются ═══ -->
   <div class="note note--plan">
     <span class="note__icon">🗓</span>
-    <div><strong>Ориентиры по второй части интенсива (модули 3–7):</strong><ul class="note__list"><li>Онлайн-воркшопы с Артемием Миллером: ВТ 5 и СБ 9 января в 15:00 МСК.</li><li>Для VIP офлайн-воркшоп в Дубае и финальный день по ИИ-визации бизнес-процессов пройдут также в январе.</li><li>Точные дни выберем коллективным голосованием в учебном чате и заранее сделаем анонс.</li><li>Ведущий онлайн-программы Стас Панков. На отдельные встречи подключаем Артемия Миллера, Романа Пищулова и экспертов нашего отдела разработки и внедрения ИИ в бизнес-процессы.</li></ul></div>
+    <div><strong>Ориентиры по второй части интенсива (модули 3–7):</strong><ul class="note__list"><li>Онлайн-воркшопы с Артемием Миллером: ВТ 5 и СБ 9 января в 15:00 МСК.</li><li>Для VIP офлайн в Дубае: воркшоп ВТ 12 и СР 13 января, финальный день ВС 24 января.</li><li>Даты остальных встреч объявим в учебном чате и сразу добавим сюда.</li><li>Ведущий онлайн-программы Стас Панков. На отдельные встречи подключаем Артемия Миллера, Романа Пищулова и экспертов нашего отдела разработки и внедрения ИИ в бизнес-процессы.</li></ul></div>
   </div>
 
   <div class="module">
     <div class="module__header">
       <div class="module__num">03</div>
       <div class="module__info">
-        <div class="module__title">Маркетинг на агентах</div>
+        <div class="module__title">Онлайн-воркшопы Артемия Миллера</div>
         <div class="module__name">Модуль 3</div>
       </div>
     </div>
     <div class="module__card">
       <div class="event">
-        <div class="event__indicator event__indicator--meet"></div>
+        <div class="event__indicator event__indicator--workshop"></div>
         <div class="event__date"><div class="event__day-num">05</div><div class="event__day-name">ВТ</div><div class="event__month">ЯНВ</div></div>
         <div class="event__body">
           <div class="event__time">15:00 МСК · онлайн</div>
-          <div class="event__name">Связка №8. Контент-связка: агент-ресерчер + агент-копирайтер</div>
-          <div class="event__topic">Ресерчер собирает фактуру по теме: рынок, конкуренты, вопросы аудитории. Копирайтер пишет тексты по ней и по базе знаний вашего бизнеса</div>
+          <div class="event__name">Воркшоп 1. Главный агент на каждый отдел</div>
+          <div class="event__topic">Методология циклов, выбор KPI для отделов: продажи, маркетинг, финансы, производство. Над агентами отдела ставим главного агента</div>
           <div class="event__lead">Ведущий: Стас Панков · с Артемием Миллером</div>
-          <div class="event__actions"><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D0%98%D0%98-%D0%92%D0%98%D0%97%D0%90%D0%A6%D0%98%D0%AF%3A+%D0%A1%D0%B2%D1%8F%D0%B7%D0%BA%D0%B0+%E2%84%968.+%D0%9A%D0%BE%D0%BD%D1%82%D0%B5%D0%BD%D1%82-%D1%81%D0%B2%D1%8F%D0%B7%D0%BA%D0%B0%3A+%D0%B0%D0%B3%D0%B5%D0%BD%D1%82-%D1%80%D0%B5%D1%81%D0%B5%D1%80%D1%87%D0%B5%D1%80+%2B+%D0%B0%D0%B3%D0%B5%D0%BD%D1%82-%D0%BA%D0%BE%D0%BF%D0%B8%D1%80%D0%B0%D0%B9%D1%82%D0%B5%D1%80&amp;dates=20270105T120000Z%2F20270105T140000Z&amp;details=%D0%9E%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD-%D0%B2%D0%BE%D1%80%D0%BA%D1%88%D0%BE%D0%BF+%D1%81+%D0%90%D1%80%D1%82%D0%B5%D0%BC%D0%B8%D0%B5%D0%BC+%D0%9C%D0%B8%D0%BB%D0%BB%D0%B5%D1%80%D0%BE%D0%BC%0A%D0%A0%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5+%D0%B8%D0%BD%D1%82%D0%B5%D0%BD%D1%81%D0%B8%D0%B2%D0%B0%3A+https%3A%2F%2Fstavzzz.github.io%2Fopen-sites%2Fintensiv-05%2Fschedule%2F&amp;ctz=Europe%2FMoscow" target="_blank" rel="noopener" class="gcal-btn" data-tip="Добавить в Google Календарь: ВТ 05.01 в 15:00 МСК" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18M12 13.5v4M10 15.5h4"/></svg>В календарь</a></div>
+          <div class="event__actions"><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D0%98%D0%98-%D0%92%D0%98%D0%97%D0%90%D0%A6%D0%98%D0%AF%3A+%D0%92%D0%BE%D1%80%D0%BA%D1%88%D0%BE%D0%BF+1.+%D0%93%D0%BB%D0%B0%D0%B2%D0%BD%D1%8B%D0%B9+%D0%B0%D0%B3%D0%B5%D0%BD%D1%82+%D0%BD%D0%B0+%D0%BA%D0%B0%D0%B6%D0%B4%D1%8B%D0%B9+%D0%BE%D1%82%D0%B4%D0%B5%D0%BB&amp;dates=20270105T120000Z%2F20270105T140000Z&amp;details=%D0%9E%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD-%D0%B2%D0%BE%D1%80%D0%BA%D1%88%D0%BE%D0%BF+%D1%81+%D0%90%D1%80%D1%82%D0%B5%D0%BC%D0%B8%D0%B5%D0%BC+%D0%9C%D0%B8%D0%BB%D0%BB%D0%B5%D1%80%D0%BE%D0%BC%0A%D0%A0%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5+%D0%B8%D0%BD%D1%82%D0%B5%D0%BD%D1%81%D0%B8%D0%B2%D0%B0%3A+https%3A%2F%2Fstavzzz.github.io%2Fopen-sites%2Fintensiv-05%2Fschedule%2F&amp;ctz=Europe%2FMoscow" target="_blank" rel="noopener" class="gcal-btn" data-tip="Добавить в Google Календарь: ВТ 05.01 в 15:00 МСК" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18M12 13.5v4M10 15.5h4"/></svg>В календарь</a></div>
         </div>
-        <div class="event__tag event__tag--meet" data-tip="Живой онлайн-воркшоп со Стасом и Артемием Миллером">Воркшоп</div>
+        <div class="event__tag event__tag--workshop" data-tip="Живой онлайн-воркшоп со Стасом и Артемием Миллером">Воркшоп</div>
       </div>
       <div class="event">
-        <div class="event__indicator event__indicator--meet"></div>
+        <div class="event__indicator event__indicator--workshop"></div>
         <div class="event__date"><div class="event__day-num">09</div><div class="event__day-name">СБ</div><div class="event__month">ЯНВ</div></div>
         <div class="event__body">
           <div class="event__time">15:00 МСК · онлайн</div>
-          <div class="event__name">Связка №9. SEO-статейник: генератор статей + SEO-специалист</div>
-          <div class="event__topic">Статьи по материалам ресерчера, доводка под поисковые запросы. Цепочка «ресерчер, копирайтер, SEO» работает как контент-отдел</div>
+          <div class="event__name">Воркшоп 2. Внедряем циклы на своих агентов</div>
+          <div class="event__topic">Главные агенты докручивают показатели. Демо: главный агент отдела и KPI, за который он отвечает</div>
           <div class="event__lead">Ведущий: Стас Панков · с Артемием Миллером</div>
-          <div class="event__actions"><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D0%98%D0%98-%D0%92%D0%98%D0%97%D0%90%D0%A6%D0%98%D0%AF%3A+%D0%A1%D0%B2%D1%8F%D0%B7%D0%BA%D0%B0+%E2%84%969.+SEO-%D1%81%D1%82%D0%B0%D1%82%D0%B5%D0%B9%D0%BD%D0%B8%D0%BA%3A+%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80+%D1%81%D1%82%D0%B0%D1%82%D0%B5%D0%B9+%2B+SEO-%D1%81%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D0%B8%D1%81%D1%82&amp;dates=20270109T120000Z%2F20270109T140000Z&amp;details=%D0%9E%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD-%D0%B2%D0%BE%D1%80%D0%BA%D1%88%D0%BE%D0%BF+%D1%81+%D0%90%D1%80%D1%82%D0%B5%D0%BC%D0%B8%D0%B5%D0%BC+%D0%9C%D0%B8%D0%BB%D0%BB%D0%B5%D1%80%D0%BE%D0%BC%0A%D0%A0%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5+%D0%B8%D0%BD%D1%82%D0%B5%D0%BD%D1%81%D0%B8%D0%B2%D0%B0%3A+https%3A%2F%2Fstavzzz.github.io%2Fopen-sites%2Fintensiv-05%2Fschedule%2F&amp;ctz=Europe%2FMoscow" target="_blank" rel="noopener" class="gcal-btn" data-tip="Добавить в Google Календарь: СБ 09.01 в 15:00 МСК" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18M12 13.5v4M10 15.5h4"/></svg>В календарь</a></div>
+          <div class="event__actions"><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D0%98%D0%98-%D0%92%D0%98%D0%97%D0%90%D0%A6%D0%98%D0%AF%3A+%D0%92%D0%BE%D1%80%D0%BA%D1%88%D0%BE%D0%BF+2.+%D0%92%D0%BD%D0%B5%D0%B4%D1%80%D1%8F%D0%B5%D0%BC+%D1%86%D0%B8%D0%BA%D0%BB%D1%8B+%D0%BD%D0%B0+%D1%81%D0%B2%D0%BE%D0%B8%D1%85+%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D0%BE%D0%B2&amp;dates=20270109T120000Z%2F20270109T140000Z&amp;details=%D0%9E%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD-%D0%B2%D0%BE%D1%80%D0%BA%D1%88%D0%BE%D0%BF+%D1%81+%D0%90%D1%80%D1%82%D0%B5%D0%BC%D0%B8%D0%B5%D0%BC+%D0%9C%D0%B8%D0%BB%D0%BB%D0%B5%D1%80%D0%BE%D0%BC%0A%D0%A0%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5+%D0%B8%D0%BD%D1%82%D0%B5%D0%BD%D1%81%D0%B8%D0%B2%D0%B0%3A+https%3A%2F%2Fstavzzz.github.io%2Fopen-sites%2Fintensiv-05%2Fschedule%2F&amp;ctz=Europe%2FMoscow" target="_blank" rel="noopener" class="gcal-btn" data-tip="Добавить в Google Календарь: СБ 09.01 в 15:00 МСК" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18M12 13.5v4M10 15.5h4"/></svg>В календарь</a></div>
         </div>
-        <div class="event__tag event__tag--meet" data-tip="Живой онлайн-воркшоп со Стасом и Артемием Миллером">Воркшоп</div>
+        <div class="event__tag event__tag--workshop" data-tip="Живой онлайн-воркшоп со Стасом и Артемием Миллером">Воркшоп</div>
       </div>
     </div>
   </div>
@@ -570,8 +578,42 @@
     <div class="module__header">
       <div class="module__num">04</div>
       <div class="module__info">
-        <div class="module__title">Ваш ИИ-офис</div>
+        <div class="module__title">Маркетинг на агентах</div>
         <div class="module__name">Модуль 4</div>
+      </div>
+    </div>
+    <div class="module__card">
+      <div class="event event--tba">
+        <div class="event__indicator event__indicator--tba"></div>
+        <div class="event__date" data-tip="Дату объявим в чате потока и добавим сюда"><div class="event__day-num">··</div><div class="event__day-name">ДАТА</div><div class="event__month">СКОРО</div></div>
+        <div class="event__body">
+          <div class="event__time">Дата уточняется</div>
+          <div class="event__name">Связка №8. Контент-связка: агент-ресерчер + агент-копирайтер</div>
+          <div class="event__topic">Ресерчер собирает фактуру по теме: рынок, конкуренты, вопросы аудитории. Копирайтер пишет тексты по ней и по базе знаний вашего бизнеса</div>
+          <div class="event__lead">Ведущий: Стас Панков · с Артемием Миллером</div>
+        </div>
+        <div class="event__tag event__tag--tba" data-tip="Дату объявим в чате потока и добавим сюда">Скоро</div>
+      </div>
+      <div class="event event--tba">
+        <div class="event__indicator event__indicator--tba"></div>
+        <div class="event__date" data-tip="Дату объявим в чате потока и добавим сюда"><div class="event__day-num">··</div><div class="event__day-name">ДАТА</div><div class="event__month">СКОРО</div></div>
+        <div class="event__body">
+          <div class="event__time">Дата уточняется</div>
+          <div class="event__name">Связка №9. SEO-статейник: генератор статей + SEO-специалист</div>
+          <div class="event__topic">Статьи по материалам ресерчера, доводка под поисковые запросы. Цепочка «ресерчер, копирайтер, SEO» работает как контент-отдел</div>
+          <div class="event__lead">Ведущий: Стас Панков · с Артемием Миллером</div>
+        </div>
+        <div class="event__tag event__tag--tba" data-tip="Дату объявим в чате потока и добавим сюда">Скоро</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="module">
+    <div class="module__header">
+      <div class="module__num">05</div>
+      <div class="module__info">
+        <div class="module__title">Ваш ИИ-офис</div>
+        <div class="module__name">Модуль 5</div>
       </div>
     </div>
     <div class="module__card">
@@ -613,40 +655,6 @@
 
   <div class="module">
     <div class="module__header">
-      <div class="module__num">05</div>
-      <div class="module__info">
-        <div class="module__title">Онлайн-воркшопы Артемия Миллера</div>
-        <div class="module__name">Модуль 5</div>
-      </div>
-    </div>
-    <div class="module__card">
-      <div class="event event--tba">
-        <div class="event__indicator event__indicator--tba"></div>
-        <div class="event__date" data-tip="Дату объявим в чате потока и добавим сюда"><div class="event__day-num">··</div><div class="event__day-name">ДАТА</div><div class="event__month">СКОРО</div></div>
-        <div class="event__body">
-          <div class="event__time">Ориентировочно начало января, онлайн</div>
-          <div class="event__name">Воркшоп 1. Главный агент на каждый отдел</div>
-          <div class="event__topic">Методология циклов, выбор KPI для отделов: продажи, маркетинг, финансы, производство. Над агентами отдела ставим главного агента</div>
-          <div class="event__lead">Ведущий: Стас Панков · с Артемием Миллером</div>
-        </div>
-        <div class="event__tag event__tag--tba" data-tip="Дату объявим в чате потока и добавим сюда">Скоро</div>
-      </div>
-      <div class="event event--tba">
-        <div class="event__indicator event__indicator--tba"></div>
-        <div class="event__date" data-tip="Дату объявим в чате потока и добавим сюда"><div class="event__day-num">··</div><div class="event__day-name">ДАТА</div><div class="event__month">СКОРО</div></div>
-        <div class="event__body">
-          <div class="event__time">Ориентировочно начало января, онлайн</div>
-          <div class="event__name">Воркшоп 2. Внедряем циклы на своих агентов</div>
-          <div class="event__topic">Главные агенты докручивают показатели. Демо: главный агент отдела и KPI, за который он отвечает</div>
-          <div class="event__lead">Ведущий: Стас Панков · с Артемием Миллером</div>
-        </div>
-        <div class="event__tag event__tag--tba" data-tip="Дату объявим в чате потока и добавим сюда">Скоро</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="module">
-    <div class="module__header">
       <div class="module__num">06</div>
       <div class="module__info">
         <div class="module__title">Офлайн в Дубае · VIP</div>
@@ -654,22 +662,22 @@
       </div>
     </div>
     <div class="module__card">
-      <div class="event event--tba">
-        <div class="event__indicator event__indicator--tba"></div>
-        <div class="event__date" data-tip="Дату объявим в чате потока и добавим сюда"><div class="event__day-num">··</div><div class="event__day-name">ДАТА</div><div class="event__month">СКОРО</div></div>
+      <div class="event">
+        <div class="event__indicator event__indicator--vip"></div>
+        <div class="event__date"><div class="event__day-num">12</div><div class="event__day-name">ВТ</div><div class="event__month">ЯНВ</div></div>
         <div class="event__body">
-          <div class="event__time">Январь, офлайн. Даты выберем голосованием</div>
+          <div class="event__time">ВТ 12 и СР 13 января · офлайн, Дубай</div>
           <div class="event__name">Офлайн-воркшоп в Дубае со спикерами</div>
           <div class="event__topic">Два дня: приходите своей командой, с руководителями или ассистентами. Прорабатываем идеи и подбиваем, что получилось, а что нет</div>
           <div class="event__lead">Для тарифа VIP · со спикерами программы</div>
         </div>
         <div class="event__tag event__tag--vip" data-tip="Только для тарифа VIP">VIP</div>
       </div>
-      <div class="event event--tba">
-        <div class="event__indicator event__indicator--tba"></div>
-        <div class="event__date" data-tip="Дату объявим в чате потока и добавим сюда"><div class="event__day-num">··</div><div class="event__day-name">ДАТА</div><div class="event__month">СКОРО</div></div>
+      <div class="event">
+        <div class="event__indicator event__indicator--vip"></div>
+        <div class="event__date"><div class="event__day-num">24</div><div class="event__day-name">ВС</div><div class="event__month">ЯНВ</div></div>
         <div class="event__body">
-          <div class="event__time">Январь, офлайн. Дату выберем голосованием</div>
+          <div class="event__time">офлайн, Дубай</div>
           <div class="event__name">Финальный день в Дубае: ИИ-визация бизнес-процессов</div>
           <div class="event__topic">Вместе с вашей командой разбираем, что уже внедрено, и договариваемся, что внедрять дальше</div>
           <div class="event__lead">Для тарифа VIP · со спикерами программы</div>
