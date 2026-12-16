@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Сервер для курса · Корпоративное обучение ИИ</title>
-<meta name="description" content="Сколько стоит аренда сервера для 18 участников, кто управляет доступом и как проверить рабочие места перед занятием.">
+<title>ИИ для 18 человек · Облако или Mac mini</title>
+<meta name="description" content="Два варианта для 18 личных помощников Hermes Agent. Бюджет на год, доступ к документам и проверка перед курсом.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2321AA4D'/%3E%3Cpath d='M32 12l4.6 11.9L48 28l-11.4 4.1L32 44l-4.6-11.9L16 28l11.4-4.1z' fill='white'/%3E%3Ccircle cx='48' cy='16' r='4' fill='white'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#21AA4D">
@@ -13,403 +13,420 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --accent:#21AA4D; --accent-dark:#188A3D;
-  --bg:#FFFFFF; --bg2:#F2F2F2; --ink:#303030; --gray:#6F6F6F; --line:#E3E3E3;
-  --hot:#C2553D; --warn:#C99A3A;
-  --display:'DrukCyr','Oswald',sans-serif;
+  --ink:#303030;--gray:#606460;--line:#e3e3e3;--bg2:#f2f2f2;
+  --accent:#21aa4d;--tone:#16763a;--wash:#ebf8ef;--light:#82e8a3;
+  --display:'DrukCyr','Oswald','Arial Narrow',sans-serif
 }
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.6}
-::selection{background:rgba(33,170,77,.25)}
-.container{max-width:1080px;margin:0 auto;padding:0 24px}
-section{padding:56px 0;position:relative}
-section.alt{background:var(--bg2)}
-@keyframes fadeInUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-.fade{animation:fadeInUp .8s cubic-bezier(.2,.7,.2,1) both}
-.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}.d4{animation-delay:.32s}
-
-.topnav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.topnav .container{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
-.topnav .container::-webkit-scrollbar{display:none}
-.topnav a{flex:none;font-size:13px;font-weight:600;color:var(--gray);text-decoration:none;padding:7px 14px;border-radius:100px;border:1px solid transparent}
-.topnav a:hover,.topnav a:focus-visible{color:var(--accent-dark);border-color:rgba(33,170,77,.35);background:rgba(33,170,77,.06)}
-
-.hero{min-height:82vh;display:flex;align-items:center;padding:90px 0 80px;position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;right:-220px;top:-220px;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(33,170,77,.12) 0%,transparent 65%);pointer-events:none}
-.badges{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
-.badge{font-size:12.5px;font-weight:600;letter-spacing:.04em;padding:8px 16px;border-radius:100px;border:1px solid var(--line);background:var(--bg);color:var(--gray)}
-.badge.green{border-color:var(--accent);color:var(--accent);background:rgba(33,170,77,.06)}
-.eyebrow{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
-h1{font-family:var(--display);font-size:clamp(38px,6.2vw,74px);font-weight:700;line-height:1.04;letter-spacing:.01em;text-transform:uppercase;margin-bottom:26px}
-h1 .acc{color:var(--accent)}
-.hero-sub{font-size:18px;color:var(--gray);max-width:720px;margin-bottom:48px}
-.metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.metric{background:var(--bg);padding:24px 14px;text-align:center;cursor:help;transition:background .2s}
-.metric:hover,.metric:focus-visible{background:#F7FBF8;outline:none}
-.metric .em{font-size:22px;line-height:1;margin-bottom:10px}
-.metric .num{font-family:var(--display);font-size:clamp(22px,2.8vw,34px);font-weight:700;color:var(--accent);text-transform:uppercase;line-height:1}
-.metric .lbl{font-size:12.5px;color:var(--gray);margin-top:8px}
-
-.sec-num{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.18em;margin-bottom:14px;text-transform:uppercase}
-h2{font-family:var(--display);font-size:clamp(30px,4.4vw,52px);font-weight:700;text-transform:uppercase;letter-spacing:.01em;line-height:1.06;margin-bottom:18px}
-.sec-sub{color:var(--gray);font-size:16.5px;max-width:780px;margin-bottom:32px}
-.grid{display:grid;gap:18px;align-items:stretch}
-.grid-2{grid-template-columns:repeat(2,1fr)}
-.grid-3{grid-template-columns:repeat(3,1fr)}
-.mt{margin-top:18px}
-.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:28px;transition:transform .3s,border-color .3s,box-shadow .3s;min-width:0;container-type:inline-size}
-.card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 12px 32px rgba(48,48,48,.08)}
-section.alt .card{border-color:transparent}
-section.alt .card:hover{border-color:var(--accent)}
-.card .cem{font-size:22px;line-height:1;margin-bottom:12px}
-.card h3{font-size:16.5px;font-weight:700;margin-bottom:10px;line-height:1.35}
-.card p{color:var(--gray);font-size:14.5px}
-
-.bnote{font-size:12.5px;color:var(--gray);margin-top:14px;line-height:1.5}
-.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.tag{font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:100px;text-align:center;display:inline-block;margin-bottom:14px}
-.tag.win{background:rgba(33,170,77,.14);color:var(--accent-dark)}
-
-/* dark conclusions */
-.core{background:var(--ink);border-radius:24px;padding:30px 40px;color:#E9E9E9;position:relative;overflow:hidden}
-.core::before{content:'';position:absolute;right:-160px;top:-160px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(33,170,77,.22) 0%,transparent 65%);pointer-events:none}
-.core-h{font-family:var(--display);font-size:clamp(22px,3vw,32px);text-transform:uppercase;text-align:center;margin-bottom:20px;position:relative}
-.ins{display:grid;grid-template-columns:52px 1fr;gap:18px;align-items:center;font-size:14.5px;padding:11px 0;border-top:1px solid rgba(255,255,255,.1);position:relative}
-.ins:first-of-type{border-top:none;padding-top:0}
-.ins .n{font-family:var(--display);font-size:22px;font-weight:700;color:var(--accent);line-height:1.1}
-
-.note{margin-top:26px;padding:20px 24px;border-radius:14px;background:var(--ink);color:#c4c4c4;font-size:14.5px}
-.note b{color:#fff;font-weight:700}
-.softnote{margin-top:26px;padding:20px 24px;border-radius:14px;background:rgba(33,170,77,.07);border:1px solid rgba(33,170,77,.3);font-size:14.5px;color:var(--gray)}
-.softnote b{color:var(--ink);font-weight:700}
-
-#tip{white-space:pre-line;position:fixed;z-index:50;max-width:min(320px,calc(100vw - 16px));left:0;top:0;background:var(--ink);color:#fff;font-size:13px;line-height:1.45;padding:10px 14px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.18);pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
-#tip.on{opacity:1;transform:none}
+.mac{--accent:#4273cf;--tone:#2958a8;--wash:#edf3ff;--light:#a5c6ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font:16px/1.55 'Inter',Arial,sans-serif;color:var(--ink);background:white}
+.container{max-width:1080px;padding:0 24px;margin:auto}
+section{padding:72px 0}
+.alt{background:var(--bg2)}
+p,li,td,th{text-wrap:pretty}
+a{color:var(--tone);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--tone);outline-offset:3px}
+.topnav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.topnav .container,.badges{display:flex;align-items:center;gap:8px}
+.topnav .container{padding-block:10px}
+.topnav a,.badge{border-radius:100px;font-size:13px;line-height:1.4;padding:7px 14px;font-weight:600;color:var(--gray);text-decoration:none}
+.topnav a:first-child{margin-right:auto;padding-left:0;font-weight:800;color:var(--ink)}
+.topnav a:hover,.topnav a:focus-visible,.topnav a.choice,.badge.green{background:var(--wash);color:var(--tone)}
+.topnav a.choice:hover,.topnav a.choice:focus-visible{box-shadow:inset 0 0 0 1px var(--tone)}
+.topnav a.choice::before,.dot{content:'';display:inline-block;vertical-align:middle;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--accent)}
+.hero{padding:62px 0 56px;background:radial-gradient(ellipse at 84% 10%,#ecf8ef,transparent 42%)}
+.badges{flex-wrap:wrap;margin-bottom:28px}
+.badge{font-size:12px;border:1px solid var(--line);background:white}
+.badge.green{border-color:#a0deb1}
+.hero-main{display:grid;grid-template-columns:1fr 34%;align-items:center;gap:20px}
+.hero svg{display:block;width:100%;max-width:340px;justify-self:end}
+h1,h2,.num,.core h3,.n{font-family:var(--display);font-weight:700;line-height:1.09;text-transform:uppercase}
+h1{font-size:clamp(44px,5.7vw,72px);letter-spacing:-.018em}
+h1 span{color:var(--accent)}
+h2{font-size:clamp(32px,4.25vw,50px);margin-bottom:26px;text-wrap:balance}
+h3{font-size:19px;line-height:1.3}
+.hero-sub{max-width:620px;font-size:18px;color:var(--gray);margin-top:22px}
+.metrics{display:grid;grid-template-columns:1fr 1fr 1.2fr 1.35fr 1fr;border:1px solid var(--line);gap:1px;background:var(--line);border-radius:16px;overflow:hidden;margin-top:38px}
+.metric{background:white;padding:21px 8px;text-align:center;transition:background .2s}
+.metric.choice{background:var(--wash)}
+.metric:hover,.metric:focus-visible{box-shadow:inset 0 -3px var(--accent);background:var(--wash);outline-offset:-3px}
+.metric small,.metric span{display:block}
+.metric small,.sec-num{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--tone)}
+.num{font-size:clamp(25px,2.55vw,34px);margin:9px 0;color:var(--tone);letter-spacing:-.02em}
+.lbl{font-size:13px;color:var(--gray)}
+.sec-num{letter-spacing:.16em;margin-bottom:12px}
 [data-tip]{cursor:help}
-
-footer{border-top:1px solid var(--line);padding:44px 0;text-align:center;color:var(--gray);font-size:14px}
-footer .logo{font-family:var(--display);color:var(--accent);letter-spacing:.1em;text-transform:uppercase;font-size:18px;margin-bottom:8px}
-
-.hero .container{width:100%}
-.hero-sub,.sec-sub,.card p,.softnote,.note{text-wrap:pretty}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.metric:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}
-.bnote a,.softnote a{color:var(--accent-dark);text-underline-offset:3px}
-.bnote a:hover,.softnote a:hover{color:var(--ink)}
-code{font-size:.92em;overflow-wrap:anywhere}
-h2{text-wrap:balance}
-.card p+p{margin-top:10px}
-.card b{color:var(--ink)}
-#start .sec-sub b{white-space:nowrap}
-.skip{position:fixed;top:-100px;left:12px;z-index:30;background:white;padding:8px}
-.skip:focus{top:8px}
-
-/* Суммы в двух валютах */
-.prices{background:white;border-radius:16px;overflow:hidden}
-table{border-collapse:collapse;width:100%;font-size:15px;text-align:right;font-variant-numeric:tabular-nums}
-th,td{padding:10px 24px;border-bottom:1px solid var(--line)}
-tbody tr>*{border:0;background:rgba(33,170,77,.05);color:var(--accent-dark)}
-th:first-child{text-align:left}
-thead th{font-size:13px;color:var(--gray);background:#fafafa}
-td{font-weight:600}
-td span,th span{display:block;font-size:13.5px;color:var(--gray);font-weight:500}
-.prices+.bnote{margin-top:18px}
-
-/* Один из восемнадцати контейнеров */
-.scheme{display:grid;grid-template-columns:2.2fr 1fr;gap:52px;align-items:center;text-align:center}
-.host{border:1px solid var(--line);border-radius:20px;padding:24px;background:var(--bg2)}
-.host h3,.watch h3{font-size:17px}
-.bank{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px;margin:10px 0 8px}
-.bank i{background:white;border:1px solid #c4c4c4;border-radius:6px;height:40px;display:grid;place-items:end center;padding-bottom:6px}
-.bank i::before{content:'';border-radius:50%;background:var(--accent);width:6px;height:6px}
-.bank i:nth-child(9){background:var(--accent);border-color:var(--accent-dark)}
-.bank i:nth-child(9)::before{background:white}
-.host small,.watch small{display:block;font-size:13px;color:var(--gray)}
-.seat{position:relative;background:white;border:1px solid var(--accent);border-radius:14px;padding:16px;font-size:15px}
-.seat::before,.apps::before,.watch::before,.watch strong::before{content:'↓';display:block;color:var(--accent-dark);font-size:20px;line-height:28px;font-weight:600}
-.seat::before{position:absolute;top:-30px;left:0;right:0}
-.seat,.apps{margin-top:28px}
-.apps{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;font-size:14px}
-.apps::before{position:absolute;top:-28px;left:0;right:0}
-.apps div{padding:12px 8px;background:white;border-radius:10px;border:1px solid var(--line)}
-.watch{position:relative;background:rgba(33,170,77,.06);border:1px solid rgba(33,170,77,.35);border-radius:16px;padding:24px 14px}
-.watch::before{content:'→';position:absolute;right:100%;top:calc(50% - 14px);width:52px}
-.watch strong{display:block;font-size:15px}
-.watch .cem{font-size:24px;margin:8px 0}
-
-/* Время и ответственные */
-.timeline{list-style:none;border-radius:16px;background:white;padding:6px 26px}
-.timeline li{position:relative;display:grid;grid-template-columns:72px minmax(0,1fr) 240px;gap:18px;align-items:center;padding:13px 0 13px 28px;font-size:14.5px}
-.timeline li+li{border-top:1px solid var(--line)}
-.timeline li::before{content:'';position:absolute;left:5px;top:0;bottom:0;width:2px;background:#b9e5c6}
-.timeline li:first-child::before{top:50%}
-.timeline li:last-child::before{bottom:50%}
-.timeline li::after{content:'';position:absolute;left:0;top:calc(50% - 6px);width:12px;height:12px;border:3px solid white;box-sizing:border-box;border-radius:50%;background:var(--accent);box-shadow:0 0 0 1px var(--accent)}
-.timeline b{color:var(--accent-dark);font-size:16px;white-space:nowrap}
-.timeline small{color:var(--gray);font-size:13.5px}
-
-.ladder .card{padding:22px}
-.ladder .card p{color:var(--accent-dark);font-weight:600}
-.ladder .card h3{margin-bottom:5px}
-
-/* Расчёт памяти и условия испытания */
-.capacity{display:flex;justify-content:space-between;gap:10px;font-size:14px}
-.capacity span{color:var(--gray);text-align:right}
-.track{display:flex;background:var(--line);height:18px;border-radius:100px;overflow:hidden;margin:12px 0}
-.track .work{background:var(--accent);width:calc(var(--work) / var(--ram) * 100%)}
-.track .reserve{background:#94d8a9;width:calc(var(--peak) / var(--ram) * 100%)}
-.legend{display:flex;flex-wrap:wrap;gap:6px 20px;color:var(--gray);font-size:13px}
-.legend span::before{content:'';display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:50%;background:var(--line)}
-.legend span:first-child::before{background:var(--accent)}
-.legend span:nth-child(2)::before{background:#94d8a9}
-
-
-.ins b{color:white}
-.core{margin-top:26px}
-
-@media(max-width:900px){
-  section{padding:54px 0}
-  .hero{min-height:0;padding:50px 0}
-  .metrics{grid-template-columns:repeat(2,1fr)}
-  .metrics .metric:last-child{grid-column:span 2}
-  .metric{padding:18px 10px}
-  .hero-sub{margin-bottom:30px}
-  .ladder{gap:10px}
-  .ladder .card{padding:16px 12px}
-  .card{padding:22px}
-  .grid-3{gap:12px}
-  .grid-3 .card{padding:18px}
-  .scheme{grid-template-columns:1.8fr 1fr}
-  .timeline li{grid-template-columns:62px minmax(0,1fr) 158px}
-  .core{padding:28px 22px}
+#tip{white-space:pre-line;position:fixed;z-index:50;max-width:min(320px,calc(100vw - 16px));left:0;top:0;background:var(--ink);color:white;font-size:13px;line-height:1.45;padding:10px 14px;border-radius:10px;box-shadow:0 10px 30px #0002;pointer-events:none;visibility:hidden;opacity:0;transition:opacity .15s}
+#tip.on{visibility:visible;opacity:1}
+.note{background:var(--ink);color:white;padding:19px 24px;border-radius:14px;line-height:1.55}
+.note b{color:var(--light)}
+.prices{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:18px 0}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:14px 20px}
+thead th{font-size:17px}
+th:first-child{width:23%}
+thead th:not(:first-child),.total td{color:var(--tone);background:var(--wash)}
+tbody tr{border-top:1px solid var(--line)}
+td+td,th+th,th+td{border-left:1px solid var(--line)}
+td b{font-size:17px}
+td small{display:block;color:var(--gray);margin-top:4px;font-size:13px}
+.bnote{font-size:13px;color:var(--gray);margin-top:10px}
+.grid,.solutions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card,.plan{min-width:0;border:1px solid var(--line);border-radius:16px;padding:24px;background:white}
+.card p,.plan p,.plan li{color:#515451;font-size:15px;margin-top:10px}
+.card b,.plan b{color:var(--ink)}
+.memory{margin:26px 0}
+.memory dl{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0 14px;gap:10px}
+.memory dl div{padding:13px 15px;background:var(--wash);border-radius:10px;font-size:14px}
+dt{font-weight:700;color:var(--tone);margin-bottom:4px}
+dd{color:#454945}
+.solutions{align-items:stretch}
+.solution{display:grid;grid-template-rows:subgrid;grid-row:span 7;min-width:0}
+.solution:target .intro{box-shadow:0 0 0 2px var(--tone)}
+.intro{background:var(--wash);border-top:5px solid var(--accent);border-radius:16px;padding:22px 24px}
+.intro h2{font-size:clamp(27px,3vw,38px);color:var(--tone);margin:0}
+.intro p{margin-top:12px;font-size:15px}
+.plan h3{margin-bottom:14px}
+.flow{background:var(--wash);border-radius:12px;text-align:center;padding:16px;font-size:14px}
+.flow strong,.flow small{display:block}
+.flow strong{color:var(--tone);font-size:15px}
+.flow small{margin-top:3px;font-size:13px}
+.flow .box{border:1px solid var(--accent);border-radius:10px;background:white;padding:13px 6px}
+.arrow{line-height:1.5;color:var(--tone);font-weight:700}
+.bank{display:grid;grid-template-columns:repeat(18,1fr);gap:4px;margin:10px auto;max-width:330px}
+.bank i{height:22px;background:var(--wash);border:1px solid var(--accent);border-radius:4px}
+.bank i:first-child{background:var(--accent)}
+.fork{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fork span{background:white;border-radius:8px;padding:8px 4px;font-size:13px}
+.timeline,.core ol{list-style:none}
+.timeline li,.core li{display:grid;grid-template-columns:58px 1fr;gap:8px;margin:0;padding:11px 0;border-top:1px solid var(--line)}
+.timeline li:first-child,.core li:first-child{border:none;padding-top:0}
+.timeline li:last-child,.core li:last-child{padding-bottom:0}
+.timeline li>b{color:var(--tone)}
+.plan .hint{background:var(--wash);padding:13px 15px;border-radius:10px;font-size:14px;margin-top:15px}
+.bar{display:flex;height:16px;background:#e7e9e9;border-radius:8px;overflow:hidden;margin:16px 0 10px}
+.bar i{width:calc(var(--work) / 64 * 100%);background:var(--accent)}
+.bar::after{content:'';width:calc(7.6 / 64 * 100%);background:repeating-linear-gradient(-45deg,var(--tone) 0 2px,var(--wash) 2px 5px)}
+.plan .legend{font-size:13px;color:var(--gray)}
+.core{background:var(--ink);color:white;padding:24px;border-radius:18px}
+.core h3{font-size:25px;margin-bottom:18px}
+.core li{font-size:14.5px;border-color:#ffffff2b;grid-template-columns:42px 1fr}
+.n{font-size:20px;color:var(--light)}
+.decisions{list-style:none;counter-reset:item}
+.decisions li{counter-increment:item;display:flex;align-items:baseline;gap:18px;padding:15px 0;border-top:1px solid var(--line)}
+.decisions li::before{content:counter(item,decimal-leading-zero);color:var(--tone);font:700 20px var(--display)}
+@media(max-width:950px){
+  .topnav a{padding:7px 10px}
+  .hero,section{padding:48px 0}
+  .hero-main{grid-template-columns:1fr 30%}
+  .hero-sub{font-size:16px}
+  .metric small{font-size:11px;letter-spacing:.06em}
+  .lbl{font-size:12px}
+  .card,.plan,.intro,.core{padding:18px}
+  .grid,.solutions{gap:13px}
+  th,td{padding:13px}
+  .memory dl{grid-template-columns:1fr 1fr}
 }
 @media(max-width:760px){
-  .topnav .container{flex-wrap:wrap;gap:2px 4px;padding:6px 10px;justify-content:center}
-  .topnav a{font-size:12px;padding:4px 7px}
-  html{scroll-padding-top:82px}
-  .grid-2,.grid-3,.scheme{grid-template-columns:1fr}
-  .ladder{grid-template-columns:repeat(2,1fr)}
-  .scheme{gap:28px}
-  .watch{padding:14px}
-  .watch::before{content:'↓';top:-30px;left:0;right:0;width:auto}
-  .watch .cem{margin:0}
-  th,td{padding:12px 10px}
-  .timeline li{grid-template-columns:64px 1fr;gap:3px 10px}
-  .timeline small{grid-column:2}
-}
-@media(max-width:540px){
-  .container{padding:0 18px}
-  .hero{padding:38px 0}
-  .badges{gap:6px;margin-bottom:22px}
-  .badge{font-size:11.5px;padding:6px 10px}
-  h1{font-size:clamp(30px,8.8vw,43px)}
-  .hero-sub,.sec-sub{font-size:16px;margin-bottom:24px}
-  section{padding:46px 0}
-  .sec-num,.eyebrow{font-size:11.5px}
-  .note,.softnote,.host,.timeline{padding:16px}
+  .topnav .container{justify-content:center;gap:4px;padding:9px 4px}
+  .topnav a:first-child,.hero svg,.choice::before{display:none!important}
+  .topnav a{font-size:12px;padding:7px}
+  .hero-main,.grid,.solutions{grid-template-columns:1fr}
+  .metrics{grid-template-columns:1fr 1fr;margin-top:26px}
+  .metric{padding:15px 6px}
+  .metric:last-child{grid-column:span 2;display:flex;align-items:center;justify-content:center;gap:10px}
+  .metric:last-child .num{margin:0;font-size:21px}
+  .solution{grid-row:auto;grid-template-rows:auto;gap:14px}
+  .solution+.solution{margin-top:30px}
+  .intro h2{font-size:32px}
+  .container{padding-inline:18px}
+  .hero{padding:34px 0}
+  .badges{gap:6px;margin-bottom:20px}
+  .badge{padding:6px 10px;font-size:11px}
+  .note{padding:16px}
+  .card p,.plan p,.plan li,.note,.decisions{font-size:14.5px}
+  .memory{margin:14px 0}
+  .memory dl div{padding:11px 10px;font-size:13px}
+  h1{font-size:clamp(34px,8.8vw,49px)}
+  h2{font-size:32px;margin-bottom:20px}
+  .hero-sub{margin-top:16px}
   .bank{gap:3px}
-  .bank i{height:30px;border-radius:4px}
-  .apps{gap:6px}
-  .seat,.apps{font-size:13.5px}
-  .apps small{font-size:12px}
-  .ladder,.grid{gap:12px}
-  .ladder .card{padding:16px 12px}
-  .ladder .card h3{font-size:15px;overflow-wrap:anywhere}
-  .ladder .card p{font-size:13.5px;overflow-wrap:anywhere}
-  .timeline{padding-top:0;padding-bottom:0}
-  .timeline li{padding-left:22px;grid-template-columns:52px 1fr}
-  .timeline b{font-size:14px}
-  th,td{padding:12px 4px;font-size:13px}
-  thead th,td span,th span{font-size:12px}
-  th:first-child{padding-left:10px}
-  td:last-child,th:last-child{padding-right:12px}
-  td{white-space:nowrap}
-  .capacity{font-size:13px}
-  .ins{grid-template-columns:36px 1fr;align-items:start;gap:10px}
-  .ins .n{font-size:19px}
-  .core{padding:24px 16px}
+  .prices table,thead,tbody{display:block}
+  tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  th:first-child{width:auto;grid-column:span 2}
+  thead th:first-child{display:none}
+  th,td,thead th,td b{font-size:14px;padding:10px 12px;overflow-wrap:anywhere}
+  td b{padding:0}
+  td small{font-size:12px}
+  tbody th{font-size:12px;color:var(--gray);padding-bottom:2px}
+  th+td,th:first-child+th{border-left:none}
+  .total th{padding-bottom:8px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .fade{animation:none}
-  .card,.metric,#tip{transition:none}
-  .card:hover,#tip{transform:none}
+  .metric,#tip{transition:none}
 }
 </style>
 </head>
-<body>
-<a class="skip" href="#price">К&nbsp;стоимости</a>
+<body id="top">
 <nav class="topnav" aria-label="Разделы"><div class="container">
-  <a href="#price">Аренда</a><a href="#scheme">Схема</a><a href="#start">Запуск</a><a href="#plan">ChatGPT</a>
-  <a href="#control">Контроль</a><a href="#access">Доступ</a><a href="#test">Испытание</a>
+  <a href="#top">ИИ для&nbsp;команды</a>
+  <a href="#compare">Сравнение</a><a href="#common">Общее</a>
+  <a class="choice" href="#cloud">Облако</a><a class="choice mac" href="#mac">Mac mini</a>
+  <a href="#decide">Выбор</a>
 </div></nav>
-
 <header class="hero"><div class="container">
-  <div class="badges fade">
-    <span class="badge green">🎓 Корпоративное обучение ИИ</span>
-    <span class="badge">Учебные данные</span>
-    <span class="badge">16.12.2026</span>
+  <div class="badges">
+    <span class="badge green">Инфраструктура ИИ</span><span class="badge">США</span><span class="badge">16.12.2026</span>
   </div>
-  <div class="eyebrow fade d1">Сервер для&nbsp;курса</div>
-  <h1 class="fade d2">Один сервер<br><span class="acc">на&nbsp;18&nbsp;человек</span></h1>
-  <p class="hero-sub fade d3">16&nbsp;сотрудников и&nbsp;2&nbsp;собственницы настроят своих ИИ-помощников (агентов) на&nbsp;вымышленных данных. Начнём с&nbsp;64&nbsp;ГБ памяти, потому что обычно участники будут работать в&nbsp;разное время.</p>
-  <div class="metrics fade d4">
-    <div class="metric" tabindex="0" data-tip="Арендуем виртуальный сервер (VPS) в&nbsp;Нюрнберге на&nbsp;имя компании."><div class="em">🖥️</div><div class="num">1</div><div class="lbl">сервер в&nbsp;Германии</div></div>
-    <div class="metric" tabindex="0" data-tip="Можно менять свои настройки, не&nbsp;мешая коллегам."><div class="em">👥</div><div class="num">18</div><div class="lbl">личных рабочих мест</div></div>
-    <div class="metric" tabindex="0" data-tip="Например, секретарь, сверщик документов и&nbsp;аналитик отчётов. Отдельный агент-администратор следит за&nbsp;сбоями."><div class="em">🤖</div><div class="num">54–72</div><div class="lbl">личных агента<br>по&nbsp;3–4 у&nbsp;каждого</div></div>
-    <div class="metric" tabindex="0" data-tip="До&nbsp;седьмого занятия проверим, хватит ли памяти при&nbsp;одновременной работе всех 18&nbsp;участников."><div class="em">🧠</div><div class="num">64&nbsp;ГБ</div><div class="lbl">оперативной памяти</div></div>
-    <div class="metric" tabindex="0" data-tip="Договор на&nbsp;12&nbsp;месяцев. В&nbsp;цену входит немецкий НДС 19%. Подписка и&nbsp;работа специалиста оплачиваются отдельно."><div class="em">💳</div><div class="num">77,16&nbsp;€</div><div class="lbl">в&nbsp;месяц с&nbsp;НДС<br>≈&nbsp;6&nbsp;917&nbsp;₽</div></div>
+  <div class="hero-main">
+    <div>
+      <h1>Где запустить<br><span>ИИ-помощников?</span></h1>
+      <p class="hero-sub">В&nbsp;облаке или на&nbsp;Mac&nbsp;mini у&nbsp;каждого из&nbsp;16&nbsp;сотрудников и&nbsp;двух собственниц будет свой помощник в&nbsp;Telegram.</p>
+    </div>
+    <svg viewBox="0 0 344 216" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <g stroke-width="2">
+        <path d="M76 93v24q0 12 12 12h72q12 0 12 12v18" stroke="#21aa4d"/>
+        <path d="M268 93v24q0 12-12 12h-72q-12 0-12 12v18" stroke="#4273cf"/>
+        <path d="M39 88a26 26 0 1 1 1-52 36 36 0 0 1 70 6 23 23 0 0 1 2 46Z" stroke="#16763a" fill="#d9f5e2"/>
+        <g stroke="#16763a" fill="white">
+          <rect x="38" y="56" width="76" height="22" rx="6"/><rect x="38" y="81" width="76" height="22" rx="6"/>
+          <path d="M72 67h30M72 92h30"/>
+        </g>
+        <g fill="#21aa4d"><circle cx="51" cy="67" r="3"/><circle cx="51" cy="92" r="3"/></g>
+        <g stroke="#2958a8">
+          <path d="M207 65v21q0 14 15 14h92q15 0 15-14V65" fill="#cddfff"/>
+          <path d="M209 58l17-32q4-7 14-7h56q10 0 14 7l17 32q7 15-12 15h-94q-19 0-12-15Z" fill="#edf3ff"/>
+          <path d="M227 86h8m7 0h8" stroke-width="4"/><circle cx="311" cy="86" r="2" fill="#2958a8"/>
+        </g>
+        <path d="M268 31l3 9 10 3-10 3-3 9-3-9-10-3 10-3Z" fill="#4273cf"/>
+        <rect x="53" y="157" width="238" height="56" rx="16" stroke="#d4dfd9" fill="white"/>
+      </g>
+      <g fill="#4b5c53"><circle cx="84" cy="176" r="5"/><circle cx="106" cy="176" r="5"/><circle cx="128" cy="176" r="5"/><circle cx="150" cy="176" r="5"/><circle cx="172" cy="176" r="5"/><circle cx="194" cy="176" r="5"/><circle cx="216" cy="176" r="5"/><circle cx="238" cy="176" r="5"/><circle cx="260" cy="176" r="5"/><circle cx="84" cy="194" r="5"/><circle cx="106" cy="194" r="5"/><circle cx="128" cy="194" r="5"/><circle cx="150" cy="194" r="5"/><circle cx="172" cy="194" r="5"/><circle cx="194" cy="194" r="5"/><circle cx="216" cy="194" r="5"/><circle cx="238" cy="194" r="5"/><circle cx="260" cy="194" r="5"/></g>
+    </svg>
+  </div>
+  <div class="metrics">
+    <div class="metric" tabindex="0" data-tip="У&nbsp;каждого свой бот, свои файлы и&nbsp;своё место в&nbsp;ChatGPT Business.">
+      <small>Команда</small><span class="num">18</span><span class="lbl">рабочих мест</span>
+    </div>
+    <div class="metric" tabindex="0" data-tip="По&nbsp;3–4 роли на&nbsp;человека. Агент, который следит за&nbsp;сбоями, считается отдельно.">
+      <small>План</small><span class="num">54–72</span><span class="lbl">агента на&nbsp;команду</span>
+    </div>
+    <div class="metric choice" tabindex="0" data-tip="Аренда в&nbsp;США и&nbsp;копия данных. Подписки команды учтены в&nbsp;таблице.">
+      <small>1 · Облако</small><span class="num">≈ $93,07</span><span class="lbl">в&nbsp;месяц</span>
+    </div>
+    <div class="metric choice mac" tabindex="0" data-tip="Разово покупаем Mac, диск и&nbsp;резервное питание. Ежемесячно платим за&nbsp;копию, удалённый доступ и&nbsp;электричество.">
+      <small>2 · Mac mini</small><span class="num">≈ $3&nbsp;533,90</span><span class="lbl">разово + $20,40 в&nbsp;месяц</span>
+    </div>
+    <div class="metric" tabindex="0" data-tip="Программа связывает бота с&nbsp;моделью ИИ и&nbsp;помнит предпочтения владельца.">
+      <small>Основа</small><span class="num">Hermes</span><span class="lbl">для&nbsp;обоих решений</span>
+    </div>
   </div>
 </div></header>
 <main>
-<section id="price" class="alt"><div class="container">
-  <div class="sec-num">01 · Стоимость</div>
-  <h2>Аренда сервера на&nbsp;год</h2>
-  <p class="sec-sub">Для&nbsp;всех 18&nbsp;рабочих мест арендуем один виртуальный сервер <b>netcup VPS&nbsp;8000 G12.5</b> в&nbsp;Нюрнберге. Трафик включён в&nbsp;цену.</p>
+<section id="compare" class="alt"><div class="container">
+  <div class="sec-num">01 · Сравнение</div>
+  <h2>Сколько стоит первый год</h2>
+  <p class="note"><b>Для&nbsp;курса рекомендую облако,</b> потому что оно дешевле примерно на&nbsp;$2&nbsp;662 в&nbsp;первый год и&nbsp;помощники продолжат работать при&nbsp;отключении света в&nbsp;офисе.</p>
   <div class="prices">
-    <table aria-label="Расчёт аренды на 12 месяцев с НДС 19%">
-      <thead><tr><th scope="col">Тариф с&nbsp;НДС 19%</th><th scope="col">В&nbsp;месяц</th><th scope="col">За&nbsp;год</th></tr></thead>
+    <table aria-label="Оценка расходов и условий работы в США">
+      <thead><tr><th scope="col">Условия</th><th scope="col"><span class="dot"></span>1. Облако</th><th class="mac" scope="col"><span class="dot"></span>2. Mac mini</th></tr></thead>
       <tbody>
-        <tr><th scope="row">VPS&nbsp;8000 G12.5<span>64&nbsp;ГБ · 16&nbsp;виртуальных ядер · SSD 1&nbsp;ТБ</span></th><td>77,16&nbsp;€<span>≈&nbsp;6&nbsp;917&nbsp;₽</span></td><td>925,92&nbsp;€<span>≈&nbsp;83&nbsp;005&nbsp;₽</span></td></tr>
+        <tr><th scope="row">Разовая покупка</th><td><b>$0</b><small>Платим за&nbsp;аренду с&nbsp;первого месяца</small></td><td><b>$3&nbsp;533,90</b><small>Компьютер, диск и&nbsp;резервное питание</small></td></tr>
+        <tr><th scope="row">В&nbsp;месяц без&nbsp;ChatGPT Business</th><td><b>$93,07</b><small>Сервер и&nbsp;внешняя копия</small></td><td><b>$20,40</b><small>Электричество, доступ и&nbsp;внешняя копия</small></td></tr>
+        <tr><th scope="row">В&nbsp;месяц с&nbsp;Business</th><td><b>$543,07</b></td><td><b>$470,40</b></td></tr>
+        <tr class="total"><th scope="row">Первый год</th><td><b>$6&nbsp;516,84</b><small>Без&nbsp;Business $1&nbsp;116,84</small></td><td class="mac"><b>$9&nbsp;178,70</b><small>Без&nbsp;Business $3&nbsp;778,70</small></td></tr>
+        <tr><th scope="row">Память</th><td>64&nbsp;ГБ, можно добавить сервер</td><td>64&nbsp;ГБ на&nbsp;программы и&nbsp;графику вместе</td></tr>
+        <tr><th scope="row">Где файлы</th><td>В&nbsp;центре обработки данных в&nbsp;США</td><td>На&nbsp;Mac и&nbsp;резервном диске в&nbsp;США</td></tr>
+        <tr><th scope="row">Сбой и&nbsp;простой</th><td>При&nbsp;потере сервера планируем восстановить работу за&nbsp;2–4&nbsp;ч после выдачи нового.</td><td>При&nbsp;поломке Mac закладываем 4–8&nbsp;ч на&nbsp;перенос данных на&nbsp;запасной. Без&nbsp;него придётся ждать доставку.</td></tr>
+        <tr><th scope="row">Кто обслуживает</th><td>Специалист 1С удалённо. За&nbsp;технику отвечает поставщик.</td><td>Специалист 1С удалённо. За&nbsp;технику отвечает сотрудник в&nbsp;США.</td></tr>
+        <tr><th scope="row">Когда выбрать</th><td>Для&nbsp;старта курса без&nbsp;закупки техники</td><td>Для&nbsp;работы с&nbsp;голосом и&nbsp;закрытыми файлами на&nbsp;самом Mac</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="bnote">При&nbsp;заказе уточним, платит ли компания немецкий НДС и&nbsp;доступна ли для&nbsp;Нюрнберга цена 67,11&nbsp;€ без&nbsp;НДС. В&nbsp;каталоге она указана как начальная.</p>
-  <p class="bnote"><a href="https://www.netcup.com/en/server/vps">Тарифы VPS</a> · <a href="https://www.cbr.ru/currency_base/daily/?UniDbQuery.Posted=True&amp;UniDbQuery.To=16.12.2026">Курс ЦБ на&nbsp;16.12.2026</a> · 1&nbsp;€ = 89,6457&nbsp;₽.</p>
-  <p class="softnote">Один сервер проще обслуживать, чем 18&nbsp;маленьких. Сервер в&nbsp;России запланирован после курса для&nbsp;реальных данных и&nbsp;1С.</p>
+  <p class="bnote">В&nbsp;годовую оценку входят покупка и&nbsp;12&nbsp;месяцев работы. <a href="https://help.openai.com/en/articles/8792536-managing-billing-and-seats-in-chatgpt-business">ChatGPT Business Standard</a> при&nbsp;помесячной оплате стоит $25 на&nbsp;человека, или $450 на&nbsp;всех в&nbsp;месяц. Если места уже оплачены, смотрите суммы без&nbsp;Business.</p>
+  <p class="bnote">Аренду пересчитали <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html">по&nbsp;курсу ЕЦБ на&nbsp;16.12.2026</a>, $1,0704 за&nbsp;евро. Округлили месячные суммы до&nbsp;центов. В&nbsp;цене сервера учтён налог 19% из&nbsp;каталога. Итог при&nbsp;заказе зависит от&nbsp;налогов покупателя.</p>
+  <p class="bnote">Предполагаем, что интернет уже оплачен. В&nbsp;бюджет не&nbsp;включены работа специалистов, запасной Mac и&nbsp;отдельный <a href="https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform">доступ к&nbsp;ИИ</a> для&nbsp;агента, который следит за&nbsp;сбоями. Сроки запуска и&nbsp;восстановления оценочные.</p>
 </div></section>
 
-<section id="scheme"><div class="container">
-  <div class="sec-num">02 · Схема</div>
-  <h2>Как устроено рабочее место</h2>
-  <p class="sec-sub">У&nbsp;каждого участника свой контейнер (изолированное рабочее место) с&nbsp;копией OpenClaw.</p>
-  <div class="scheme">
-    <div class="host">
-      <h3>🖥️ VPS&nbsp;8000 G12.5 · 64&nbsp;ГБ</h3>
-      <div class="bank" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <small>18&nbsp;рабочих мест. Зелёным выделен контейнер одного участника.</small>
-      <div class="seat" tabindex="0" data-tip="Каждый может перезапустить свой OpenClaw, не&nbsp;прерывая работу коллег."><b>🤖 OpenClaw · 3–4&nbsp;агента</b><small>Свои настройки, файлы и&nbsp;история работы</small></div>
-      <div class="apps">
-        <div><b>💬 Telegram</b><small>Личный бот для&nbsp;команд и&nbsp;ответов</small></div>
-        <div><b>🧠 ChatGPT Business</b><small>Своё место в&nbsp;подписке</small></div>
-      </div>
+<section id="common"><div class="container">
+  <div class="sec-num">02 · Общее для&nbsp;обоих</div>
+  <h2>У&nbsp;каждого свой помощник</h2>
+  <div class="grid">
+    <article class="card">
+      <h3>Личный бот в&nbsp;Telegram</h3>
+      <p><a href="https://hermesagent.com/docs/getting-started/installation">Hermes Agent</a> связывает бота с&nbsp;ИИ. Как «Геральдина», помощник коротко отвечает, разбирает документы и&nbsp;составляет планы. У&nbsp;каждого будет <a href="https://hermesagent.com/docs/user-guide/profiles">3–4&nbsp;агента</a> для&nbsp;разных задач. Все они работают через одного бота.</p>
+      <p><a href="https://hermesagent.com/docs/user-guide/messaging/telegram">Бот</a> узнаёт владельца по&nbsp;внутреннему номеру Telegram. Чужим не&nbsp;отвечает, <a href="https://core.telegram.org/bots/features#botfather">группы отключены</a>. На&nbsp;курсе используем вымышленные данные, <a href="https://hermesagent.com/docs/user-guide/configuration#global-toolset-disable">отключаем</a> браузер, команды и&nbsp;запуск кода.</p>
+    </article>
+    <article class="card">
+      <h3>Своё место в&nbsp;ChatGPT Business</h3>
+      <p>Hermes входит в&nbsp;<a href="https://learn.chatgpt.com/docs/sign-in-with-chatgpt#partners">официальный список «Sign in with ChatGPT»</a>. Администратор разрешает вход и&nbsp;отдельно включает <a href="https://help.openai.com/en/articles/20001542-using-your-chatgpt-plan-in-other-apps-and-sites">«Use ChatGPT plan»</a>, задаёт лимит. Участник выбирает рабочую подписку и&nbsp;даёт согласие.</p>
+      <p>Hermes подключается к&nbsp;подписке <a href="https://hermesagent.com/docs/integrations/providers#subscription-plans-what-your-plan-pays-for">через Codex</a>. На&nbsp;двух местах проверим, учитывает&nbsp;ли Business расход запросов. Если нет, до&nbsp;запуска согласуем отдельную оплату. Общих аккаунтов нет.</p>
+    </article>
+  </div>
+  <article class="card memory">
+    <h3>Кто разрешает читать документы</h3>
+    <p>У&nbsp;помощника четыре контура памяти, по&nbsp;одному на&nbsp;каждую папку. Для&nbsp;каждой папки указан тот, кто одобряет доступ.</p>
+    <dl>
+      <div><dt>Личные заметки</dt><dd>Сам сотрудник</dd></div>
+      <div><dt>Папка отдела</dt><dd>Руководитель отдела</dd></div>
+      <div><dt>Правила компании</dt><dd>Директор компании</dd></div>
+      <div><dt>Шаблоны группы</dt><dd>Обе собственницы</dd></div>
+    </dl>
+    <p>Администратор записывает решение и&nbsp;открывает согласованные общие папки <b>только для&nbsp;чтения</b>. Изменения вносит после одобрения. При&nbsp;отзыве прав проверяет сохранённые копии и&nbsp;<a href="https://hermesagent.com/docs/user-guide/features/memory">личные заметки</a> вместе с&nbsp;владельцем.</p>
+  </article>
+  <div class="grid">
+    <article class="card">
+      <h3>Кто следит за&nbsp;сбоями</h3>
+      <p>Администратором станет специалист 1С, в&nbsp;перспективе директор по&nbsp;ИИ. Он и&nbsp;заместитель управляют доступом и&nbsp;восстанавливают данные.</p>
+      <p>Отдельный агент-администратор получает <a href="https://hermesagent.com/docs/developer-guide/gateway-monitoring">только показатели</a> работы ботов и&nbsp;нагрузки. Чатов, ключей и&nbsp;полных журналов он не&nbsp;видит. Если бот замолчал, пропали показатели или занято больше 75% памяти, агент предупреждает обоих специалистов.</p>
+    </article>
+    <article class="card">
+      <h3>Куда уходят данные</h3>
+      <p>Переписка проходит через Telegram. Запросы с&nbsp;нужными фрагментами документов уходят в&nbsp;ChatGPT даже при&nbsp;работе на&nbsp;Mac.</p>
+      <p>Каждую ночь <a href="https://restic.net/">restic</a> шифрует резервную копию до&nbsp;отправки в&nbsp;<a href="https://www.backblaze.com/docs/en/cloud-storage-data-regions">отдельное хранилище в&nbsp;США</a>. Хранение 200&nbsp;ГБ с&nbsp;учётом прошлых версий в&nbsp;<a href="https://www.backblaze.com/cloud-storage/pricing">B2 Cloud Storage</a> стоит около $1,32 в&nbsp;месяц. <a href="https://www.backblaze.com/cloud-storage/b2-ai-integrations">Первые 10&nbsp;ГБ бесплатны, дальше $6,95 за&nbsp;ТБ</a>. Ключ храним отдельно. При&nbsp;полной потере техники рискуем потерять до&nbsp;суток изменений.</p>
+    </article>
+  </div>
+</div></section>
+<div class="alt"><div class="container solutions">
+  <section id="cloud" class="solution">
+    <div class="intro">
+      <div class="sec-num">03 · Решение 1</div>
+      <h2>Облачный сервер</h2>
+      <p>Арендуем в&nbsp;США <a href="https://www.netcup.com/en/server/vps">netcup VPS&nbsp;8000 G12.5</a>. Это виртуальный сервер с&nbsp;64&nbsp;ГБ памяти, 16&nbsp;виртуальными ядрами и&nbsp;быстрым диском на&nbsp;1&nbsp;ТБ.</p>
     </div>
-    <aside class="watch">
-      <small>Показатели сервера без&nbsp;переписки</small>
-      <div class="cem">📊</div>
-      <h3>Агент-администратор</h3>
-      <small>Предупреждение о&nbsp;сбое</small>
-      <strong>🧑‍💻 Специалист 1С</strong>
-    </aside>
-  </div>
-  <p class="note"><b>После курса у&nbsp;каждого отдела будет один OpenClaw.</b> По&nbsp;умолчанию агенты с&nbsp;доступом к&nbsp;истории могут читать чаты коллег. До&nbsp;перехода администратор ограничит доступ к&nbsp;истории текущим чатом (<code>tools.sessions.visibility</code> = <code>self</code>). Для&nbsp;строгой изоляции нужны отдельные копии.</p>
-  <p class="bnote"><a href="https://docs.openclaw.ai/concepts/multi-agent">Работа агентов</a> · <a href="https://docs.openclaw.ai/gateway/security/trust-model">Доступ к&nbsp;чатам отдела</a></p>
-</div></section>
-
-<section id="start" class="alt"><div class="container">
-  <div class="sec-num">03 · Запуск</div>
-  <h2>Как запустим 18&nbsp;рабочих мест</h2>
-  <p class="sec-sub">На&nbsp;подготовку уйдёт примерно <b>18–22&nbsp;часа</b>. Ожидание выдачи сервера и&nbsp;общее испытание считаем отдельно.</p>
-  <ol class="timeline">
-    <li><b>1&nbsp;ч</b><span>Сверяют цену с&nbsp;НДС и&nbsp;заказывают VPS&nbsp;8000 в&nbsp;Нюрнберге на&nbsp;год от&nbsp;имени компании.</span><small>Собственницы и&nbsp;администратор</small></li>
-    <li><b>3&nbsp;ч</b><span>Настраивают вход на&nbsp;сервер и&nbsp;хранение резервных копий за&nbsp;его пределами.</span><small>Администратор и&nbsp;заместитель</small></li>
-    <li><b>4–6&nbsp;ч</b><span>Готовит шаблон с&nbsp;OpenClaw и&nbsp;защищённым входом по&nbsp;ключу (SSH). Через программу Podman запускает контейнер без&nbsp;полных прав на&nbsp;сервере (root).</span><small>Администратор</small></li>
-    <li><b>5–7&nbsp;ч</b><span>Создаёт 18&nbsp;контейнеров. Задаёт личные входы и&nbsp;лимиты памяти, подключает папки и&nbsp;настраивает контроль работы сервера.</span><small>Администратор</small></li>
-    <li><b>5&nbsp;ч</b><span>Входят по&nbsp;своим ключам, подключают ChatGPT и&nbsp;личных ботов. Каждый проверяет ответ в&nbsp;Telegram.</span><small>Участники с&nbsp;администратором</small></li>
+    <article class="plan">
+      <h3>Схема</h3>
+      <div class="flow">
+        <strong>18&nbsp;личных ботов Telegram</strong>
+        <div class="arrow" aria-hidden="true">↕</div>
+        <div class="box" tabindex="0" data-tip="Одна ячейка соответствует одному человеку. Ограничиваем память и&nbsp;доступ к&nbsp;сети отдельно для&nbsp;каждого.">
+          <b>Сервер в&nbsp;США</b>
+          <div class="bank" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <small>18&nbsp;изолированных мест с&nbsp;Hermes</small>
+        </div>
+        <div class="arrow" aria-hidden="true">↙ &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; ↘</div>
+        <div class="fork"><span>Запросы в&nbsp;ChatGPT</span><span>Копия в&nbsp;B2</span></div>
+      </div>
+      <p>При&nbsp;<a href="https://www.netcup.com/en/server/vps/vps-8000-g12.5-iv-24m-eu">оплате за&nbsp;месяц</a> аренда стоит ≈&nbsp;$82,59, выбор США добавит $9,16. Итого $91,75 плюс $1,32 за&nbsp;копию.</p>
+      <p class="hint">Альтернатива <a href="https://aws.amazon.com/lightsail/pricing/">AWS Lightsail</a> с&nbsp;Linux, 64&nbsp;ГБ памяти, 16&nbsp;виртуальными ядрами и&nbsp;публичным сетевым адресом стоит <b>$384 в&nbsp;месяц</b> без&nbsp;копий.</p>
+    </article>
+    <article class="plan">
+      <h3>Запуск · 18–22&nbsp;ч</h3>
+      <ol class="timeline">
+        <li><b>1&nbsp;ч</b><span>Собственницы и&nbsp;администратор оформляют аренду на&nbsp;компанию.</span></li>
+        <li><b>3&nbsp;ч</b><span>Администратор с&nbsp;заместителем настраивают ключи и&nbsp;копирование.</span></li>
+        <li><b>4–6&nbsp;ч</b><span>Администратор переносит стиль и&nbsp;навыки «Геральдины» в&nbsp;<a href="https://hermesagent.com/docs/user-guide/docker">шаблон Hermes для&nbsp;Linux</a>. Установщик для&nbsp;Mac здесь не&nbsp;работает.</span></li>
+        <li><b>5–7&nbsp;ч</b><span>Создаёт отдельное место для&nbsp;каждого, подключает папки и&nbsp;оповещения.</span></li>
+        <li><b>5&nbsp;ч</b><span>Участники подключают своих ботов и&nbsp;рабочие подписки.</span></li>
+      </ol>
+    </article>
+    <article class="plan">
+      <h3>Доступ</h3>
+      <p><b>Контейнер</b> отделяет помощника и&nbsp;его файлы от&nbsp;остальных. У&nbsp;каждого свой Hermes, папка с&nbsp;данными и&nbsp;ключ бота. <a href="https://docs.podman.io/en/latest/markdown/podman.1.html#rootless-mode">Podman</a> запускает 18&nbsp;контейнеров без&nbsp;прав администратора. <a href="https://hermesagent.com/docs/user-guide/egress/network-isolation">Связь между местами</a> закрыта.</p>
+      <p>SSH даёт защищённый вход по&nbsp;личному ключу. Сам ключ защищён паролем. Участнику доступно только <a href="https://man.openbsd.org/sshd_config.5#ForceCommand">меню своего контейнера</a>. Управление сервером и&nbsp;<a href="https://docs.podman.io/en/latest/markdown/podman-run.1.html#volume-v">запись в&nbsp;общие папки</a> закрыты. Панель с&nbsp;чатами наружу не&nbsp;открываем.</p>
+      <p class="hint">Ключ создаёт сам участник. Администратору он передаёт только открытую часть. Секретная часть остаётся на&nbsp;его компьютере.</p>
+    </article>
+    <article class="plan">
+      <h3>Контроль</h3>
+      <p>По&nbsp;сигналу агента администратор проверяет конкретный контейнер. При&nbsp;потере ключа или увольнении отзывает доступ, завершает сеансы и&nbsp;останавливает это место.</p>
+      <p>Перед обновлением делаем <a href="https://www.netcup.com/en/server/vps/vps-8000-g12.5-iv-24m-eu">снимок диска</a> у&nbsp;поставщика, чтобы отменить неудачные изменения. При&nbsp;потере сервера разворачиваем шаблон на&nbsp;новом и&nbsp;возвращаем файлы, настройки и&nbsp;память из&nbsp;B2.</p>
+    </article>
+    <article class="plan">
+      <h3>Нагрузка · оценка</h3>
+      <p><b>52,1 из&nbsp;64&nbsp;ГБ</b> с&nbsp;резервом. Без&nbsp;браузера берём по&nbsp;<a href="https://hermesagent.com/docs/user-guide/docker#resource-limits">2&nbsp;ГБ на&nbsp;место</a>. На&nbsp;18&nbsp;мест нужно 36&nbsp;ГБ, на&nbsp;наблюдение ещё 2&nbsp;ГБ, на&nbsp;систему 6,5&nbsp;ГБ.</p>
+      <div class="bar" style="--work:44.5" tabindex="0" data-tip="Резерв на&nbsp;пики равен 20% от&nbsp;38&nbsp;ГБ. Фактический расход измерим до&nbsp;курса." role="meter" aria-label="Память сервера с резервом в ГБ" aria-valuemin="0" aria-valuemax="64" aria-valuenow="52.1"><i></i></div>
+      <p class="legend">44,5&nbsp;ГБ работа · 7,6&nbsp;ГБ резерв · 11,9&nbsp;ГБ свободно</p>
+      <p class="hint">Если каждому понадобится по&nbsp;4&nbsp;ГБ, только на&nbsp;участников уйдёт 72&nbsp;ГБ. Перенесём половину на&nbsp;второй <a href="https://www.netcup.com/en/server/vps">VPS&nbsp;8000</a> за&nbsp;≈&nbsp;$91,75 в&nbsp;месяц.</p>
+    </article>
+    <article class="core">
+      <h3>Испытание · 1&nbsp;день до&nbsp;курса</h3>
+      <ol>
+        <li><span class="n">2&nbsp;ч</span><span>Два участника видят расход в&nbsp;Business. Чужой бот молчит, ключ открывает только своё меню.</span></li>
+        <li><span class="n">1&nbsp;ч</span><span>Во&nbsp;всех четырёх папках видны только разрешённые файлы. Менять можно лишь свои.</span></li>
+        <li><span class="n">1&nbsp;ч</span><span>Останавливаем бота. Приходит оповещение с&nbsp;номером места без&nbsp;текста чата.</span></li>
+        <li><span class="n">2&nbsp;ч</span><span>Все 18&nbsp;участников получают ответы одновременно, без&nbsp;сбоев. Занято меньше 80% памяти.</span></li>
+        <li><span class="n">2&nbsp;ч</span><span>Возвращаем одно место из&nbsp;B2. Файлы совпадают, старый ключ не&nbsp;работает, остальные продолжают работу.</span></li>
+      </ol>
+    </article>
+  </section>
+  <section id="mac" class="solution mac">
+    <div class="intro">
+      <div class="sec-num">04 · Решение 2</div>
+      <h2>Mac mini в&nbsp;США</h2>
+      <p>Выбираем старшую версию <a href="https://www.apple.com/shop/buy-mac/mac-mini/m5-pro-chip-18-core-cpu-20-core-gpu-64gb-memory-1tb-storage">Mac mini M5&nbsp;Pro</a> с&nbsp;18&nbsp;ядрами процессора, 20&nbsp;графическими ядрами и&nbsp;64&nbsp;ГБ общей памяти. Это максимум для&nbsp;Mac mini.</p>
+    </div>
+    <article class="plan">
+      <h3>Схема</h3>
+      <div class="flow">
+        <strong>18&nbsp;личных ботов Telegram</strong>
+        <div class="arrow" aria-hidden="true">↕</div>
+        <div class="box" tabindex="0" data-tip="Одна ячейка соответствует одной учётной записи macOS. У&nbsp;каждой свой экземпляр Hermes.">
+          <b>Mac mini в&nbsp;офисе</b>
+          <div class="bank" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <small>18&nbsp;пользователей macOS с&nbsp;Hermes</small>
+        </div>
+        <div class="arrow" aria-hidden="true">↙ &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; ↘</div>
+        <div class="fork"><span>Запросы в&nbsp;ChatGPT</span><span>Диск + B2</span></div>
+      </div>
+      <p>Выбираем быстрый диск (SSD) на&nbsp;1&nbsp;ТБ и&nbsp;проводную сеть Ethernet 10&nbsp;Гбит/с. <a href="https://www.apple.com/mac-mini/specs/">Доступны SSD</a> на&nbsp;512&nbsp;ГБ, 1, 2, 4 и&nbsp;8&nbsp;ТБ. Для&nbsp;200&nbsp;ГБ данных хватит 1&nbsp;ТБ.</p>
+      <p class="hint">Цена сборки <a href="https://www.adorama.com/apple-mac-mini-desktop-computer-late-2026/p/acz1ud00082">Z1UD00082</a> у&nbsp;<a href="https://www.bhphotovideo.com/c/product/1997768-REG/apple_mm_m5p_56_mac_mini_m5_pro.html">двух продавцов</a> составляет <b>$3&nbsp;299</b>. В&nbsp;фирменном магазине итог не&nbsp;подтверждён. Добавляем <a href="https://www.apple.com/shop/product/hq4d2zm/a/lacie-mobile-drive-secure-usb-c-2tb-with-rescue">диск 2&nbsp;ТБ за&nbsp;$154,95</a> и&nbsp;<a href="https://www.bhphotovideo.com/c/product/1452138-REG/cyberpower_st625u_standby_ups_625va_360w_compact.html">резервное питание за&nbsp;$79,95</a>.</p>
+    </article>
+    <article class="plan">
+      <h3>Запуск · 20–26&nbsp;ч после доставки</h3>
+      <ol class="timeline">
+        <li><b>2&nbsp;ч</b><span>Сотрудник в&nbsp;США подключает диск и&nbsp;интернет по&nbsp;кабелю. Mac и&nbsp;роутер питаются от&nbsp;<a href="https://www.cyberpowersystems.com/product/ups/standby/st625u/">источника бесперебойного питания</a>.</span></li>
+        <li><b>3&nbsp;ч</b><span>Администратор и&nbsp;заместитель настраивают удалённый вход и&nbsp;копии.</span></li>
+        <li><b>4–6&nbsp;ч</b><span>Администратор ставит «Геральдину» штатным установщиком для&nbsp;macOS. Проверяет, как Mac распознаёт речь, и&nbsp;отключает выполнение команд без&nbsp;спроса.</span></li>
+        <li><b>6–10&nbsp;ч</b><span>Повторяет настройку для&nbsp;остальных, разделяет папки и&nbsp;проверяет автозапуск.</span></li>
+        <li><b>5&nbsp;ч</b><span>Участники подключают ботов и&nbsp;подписки.</span></li>
+      </ol>
+    </article>
+    <article class="plan">
+      <h3>Доступ</h3>
+      <p>Проще создать <a href="https://support.apple.com/guide/mac-help/add-a-user-or-group-mchl3e281fc9/mac">18&nbsp;обычных пользователей</a> с&nbsp;<a href="https://support.apple.com/guide/mac-help/change-permissions-for-files-folders-or-disks-mchlp1203/mac">закрытыми личными папками</a>. Одни <a href="https://hermesagent.com/docs/user-guide/sessions#who-can-search-what">профили Hermes</a> не&nbsp;защищают чужую историю. В&nbsp;<a href="https://github.com/apple/container">контейнерах Linux</a> пришлось&nbsp;бы переделывать установку и&nbsp;работу с&nbsp;голосом.</p>
+      <p>Администратор и&nbsp;заместитель могут работать из&nbsp;другой страны. Только их ключи дают доступ через закрытую сеть <a href="https://tailscale.com/docs/install/mac">Tailscale</a> и&nbsp;<a href="https://support.apple.com/guide/mac-help/allow-a-remote-computer-to-access-your-mac-mchlp1066/mac">штатный SSH</a>. Прямой вход из&nbsp;интернета закрыт. На&nbsp;месте сотрудник проверяет питание, связь и&nbsp;кабели.</p>
+      <p class="hint">В&nbsp;месяц платим <a href="https://tailscale.com/pricing">$16 за&nbsp;два места Standard</a> и&nbsp;$1,32 за&nbsp;B2. На&nbsp;<a href="https://support.apple.com/en-us/103253">питание</a> закладываем $3,08. Оценка при&nbsp;средних 30&nbsp;Вт за&nbsp;30&nbsp;дней по&nbsp;<a href="https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a">тарифу для&nbsp;бизнеса в&nbsp;США</a> $0,1427 за&nbsp;кВт·ч в&nbsp;сентябре.</p>
+    </article>
+    <article class="plan">
+      <h3>Контроль</h3>
+      <p>При&nbsp;тревоге проверяем связь и&nbsp;ботов. При&nbsp;увольнении блокируем учётную запись и&nbsp;доступ к&nbsp;боту. <a href="https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html">Пользовательские службы</a> стартуют после входа. Чтобы боты работали после перезагрузки, администратор настроит отдельный системный запуск от&nbsp;имени каждого пользователя. Эту схему нужно испытать.</p>
+      <p><a href="https://support.apple.com/en-us/104984">Time Machine</a> будет сохранять зашифрованные копии на&nbsp;внешний диск. При&nbsp;поломке сотрудник подключит запасной Mac с&nbsp;64&nbsp;ГБ, администратор <a href="https://support.apple.com/en-us/102551">перенесёт данные</a> с&nbsp;диска. Если пропал и&nbsp;диск, восстановим из&nbsp;B2. Это займёт дольше.</p>
+    </article>
+    <article class="plan">
+      <h3>Нагрузка · оценка</h3>
+      <p><b>55,6 из&nbsp;64&nbsp;ГБ</b> с&nbsp;резервом. На&nbsp;18&nbsp;мест и&nbsp;наблюдение те&nbsp;же 38&nbsp;ГБ. Для&nbsp;macOS и&nbsp;служб закладываем 10&nbsp;ГБ. Одновременную обработку голоса проверяем отдельно.</p>
+      <div class="bar" style="--work:48" tabindex="0" data-tip="Запас рассчитан без&nbsp;запущенной местной модели. Во&nbsp;время общего занятия её выключаем." role="meter" aria-label="Память Mac с резервом в ГБ" aria-valuemin="0" aria-valuemax="64" aria-valuenow="55.6"><i></i></div>
+      <p class="legend">48&nbsp;ГБ работа · 7,6&nbsp;ГБ резерв · 8,4&nbsp;ГБ свободно</p>
+      <p class="hint">По&nbsp;оценке, вне занятий 64&nbsp;ГБ хватит и&nbsp;для&nbsp;запуска модели <a href="https://ollama.com/library/qwen3:8b">Qwen3 8B</a>. Файл весит 5,2&nbsp;ГБ, для&nbsp;ответов нужна дополнительная память. Для&nbsp;закрытых файлов выделим отдельный сеанс Hermes на&nbsp;Mac <a href="https://docs.ollama.com/faq#how-do-i-disable-ollamas-cloud-features">без&nbsp;облака</a>, Telegram и&nbsp;внешних инструментов.</p>
+    </article>
+    <article class="core">
+      <h3>Испытание · 1&nbsp;день до&nbsp;курса</h3>
+      <ol>
+        <li><span class="n">2&nbsp;ч</span><span>Два человека проверяют списания Business. Боты отвечают только владельцам. Чужие папки закрыты, общие защищены от&nbsp;записи.</span></li>
+        <li><span class="n">1&nbsp;ч</span><span>Отключаем основное питание. Mac и&nbsp;роутер работают от&nbsp;батареи. При&nbsp;сбое бота агент сообщает о&nbsp;нём без&nbsp;переписки.</span></li>
+        <li><span class="n">1&nbsp;ч</span><span>После перезагрузки все 18&nbsp;ботов доступны без&nbsp;ручного входа каждого участника. Отозванный ключ не&nbsp;работает.</span></li>
+        <li><span class="n">2&nbsp;ч</span><span>18&nbsp;человек одновременно получают ответы без&nbsp;сбоев. Занято меньше 80% памяти. Отдельно проверяем голос и&nbsp;ответ по&nbsp;файлу без&nbsp;интернета.</span></li>
+        <li><span class="n">2&nbsp;ч</span><span>С&nbsp;диска и&nbsp;из&nbsp;B2 возвращаем тестовые файлы. Содержимое и&nbsp;права совпадают.</span></li>
+      </ol>
+    </article>
+  </section>
+</div></div>
+<section id="decide"><div class="container">
+  <div class="sec-num">05 · Выбор</div>
+  <h2>Что нужно решить</h2>
+  <ol class="decisions">
+    <li>Арендуем сервер на&nbsp;первый месяц или покупаем Mac для&nbsp;работы с&nbsp;закрытыми файлами?</li>
+    <li>Сколько мест Business уже оплачено и&nbsp;какой лимит дополнительных расходов допустим?</li>
+    <li>Кто заменяет администратора и&nbsp;кто в&nbsp;США отвечает за&nbsp;технику и&nbsp;запасной Mac?</li>
+    <li>С&nbsp;какого отдела начнём и&nbsp;какие документы руководитель разрешит читать?</li>
+    <li>Когда выделим 8&nbsp;часов на&nbsp;испытание до&nbsp;старта курса?</li>
   </ol>
-  <p class="softnote"><b>Для&nbsp;SSH внутри контейнера нужен свой образ</b> (шаблон установки). При&nbsp;каждом обновлении OpenClaw администратор собирает его заново.</p>
-  <p class="bnote"><a href="https://docs.openclaw.ai/install/podman">Стандартная установка через Podman</a></p>
-</div></section>
-
-<section id="plan"><div class="container">
-  <div class="sec-num">04 · ChatGPT Business</div>
-  <h2>Подойдёт ли подписка для&nbsp;агентов?</h2>
-  <p class="sec-sub"><b>Да, если разрешён доступ к&nbsp;Codex.</b> В&nbsp;корпоративной подписке у&nbsp;каждого своё место. Договор запрещает делить один аккаунт с&nbsp;коллегами.</p>
-  <div class="grid grid-2">
-    <article class="card">
-      <span class="tag win">Подтверждено</span>
-      <h3>🔑 Вход через Codex</h3>
-      <p>Сотрудник выбирает в&nbsp;OpenClaw «Codex login» и&nbsp;входит под&nbsp;рабочим аккаунтом ChatGPT. Codex входит в&nbsp;Business. Администратор подписки проверяет права на&nbsp;Codex и&nbsp;при&nbsp;необходимости включает вход по&nbsp;коду устройства.</p>
-      <p>Для&nbsp;варианта «Sign in with ChatGPT» администратор отдельно разрешает приложению использовать подписку и&nbsp;задаёт долю лимита для&nbsp;внешних сервисов.</p>
-    </article>
-    <article class="card">
-      <span class="tag win">Место при&nbsp;помесячной оплате</span>
-      <h3>⏱️ Как расходуется лимит</h3>
-      <p><b>Standard · 25&nbsp;$.</b> Лимиты действуют на&nbsp;5&nbsp;часов и&nbsp;на&nbsp;неделю. Для&nbsp;работы Codex нужен остаток по&nbsp;обоим.</p>
-      <p><b>Premium · 125&nbsp;$.</b> Недельный лимит выше, пятичасового нет. Число запросов зависит от&nbsp;модели и&nbsp;задачи.</p>
-      <p>Когда лимит исчерпан, нужно дождаться обновления. На&nbsp;обоих тарифах можно продолжить за&nbsp;счёт платных кредитов компании, если есть разрешение и&nbsp;остаток.</p>
-    </article>
-  </div>
-  <p class="softnote"><b>Несколько агентов у&nbsp;одного человека.</b> OpenClaw позволяет подключить их к&nbsp;одному рабочему аккаунту. Лимит у&nbsp;них общий. Отдельного подтверждения для&nbsp;3–4 параллельных агентов OpenClaw на&nbsp;место Business нет. Проверим на&nbsp;практике.</p>
-  <p class="bnote"><a href="https://docs.openclaw.ai/providers/openai/authentication">Способы входа</a> · <a href="https://docs.openclaw.ai/concepts/oauth">Профили</a> · <a href="https://learn.chatgpt.com/docs/sign-in-with-chatgpt">Интеграции</a> · <a href="https://learn.chatgpt.com/docs/auth">Codex</a> · <a href="https://help.openai.com/en/articles/20001542-using-your-chatgpt-plan-in-other-apps-and-sites">Права приложений</a> · <a href="https://help.openai.com/en/articles/8792536-managing-billing-and-seats-in-chatgpt-business">Тарифы Business</a> · <a href="https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits">Лимиты</a> · <a href="https://help.openai.com/en/articles/12003714-chatgpt-business-models-and-limits">Расход</a> · <a href="https://openai.com/policies/services-agreement/">Договор, п.&nbsp;3.1–3.2</a></p>
-</div></section>
-
-<section id="control" class="alt"><div class="container">
-  <div class="sec-num">05 · Контроль работы</div>
-  <h2>Кто отвечает за&nbsp;сбои</h2>
-  <p class="sec-sub">Сервером управляет новый специалист 1С. Его подменяет заместитель. Агент-администратор следит за&nbsp;работой всех 18&nbsp;мест.</p>
-  <div class="grid grid-3">
-    <article class="card"><div class="cem">📊</div><h3>Что видит главный агент</h3>
-      <p>Какие рабочие места отвечают и&nbsp;готовы к&nbsp;работе, какие агенты активны, где возникли ошибки. Видит нагрузку на&nbsp;память, процессор и&nbsp;диск.</p>
-    </article>
-    <article class="card"><div class="cem">🔒</div><h3>Что от&nbsp;него закрыто</h3>
-      <p>Сообщения, файлы, пароли и&nbsp;полные журналы. Агент не&nbsp;получает SSH, ключи службы управления (Gateway) и&nbsp;право <code>operator.read</code> на&nbsp;чтение чатов.</p>
-    </article>
-    <article class="card"><div class="cem">🔔</div><h3>Что делает сам</h3>
-      <p>Сообщает администратору о&nbsp;зависаниях и&nbsp;готовит отчёт. Предупреждает, если занято больше 75% памяти.</p>
-    </article>
-  </div>
-  <p class="note"><b>Только человек</b> перезапускает рабочие места, устанавливает обновления, выдаёт права и&nbsp;восстанавливает данные из&nbsp;копий. Администратор технически может открыть любой файл на&nbsp;сервере.</p>
-  <p class="bnote">В&nbsp;сообщении о&nbsp;сбое может не&nbsp;быть номера агента. Проверим, удастся ли отслеживать каждого из&nbsp;54–72 агентов.</p>
-  <p class="bnote"><a href="https://docs.openclaw.ai/gateway/health">Проверки</a> · <a href="https://docs.openclaw.ai/gateway/opentelemetry/privacy-and-trace-context">Показатели без&nbsp;переписки</a> · <a href="https://docs.openclaw.ai/gateway/opentelemetry/spans-and-events">Учёт агентов</a> · <a href="https://docs.openclaw.ai/gateway/operator-scopes">Права</a></p>
-</div></section>
-
-<section id="access"><div class="container">
-  <div class="sec-num">06 · Ключи и&nbsp;память</div>
-  <h2>Кто разрешает читать файлы</h2>
-  <p class="sec-sub">Документы с&nbsp;одним кругом читателей образуют контур памяти. Зелёным отмечено, кто утверждает доступ.</p>
-  <div class="ladder">
-    <article class="card"><div class="cem">🔐</div><h3>Личные черновики</h3><p>Сам сотрудник</p></article>
-    <article class="card"><div class="cem">📁</div><h3>Инструкции отдела</h3><p>Руководитель отдела</p></article>
-    <article class="card"><div class="cem">🏢</div><h3>Правила компании</h3><p>Директор компании</p></article>
-    <article class="card"><div class="cem">🌐</div><h3>Шаблоны группы</h3><p>Обе собственницы</p></article>
-  </div>
-  <p class="softnote"><b>Администратор или заместитель</b> записывает решение в&nbsp;журнал и&nbsp;подключает общие папки только для&nbsp;чтения. На&nbsp;курсе начнём с&nbsp;одного отдела. Личные файлы можно редактировать.</p>
-  <div class="grid grid-2 mt">
-    <article class="card"><h3>🗝️ Как выдают ключ</h3>
-      <p>Сотрудник создаёт SSH-ключ с&nbsp;паролем на&nbsp;ноутбуке и&nbsp;передаёт открытую часть. Администратор сверяет отпечаток ключа и&nbsp;открывает вход только в&nbsp;личный контейнер. Доступа к&nbsp;самому серверу ключ не&nbsp;даёт.</p>
-    </article>
-    <article class="card"><h3>👋 Как закрывают доступ</h3>
-      <p>Если ключ потерян, администратор удаляет его и&nbsp;завершает сеансы SSH, ChatGPT и&nbsp;Telegram. При&nbsp;увольнении он также отзывает все права и&nbsp;останавливает контейнер. Руководитель передаёт рабочие файлы преемнику.</p>
-    </article>
-  </div>
-</div></section>
-
-<section id="test" class="alt"><div class="container">
-  <div class="sec-num">07 · Нагрузка</div>
-  <h2>Сколько памяти останется</h2>
-  <p class="sec-sub">При&nbsp;лёгкой нагрузке на&nbsp;18&nbsp;мест понадобится <b>около 59&nbsp;ГБ</b> с&nbsp;запасом на&nbsp;пики. Если все начнут активно работать одновременно, расход вырастет и&nbsp;64&nbsp;ГБ может не&nbsp;хватить.</p>
-  <div class="capacity"><b>VPS&nbsp;8000 · 18&nbsp;мест</b><span>59,04 из&nbsp;64&nbsp;ГБ</span></div>
-  <div class="track" role="meter" aria-label="VPS 8000, оценка памяти с запасом на пики, ГБ" aria-valuemin="0" aria-valuenow="59.04" aria-valuemax="64" tabindex="0" style="--work:50.28;--peak:8.76;--ram:64" data-tip="18&nbsp;личных копий OpenClaw и&nbsp;одна для&nbsp;администратора по&nbsp;2,2&nbsp;ГБ, ещё 1,98&nbsp;ГБ на&nbsp;ботов. Добавили 20% на&nbsp;пики, 2,5&nbsp;ГБ на&nbsp;систему и&nbsp;4&nbsp;ГБ на&nbsp;общую базу и&nbsp;мониторинг."><div class="work"></div><div class="reserve"></div></div>
-  <div class="legend"><span>50,28&nbsp;ГБ на&nbsp;работу и&nbsp;систему</span><span>8,76&nbsp;ГБ на&nbsp;пики</span><span>4,96&nbsp;ГБ свободно (≈&nbsp;8%)</span></div>
-  <p class="bnote">Это оценка. В&nbsp;единственном замере на&nbsp;одну копию OpenClaw пришлось 2,2&nbsp;ГБ, но&nbsp;большинство агентов простаивали. Агент-администратор предупредит, если фактическая загрузка памяти превысит 75%.</p>
-  <p class="softnote"><b>Если 64&nbsp;ГБ не&nbsp;хватит,</b> перенесём часть участников на&nbsp;второй сервер <a href="https://www.netcup.com/en/server/vps">VPS&nbsp;4000 G12.5</a> (32&nbsp;ГБ, ещё 52,16&nbsp;€) или переведём всех на&nbsp;<a href="https://www.netcup.com/en/server/root-server/rs-12000-g12.5-iv-12m-nue">RS&nbsp;12000 G12.5</a> (96&nbsp;ГБ, 249,43&nbsp;€, <a href="https://www.netcup.com/en/server/root-server/request">по&nbsp;заявке</a>). Обе цены за&nbsp;месяц с&nbsp;НДС при&nbsp;договоре на&nbsp;год.</p>
-  <div class="core">
-    <h3 class="core-h">Испытание до&nbsp;седьмого занятия · 1&nbsp;день (8&nbsp;часов)</h3>
-    <div class="ins"><span class="n">2&nbsp;ч</span><p><b>Два участника</b> проверяют SSH, Telegram и&nbsp;ChatGPT. Чужой вход закрыт.</p></div>
-    <div class="ins"><span class="n">1&nbsp;ч</span><p><b>Четыре контура.</b> Открываются только разрешённые файлы. Общие нельзя менять.</p></div>
-    <div class="ins"><span class="n">1&nbsp;ч</span><p><b>Проверяем каждого агента.</b> Вызываем ошибку. Главный агент видит сбой без&nbsp;текста переписки.</p></div>
-    <div class="ins"><span class="n">2&nbsp;ч</span><p><b>Все 18&nbsp;человек работают одновременно.</b> Испытание пройдено, если нет сбоев и&nbsp;занято меньше 80% памяти без&nbsp;расчётного запаса.</p></div>
-    <div class="ins"><span class="n">2&nbsp;ч</span><p><b>Потеря ключа и&nbsp;увольнение.</b> Отзываем доступ, восстанавливаем контейнер из&nbsp;копии. Старый ключ не&nbsp;работает, коллеги продолжают занятие.</p></div>
-  </div>
+  <p class="note"><b>До&nbsp;старта курса</b> проверяем выбранное решение на&nbsp;учебных данных. Порог 80% относится к&nbsp;реальному расходу памяти. Резерв в&nbsp;расчёте оставляем на&nbsp;всплески нагрузки. Испытания пока не&nbsp;проводились.</p>
 </div></section>
 </main>
-
-<footer>
-  <div class="logo">ИИ-ВИЗАЦИЯ</div>
-  <div>Учебный сервер · 16.12.2026</div>
-</footer>
 <div id="tip" role="tooltip"></div>
 <script>
 (function(){
