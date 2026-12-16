@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Сервер для курса · Корпоративное обучение ИИ</title>
-<meta name="description" content="Сколько стоит сервер для 15 сотрудников, кто управляет доступом и как проверить рабочие места перед занятием.">
+<meta name="description" content="Сколько стоит аренда сервера для 18 участников, кто управляет доступом и как проверить рабочие места перед занятием.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2321AA4D'/%3E%3Cpath d='M32 12l4.6 11.9L48 28l-11.4 4.1L32 44l-4.6-11.9L16 28l11.4-4.1z' fill='white'/%3E%3Ccircle cx='48' cy='16' r='4' fill='white'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#21AA4D">
@@ -95,8 +95,8 @@ footer .logo{font-family:var(--display);color:var(--accent);letter-spacing:.1em;
 .hero-sub,.sec-sub,.card p,.softnote,.note{text-wrap:pretty}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .metric:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}
-.bnote a{color:var(--accent-dark);text-underline-offset:3px}
-.bnote a:hover{color:var(--ink)}
+.bnote a,.softnote a{color:var(--accent-dark);text-underline-offset:3px}
+.bnote a:hover,.softnote a:hover{color:var(--ink)}
 code{font-size:.92em;overflow-wrap:anywhere}
 h2{text-wrap:balance}
 .card p+p{margin-top:10px}
@@ -109,24 +109,22 @@ h2{text-wrap:balance}
 .prices{background:white;border-radius:16px;overflow:hidden}
 table{border-collapse:collapse;width:100%;font-size:15px;text-align:right;font-variant-numeric:tabular-nums}
 th,td{padding:10px 24px;border-bottom:1px solid var(--line)}
-tbody:last-child tr:last-child>*,tbody:last-child [rowspan]{border:0}
-th:first-child,th:nth-child(2){text-align:left}
-tbody+tbody{border-top:2px solid var(--line)}
+tbody tr>*{border:0;background:rgba(33,170,77,.05);color:var(--accent-dark)}
+th:first-child{text-align:left}
 thead th{font-size:13px;color:var(--gray);background:#fafafa}
 td{font-weight:600}
-td span{display:block;font-size:13.5px;color:var(--gray);font-weight:500}
-td:last-child{background:rgba(33,170,77,.05);color:var(--accent-dark)}
+td span,th span{display:block;font-size:13.5px;color:var(--gray);font-weight:500}
 .prices+.bnote{margin-top:18px}
 
-/* Один из пятнадцати контейнеров */
+/* Один из восемнадцати контейнеров */
 .scheme{display:grid;grid-template-columns:2.2fr 1fr;gap:52px;align-items:center;text-align:center}
 .host{border:1px solid var(--line);border-radius:20px;padding:24px;background:var(--bg2)}
 .host h3,.watch h3{font-size:17px}
-.bank{display:grid;grid-template-columns:repeat(15,1fr);gap:5px;margin:16px 0 8px}
+.bank{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px;margin:10px 0 8px}
 .bank i{background:white;border:1px solid #c4c4c4;border-radius:6px;height:40px;display:grid;place-items:end center;padding-bottom:6px}
 .bank i::before{content:'';border-radius:50%;background:var(--accent);width:6px;height:6px}
-.bank i:nth-child(8){background:var(--accent);border-color:var(--accent-dark)}
-.bank i:nth-child(8)::before{background:white}
+.bank i:nth-child(9){background:var(--accent);border-color:var(--accent-dark)}
+.bank i:nth-child(9)::before{background:white}
 .host small,.watch small{display:block;font-size:13px;color:var(--gray)}
 .seat{position:relative;background:white;border:1px solid var(--accent);border-radius:14px;padding:16px;font-size:15px}
 .seat::before,.apps::before,.watch::before,.watch strong::before{content:'↓';display:block;color:var(--accent-dark);font-size:20px;line-height:28px;font-weight:600}
@@ -159,8 +157,8 @@ td:last-child{background:rgba(33,170,77,.05);color:var(--accent-dark)}
 .capacity{display:flex;justify-content:space-between;gap:10px;font-size:14px}
 .capacity span{color:var(--gray);text-align:right}
 .track{display:flex;background:var(--line);height:18px;border-radius:100px;overflow:hidden;margin:12px 0}
-.track .work{background:var(--accent);width:calc(49 / 64 * 100%)}
-.track .reserve{background:#94d8a9;width:calc(9 / 64 * 100%)}
+.track .work{background:var(--accent);width:calc(var(--work) / var(--ram) * 100%)}
+.track .reserve{background:#94d8a9;width:calc(var(--peak) / var(--ram) * 100%)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 20px;color:var(--gray);font-size:13px}
 .legend span::before{content:'';display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:50%;background:var(--line)}
 .legend span:first-child::before{background:var(--accent)}
@@ -223,8 +221,8 @@ td:last-child{background:rgba(33,170,77,.05);color:var(--accent-dark)}
   .timeline li{padding-left:22px;grid-template-columns:52px 1fr}
   .timeline b{font-size:14px}
   th,td{padding:12px 4px;font-size:13px}
-  thead th,td span{font-size:12px}
-  [rowspan],thead th:first-child{padding-left:10px}
+  thead th,td span,th span{font-size:12px}
+  th:first-child{padding-left:10px}
   td:last-child,th:last-child{padding-right:12px}
   td{white-space:nowrap}
   .capacity{font-size:13px}
@@ -251,59 +249,54 @@ td:last-child{background:rgba(33,170,77,.05);color:var(--accent-dark)}
   <div class="badges fade">
     <span class="badge green">🎓 Корпоративное обучение ИИ</span>
     <span class="badge">Учебные данные</span>
-    <span class="badge">15.12.2026</span>
+    <span class="badge">16.12.2026</span>
   </div>
   <div class="eyebrow fade d1">Сервер для&nbsp;курса</div>
-  <h1 class="fade d2">Один сервер<br><span class="acc">на&nbsp;15&nbsp;человек</span></h1>
-  <p class="hero-sub fade d3">Компания арендует в&nbsp;Германии сервер (удалённый компьютер). Каждый настроит своих ИИ-помощников (агентов) на&nbsp;вымышленных данных.</p>
+  <h1 class="fade d2">Один сервер<br><span class="acc">на&nbsp;18&nbsp;человек</span></h1>
+  <p class="hero-sub fade d3">16&nbsp;сотрудников и&nbsp;2&nbsp;собственницы настроят своих ИИ-помощников (агентов) на&nbsp;вымышленных данных. Начнём с&nbsp;64&nbsp;ГБ памяти, потому что обычно участники будут работать в&nbsp;разное время.</p>
   <div class="metrics fade d4">
-    <div class="metric" tabindex="0" data-tip="Договор и&nbsp;учётную запись у&nbsp;поставщика оформляем на&nbsp;компанию."><div class="em">🖥️</div><div class="num">1</div><div class="lbl">сервер в&nbsp;Нюрнберге</div></div>
-    <div class="metric" tabindex="0" data-tip="Можно менять свои настройки, не&nbsp;мешая коллегам."><div class="em">👥</div><div class="num">15</div><div class="lbl">личных рабочих мест</div></div>
-    <div class="metric" tabindex="0" data-tip="Например, секретарь, сверщик документов и&nbsp;аналитик отчётов. Всего у&nbsp;команды 45–60 агентов."><div class="em">🤖</div><div class="num">3–4</div><div class="lbl">агента у&nbsp;каждого</div></div>
-    <div class="metric" tabindex="0" data-tip="Память делят все рабочие места."><div class="em">🧠</div><div class="num">64&nbsp;ГБ</div><div class="lbl">оперативной памяти</div></div>
-    <div class="metric" tabindex="0" data-tip="Подписка и&nbsp;работа специалиста оплачиваются отдельно."><div class="em">💳</div><div class="num">≈&nbsp;6&nbsp;835&nbsp;₽</div><div class="lbl">в&nbsp;месяц за&nbsp;аренду<br>оценка при&nbsp;договоре на&nbsp;год</div></div>
+    <div class="metric" tabindex="0" data-tip="Арендуем виртуальный сервер (VPS) в&nbsp;Нюрнберге на&nbsp;имя компании."><div class="em">🖥️</div><div class="num">1</div><div class="lbl">сервер в&nbsp;Германии</div></div>
+    <div class="metric" tabindex="0" data-tip="Можно менять свои настройки, не&nbsp;мешая коллегам."><div class="em">👥</div><div class="num">18</div><div class="lbl">личных рабочих мест</div></div>
+    <div class="metric" tabindex="0" data-tip="Например, секретарь, сверщик документов и&nbsp;аналитик отчётов. Отдельный агент-администратор следит за&nbsp;сбоями."><div class="em">🤖</div><div class="num">54–72</div><div class="lbl">личных агента<br>по&nbsp;3–4 у&nbsp;каждого</div></div>
+    <div class="metric" tabindex="0" data-tip="До&nbsp;седьмого занятия проверим, хватит ли памяти при&nbsp;одновременной работе всех 18&nbsp;участников."><div class="em">🧠</div><div class="num">64&nbsp;ГБ</div><div class="lbl">оперативной памяти</div></div>
+    <div class="metric" tabindex="0" data-tip="Договор на&nbsp;12&nbsp;месяцев. В&nbsp;цену входит немецкий НДС 19%. Подписка и&nbsp;работа специалиста оплачиваются отдельно."><div class="em">💳</div><div class="num">77,16&nbsp;€</div><div class="lbl">в&nbsp;месяц с&nbsp;НДС<br>≈&nbsp;6&nbsp;917&nbsp;₽</div></div>
   </div>
 </div></header>
 <main>
 <section id="price" class="alt"><div class="container">
   <div class="sec-num">01 · Стоимость</div>
-  <h2>Аренда VPS&nbsp;8000&nbsp;G12.5</h2>
-  <p class="sec-sub">У&nbsp;сервера 16&nbsp;виртуальных ядер процессора (x86), 64&nbsp;ГБ памяти и&nbsp;диск SSD на&nbsp;1&nbsp;024&nbsp;ГБ. Трафик безлимитный. Если за&nbsp;последние 24&nbsp;часа передать больше 2&nbsp;ТБ, скорость временно снизится до&nbsp;200&nbsp;Мбит/с.</p>
+  <h2>Аренда сервера на&nbsp;год</h2>
+  <p class="sec-sub">Для&nbsp;всех 18&nbsp;рабочих мест арендуем один виртуальный сервер <b>netcup VPS&nbsp;8000 G12.5</b> в&nbsp;Нюрнберге. Трафик включён в&nbsp;цену.</p>
   <div class="prices">
-    <table aria-label="Аренда сервера с&nbsp;НДС 19%">
-      <thead><tr><th scope="col">Договор</th><th scope="col">Период</th><th scope="col">Без&nbsp;выбора страны</th><th scope="col">Нюрнберг · оценка</th></tr></thead>
+    <table aria-label="Расчёт аренды на 12 месяцев с НДС 19%">
+      <thead><tr><th scope="col">Тариф с&nbsp;НДС 19%</th><th scope="col">В&nbsp;месяц</th><th scope="col">За&nbsp;год</th></tr></thead>
       <tbody>
-        <tr><th scope="rowgroup" rowspan="2">12&nbsp;мес.</th><th scope="row">Месяц</th><td>67,11&nbsp;€<span>≈&nbsp;6&nbsp;062&nbsp;₽</span></td><td>75,67&nbsp;€<span>≈&nbsp;6&nbsp;835&nbsp;₽</span></td></tr>
-        <tr><th scope="row">Год</th><td>805,32&nbsp;€<span>≈&nbsp;72&nbsp;742&nbsp;₽</span></td><td>908,04&nbsp;€<span>≈&nbsp;82&nbsp;021&nbsp;₽</span></td></tr>
-      </tbody>
-      <tbody>
-        <tr><th scope="rowgroup" rowspan="2">1&nbsp;мес.</th><th scope="row">Месяц</th><td>77,16&nbsp;€<span>≈&nbsp;6&nbsp;970&nbsp;₽</span></td><td>85,72&nbsp;€<span>≈&nbsp;7&nbsp;743&nbsp;₽</span></td></tr>
-        <tr><th scope="row">Год</th><td>925,92&nbsp;€<span>≈&nbsp;83&nbsp;636&nbsp;₽</span></td><td>1&nbsp;028,64&nbsp;€<span>≈&nbsp;92&nbsp;914&nbsp;₽</span></td></tr>
+        <tr><th scope="row">VPS&nbsp;8000 G12.5<span>64&nbsp;ГБ · 16&nbsp;виртуальных ядер · SSD 1&nbsp;ТБ</span></th><td>77,16&nbsp;€<span>≈&nbsp;6&nbsp;917&nbsp;₽</span></td><td>925,92&nbsp;€<span>≈&nbsp;83&nbsp;005&nbsp;₽</span></td></tr>
       </tbody>
     </table>
   </div>
-  <p class="bnote"><a href="https://www.netcup.com/en/server/vps">Тарифы</a> с&nbsp;НДС 19% · <a href="https://www.netcup.com/en/server/vps/vps-8000-g12.5-iv-24m-eu">Выбор города и&nbsp;трафик</a> · <a href="https://www.cbr.ru/currency_base/daily/?UniDbQuery.Posted=True&amp;UniDbQuery.To=15.12.2026">Курс ЦБ на&nbsp;15.12.2026</a> · 1&nbsp;€ = 90,3273&nbsp;₽. Годовые суммы при&nbsp;неизменном тарифе.</p>
-  <p class="softnote"><b>За&nbsp;выбор Нюрнберга заложили ещё 8,56&nbsp;€ в&nbsp;месяц.</b> Такую доплату поставщик показывает для&nbsp;договора на&nbsp;24&nbsp;месяца. Для&nbsp;сроков в&nbsp;таблице её нужно уточнить до&nbsp;оплаты.</p>
-  <p class="bnote">Один сервер проще обслуживать, чем 15&nbsp;маленьких. Сервер в&nbsp;России запланирован после курса для&nbsp;реальных данных и&nbsp;1С.</p>
+  <p class="bnote">При&nbsp;заказе уточним, платит ли компания немецкий НДС и&nbsp;доступна ли для&nbsp;Нюрнберга цена 67,11&nbsp;€ без&nbsp;НДС. В&nbsp;каталоге она указана как начальная.</p>
+  <p class="bnote"><a href="https://www.netcup.com/en/server/vps">Тарифы VPS</a> · <a href="https://www.cbr.ru/currency_base/daily/?UniDbQuery.Posted=True&amp;UniDbQuery.To=16.12.2026">Курс ЦБ на&nbsp;16.12.2026</a> · 1&nbsp;€ = 89,6457&nbsp;₽.</p>
+  <p class="softnote">Один сервер проще обслуживать, чем 18&nbsp;маленьких. Сервер в&nbsp;России запланирован после курса для&nbsp;реальных данных и&nbsp;1С.</p>
 </div></section>
 
 <section id="scheme"><div class="container">
   <div class="sec-num">02 · Схема</div>
   <h2>Как устроено рабочее место</h2>
-  <p class="sec-sub">Контейнером называют изолированное рабочее место. В&nbsp;каждом контейнере своя копия OpenClaw, которая запускает агентов сотрудника.</p>
+  <p class="sec-sub">У&nbsp;каждого участника свой контейнер (изолированное рабочее место) с&nbsp;копией OpenClaw.</p>
   <div class="scheme">
     <div class="host">
-      <h3>🖥️ Сервер компании</h3>
-      <div class="bank" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <small>15&nbsp;контейнеров · показан один из&nbsp;них</small>
-      <div class="seat" tabindex="0" data-tip="Сотрудник может перезапустить свой OpenClaw. Если остановится сам сервер, работа прервётся у&nbsp;всей команды."><b>🤖 OpenClaw · 3–4&nbsp;агента</b><small>Свои настройки, файлы и&nbsp;история работы</small></div>
+      <h3>🖥️ VPS&nbsp;8000 G12.5 · 64&nbsp;ГБ</h3>
+      <div class="bank" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <small>18&nbsp;рабочих мест. Зелёным выделен контейнер одного участника.</small>
+      <div class="seat" tabindex="0" data-tip="Каждый может перезапустить свой OpenClaw, не&nbsp;прерывая работу коллег."><b>🤖 OpenClaw · 3–4&nbsp;агента</b><small>Свои настройки, файлы и&nbsp;история работы</small></div>
       <div class="apps">
         <div><b>💬 Telegram</b><small>Личный бот для&nbsp;команд и&nbsp;ответов</small></div>
-        <div><b>🧠 ChatGPT</b><small>Рабочий аккаунт сотрудника</small></div>
+        <div><b>🧠 ChatGPT Business</b><small>Своё место в&nbsp;подписке</small></div>
       </div>
     </div>
     <aside class="watch">
-      <small>Только показатели работы</small>
+      <small>Показатели сервера без&nbsp;переписки</small>
       <div class="cem">📊</div>
       <h3>Агент-администратор</h3>
       <small>Предупреждение о&nbsp;сбое</small>
@@ -316,14 +309,14 @@ td:last-child{background:rgba(33,170,77,.05);color:var(--accent-dark)}
 
 <section id="start" class="alt"><div class="container">
   <div class="sec-num">03 · Запуск</div>
-  <h2>Как запустим 15&nbsp;рабочих мест</h2>
-  <p class="sec-sub">На&nbsp;подготовку уйдёт примерно <b>16–20&nbsp;часов</b>. В&nbsp;оценку не&nbsp;входят ожидание выдачи сервера и&nbsp;общее испытание.</p>
+  <h2>Как запустим 18&nbsp;рабочих мест</h2>
+  <p class="sec-sub">На&nbsp;подготовку уйдёт примерно <b>18–22&nbsp;часа</b>. Ожидание выдачи сервера и&nbsp;общее испытание считаем отдельно.</p>
   <ol class="timeline">
-    <li><b>1&nbsp;ч</b><span>Выбирают Нюрнберг, сверяют цену и&nbsp;оформляют аренду на&nbsp;компанию.</span><small>Собственницы и&nbsp;администратор</small></li>
-    <li><b>3&nbsp;ч</b><span>Настраивают личные входы на&nbsp;сервер и&nbsp;резервное копирование за&nbsp;его пределы.</span><small>Администратор и&nbsp;заместитель</small></li>
+    <li><b>1&nbsp;ч</b><span>Сверяют цену с&nbsp;НДС и&nbsp;заказывают VPS&nbsp;8000 в&nbsp;Нюрнберге на&nbsp;год от&nbsp;имени компании.</span><small>Собственницы и&nbsp;администратор</small></li>
+    <li><b>3&nbsp;ч</b><span>Настраивают вход на&nbsp;сервер и&nbsp;хранение резервных копий за&nbsp;его пределами.</span><small>Администратор и&nbsp;заместитель</small></li>
     <li><b>4–6&nbsp;ч</b><span>Готовит шаблон с&nbsp;OpenClaw и&nbsp;защищённым входом по&nbsp;ключу (SSH). Через программу Podman запускает контейнер без&nbsp;полных прав на&nbsp;сервере (root).</span><small>Администратор</small></li>
-    <li><b>4–6&nbsp;ч</b><span>Создаёт 15&nbsp;контейнеров с&nbsp;отдельными входами и&nbsp;лимитами памяти. Подключает папки и&nbsp;настраивает контроль сбоев.</span><small>Администратор</small></li>
-    <li><b>4&nbsp;ч</b><span>Входят по&nbsp;своим ключам, подключают ChatGPT и&nbsp;личных ботов. Каждый проверяет ответ в&nbsp;Telegram.</span><small>Сотрудники с&nbsp;администратором</small></li>
+    <li><b>5–7&nbsp;ч</b><span>Создаёт 18&nbsp;контейнеров. Задаёт личные входы и&nbsp;лимиты памяти, подключает папки и&nbsp;настраивает контроль работы сервера.</span><small>Администратор</small></li>
+    <li><b>5&nbsp;ч</b><span>Входят по&nbsp;своим ключам, подключают ChatGPT и&nbsp;личных ботов. Каждый проверяет ответ в&nbsp;Telegram.</span><small>Участники с&nbsp;администратором</small></li>
   </ol>
   <p class="softnote"><b>Для&nbsp;SSH внутри контейнера нужен свой образ</b> (шаблон установки). При&nbsp;каждом обновлении OpenClaw администратор собирает его заново.</p>
   <p class="bnote"><a href="https://docs.openclaw.ai/install/podman">Стандартная установка через Podman</a></p>
@@ -355,7 +348,7 @@ td:last-child{background:rgba(33,170,77,.05);color:var(--accent-dark)}
 <section id="control" class="alt"><div class="container">
   <div class="sec-num">05 · Контроль работы</div>
   <h2>Кто отвечает за&nbsp;сбои</h2>
-  <p class="sec-sub">Сервером управляет новый специалист 1С. Его подменяет заместитель.</p>
+  <p class="sec-sub">Сервером управляет новый специалист 1С. Его подменяет заместитель. Агент-администратор следит за&nbsp;работой всех 18&nbsp;мест.</p>
   <div class="grid grid-3">
     <article class="card"><div class="cem">📊</div><h3>Что видит главный агент</h3>
       <p>Какие рабочие места отвечают и&nbsp;готовы к&nbsp;работе, какие агенты активны, где возникли ошибки. Видит нагрузку на&nbsp;память, процессор и&nbsp;диск.</p>
@@ -364,11 +357,11 @@ td:last-child{background:rgba(33,170,77,.05);color:var(--accent-dark)}
       <p>Сообщения, файлы, пароли и&nbsp;полные журналы. Агент не&nbsp;получает SSH, ключи службы управления (Gateway) и&nbsp;право <code>operator.read</code> на&nbsp;чтение чатов.</p>
     </article>
     <article class="card"><div class="cem">🔔</div><h3>Что делает сам</h3>
-      <p>Сообщает администратору о&nbsp;зависаниях и&nbsp;готовит отчёт. Предупреждает, если занято больше 75% памяти несколько раз подряд.</p>
+      <p>Сообщает администратору о&nbsp;зависаниях и&nbsp;готовит отчёт. Предупреждает, если занято больше 75% памяти.</p>
     </article>
   </div>
   <p class="note"><b>Только человек</b> перезапускает рабочие места, устанавливает обновления, выдаёт права и&nbsp;восстанавливает данные из&nbsp;копий. Администратор технически может открыть любой файл на&nbsp;сервере.</p>
-  <p class="bnote">В&nbsp;сообщении о&nbsp;сбое может не&nbsp;быть номера агента. Проверим, удастся ли отслеживать каждого из&nbsp;45–60 агентов.</p>
+  <p class="bnote">В&nbsp;сообщении о&nbsp;сбое может не&nbsp;быть номера агента. Проверим, удастся ли отслеживать каждого из&nbsp;54–72 агентов.</p>
   <p class="bnote"><a href="https://docs.openclaw.ai/gateway/health">Проверки</a> · <a href="https://docs.openclaw.ai/gateway/opentelemetry/privacy-and-trace-context">Показатели без&nbsp;переписки</a> · <a href="https://docs.openclaw.ai/gateway/opentelemetry/spans-and-events">Учёт агентов</a> · <a href="https://docs.openclaw.ai/gateway/operator-scopes">Права</a></p>
 </div></section>
 
@@ -395,17 +388,19 @@ td:last-child{background:rgba(33,170,77,.05);color:var(--accent-dark)}
 
 <section id="test" class="alt"><div class="container">
   <div class="sec-num">07 · Нагрузка</div>
-  <h2>Хватит ли 64&nbsp;ГБ на&nbsp;всю команду?</h2>
-  <p class="sec-sub">По&nbsp;расчёту хватит. Нагрузку от&nbsp;15&nbsp;человек одновременно ещё не&nbsp;измеряли. За&nbsp;день до&nbsp;седьмого занятия администратор проведёт испытание.</p>
-  <div class="capacity"><b>≈&nbsp;58&nbsp;ГБ с&nbsp;запасом</b><span>64&nbsp;ГБ всего</span></div>
-  <div class="track" role="meter" aria-label="Расчётная потребность с&nbsp;запасом" aria-valuemin="0" aria-valuenow="58" aria-valuemax="64" tabindex="0" data-tip="15&nbsp;мест по&nbsp;3&nbsp;ГБ, система 4&nbsp;ГБ. На&nbsp;пики добавили 20% от&nbsp;45&nbsp;ГБ."><div class="work"></div><div class="reserve"></div></div>
-  <div class="legend"><span>49&nbsp;ГБ на&nbsp;работу и&nbsp;систему</span><span>9&nbsp;ГБ на&nbsp;пики</span><span>6&nbsp;ГБ свободно по&nbsp;оценке</span></div>
+  <h2>Сколько памяти останется</h2>
+  <p class="sec-sub">При&nbsp;лёгкой нагрузке на&nbsp;18&nbsp;мест понадобится <b>около 59&nbsp;ГБ</b> с&nbsp;запасом на&nbsp;пики. Если все начнут активно работать одновременно, расход вырастет и&nbsp;64&nbsp;ГБ может не&nbsp;хватить.</p>
+  <div class="capacity"><b>VPS&nbsp;8000 · 18&nbsp;мест</b><span>59,04 из&nbsp;64&nbsp;ГБ</span></div>
+  <div class="track" role="meter" aria-label="VPS 8000, оценка памяти с запасом на пики, ГБ" aria-valuemin="0" aria-valuenow="59.04" aria-valuemax="64" tabindex="0" style="--work:50.28;--peak:8.76;--ram:64" data-tip="18&nbsp;личных копий OpenClaw и&nbsp;одна для&nbsp;администратора по&nbsp;2,2&nbsp;ГБ, ещё 1,98&nbsp;ГБ на&nbsp;ботов. Добавили 20% на&nbsp;пики, 2,5&nbsp;ГБ на&nbsp;систему и&nbsp;4&nbsp;ГБ на&nbsp;общую базу и&nbsp;мониторинг."><div class="work"></div><div class="reserve"></div></div>
+  <div class="legend"><span>50,28&nbsp;ГБ на&nbsp;работу и&nbsp;систему</span><span>8,76&nbsp;ГБ на&nbsp;пики</span><span>4,96&nbsp;ГБ свободно (≈&nbsp;8%)</span></div>
+  <p class="bnote">Это оценка. В&nbsp;единственном замере на&nbsp;одну копию OpenClaw пришлось 2,2&nbsp;ГБ, но&nbsp;большинство агентов простаивали. Агент-администратор предупредит, если фактическая загрузка памяти превысит 75%.</p>
+  <p class="softnote"><b>Если 64&nbsp;ГБ не&nbsp;хватит,</b> перенесём часть участников на&nbsp;второй сервер <a href="https://www.netcup.com/en/server/vps">VPS&nbsp;4000 G12.5</a> (32&nbsp;ГБ, ещё 52,16&nbsp;€) или переведём всех на&nbsp;<a href="https://www.netcup.com/en/server/root-server/rs-12000-g12.5-iv-12m-nue">RS&nbsp;12000 G12.5</a> (96&nbsp;ГБ, 249,43&nbsp;€, <a href="https://www.netcup.com/en/server/root-server/request">по&nbsp;заявке</a>). Обе цены за&nbsp;месяц с&nbsp;НДС при&nbsp;договоре на&nbsp;год.</p>
   <div class="core">
-    <h3 class="core-h">План испытания · 8&nbsp;часов</h3>
-    <div class="ins"><span class="n">2&nbsp;ч</span><p><b>Два сотрудника</b> проверяют SSH, Telegram и&nbsp;ChatGPT. Чужой вход закрыт.</p></div>
+    <h3 class="core-h">Испытание до&nbsp;седьмого занятия · 1&nbsp;день (8&nbsp;часов)</h3>
+    <div class="ins"><span class="n">2&nbsp;ч</span><p><b>Два участника</b> проверяют SSH, Telegram и&nbsp;ChatGPT. Чужой вход закрыт.</p></div>
     <div class="ins"><span class="n">1&nbsp;ч</span><p><b>Четыре контура.</b> Открываются только разрешённые файлы. Общие нельзя менять.</p></div>
     <div class="ins"><span class="n">1&nbsp;ч</span><p><b>Проверяем каждого агента.</b> Вызываем ошибку. Главный агент видит сбой без&nbsp;текста переписки.</p></div>
-    <div class="ins"><span class="n">2&nbsp;ч</span><p><b>Все 15&nbsp;человек работают одновременно.</b> Сбоев нет, занято меньше 80% памяти.</p></div>
+    <div class="ins"><span class="n">2&nbsp;ч</span><p><b>Все 18&nbsp;человек работают одновременно.</b> Испытание пройдено, если нет сбоев и&nbsp;занято меньше 80% памяти без&nbsp;расчётного запаса.</p></div>
     <div class="ins"><span class="n">2&nbsp;ч</span><p><b>Потеря ключа и&nbsp;увольнение.</b> Отзываем доступ, восстанавливаем контейнер из&nbsp;копии. Старый ключ не&nbsp;работает, коллеги продолжают занятие.</p></div>
   </div>
 </div></section>
@@ -413,7 +408,7 @@ td:last-child{background:rgba(33,170,77,.05);color:var(--accent-dark)}
 
 <footer>
   <div class="logo">ИИ-ВИЗАЦИЯ</div>
-  <div>Учебный сервер · 15.12.2026</div>
+  <div>Учебный сервер · 16.12.2026</div>
 </footer>
 <div id="tip" role="tooltip"></div>
 <script>
