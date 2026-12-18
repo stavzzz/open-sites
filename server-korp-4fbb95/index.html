@@ -24,7 +24,7 @@ body{font:16px/1.55 'Inter',Arial,sans-serif;color:var(--ink);background:white}
 .container{max-width:1080px;padding:0 24px;margin:auto}
 section{padding:72px 0}
 .alt{background:var(--bg2)}
-p,li,td,th{text-wrap:pretty}
+li,td,th{text-wrap:pretty}
 a{color:var(--tone);text-underline-offset:3px;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--tone);outline-offset:3px}
@@ -75,19 +75,47 @@ td small{display:block;color:var(--gray);margin-top:4px;font-size:13px}
 .bnote{font-size:13px;color:var(--gray);margin-top:10px}
 .grid,.solutions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .card,.plan{min-width:0;border:1px solid var(--line);border-radius:16px;padding:24px;background:white}
-.card p,.plan p,.plan li{color:#515451;font-size:15px;margin-top:10px}
+.points{padding-left:1.2em}
+.points li+li{margin-top:6px}
+.points li::marker{color:var(--tone)}
+.note.points{padding-left:2.5em}
+.note li::marker{color:var(--light)}
+.card .points,.plan .points,.intro .points{font-size:15px;margin-top:12px;color:#515451}
 .card b,.plan b{color:var(--ink)}
-.memory{margin:26px 0}
-.memory dl{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0 14px;gap:10px}
-.memory dl div{padding:13px 15px;background:var(--wash);border-radius:10px;font-size:14px}
-dt{font-weight:700;color:var(--tone);margin-bottom:4px}
-dd{color:#454945}
+.card [data-tip]{text-decoration-style:dotted}
+.budget{margin-top:24px;background:var(--wash);padding:20px 24px;border-radius:14px}
+.budget .points{font-size:15px;margin-top:10px}
+.payback,.memory,.backup{margin-top:32px}
+.payback h3,.memory h3{font-size:clamp(22px,3vw,28px);letter-spacing:-.025em}
+.chart-key,.chart-key li{display:flex;align-items:center;gap:8px}
+.chart-key{list-style:none;gap:20px;font-size:13px;font-weight:600;margin:20px 0 8px}
+.chart-key li::before{content:'';width:22px;border-top:2px solid var(--accent)}
+.chart-key li:last-child::before{border-top:2px dashed #8a8f8a}
+.plot{position:relative}
+#costs{width:100%;height:360px;display:block;touch-action:pan-y;cursor:crosshair;font-size:13px;fill:var(--ink);font-variant-numeric:tabular-nums}
+#costs .mark{font-weight:700;stroke:white;stroke-width:4px;paint-order:stroke;stroke-linejoin:round}
+#totals{position:absolute;top:14px;width:174px;padding:12px 14px;background:white;color:var(--ink);pointer-events:none;border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 18px #0001;font-size:13px;font-variant-numeric:tabular-nums}
+#totals span{display:flex;justify-content:space-between;margin-top:4px}
+details{margin-top:12px}
+summary{cursor:pointer;font-size:13px;font-weight:700;background:var(--bg2);padding:7px 13px;border-radius:20px;width:fit-content}
+summary:hover{background:var(--wash)}
+.values{margin-top:12px}
+.values th,.values td{text-align:right;padding:8px;font-size:14px;color:var(--ink);background:none}
+.values thead th:not(:first-child){color:var(--ink);background:var(--bg2)}
+.values th:first-child{width:15%;text-align:left}
+.draft{display:inline-block;margin:10px 0 16px;padding:4px 10px;border-radius:8px;font-size:13px;font-weight:600;background:#fff2d9;color:#77511a}
+.folders{font-size:14px}
+.folders th,.folders td{padding:11px 12px;border-left:none}
+.folders th:first-child{width:36%}
+.folders thead th{font-size:14px;background:var(--wash);color:var(--tone)}
+.folders th small{display:block;font-weight:400;color:var(--gray);margin-top:3px}
+.folders tbody+tbody{border-top:2px solid #cddbd1}
+.memory .points{border-top:1px solid var(--line);padding-top:16px}
 .solutions{align-items:stretch}
 .solution{display:grid;grid-template-rows:subgrid;grid-row:span 7;min-width:0}
 .solution:target .intro{box-shadow:0 0 0 2px var(--tone)}
 .intro{background:var(--wash);border-top:5px solid var(--accent);border-radius:16px;padding:22px 24px}
 .intro h2{font-size:clamp(27px,3vw,38px);color:var(--tone);margin:0}
-.intro p{margin-top:12px;font-size:15px}
 .plan h3{margin-bottom:14px}
 .flow{background:var(--wash);border-radius:12px;text-align:center;padding:16px;font-size:14px}
 .flow strong,.flow small{display:block}
@@ -101,15 +129,15 @@ dd{color:#454945}
 .fork{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .fork span{background:white;border-radius:8px;padding:8px 4px;font-size:13px}
 .timeline,.core ol{list-style:none}
+.timeline li{color:#515451;font-size:15px}
 .timeline li,.core li{display:grid;grid-template-columns:58px 1fr;gap:8px;margin:0;padding:11px 0;border-top:1px solid var(--line)}
 .timeline li:first-child,.core li:first-child{border:none;padding-top:0}
 .timeline li:last-child,.core li:last-child{padding-bottom:0}
 .timeline li>b{color:var(--tone)}
-.plan .hint{background:var(--wash);padding:13px 15px;border-radius:10px;font-size:14px;margin-top:15px}
 .bar{display:flex;height:16px;background:#e7e9e9;border-radius:8px;overflow:hidden;margin:16px 0 10px}
 .bar i{width:calc(var(--work) / 64 * 100%);background:var(--accent)}
 .bar::after{content:'';width:calc(7.6 / 64 * 100%);background:repeating-linear-gradient(-45deg,var(--tone) 0 2px,var(--wash) 2px 5px)}
-.plan .legend{font-size:13px;color:var(--gray)}
+.plan .legend{display:block;font-size:13px;color:var(--gray)}
 .core{background:var(--ink);color:white;padding:24px;border-radius:18px}
 .core h3{font-size:25px;margin-bottom:18px}
 .core li{font-size:14.5px;border-color:#ffffff2b;grid-template-columns:42px 1fr}
@@ -127,12 +155,13 @@ dd{color:#454945}
   .card,.plan,.intro,.core{padding:18px}
   .grid,.solutions{gap:13px}
   th,td{padding:13px}
-  .memory dl{grid-template-columns:1fr 1fr}
+  .folders th,.folders td{padding:10px 8px}
 }
 @media(max-width:760px){
   .topnav .container{justify-content:center;gap:4px;padding:9px 4px}
   .topnav a:first-child,.hero svg,.choice::before{display:none!important}
-  .topnav a{font-size:12px;padding:7px}
+  .topnav a{font-size:12px;padding:7px 5px}
+  .topnav .container{flex-wrap:wrap}
   .hero-main,.grid,.solutions{grid-template-columns:1fr}
   .metrics{grid-template-columns:1fr 1fr;margin-top:26px}
   .metric{padding:15px 6px}
@@ -146,23 +175,40 @@ dd{color:#454945}
   .badges{gap:6px;margin-bottom:20px}
   .badge{padding:6px 10px;font-size:11px}
   .note{padding:16px}
-  .card p,.plan p,.plan li,.note,.decisions{font-size:14.5px}
-  .memory{margin:14px 0}
-  .memory dl div{padding:11px 10px;font-size:13px}
+  .note.points{padding-left:32px}
+  .card .points,.plan .points,.intro .points,.budget .points,.note,.decisions{font-size:14.5px}
+  .budget,.payback,.memory,.backup{padding:16px;margin-top:18px}
+  .chart-key{gap:14px;font-size:12px}
+  .chart-key li{gap:5px}
+  .chart-key li::before{width:16px}
+  #costs{height:326px;font-size:11.5px}
+  #totals{top:8px;width:150px;padding:9px 10px;font-size:12px}
+  .values th,.values td{font-size:12px;padding:8px 2px}
+  .values th:first-child{width:12%}
+  .folders,.folders tbody,.folders tr,.folders th,.folders td{display:block}
+  .folders thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .folders th:first-child{width:auto;padding:11px 0 6px;color:var(--tone)}
+  .folders th small{font-size:13px}
+  .folders td{display:grid;grid-template-columns:36% 1fr;font-size:13px;padding:2px 0}
+  .folders td::before{color:var(--gray)}
+  .folders td:nth-child(2)::before{content:'Ведёт'}
+  .folders td:nth-child(3)::before{content:'Читает'}
+  .folders td:nth-child(4)::before{content:'Утверждает'}
+  .folders tr{padding-bottom:10px}
   h1{font-size:clamp(34px,8.8vw,49px)}
   h2{font-size:32px;margin-bottom:20px}
   .hero-sub{margin-top:16px}
   .bank{gap:3px}
-  .prices table,thead,tbody{display:block}
-  tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-  th:first-child{width:auto;grid-column:span 2}
-  thead th:first-child{display:none}
-  th,td,thead th,td b{font-size:14px;padding:10px 12px;overflow-wrap:anywhere}
-  td b{padding:0}
-  td small{font-size:12px}
-  tbody th{font-size:12px;color:var(--gray);padding-bottom:2px}
-  th+td,th:first-child+th{border-left:none}
-  .total th{padding-bottom:8px}
+  .prices table,.prices thead,.prices tbody{display:block}
+  .prices tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .prices th:first-child{width:auto;grid-column:span 2}
+  .prices thead th:first-child{display:none}
+  .prices th,.prices td,.prices thead th,.prices td b{font-size:14px;padding:10px 12px;overflow-wrap:anywhere}
+  .prices td b{padding:0}
+  .prices td small{font-size:12px}
+  .prices tbody th{font-size:12px;color:var(--gray);padding-bottom:2px}
+  .prices th+td,.prices th:first-child+th{border-left:none}
+  .prices .total th{padding-bottom:8px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -173,18 +219,21 @@ dd{color:#454945}
 <body id="top">
 <nav class="topnav" aria-label="Разделы"><div class="container">
   <a href="#top">ИИ для&nbsp;команды</a>
-  <a href="#compare">Сравнение</a><a href="#common">Общее</a>
+  <a href="#compare">Сравнение</a><a href="#payback">График</a><a href="#common">Общее</a>
   <a class="choice" href="#cloud">Облако</a><a class="choice mac" href="#mac">Mac mini</a>
   <a href="#decide">Выбор</a>
 </div></nav>
 <header class="hero"><div class="container">
   <div class="badges">
-    <span class="badge green">Инфраструктура ИИ</span><span class="badge">США</span><span class="badge">16.12.2026</span>
+    <span class="badge green">ИИ для&nbsp;команды</span><span class="badge">США</span><span class="badge">18.12.2026</span>
   </div>
   <div class="hero-main">
     <div>
       <h1>Где запустить<br><span>ИИ-помощников?</span></h1>
-      <p class="hero-sub">В&nbsp;облаке или на&nbsp;Mac&nbsp;mini у&nbsp;каждого из&nbsp;16&nbsp;сотрудников и&nbsp;двух собственниц будет свой помощник в&nbsp;Telegram.</p>
+      <ul class="hero-sub points">
+        <li>У&nbsp;16&nbsp;сотрудников и&nbsp;двух собственниц по&nbsp;помощнику в&nbsp;Telegram.</li>
+        <li>Арендовать сервер или купить Mac&nbsp;mini?</li>
+      </ul>
     </div>
     <svg viewBox="0 0 344 216" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
       <g stroke-width="2">
@@ -208,20 +257,20 @@ dd{color:#454945}
     </svg>
   </div>
   <div class="metrics">
-    <div class="metric" tabindex="0" data-tip="У&nbsp;каждого свой бот, свои файлы и&nbsp;своё место в&nbsp;ChatGPT Business.">
-      <small>Команда</small><span class="num">18</span><span class="lbl">рабочих мест</span>
+    <div class="metric" tabindex="0" data-tip="У каждого свой бот. Одной собственнице не покупаем место в Business.">
+      <small>Команда</small><span class="num">18</span><span class="lbl">человек</span>
     </div>
-    <div class="metric" tabindex="0" data-tip="По&nbsp;3–4 роли на&nbsp;человека. Агент, который следит за&nbsp;сбоями, считается отдельно.">
-      <small>План</small><span class="num">54–72</span><span class="lbl">агента на&nbsp;команду</span>
+    <div class="metric" tabindex="0" data-tip="Планируем по 3–4 роли на человека. Один помощник может, например, сверять отчёты и готовить письма.">
+      <small>План</small><span class="num">54–72</span><span class="lbl">роли помощников</span>
     </div>
-    <div class="metric choice" tabindex="0" data-tip="Аренда в&nbsp;США и&nbsp;копия данных. Подписки команды учтены в&nbsp;таблице.">
+    <div class="metric choice" tabindex="0" data-tip="Аренда netcup в США и резервная копия.">
       <small>1 · Облако</small><span class="num">≈ $93,07</span><span class="lbl">в&nbsp;месяц</span>
     </div>
-    <div class="metric choice mac" tabindex="0" data-tip="Разово покупаем Mac, диск и&nbsp;резервное питание. Ежемесячно платим за&nbsp;копию, удалённый доступ и&nbsp;электричество.">
-      <small>2 · Mac mini</small><span class="num">≈ $3&nbsp;533,90</span><span class="lbl">разово + $20,40 в&nbsp;месяц</span>
+    <div class="metric choice mac" tabindex="0" data-tip="Покупаем Mac, диск и резервное питание. Ежемесячно платим за копию, удалённый доступ и электричество.">
+      <small>2 · Mac&nbsp;mini</small><span class="num">≈ $3&nbsp;533,90</span><span class="lbl">разово + $20,40 в&nbsp;месяц</span>
     </div>
-    <div class="metric" tabindex="0" data-tip="Программа связывает бота с&nbsp;моделью ИИ и&nbsp;помнит предпочтения владельца.">
-      <small>Основа</small><span class="num">Hermes</span><span class="lbl">для&nbsp;обоих решений</span>
+    <div class="metric" tabindex="0" data-tip="Программа связывает личных ботов с ChatGPT и хранит память помощников.">
+      <small>Основа</small><span class="num">Hermes</span><span class="lbl">один на&nbsp;всех</span>
     </div>
   </div>
 </div></header>
@@ -229,187 +278,294 @@ dd{color:#454945}
 <section id="compare" class="alt"><div class="container">
   <div class="sec-num">01 · Сравнение</div>
   <h2>Сколько стоит первый год</h2>
-  <p class="note"><b>Для&nbsp;курса рекомендую облако,</b> потому что оно дешевле примерно на&nbsp;$2&nbsp;662 в&nbsp;первый год и&nbsp;помощники продолжат работать при&nbsp;отключении света в&nbsp;офисе.</p>
+  <ul class="note points">
+    <li><b>Для&nbsp;курса рекомендую netcup.</b> Экономия за&nbsp;год около $2&nbsp;662. Боты работают даже без&nbsp;света в&nbsp;офисе.</li>
+  </ul>
   <div class="prices">
-    <table aria-label="Оценка расходов и условий работы в США">
-      <thead><tr><th scope="col">Условия</th><th scope="col"><span class="dot"></span>1. Облако</th><th class="mac" scope="col"><span class="dot"></span>2. Mac mini</th></tr></thead>
+    <table aria-label="Оценка расходов на технику и хранение данных в США">
+      <thead><tr><th scope="col">Техника и&nbsp;копии</th><th scope="col"><span class="dot"></span>1. Облако · netcup</th><th class="mac" scope="col"><span class="dot"></span>2. Mac&nbsp;mini</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Разовая покупка</th><td><b>$0</b><small>Платим за&nbsp;аренду с&nbsp;первого месяца</small></td><td><b>$3&nbsp;533,90</b><small>Компьютер, диск и&nbsp;резервное питание</small></td></tr>
-        <tr><th scope="row">В&nbsp;месяц без&nbsp;ChatGPT Business</th><td><b>$93,07</b><small>Сервер и&nbsp;внешняя копия</small></td><td><b>$20,40</b><small>Электричество, доступ и&nbsp;внешняя копия</small></td></tr>
-        <tr><th scope="row">В&nbsp;месяц с&nbsp;Business</th><td><b>$543,07</b></td><td><b>$470,40</b></td></tr>
-        <tr class="total"><th scope="row">Первый год</th><td><b>$6&nbsp;516,84</b><small>Без&nbsp;Business $1&nbsp;116,84</small></td><td class="mac"><b>$9&nbsp;178,70</b><small>Без&nbsp;Business $3&nbsp;778,70</small></td></tr>
-        <tr><th scope="row">Память</th><td>64&nbsp;ГБ, можно добавить сервер</td><td>64&nbsp;ГБ на&nbsp;программы и&nbsp;графику вместе</td></tr>
-        <tr><th scope="row">Где файлы</th><td>В&nbsp;центре обработки данных в&nbsp;США</td><td>На&nbsp;Mac и&nbsp;резервном диске в&nbsp;США</td></tr>
-        <tr><th scope="row">Сбой и&nbsp;простой</th><td>При&nbsp;потере сервера планируем восстановить работу за&nbsp;2–4&nbsp;ч после выдачи нового.</td><td>При&nbsp;поломке Mac закладываем 4–8&nbsp;ч на&nbsp;перенос данных на&nbsp;запасной. Без&nbsp;него придётся ждать доставку.</td></tr>
-        <tr><th scope="row">Кто обслуживает</th><td>Специалист 1С удалённо. За&nbsp;технику отвечает поставщик.</td><td>Специалист 1С удалённо. За&nbsp;технику отвечает сотрудник в&nbsp;США.</td></tr>
-        <tr><th scope="row">Когда выбрать</th><td>Для&nbsp;старта курса без&nbsp;закупки техники</td><td>Для&nbsp;работы с&nbsp;голосом и&nbsp;закрытыми файлами на&nbsp;самом Mac</td></tr>
+        <tr><th scope="row">Разово</th><td><b>$0</b></td><td><b>$3&nbsp;533,90</b><small>Mac, диск и&nbsp;резервное питание</small></td></tr>
+        <tr><th scope="row">В&nbsp;месяц</th><td><b>$93,07</b><small>Аренда и&nbsp;копия</small></td><td><b>$20,40</b><small>Свет, удалённый доступ и&nbsp;копия</small></td></tr>
+        <tr class="total"><th scope="row">Первый год</th><td><b>$1&nbsp;116,84</b></td><td class="mac"><b>$3&nbsp;778,70</b></td></tr>
+        <tr><th scope="row">Память</th><td>64&nbsp;ГБ, можно добавить сервер</td><td>64&nbsp;ГБ, максимум для&nbsp;Mac&nbsp;mini</td></tr>
+        <tr><th scope="row">Файлы в&nbsp;США</th><td>На&nbsp;сервере поставщика</td><td>На&nbsp;Mac и&nbsp;внешнем диске</td></tr>
+        <tr><th scope="row">После поломки</th><td>2–4&nbsp;ч после выдачи нового сервера</td><td>4–8&nbsp;ч с&nbsp;запасным Mac. Без&nbsp;него ждём доставку</td></tr>
+        <tr><th scope="row">Кто отвечает</th><td>Специалист 1С и&nbsp;поставщик</td><td>Специалист 1С и&nbsp;сотрудник в&nbsp;США</td></tr>
+        <tr><th scope="row">Когда выбрать</th><td>Для&nbsp;старта без&nbsp;закупок</td><td>Для&nbsp;работы без&nbsp;интернета</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="bnote">В&nbsp;годовую оценку входят покупка и&nbsp;12&nbsp;месяцев работы. <a href="https://help.openai.com/en/articles/8792536-managing-billing-and-seats-in-chatgpt-business">ChatGPT Business Standard</a> при&nbsp;помесячной оплате стоит $25 на&nbsp;человека, или $450 на&nbsp;всех в&nbsp;месяц. Если места уже оплачены, смотрите суммы без&nbsp;Business.</p>
-  <p class="bnote">Аренду пересчитали <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html">по&nbsp;курсу ЕЦБ на&nbsp;16.12.2026</a>, $1,0704 за&nbsp;евро. Округлили месячные суммы до&nbsp;центов. В&nbsp;цене сервера учтён налог 19% из&nbsp;каталога. Итог при&nbsp;заказе зависит от&nbsp;налогов покупателя.</p>
-  <p class="bnote">Предполагаем, что интернет уже оплачен. В&nbsp;бюджет не&nbsp;включены работа специалистов, запасной Mac и&nbsp;отдельный <a href="https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform">доступ к&nbsp;ИИ</a> для&nbsp;агента, который следит за&nbsp;сбоями. Сроки запуска и&nbsp;восстановления оценочные.</p>
+  <ul class="bnote points">
+    <li>Аренда по&nbsp;<a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html">курсу ЕЦБ на&nbsp;16.12.2026</a> с&nbsp;налогом 19%. Итог уточним при&nbsp;заказе.</li>
+    <li>Интернет оплачен. Работа специалистов, запасной Mac и&nbsp;ИИ для&nbsp;контроля в&nbsp;расчёт не входят.</li>
+    <li>Цены и&nbsp;сроки ориентировочные.</li>
+  </ul>
+  <article class="budget">
+    <h3><a href="https://openai.com/business/pricing/">ChatGPT Business</a> для&nbsp;обоих решений · $525 в&nbsp;месяц</h3>
+    <ul class="points">
+      <li><b>17&nbsp;мест.</b> 16&nbsp;Standard по&nbsp;$25 и&nbsp;одно Premium за&nbsp;$125 для&nbsp;специалиста 1С, будущего директора по&nbsp;ИИ.</li>
+      <li>За&nbsp;12 платежей <b>$6&nbsp;300</b>. При&nbsp;<a href="https://help.openai.com/en/articles/8792536-managing-billing-and-seats-in-chatgpt-business">годовой оплате</a> по&nbsp;$20 и&nbsp;$100 выйдет <b>$5&nbsp;040</b>.</li>
+      <li>Одной собственнице место не покупаем. Проверим, подойдёт ли её личный аккаунт.</li>
+    </ul>
+  </article>
+
+  <article class="card payback" id="payback">
+    <h3>Когда окупится Mac&nbsp;mini</h3>
+    <ul class="points">
+      <li>Mac&nbsp;mini окупается по&nbsp;сравнению с&nbsp;netcup <b>через 49&nbsp;месяцев</b>, с&nbsp;AWS <b>через 10&nbsp;месяцев</b>.</li>
+      <li>Считаем расходы с&nbsp;копиями при&nbsp;неизменных ценах. Месяц 0 означает день покупки.</li>
+    </ul>
+    <ul class="chart-key" aria-label="Линии графика"><li>netcup</li><li class="mac">Mac&nbsp;mini</li><li>AWS</li></ul>
+    <div class="plot">
+      <svg id="costs" role="slider" tabindex="0" aria-label="Сумма расходов в долларах по месяцам" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0" aria-describedby="chart-help"></svg>
+      <div id="totals" hidden></div>
+    </div>
+    <ul class="bnote points" id="chart-help">
+      <li>Выберите месяц касанием, курсором или стрелками.</li>
+      <li><a href="https://aws.amazon.com/lightsail/pricing/">AWS Lightsail</a> с&nbsp;копией стоит <b>$385,32</b> в&nbsp;месяц ($384 + $1,32). Снимки диска оплачиваются отдельно.</li>
+    </ul>
+    <details>
+      <summary>Таблица</summary>
+      <table class="values" aria-label="Расходы с начала работы в долларах">
+        <thead><tr><th scope="col">Мес.</th><th scope="col">netcup</th><th scope="col">Mac&nbsp;mini</th><th scope="col">AWS</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </details>
+  </article>
 </div></section>
 
 <section id="common"><div class="container">
   <div class="sec-num">02 · Общее для&nbsp;обоих</div>
-  <h2>У&nbsp;каждого свой помощник</h2>
+  <h2>Один Hermes на&nbsp;всех</h2>
   <div class="grid">
     <article class="card">
-      <h3>Личный бот в&nbsp;Telegram</h3>
-      <p><a href="https://hermesagent.com/docs/getting-started/installation">Hermes Agent</a> связывает бота с&nbsp;ИИ. Как «Геральдина», помощник коротко отвечает, разбирает документы и&nbsp;составляет планы. У&nbsp;каждого будет <a href="https://hermesagent.com/docs/user-guide/profiles">3–4&nbsp;агента</a> для&nbsp;разных задач. Все они работают через одного бота.</p>
-      <p><a href="https://hermesagent.com/docs/user-guide/messaging/telegram">Бот</a> узнаёт владельца по&nbsp;внутреннему номеру Telegram. Чужим не&nbsp;отвечает, <a href="https://core.telegram.org/bots/features#botfather">группы отключены</a>. На&nbsp;курсе используем вымышленные данные, <a href="https://hermesagent.com/docs/user-guide/configuration#global-toolset-disable">отключаем</a> браузер, команды и&nbsp;запуск кода.</p>
+      <h3>Да, с&nbsp;ограничениями</h3>
+      <ul class="points">
+        <li>Для&nbsp;курса ставим <a href="https://hermesagent.com/docs/user-guide/multi-profile-gateways" tabindex="0" data-tip="Hermes · «One gateway for all agents (multiplexing)». Одна служба принимает сообщения всех ботов.">один Hermes</a> вместо 18. Всех ботов обслуживает один шлюз, общая служба приёма сообщений.</li>
+        <li>У&nbsp;каждого свой профиль с&nbsp;историей, настройками и&nbsp;<a href="https://hermesagent.com/docs/getting-started/memory-explained" tabindex="0" data-tip="Hermes · «Where the files live, by profile» и «What is isolated per agent». У каждого профиля своя папка с заметками.">памятью</a>.</li>
+        <li>Выбираем <a href="https://hermesagent.com/docs/user-guide/messaging/telegram" tabindex="0" data-tip="Hermes · «Telegram Setup» и «Routing shared-bot chats to agents». Общий бот тоже может выбрать помощника по отправителю. Доступ задают отдельно.">личных ботов Telegram</a>. Каждый отвечает только владельцу, группы отключаем.</li>
+        <li>При&nbsp;сбое службы замолчат все боты.</li>
+      </ul>
     </article>
     <article class="card">
-      <h3>Своё место в&nbsp;ChatGPT Business</h3>
-      <p>Hermes входит в&nbsp;<a href="https://learn.chatgpt.com/docs/sign-in-with-chatgpt#partners">официальный список «Sign in with ChatGPT»</a>. Администратор разрешает вход и&nbsp;отдельно включает <a href="https://help.openai.com/en/articles/20001542-using-your-chatgpt-plan-in-other-apps-and-sites">«Use ChatGPT plan»</a>, задаёт лимит. Участник выбирает рабочую подписку и&nbsp;даёт согласие.</p>
-      <p>Hermes подключается к&nbsp;подписке <a href="https://hermesagent.com/docs/integrations/providers#subscription-plans-what-your-plan-pays-for">через Codex</a>. На&nbsp;двух местах проверим, учитывает&nbsp;ли Business расход запросов. Если нет, до&nbsp;запуска согласуем отдельную оплату. Общих аккаунтов нет.</p>
+      <h3>Кто видит переписку?</h3>
+      <ul class="points">
+        <li><b>Профили не гарантируют тайну переписки.</b> Права на&nbsp;компьютере общие. Через файлы помощник может прочитать чужие чаты.</li>
+        <li>В&nbsp;<a href="https://hermesagent.com/docs/user-guide/features/webapp-auth#one-owner-per-hermes" tabindex="0" data-tip="Hermes · «One owner per Hermes» и «Agents vs workspaces vs sandboxing». Профили подходят людям, которые доверяют друг другу.">общей панели</a> один вход. Можно переключиться на&nbsp;чужой профиль. <a href="https://hermesagent.com/docs/user-guide/sessions#who-can-search-what" tabindex="0" data-tip="Hermes · «Who can search what». Поиск главного помощника охватывает историю всех профилей.">Главный помощник</a> может искать по&nbsp;всем чатам.</li>
+        <li>На&nbsp;курсе закрываем панель, главный профиль, команды и&nbsp;доступ к&nbsp;диску. Используем вымышленные данные.</li>
+        <li>Для&nbsp;закрытых данных нужны отдельные учётные записи компьютера, каждая со&nbsp;своим Hermes.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Как войти в&nbsp;ChatGPT</h3>
+      <ul class="points">
+        <li>Администратор разрешает <a href="https://learn.chatgpt.com/docs/sign-in-with-chatgpt#partners">вход через ChatGPT</a> и&nbsp;отдельно <a href="https://help.openai.com/en/articles/20001542-using-your-chatgpt-plan-in-other-apps-and-sites">использование подписки</a>.</li>
+        <li>Каждый входит <a href="https://hermesagent.com/docs/user-guide/profiles" tabindex="0" data-tip="Hermes · «OAuth logins are shared, not copied» и «Borrowed CLI logins (Codex CLI, Claude Code)». Вход через Codex сохраняем в каждом профиле отдельно.">в&nbsp;своём профиле</a>. Иначе Hermes может использовать общий вход. Поэтому оставим только личные входы.</li>
+        <li>Standard ограничивает расход за&nbsp;пять часов и&nbsp;неделю. У&nbsp;Premium только повышенный недельный лимит.</li>
+        <li>Выдержит ли один Hermes 18 одновременных запросов? Это <b>не подтверждено документацией</b>. Списания проверим отдельно.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Кто следит за&nbsp;работой</h3>
+      <ul class="points">
+        <li>Помощник для&nbsp;<a href="https://hermesagent.com/docs/developer-guide/gateway-monitoring" tabindex="0" data-tip="Hermes · «Gateway Monitoring». Сведения о сбоях не содержат сообщений. Нагрузку измеряем на самом компьютере.">контроля сбоев</a> получает только показатели работы, без&nbsp;чатов и&nbsp;ключей.</li>
+        <li>Если бот молчит или занято больше 75% памяти, он предупредит специалиста 1С и&nbsp;заместителя.</li>
+        <li>При&nbsp;увольнении администратор отключает профиль, отзывает ключи и&nbsp;доступ к&nbsp;папкам и&nbsp;подписке.</li>
+        <li>Даже на&nbsp;Mac переписка идёт через Telegram, запросы с&nbsp;выдержками из&nbsp;файлов уходят в&nbsp;ChatGPT.</li>
+      </ul>
     </article>
   </div>
-  <article class="card memory">
-    <h3>Кто разрешает читать документы</h3>
-    <p>У&nbsp;помощника четыре контура памяти, по&nbsp;одному на&nbsp;каждую папку. Для&nbsp;каждой папки указан тот, кто одобряет доступ.</p>
-    <dl>
-      <div><dt>Личные заметки</dt><dd>Сам сотрудник</dd></div>
-      <div><dt>Папка отдела</dt><dd>Руководитель отдела</dd></div>
-      <div><dt>Правила компании</dt><dd>Директор компании</dd></div>
-      <div><dt>Шаблоны группы</dt><dd>Обе собственницы</dd></div>
-    </dl>
-    <p>Администратор записывает решение и&nbsp;открывает согласованные общие папки <b>только для&nbsp;чтения</b>. Изменения вносит после одобрения. При&nbsp;отзыве прав проверяет сохранённые копии и&nbsp;<a href="https://hermesagent.com/docs/user-guide/features/memory">личные заметки</a> вместе с&nbsp;владельцем.</p>
+
+  <article class="card memory" id="memory">
+    <h3>Пять контуров памяти</h3>
+    <span class="draft">черновик, сверим с&nbsp;собственницами</span>
+    <table class="folders" aria-label="Кто отвечает за каждую папку, кто читает и утверждает изменения">
+      <thead><tr><th scope="col">Папки</th><th scope="col">Владелец</th><th scope="col">Кто читает</th><th scope="col">Кто утверждает правки</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Личный<small>Заметки и&nbsp;черновики</small></th><td>Сам участник</td><td>Только он</td><td>Сам участник</td></tr>
+      </tbody>
+      <tbody>
+        <tr><th scope="row">Отдел · Компания А<small>Финансы, закупки, операции, администрация, онлайн-продажи, розница, маркетинг</small></th><td>Руководитель каждого отдела</td><td>Свой отдел</td><td>Руководитель отдела</td></tr>
+        <tr><th scope="row">Отдел · Компания Б<small>Управление, закупки и&nbsp;логистика, финансы</small></th><td>Ответственный за&nbsp;направление</td><td>Своя команда</td><td>Управляющий директор</td></tr>
+        <tr><th scope="row">Отдел · Общие службы группы<small>Операции, бухгалтерия, закупки, поддержка 1С</small></th><td>Руководитель службы</td><td>Своя служба</td><td>Руководитель службы</td></tr>
+      </tbody>
+      <tbody>
+        <tr><th scope="row">Проект · Интернет-магазин</th><td>Оператор магазина</td><td>Онлайн-продажи и&nbsp;стилист</td><td>Директор интернет-магазина</td></tr>
+        <tr><th scope="row">Проект · Маркетплейсы</th><td>Менеджер закупок</td><td>Онлайн-продажи и&nbsp;закупки</td><td>Директор интернет-магазина</td></tr>
+        <tr><th scope="row">Проект · Розничный магазин</th><td>Управляющий магазином</td><td>Розница и&nbsp;маркетинг</td><td>Директор компании А</td></tr>
+        <tr><th scope="row">Проект · Бар</th><td>Менеджер по&nbsp;операциям</td><td>Команда бара и&nbsp;бухгалтер</td><td>Обе собственницы</td></tr>
+        <tr><th scope="row">Проект · Поставки</th><td>Менеджер по&nbsp;поставщикам</td><td>Закупки и&nbsp;логистика обеих компаний</td><td>Руководитель закупок группы</td></tr>
+        <tr><th scope="row">Проект · Учёт в&nbsp;1С</th><td>Специалист 1С</td><td>Бухгалтер и&nbsp;финансисты</td><td>Финансовый директор</td></tr>
+      </tbody>
+      <tbody>
+        <tr><th scope="row">Компания · А&nbsp;и Б отдельно<small>Правила работы, формы отчётов</small></th><td>Директор каждой компании</td><td>Только своя компания</td><td>Её директор</td></tr>
+      </tbody>
+      <tbody>
+        <tr><th scope="row">Группа<small>Общие правила и&nbsp;шаблоны</small></th><td>Менеджер по&nbsp;операциям группы</td><td>Обе компании и&nbsp;общие службы</td><td>Обе собственницы</td></tr>
+      </tbody>
+    </table>
+    <ul class="points">
+      <li>У&nbsp;каждого отдела и&nbsp;проекта своя папка. Участие в&nbsp;проекте не открывает папку отдела.</li>
+      <li>Владелец читает свою папку. Кто утверждает правки, тот одобряет и&nbsp;доступ.</li>
+      <li>Общие папки открываем только для&nbsp;чтения. Правки вносит администратор.</li>
+      <li>Рабочие документы подключим только после разделения пользователей и&nbsp;проверки прав.</li>
+    </ul>
   </article>
-  <div class="grid">
-    <article class="card">
-      <h3>Кто следит за&nbsp;сбоями</h3>
-      <p>Администратором станет специалист 1С, в&nbsp;перспективе директор по&nbsp;ИИ. Он и&nbsp;заместитель управляют доступом и&nbsp;восстанавливают данные.</p>
-      <p>Отдельный агент-администратор получает <a href="https://hermesagent.com/docs/developer-guide/gateway-monitoring">только показатели</a> работы ботов и&nbsp;нагрузки. Чатов, ключей и&nbsp;полных журналов он не&nbsp;видит. Если бот замолчал, пропали показатели или занято больше 75% памяти, агент предупреждает обоих специалистов.</p>
-    </article>
-    <article class="card">
-      <h3>Куда уходят данные</h3>
-      <p>Переписка проходит через Telegram. Запросы с&nbsp;нужными фрагментами документов уходят в&nbsp;ChatGPT даже при&nbsp;работе на&nbsp;Mac.</p>
-      <p>Каждую ночь <a href="https://restic.net/">restic</a> шифрует резервную копию до&nbsp;отправки в&nbsp;<a href="https://www.backblaze.com/docs/en/cloud-storage-data-regions">отдельное хранилище в&nbsp;США</a>. Хранение 200&nbsp;ГБ с&nbsp;учётом прошлых версий в&nbsp;<a href="https://www.backblaze.com/cloud-storage/pricing">B2 Cloud Storage</a> стоит около $1,32 в&nbsp;месяц. <a href="https://www.backblaze.com/cloud-storage/b2-ai-integrations">Первые 10&nbsp;ГБ бесплатны, дальше $6,95 за&nbsp;ТБ</a>. Ключ храним отдельно. При&nbsp;полной потере техники рискуем потерять до&nbsp;суток изменений.</p>
-    </article>
-  </div>
+  <article class="card backup">
+    <h3>Как вернём данные</h3>
+    <ul class="points">
+      <li>Ночью отправляем зашифрованную копию в&nbsp;хранилище <a href="https://www.backblaze.com/cloud-storage/pricing">B2 в&nbsp;США</a>. За&nbsp;200&nbsp;ГБ платим около $1,32 в&nbsp;месяц.</li>
+      <li>Ключ храним отдельно. При&nbsp;аварии можем потерять изменения за&nbsp;сутки.</li>
+    </ul>
+  </article>
 </div></section>
 <div class="alt"><div class="container solutions">
   <section id="cloud" class="solution">
     <div class="intro">
       <div class="sec-num">03 · Решение 1</div>
       <h2>Облачный сервер</h2>
-      <p>Арендуем в&nbsp;США <a href="https://www.netcup.com/en/server/vps">netcup VPS&nbsp;8000 G12.5</a>. Это виртуальный сервер с&nbsp;64&nbsp;ГБ памяти, 16&nbsp;виртуальными ядрами и&nbsp;быстрым диском на&nbsp;1&nbsp;ТБ.</p>
+      <ul class="points">
+        <li>Арендуем <a href="https://www.netcup.com/en/server/vps">netcup VPS 8000 G12.5</a> в&nbsp;США.</li>
+        <li>64&nbsp;ГБ памяти и&nbsp;диск на&nbsp;1&nbsp;ТБ.</li>
+      </ul>
     </div>
     <article class="plan">
       <h3>Схема</h3>
       <div class="flow">
-        <strong>18&nbsp;личных ботов Telegram</strong>
+        <strong>18 личных ботов Telegram</strong>
         <div class="arrow" aria-hidden="true">↕</div>
-        <div class="box" tabindex="0" data-tip="Одна ячейка соответствует одному человеку. Ограничиваем память и&nbsp;доступ к&nbsp;сети отдельно для&nbsp;каждого.">
-          <b>Сервер в&nbsp;США</b>
+        <div class="box" tabindex="0" data-tip="Каждая ячейка означает личный профиль. Все профили работают в одной программе и делят память сервера.">
+          <b>Один Hermes на&nbsp;сервере</b>
           <div class="bank" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <small>18&nbsp;изолированных мест с&nbsp;Hermes</small>
+          <small>18 личных профилей</small>
         </div>
         <div class="arrow" aria-hidden="true">↙ &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; ↘</div>
         <div class="fork"><span>Запросы в&nbsp;ChatGPT</span><span>Копия в&nbsp;B2</span></div>
       </div>
-      <p>При&nbsp;<a href="https://www.netcup.com/en/server/vps/vps-8000-g12.5-iv-24m-eu">оплате за&nbsp;месяц</a> аренда стоит ≈&nbsp;$82,59, выбор США добавит $9,16. Итого $91,75 плюс $1,32 за&nbsp;копию.</p>
-      <p class="hint">Альтернатива <a href="https://aws.amazon.com/lightsail/pricing/">AWS Lightsail</a> с&nbsp;Linux, 64&nbsp;ГБ памяти, 16&nbsp;виртуальными ядрами и&nbsp;публичным сетевым адресом стоит <b>$384 в&nbsp;месяц</b> без&nbsp;копий.</p>
+      <ul class="points">
+        <li><a href="https://www.netcup.com/en/server/vps/vps-8000-g12.5-iv-24m-eu">Аренда</a> стоит $82,59 плюс $9,16 за&nbsp;размещение в&nbsp;США.</li>
+        <li>С&nbsp;копией за&nbsp;$1,32 выходит <b>$93,07 в&nbsp;месяц</b>.</li>
+        <li>Альтернатива с&nbsp;64&nbsp;ГБ памяти у&nbsp;<a href="#payback">AWS</a>.</li>
+      </ul>
     </article>
     <article class="plan">
       <h3>Запуск · 18–22&nbsp;ч</h3>
       <ol class="timeline">
-        <li><b>1&nbsp;ч</b><span>Собственницы и&nbsp;администратор оформляют аренду на&nbsp;компанию.</span></li>
-        <li><b>3&nbsp;ч</b><span>Администратор с&nbsp;заместителем настраивают ключи и&nbsp;копирование.</span></li>
-        <li><b>4–6&nbsp;ч</b><span>Администратор переносит стиль и&nbsp;навыки «Геральдины» в&nbsp;<a href="https://hermesagent.com/docs/user-guide/docker">шаблон Hermes для&nbsp;Linux</a>. Установщик для&nbsp;Mac здесь не&nbsp;работает.</span></li>
-        <li><b>5–7&nbsp;ч</b><span>Создаёт отдельное место для&nbsp;каждого, подключает папки и&nbsp;оповещения.</span></li>
-        <li><b>5&nbsp;ч</b><span>Участники подключают своих ботов и&nbsp;рабочие подписки.</span></li>
+        <li><b>1&nbsp;ч</b><span>Собственницы оформляют аренду.</span></li>
+        <li><b>3&nbsp;ч</b><span>Администратор настраивает вход и&nbsp;копии.</span></li>
+        <li><b>4–6&nbsp;ч</b><span>Ставит <a href="https://hermesagent.com/docs/user-guide/docker">Hermes</a> и&nbsp;переносит навыки помощника с&nbsp;Mac.</span></li>
+        <li><b>5–7&nbsp;ч</b><span>Подключает профили, ботов и&nbsp;оповещения.</span></li>
+        <li><b>5&nbsp;ч</b><span>Участники подключают ChatGPT.</span></li>
       </ol>
     </article>
     <article class="plan">
       <h3>Доступ</h3>
-      <p><b>Контейнер</b> отделяет помощника и&nbsp;его файлы от&nbsp;остальных. У&nbsp;каждого свой Hermes, папка с&nbsp;данными и&nbsp;ключ бота. <a href="https://docs.podman.io/en/latest/markdown/podman.1.html#rootless-mode">Podman</a> запускает 18&nbsp;контейнеров без&nbsp;прав администратора. <a href="https://hermesagent.com/docs/user-guide/egress/network-isolation">Связь между местами</a> закрыта.</p>
-      <p>SSH даёт защищённый вход по&nbsp;личному ключу. Сам ключ защищён паролем. Участнику доступно только <a href="https://man.openbsd.org/sshd_config.5#ForceCommand">меню своего контейнера</a>. Управление сервером и&nbsp;<a href="https://docs.podman.io/en/latest/markdown/podman-run.1.html#volume-v">запись в&nbsp;общие папки</a> закрыты. Панель с&nbsp;чатами наружу не&nbsp;открываем.</p>
-      <p class="hint">Ключ создаёт сам участник. Администратору он передаёт только открытую часть. Секретная часть остаётся на&nbsp;его компьютере.</p>
+      <ul class="points">
+        <li>Участникам доступен только личный чат.</li>
+        <li>У&nbsp;администратора и&nbsp;заместителя личные ключи входа. Потерянный ключ отключаем.</li>
+        <li>Для&nbsp;закрытых данных запустим Hermes отдельно для&nbsp;каждого пользователя сервера.</li>
+      </ul>
     </article>
     <article class="plan">
       <h3>Контроль</h3>
-      <p>По&nbsp;сигналу агента администратор проверяет конкретный контейнер. При&nbsp;потере ключа или увольнении отзывает доступ, завершает сеансы и&nbsp;останавливает это место.</p>
-      <p>Перед обновлением делаем <a href="https://www.netcup.com/en/server/vps/vps-8000-g12.5-iv-24m-eu">снимок диска</a> у&nbsp;поставщика, чтобы отменить неудачные изменения. При&nbsp;потере сервера разворачиваем шаблон на&nbsp;новом и&nbsp;возвращаем файлы, настройки и&nbsp;память из&nbsp;B2.</p>
+      <ul class="points">
+        <li>Проверяем службу и&nbsp;каждого бота.</li>
+        <li>До&nbsp;обновления делаем <a href="https://www.netcup.com/en/server/vps/vps-8000-g12.5-iv-24m-eu">снимок диска</a>, чтобы вернуть прежнюю версию.</li>
+        <li>На&nbsp;новом сервере восстановим данные из&nbsp;B2.</li>
+      </ul>
     </article>
     <article class="plan">
       <h3>Нагрузка · оценка</h3>
-      <p><b>52,1 из&nbsp;64&nbsp;ГБ</b> с&nbsp;резервом. Без&nbsp;браузера берём по&nbsp;<a href="https://hermesagent.com/docs/user-guide/docker#resource-limits">2&nbsp;ГБ на&nbsp;место</a>. На&nbsp;18&nbsp;мест нужно 36&nbsp;ГБ, на&nbsp;наблюдение ещё 2&nbsp;ГБ, на&nbsp;систему 6,5&nbsp;ГБ.</p>
-      <div class="bar" style="--work:44.5" tabindex="0" data-tip="Резерв на&nbsp;пики равен 20% от&nbsp;38&nbsp;ГБ. Фактический расход измерим до&nbsp;курса." role="meter" aria-label="Память сервера с резервом в ГБ" aria-valuemin="0" aria-valuemax="64" aria-valuenow="52.1"><i></i></div>
-      <p class="legend">44,5&nbsp;ГБ работа · 7,6&nbsp;ГБ резерв · 11,9&nbsp;ГБ свободно</p>
-      <p class="hint">Если каждому понадобится по&nbsp;4&nbsp;ГБ, только на&nbsp;участников уйдёт 72&nbsp;ГБ. Перенесём половину на&nbsp;второй <a href="https://www.netcup.com/en/server/vps">VPS&nbsp;8000</a> за&nbsp;≈&nbsp;$91,75 в&nbsp;месяц.</p>
+      <ul class="points">
+        <li>На&nbsp;18&nbsp;профилей с&nbsp;запасом закладываем 52,1 из&nbsp;64&nbsp;ГБ.</li>
+        <li>Если памяти не хватит, добавим <a href="https://www.netcup.com/en/server/vps">второй сервер</a> за&nbsp;$91,75 в&nbsp;месяц. Там запустим второй Hermes.</li>
+      </ul>
+      <div class="bar" style="--work:44.5" tabindex="0" data-tip="Для планирования оставили прежнюю оценку по 2 ГБ на человека и ещё 2 ГБ на контроль. Экономию от общей службы не закладываем." role="meter" aria-label="Память сервера с резервом в ГБ" aria-valuemin="0" aria-valuemax="64" aria-valuenow="52.1"><i></i></div>
+      <small class="legend">44,5&nbsp;ГБ работа · 7,6&nbsp;ГБ резерв · 11,9&nbsp;ГБ свободно</small>
     </article>
     <article class="core">
       <h3>Испытание · 1&nbsp;день до&nbsp;курса</h3>
       <ol>
-        <li><span class="n">2&nbsp;ч</span><span>Два участника видят расход в&nbsp;Business. Чужой бот молчит, ключ открывает только своё меню.</span></li>
-        <li><span class="n">1&nbsp;ч</span><span>Во&nbsp;всех четырёх папках видны только разрешённые файлы. Менять можно лишь свои.</span></li>
-        <li><span class="n">1&nbsp;ч</span><span>Останавливаем бота. Приходит оповещение с&nbsp;номером места без&nbsp;текста чата.</span></li>
-        <li><span class="n">2&nbsp;ч</span><span>Все 18&nbsp;участников получают ответы одновременно, без&nbsp;сбоев. Занято меньше 80% памяти.</span></li>
-        <li><span class="n">2&nbsp;ч</span><span>Возвращаем одно место из&nbsp;B2. Файлы совпадают, старый ключ не&nbsp;работает, остальные продолжают работу.</span></li>
+        <li><span class="n">2&nbsp;ч</span><span>Расход Standard и&nbsp;Premium разделён. Чужой бот молчит.</span></li>
+        <li><span class="n">1&nbsp;ч</span><span>Права на&nbsp;пять папок соблюдены. Чужие чаты закрыты.</span></li>
+        <li><span class="n">1&nbsp;ч</span><span>Останавливаем один профиль, затем всю службу. Оба сигнала приходят без&nbsp;переписки.</span></li>
+        <li><span class="n">2&nbsp;ч</span><span>18&nbsp;человек получают ответы одновременно без&nbsp;сбоев. Занято меньше 80% памяти.</span></li>
+        <li><span class="n">2&nbsp;ч</span><span>Профиль восстановлен из&nbsp;копии. Старый ключ отключён.</span></li>
       </ol>
     </article>
   </section>
   <section id="mac" class="solution mac">
     <div class="intro">
       <div class="sec-num">04 · Решение 2</div>
-      <h2>Mac mini в&nbsp;США</h2>
-      <p>Выбираем старшую версию <a href="https://www.apple.com/shop/buy-mac/mac-mini/m5-pro-chip-18-core-cpu-20-core-gpu-64gb-memory-1tb-storage">Mac mini M5&nbsp;Pro</a> с&nbsp;18&nbsp;ядрами процессора, 20&nbsp;графическими ядрами и&nbsp;64&nbsp;ГБ общей памяти. Это максимум для&nbsp;Mac mini.</p>
+      <h2>Mac&nbsp;mini в&nbsp;США</h2>
+      <ul class="points">
+        <li>Покупаем <a href="https://www.apple.com/shop/buy-mac/mac-mini/m5-pro-chip-18-core-cpu-20-core-gpu-64gb-memory-1tb-storage">Mac&nbsp;mini M5 Pro</a>.</li>
+        <li>64&nbsp;ГБ памяти, диск на&nbsp;1&nbsp;ТБ, <a href="https://www.apple.com/mac-mini/specs/">проводная сеть</a> 10&nbsp;Гбит/с.</li>
+      </ul>
     </div>
     <article class="plan">
       <h3>Схема</h3>
       <div class="flow">
-        <strong>18&nbsp;личных ботов Telegram</strong>
+        <strong>18 личных ботов Telegram</strong>
         <div class="arrow" aria-hidden="true">↕</div>
-        <div class="box" tabindex="0" data-tip="Одна ячейка соответствует одной учётной записи macOS. У&nbsp;каждой свой экземпляр Hermes.">
-          <b>Mac mini в&nbsp;офисе</b>
+        <div class="box" tabindex="0" data-tip="В каждой ячейке свой помощник. Все работают под одной учётной записью компьютера.">
+          <b>Один Hermes на&nbsp;Mac</b>
           <div class="bank" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <small>18&nbsp;пользователей macOS с&nbsp;Hermes</small>
+          <small>18 личных профилей</small>
         </div>
         <div class="arrow" aria-hidden="true">↙ &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; ↘</div>
-        <div class="fork"><span>Запросы в&nbsp;ChatGPT</span><span>Диск + B2</span></div>
+        <div class="fork"><span>Запросы в&nbsp;ChatGPT</span><span>Диск и&nbsp;B2</span></div>
       </div>
-      <p>Выбираем быстрый диск (SSD) на&nbsp;1&nbsp;ТБ и&nbsp;проводную сеть Ethernet 10&nbsp;Гбит/с. <a href="https://www.apple.com/mac-mini/specs/">Доступны SSD</a> на&nbsp;512&nbsp;ГБ, 1, 2, 4 и&nbsp;8&nbsp;ТБ. Для&nbsp;200&nbsp;ГБ данных хватит 1&nbsp;ТБ.</p>
-      <p class="hint">Цена сборки <a href="https://www.adorama.com/apple-mac-mini-desktop-computer-late-2026/p/acz1ud00082">Z1UD00082</a> у&nbsp;<a href="https://www.bhphotovideo.com/c/product/1997768-REG/apple_mm_m5p_56_mac_mini_m5_pro.html">двух продавцов</a> составляет <b>$3&nbsp;299</b>. В&nbsp;фирменном магазине итог не&nbsp;подтверждён. Добавляем <a href="https://www.apple.com/shop/product/hq4d2zm/a/lacie-mobile-drive-secure-usb-c-2tb-with-rescue">диск 2&nbsp;ТБ за&nbsp;$154,95</a> и&nbsp;<a href="https://www.bhphotovideo.com/c/product/1452138-REG/cyberpower_st625u_standby_ups_625va_360w_compact.html">резервное питание за&nbsp;$79,95</a>.</p>
+      <ul class="points">
+        <li>Mac за&nbsp;<a href="https://www.bhphotovideo.com/c/product/1997768-REG/apple_mm_m5p_56_mac_mini_m5_pro.html">$3&nbsp;299</a> у&nbsp;<a href="https://www.adorama.com/apple-mac-mini-desktop-computer-late-2026/p/acz1ud00082">двух продавцов</a>. Цена в&nbsp;фирменном магазине не подтверждена.</li>
+        <li><a href="https://www.apple.com/shop/product/hq4d2zm/a/lacie-mobile-drive-secure-usb-c-2tb-with-rescue">Диск 2&nbsp;ТБ</a> за&nbsp;$154,95 и&nbsp;<a href="https://www.bhphotovideo.com/c/product/1452138-REG/cyberpower_st625u_standby_ups_625va_360w_compact.html">резервное питание</a> за&nbsp;$79,95.</li>
+        <li>Ежемесячно <a href="https://tailscale.com/pricing">доступ для&nbsp;двоих</a> стоит $16, копия $1,32, <a href="https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a">электричество</a> около $3,08.</li>
+      </ul>
     </article>
     <article class="plan">
       <h3>Запуск · 20–26&nbsp;ч после доставки</h3>
       <ol class="timeline">
-        <li><b>2&nbsp;ч</b><span>Сотрудник в&nbsp;США подключает диск и&nbsp;интернет по&nbsp;кабелю. Mac и&nbsp;роутер питаются от&nbsp;<a href="https://www.cyberpowersystems.com/product/ups/standby/st625u/">источника бесперебойного питания</a>.</span></li>
-        <li><b>3&nbsp;ч</b><span>Администратор и&nbsp;заместитель настраивают удалённый вход и&nbsp;копии.</span></li>
-        <li><b>4–6&nbsp;ч</b><span>Администратор ставит «Геральдину» штатным установщиком для&nbsp;macOS. Проверяет, как Mac распознаёт речь, и&nbsp;отключает выполнение команд без&nbsp;спроса.</span></li>
-        <li><b>6–10&nbsp;ч</b><span>Повторяет настройку для&nbsp;остальных, разделяет папки и&nbsp;проверяет автозапуск.</span></li>
-        <li><b>5&nbsp;ч</b><span>Участники подключают ботов и&nbsp;подписки.</span></li>
+        <li><b>2&nbsp;ч</b><span>В&nbsp;США сотрудник подключает диск, интернет и&nbsp;резервное питание.</span></li>
+        <li><b>3&nbsp;ч</b><span>Администратор настраивает удалённый вход и&nbsp;копии.</span></li>
+        <li><b>4–6&nbsp;ч</b><span>Ставит помощника и&nbsp;проверяет голос.</span></li>
+        <li><b>6–10&nbsp;ч</b><span>Настраивает профили, ботов и&nbsp;запуск после перезагрузки.</span></li>
+        <li><b>5&nbsp;ч</b><span>Участники подключают ChatGPT.</span></li>
       </ol>
     </article>
     <article class="plan">
       <h3>Доступ</h3>
-      <p>Проще создать <a href="https://support.apple.com/guide/mac-help/add-a-user-or-group-mchl3e281fc9/mac">18&nbsp;обычных пользователей</a> с&nbsp;<a href="https://support.apple.com/guide/mac-help/change-permissions-for-files-folders-or-disks-mchlp1203/mac">закрытыми личными папками</a>. Одни <a href="https://hermesagent.com/docs/user-guide/sessions#who-can-search-what">профили Hermes</a> не&nbsp;защищают чужую историю. В&nbsp;<a href="https://github.com/apple/container">контейнерах Linux</a> пришлось&nbsp;бы переделывать установку и&nbsp;работу с&nbsp;голосом.</p>
-      <p>Администратор и&nbsp;заместитель могут работать из&nbsp;другой страны. Только их ключи дают доступ через закрытую сеть <a href="https://tailscale.com/docs/install/mac">Tailscale</a> и&nbsp;<a href="https://support.apple.com/guide/mac-help/allow-a-remote-computer-to-access-your-mac-mchlp1066/mac">штатный SSH</a>. Прямой вход из&nbsp;интернета закрыт. На&nbsp;месте сотрудник проверяет питание, связь и&nbsp;кабели.</p>
-      <p class="hint">В&nbsp;месяц платим <a href="https://tailscale.com/pricing">$16 за&nbsp;два места Standard</a> и&nbsp;$1,32 за&nbsp;B2. На&nbsp;<a href="https://support.apple.com/en-us/103253">питание</a> закладываем $3,08. Оценка при&nbsp;средних 30&nbsp;Вт за&nbsp;30&nbsp;дней по&nbsp;<a href="https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a">тарифу для&nbsp;бизнеса в&nbsp;США</a> $0,1427 за&nbsp;кВт·ч в&nbsp;сентябре.</p>
+      <ul class="points">
+        <li>Участники пишут ботам без&nbsp;входа на&nbsp;Mac.</li>
+        <li>Вход через <a href="https://tailscale.com/docs/install/mac">закрытую сеть</a> по&nbsp;ключам только для&nbsp;администратора и&nbsp;заместителя.</li>
+        <li>Для&nbsp;закрытых файлов добавим <a href="https://support.apple.com/guide/mac-help/add-a-user-or-group-mchl3e281fc9/mac">отдельных пользователей</a> со&nbsp;своим Hermes.</li>
+      </ul>
     </article>
     <article class="plan">
       <h3>Контроль</h3>
-      <p>При&nbsp;тревоге проверяем связь и&nbsp;ботов. При&nbsp;увольнении блокируем учётную запись и&nbsp;доступ к&nbsp;боту. <a href="https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html">Пользовательские службы</a> стартуют после входа. Чтобы боты работали после перезагрузки, администратор настроит отдельный системный запуск от&nbsp;имени каждого пользователя. Эту схему нужно испытать.</p>
-      <p><a href="https://support.apple.com/en-us/104984">Time Machine</a> будет сохранять зашифрованные копии на&nbsp;внешний диск. При&nbsp;поломке сотрудник подключит запасной Mac с&nbsp;64&nbsp;ГБ, администратор <a href="https://support.apple.com/en-us/102551">перенесёт данные</a> с&nbsp;диска. Если пропал и&nbsp;диск, восстановим из&nbsp;B2. Это займёт дольше.</p>
+      <ul class="points">
+        <li>Администратор следит за&nbsp;ботами. Сотрудник в&nbsp;США проверяет питание и&nbsp;связь.</li>
+        <li><a href="https://support.apple.com/en-us/104984">Time Machine</a> шифрует копию на&nbsp;внешнем диске.</li>
+        <li>При&nbsp;поломке <a href="https://support.apple.com/en-us/102551">переносим данные</a> на&nbsp;запасной Mac с&nbsp;диска или из&nbsp;B2.</li>
+      </ul>
     </article>
     <article class="plan">
       <h3>Нагрузка · оценка</h3>
-      <p><b>55,6 из&nbsp;64&nbsp;ГБ</b> с&nbsp;резервом. На&nbsp;18&nbsp;мест и&nbsp;наблюдение те&nbsp;же 38&nbsp;ГБ. Для&nbsp;macOS и&nbsp;служб закладываем 10&nbsp;ГБ. Одновременную обработку голоса проверяем отдельно.</p>
-      <div class="bar" style="--work:48" tabindex="0" data-tip="Запас рассчитан без&nbsp;запущенной местной модели. Во&nbsp;время общего занятия её выключаем." role="meter" aria-label="Память Mac с резервом в ГБ" aria-valuemin="0" aria-valuemax="64" aria-valuenow="55.6"><i></i></div>
-      <p class="legend">48&nbsp;ГБ работа · 7,6&nbsp;ГБ резерв · 8,4&nbsp;ГБ свободно</p>
-      <p class="hint">По&nbsp;оценке, вне занятий 64&nbsp;ГБ хватит и&nbsp;для&nbsp;запуска модели <a href="https://ollama.com/library/qwen3:8b">Qwen3 8B</a>. Файл весит 5,2&nbsp;ГБ, для&nbsp;ответов нужна дополнительная память. Для&nbsp;закрытых файлов выделим отдельный сеанс Hermes на&nbsp;Mac <a href="https://docs.ollama.com/faq#how-do-i-disable-ollamas-cloud-features">без&nbsp;облака</a>, Telegram и&nbsp;внешних инструментов.</p>
+      <ul class="points">
+        <li>На&nbsp;18&nbsp;профилей с&nbsp;запасом закладываем 55,6 из&nbsp;64&nbsp;ГБ без&nbsp;голосовых запросов.</li>
+        <li>После занятий попробуем <a href="https://ollama.com/library/qwen3:8b">Qwen3 8B</a>, модель ИИ для&nbsp;работы без&nbsp;интернета и&nbsp;Telegram.</li>
+      </ul>
+      <div class="bar" style="--work:48" tabindex="0" data-tip="Для планирования оставили прежнюю оценку по 2 ГБ на человека и ещё 2 ГБ на контроль. Экономию от общей службы не закладываем." role="meter" aria-label="Память Mac с резервом в ГБ" aria-valuemin="0" aria-valuemax="64" aria-valuenow="55.6"><i></i></div>
+      <small class="legend">48&nbsp;ГБ работа · 7,6&nbsp;ГБ резерв · 8,4&nbsp;ГБ свободно</small>
     </article>
     <article class="core">
       <h3>Испытание · 1&nbsp;день до&nbsp;курса</h3>
       <ol>
-        <li><span class="n">2&nbsp;ч</span><span>Два человека проверяют списания Business. Боты отвечают только владельцам. Чужие папки закрыты, общие защищены от&nbsp;записи.</span></li>
-        <li><span class="n">1&nbsp;ч</span><span>Отключаем основное питание. Mac и&nbsp;роутер работают от&nbsp;батареи. При&nbsp;сбое бота агент сообщает о&nbsp;нём без&nbsp;переписки.</span></li>
-        <li><span class="n">1&nbsp;ч</span><span>После перезагрузки все 18&nbsp;ботов доступны без&nbsp;ручного входа каждого участника. Отозванный ключ не&nbsp;работает.</span></li>
-        <li><span class="n">2&nbsp;ч</span><span>18&nbsp;человек одновременно получают ответы без&nbsp;сбоев. Занято меньше 80% памяти. Отдельно проверяем голос и&nbsp;ответ по&nbsp;файлу без&nbsp;интернета.</span></li>
-        <li><span class="n">2&nbsp;ч</span><span>С&nbsp;диска и&nbsp;из&nbsp;B2 возвращаем тестовые файлы. Содержимое и&nbsp;права совпадают.</span></li>
+        <li><span class="n">2&nbsp;ч</span><span>Входы и&nbsp;списания раздельные. Чужие чаты и&nbsp;файлы закрыты.</span></li>
+        <li><span class="n">1&nbsp;ч</span><span>Без&nbsp;света Mac и&nbsp;роутер работают. При&nbsp;сбое приходит оповещение.</span></li>
+        <li><span class="n">1&nbsp;ч</span><span>После перезагрузки боты отвечают. Старый ключ отключён.</span></li>
+        <li><span class="n">2&nbsp;ч</span><span>18&nbsp;человек получают ответы одновременно. Занято меньше 80% памяти. Проверяем голос и&nbsp;работу без&nbsp;интернета.</span></li>
+        <li><span class="n">2&nbsp;ч</span><span>После восстановления с&nbsp;диска и&nbsp;из B2 права сохранены.</span></li>
       </ol>
     </article>
   </section>
@@ -418,17 +574,103 @@ dd{color:#454945}
   <div class="sec-num">05 · Выбор</div>
   <h2>Что нужно решить</h2>
   <ol class="decisions">
-    <li>Арендуем сервер на&nbsp;первый месяц или покупаем Mac для&nbsp;работы с&nbsp;закрытыми файлами?</li>
-    <li>Сколько мест Business уже оплачено и&nbsp;какой лимит дополнительных расходов допустим?</li>
-    <li>Кто заменяет администратора и&nbsp;кто в&nbsp;США отвечает за&nbsp;технику и&nbsp;запасной Mac?</li>
-    <li>С&nbsp;какого отдела начнём и&nbsp;какие документы руководитель разрешит читать?</li>
-    <li>Когда выделим 8&nbsp;часов на&nbsp;испытание до&nbsp;старта курса?</li>
+    <li>Арендуем netcup на&nbsp;месяц или покупаем Mac&nbsp;mini?</li>
+    <li>Оплачиваем Business помесячно или сразу за&nbsp;год?</li>
+    <li>Кто заменяет администратора? Кто отвечает за&nbsp;Mac в&nbsp;США?</li>
+    <li>Кто утвердит доступ к&nbsp;каждой папке?</li>
+    <li>Когда выделим восемь часов на&nbsp;проверку?</li>
   </ol>
-  <p class="note"><b>До&nbsp;старта курса</b> проверяем выбранное решение на&nbsp;учебных данных. Порог 80% относится к&nbsp;реальному расходу памяти. Резерв в&nbsp;расчёте оставляем на&nbsp;всплески нагрузки. Испытания пока не&nbsp;проводились.</p>
+  <ul class="note points">
+    <li><b>Испытания ещё не проводили.</b> Если помощник покажет чужие данные, остановим запуск.</li>
+  </ul>
 </div></section>
 </main>
 <div id="tip" role="tooltip"></div>
 <script>
+(function(){
+  const svg=document.getElementById('costs'), tip=document.getElementById('totals');
+  // Суммы в центах. Подписка одинакова для всех вариантов.
+  const netcup={name:'netcup',start:0,monthly:9307,color:'#21aa4d'};
+  const mac={name:'Mac mini',start:353390,monthly:2040,color:'#4273cf'};
+  const aws={name:'AWS',start:0,monthly:38532,color:'#8a8f8a'};
+  const series=[netcup,mac,aws];
+  const usd=new Intl.NumberFormat('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const amount=(s,m)=>s.start+s.monthly*m;
+  const price=(s,m)=>'$'+usd.format(amount(s,m)/100);
+  const months=[0,6,12,24,36,48,60];
+  document.querySelector('.values tbody').innerHTML=months.map(m=>
+    `<tr><th scope="row">${m}</th>${series.map(s=>`<td>${price(s,m)}</td>`).join('')}</tr>`
+  ).join('');
+
+  let left,right,bottom,month=0;
+  const x=m=>left+(right-left)*m/60;
+  const y=c=>bottom-(bottom-40)*c/2400000;
+  function draw(){
+    const w=svg.clientWidth, h=svg.clientHeight, small=w<520;
+    left=small?47:58;
+    right=w-(small?68:110);
+    bottom=h-34;
+    svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+    let content=`<text x="0" y="16" font-weight="600">Расходы, $</text>`;
+    for(let c=0;c<=2400000;c+=400000){
+      content+=`<path d="M${left} ${y(c)}H${right}" stroke="#e7eae7"/>
+        <text x="${left-8}" y="${y(c)+4}" text-anchor="end">${(c/100).toLocaleString('ru-RU')}</text>`;
+    }
+    for(let m=0;m<=60;m+=12){
+      content+=`<text x="${x(m)}" y="${h-10}" text-anchor="middle">${m}</text>`;
+    }
+    content+=`<text x="${w-1}" y="${h-10}" text-anchor="end">Месяцы</text>`;
+    for(const s of series){
+      const end=y(amount(s,60)), label=end+(s===mac?17:s===netcup?-16:0);
+      const tx=right+(small?12:20);
+      content+=`<path d="M${left} ${y(s.start)}L${right} ${end}" stroke="${s.color}" stroke-width="2" ${s===aws?'stroke-dasharray="6 5"':''}/>
+        <path d="M${right} ${end}L${tx-5} ${label}" stroke="#acb2ac"/>
+        <text class="mark" x="${tx}" y="${label+4}">${s.name}</text>`;
+      if(!small) content+=`<text x="${tx}" y="${label+20}">${price(s,60)}</text>`;
+    }
+    for(const s of [netcup,aws]){
+      const crossing=mac.start/(s.monthly-mac.monthly);
+      const cx=x(crossing), cy=y(amount(mac,crossing)), dy=s===aws?18:-22;
+      content+=`<path d="M${cx} ${cy}v${dy/2}" stroke="currentColor"/>
+        <circle cx="${cx}" cy="${cy}" r="4.5" stroke="currentColor" stroke-width="2" fill="white"/>
+        <text class="mark" x="${cx}" y="${cy+dy+4}" text-anchor="middle">${Math.ceil(crossing)} мес.</text>`;
+    }
+    svg.innerHTML=content+'<g id="cursor"></g>';
+    hide();
+  }
+  function show(m){
+    month=Math.max(0,Math.min(60,m));
+    const cx=x(month), cy=y(amount(mac,month));
+    document.getElementById('cursor').innerHTML=
+      `<path d="M${cx} 40V${bottom}M${left} ${cy}H${right}" stroke="currentColor" stroke-dasharray="3 4" opacity=".6"/>`+
+      series.map(s=>`<circle cx="${cx}" cy="${y(amount(s,month))}" r="4" fill="${s.color}" stroke="white" stroke-width="1.5"/>`).join('');
+    tip.innerHTML=`<b>Месяц ${month}</b>`+series.map(s=>`<span>${s.name}<b>${price(s,month)}</b></span>`).join('');
+    tip.hidden=false;
+    tip.style.left=(cx<svg.clientWidth/2?svg.clientWidth-tip.offsetWidth:0)+'px';
+    svg.setAttribute('aria-valuenow',month);
+    svg.setAttribute('aria-valuetext',tip.innerText);
+  }
+  function hide(){
+    tip.hidden=true;
+    document.getElementById('cursor').replaceChildren();
+  }
+  function point(e){
+    const px=e.clientX-svg.getBoundingClientRect().left;
+    show(Math.round((px-left)*60/(right-left)));
+  }
+  svg.addEventListener('pointerdown',point);
+  svg.addEventListener('pointermove',point);
+  svg.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse') hide()});
+  svg.addEventListener('blur',hide);
+  document.addEventListener('pointerdown',e=>{if(!svg.contains(e.target)) hide()});
+  svg.addEventListener('keydown',e=>{
+    if(e.key==='Escape') return hide();
+    const keys={ArrowRight:month+1,ArrowUp:month+1,ArrowLeft:month-1,ArrowDown:month-1,Home:0,End:60};
+    if(e.key in keys){e.preventDefault();show(keys[e.key])}
+  });
+  new ResizeObserver(draw).observe(svg);
+})();
+
 (function(){
   var tip=document.getElementById('tip'),cur=null,wasOpen=false;
   function show(el){
@@ -459,9 +701,12 @@ dd{color:#454945}
     el.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse' && cur===el) hide()});
     el.addEventListener('focus',function(){show(el)});
     el.addEventListener('blur',function(){if(cur===el) hide()});
-    el.addEventListener('click',function(e){if(e.detail ? wasOpen : cur===el) hide(); else show(el)});
+    el.addEventListener('click',function(e){
+      if(el.tagName==='A' && e.pointerType==='touch' && !wasOpen) e.preventDefault();
+      if(e.detail ? wasOpen : cur===el) hide(); else show(el);
+    });
     el.addEventListener('keydown',function(e){
-      if(e.key==='Enter' || e.key===' '){e.preventDefault();el.click()}
+      if((e.key==='Enter' && el.tagName!=='A') || e.key===' '){e.preventDefault();el.click()}
     });
   });
   document.addEventListener('pointerdown',function(e){
