@@ -1,248 +1,122 @@
 <!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Установите ChatGPT на компьютер</title>
-<meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2321AA4D'/%3E%3Cpath d='M32 12l4.6 11.9L48 28l-11.4 4.1L32 44l-4.6-11.9L16 28l11.4-4.1z' fill='white'/%3E%3Ccircle cx='48' cy='16' r='4' fill='white'/%3E%3C/svg%3E">
-<meta name="theme-color" content="#21AA4D">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Установите ChatGPT на компьютер</title><meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2321AA4D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --ink:#303030;--gray:#606460;--line:#e3e3e3;--bg2:#f2f2f2;
-  --accent:#21aa4d;--tone:#16763a;--wash:#ebf8ef;--light:#82e8a3;
-  --display:'DrukCyr','Oswald','Arial Narrow',sans-serif
-}
+:root{--ink:#303030;--gray:#606460;--line:#e3e3e3;--bg2:#f2f2f2;--accent:#21aa4d;--tone:#16763a;--wash:#ebf8ef;--light:#82e8a3;
+--display:'DrukCyr','Oswald','Arial Narrow',sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{font:16px/1.55 'Inter',Arial,sans-serif;color:var(--ink);background:white}
+body{font:17px/1.55 'Inter',Arial,sans-serif;color:var(--ink);background:white}
 .container{max-width:1080px;padding:0 24px;margin:auto}
 section{padding:46px 0}
 .alt{background:var(--bg2)}
-p,li{text-wrap:pretty}
-a{color:var(--tone);text-underline-offset:3px;text-decoration-thickness:1px}
-a:hover{text-decoration-thickness:2px}
+a{color:var(--tone);text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--tone);outline-offset:3px}
 .topnav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
-.topnav .container,.badges{display:flex;align-items:center;gap:8px}
-.topnav .container{padding-block:10px}
-.topnav a,.badge{border-radius:100px;font-size:13px;line-height:1.4;padding:7px 14px;font-weight:600;color:var(--gray);text-decoration:none}
+.topnav .container{display:flex;align-items:center;gap:8px;padding-block:10px}
+.topnav a{border-radius:100px;font-size:13px;padding:7px 14px;font-weight:600;color:var(--gray);text-decoration:none}
 .topnav a:first-child{margin-right:auto;padding-left:0;font-weight:800;color:var(--ink)}
-.topnav a:hover,.topnav a:focus-visible,.topnav a.choice,.badge.green{background:var(--wash);color:var(--tone)}
-.topnav a.choice:hover,.topnav a.choice:focus-visible{box-shadow:inset 0 0 0 1px var(--tone)}
-.topnav a.choice::before,.dot{content:'';display:inline-block;vertical-align:middle;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--accent)}
+.topnav a:hover,.topnav a.on{background:var(--wash);color:var(--tone)}
+.topnav a.on::before{content:'';display:inline-block;vertical-align:middle;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--accent)}
 .hero{padding:46px 0 36px;background:radial-gradient(ellipse at 84% 10%,#ecf8ef,transparent 42%)}
-.badges{flex-wrap:wrap;margin-bottom:28px}
-.badge{font-size:12px;border:1px solid var(--line);background:white}
-.badge.green{border-color:#a0deb1}
-h1,h2,.num{font-family:var(--display);font-weight:700;line-height:1.09;text-transform:uppercase}
-h1{font-size:clamp(44px,5.1vw,65px);letter-spacing:-.018em}
+.badge{display:inline-block;font-size:12px;font-weight:600;border-radius:100px;padding:7px 14px;border:1px solid #a0deb1;background:var(--wash);color:var(--tone);margin-bottom:28px}
+h1,h2{font-family:var(--display);font-weight:700;line-height:1.09;text-transform:uppercase}
+h1{font-size:clamp(40px,5.1vw,65px);letter-spacing:-.018em}
 h1 span{color:var(--accent)}
-h2{font-size:clamp(32px,4.25vw,50px);margin-bottom:26px;text-wrap:balance}
-[data-tip]{cursor:help}
-#tip{white-space:pre-line;position:fixed;z-index:50;max-width:min(320px,calc(100vw - 16px));left:0;top:0;background:var(--ink);color:white;font-size:13px;line-height:1.45;padding:10px 14px;border-radius:10px;box-shadow:0 10px 30px #0002;pointer-events:none;visibility:hidden;opacity:0;transition:opacity .15s}
-#tip.on{visibility:visible;opacity:1}
-.note{background:var(--ink);color:white;padding:19px 24px;border-radius:14px;line-height:1.55}
-.note b{color:var(--light)}
-footer{border-top:1px solid var(--line);padding:44px 0;text-align:center;color:var(--gray);font-size:14px}
-footer .logo{font-family:var(--display);color:var(--accent);letter-spacing:.1em;text-transform:uppercase;font-size:18px;margin-bottom:8px}
-.hero-sub{max-width:620px;font-size:18px;color:var(--gray);margin-top:22px}
+h2{font-size:clamp(30px,4vw,46px);margin-bottom:26px}
+.hero-sub{font-size:18px;color:var(--gray);margin-top:20px}
 .switch{display:flex;gap:6px;margin-top:28px;padding:5px;background:var(--bg2);width:fit-content;border:1px solid var(--line);border-radius:100px}
 button{font:inherit;color:inherit;cursor:pointer}
-.switch button{border-radius:100px;padding:12px 26px;font-weight:700;background:white;border:1px solid #bed5c5}
+.switch button{border-radius:100px;padding:12px 28px;font-weight:700;background:white;border:1px solid #bed5c5}
 .switch [aria-pressed=true]{background:var(--tone);color:white;border-color:var(--tone)}
-.switch [aria-pressed=true]::before{content:'✓ ';font-weight:800}
-[data-os=mac] .win,[data-os=win] .apple{display:none}
-.switch button:hover,.download:hover{box-shadow:0 0 0 2px var(--accent)}
-.hint{margin-top:12px;font-size:14px;color:var(--gray)}
-[data-tip]{border-bottom:1px dashed var(--tone)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
-.grid p{margin-bottom:14px}
-figure{position:relative;max-width:480px;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px #0001,0 6px 20px #182b2010}
-figure:has(img[width="393"]){max-width:393px}
-small{display:block;margin-top:8px;color:var(--gray);font-size:12px}
-figure.big{max-width:900px;margin:8px 0 28px}
+.switch [aria-pressed=true]::before{content:'✓ '}
+.switch button:hover{box-shadow:0 0 0 2px var(--accent)}
+.hint{margin-top:12px;font-size:15px;color:var(--gray)}
+[data-os=mac] .win,[data-os=win] .mac{display:none}
+.rule{margin-bottom:22px;color:var(--tone);font-weight:700}
+ol.steps{list-style:none;display:grid;gap:22px}
+ol.steps>li{display:grid;grid-template-columns:44px 1fr;gap:0 14px;align-items:start}
+.n{width:40px;height:40px;border-radius:50%;background:var(--tone);color:white;font:700 20px/40px 'Inter',Arial,sans-serif;text-align:center}
+.t{padding-top:7px}
+figure{position:relative;margin-top:14px;max-width:900px;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px #0001,0 6px 20px #182b2014;background:white}
+figure.tall{max-width:380px}
+figure.small{max-width:480px}
 figure img,figure svg{width:100%;height:auto;display:block}
-figure svg{position:absolute;inset:0;fill:var(--tone);stroke:white;stroke-width:3px}
+figure svg{position:absolute;inset:0}
 figure path{fill:none;stroke:var(--accent);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
-figure .digit{stroke:white;stroke-width:4}
-.rule{margin-bottom:24px;color:var(--tone);font-weight:700}
-ol{list-style:none;display:grid;gap:18px 28px;grid-template-columns:1fr 1fr}
-ol li{grid-column:1}
-ol li:first-child{display:contents}
-ol li:first-child .num{grid-area:1/1;align-self:center}
-.download{grid-area:1/1;justify-self:start;margin-left:40px}
-ol figure{grid-area:1/2/4/3;align-self:center;width:100%}
-ol li{display:flex;align-items:center;gap:14px}
-.num{color:var(--tone);font-size:26px;min-width:26px}
-.download{display:inline-block;padding:12px 20px;border-radius:100px;background:var(--tone);color:white;font-weight:700;text-decoration:none}
-.note{margin-top:24px}
-#test ul{padding-left:22px}
-#test li+li{margin-top:12px}
-#test li::marker{color:var(--tone)}
+figure circle{fill:var(--tone);stroke:white;stroke-width:4}
+figure text{fill:white;font:700 30px Arial,sans-serif;text-anchor:middle;dominant-baseline:central}
+small{display:block;margin-top:6px;color:var(--gray);font-size:12px}
+.btn{display:inline-block;padding:12px 22px;border-radius:100px;background:var(--tone);color:white;font-weight:700;text-decoration:none}
+.btn:hover{box-shadow:0 0 0 2px var(--accent)}
+.copy{margin-left:8px;padding:6px 14px;border-radius:100px;border:1px solid var(--tone);background:white;color:var(--tone);font-size:14px;font-weight:700}
+.copy.done{background:var(--tone);color:white}
+.quote{font-weight:700}
+[data-tip]{border-bottom:1px dashed var(--tone)}
+#tip{position:fixed;z-index:50;max-width:min(320px,calc(100vw - 16px));left:0;top:0;background:var(--ink);color:white;font-size:13px;padding:10px 14px;border-radius:10px;pointer-events:none;visibility:hidden;opacity:0;transition:opacity .15s}
+#tip.on{visibility:visible;opacity:1}
+footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;color:var(--gray);font-size:14px}
 @media(max-width:720px){
- .container{padding:0 18px}
+ .container{padding:0 16px}
  .topnav a:first-child{display:none}
  .topnav .container{gap:0;justify-content:space-between}
- .topnav a{font-size:12px;padding:7px 5px}
- .grid{grid-template-columns:1fr;gap:24px}
- ol{grid-template-columns:1fr}
- ol figure{grid-area:2/1}
- section,.hero,footer{padding:30px 0}
- .hero-sub{font-size:16px}
- .switch{width:100%}
- .switch button{flex:1;padding:11px}
- h1{font-size:clamp(34px,10vw,52px)}
- h2{margin-bottom:18px}
- .note{padding:16px}
+ .topnav a{font-size:12px;padding:7px 6px}
+ section,.hero{padding:30px 0}
+ .switch{width:100%}.switch button{flex:1;padding:11px}
+ ol.steps>li{grid-template-columns:36px 1fr;gap:0 10px}
+ .n{width:34px;height:34px;line-height:34px;font-size:17px}
+ .t{padding-top:4px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#tip{transition:none}}
-</style>
-</head>
+</style></head>
 <body id="top" data-os="mac">
-<nav class="topnav" aria-label="Разделы"><div class="container">
-<a href="#top">ИИ для&nbsp;команды</a><a href="#system">Компьютер</a><a href="#download" class="choice">Установка</a><a href="#test">Проверка</a><a href="#help">Помощь</a>
-</div></nav>
+<nav class="topnav" aria-label="Разделы"><div class="container"><a href="#top">ИИ для&nbsp;команды</a><a href="#s1">Компьютер</a><a href="#s2">Установка</a><a href="#s3">Проверка</a></div></nav>
 <header class="hero"><div class="container">
-<div class="badges"><span class="badge green">Подготовка к&nbsp;курсу</span></div>
+<span class="badge">Подготовка к&nbsp;курсу</span>
 <h1>Установите <span>ChatGPT</span> на&nbsp;компьютер</h1>
 <p class="hero-sub">5 минут. Входить в&nbsp;свой аккаунт ChatGPT не&nbsp;обязательно.</p>
 <div class="switch" role="group" aria-label="Выберите свой компьютер"><button data-pick="mac" aria-pressed="true">Mac</button><button data-pick="win" aria-pressed="false">Windows</button></div>
-<p class="hint">Нажмите кнопку <b>Mac</b>, если у&nbsp;вас MacBook или iMac. Нажмите <b>Windows</b>, если у&nbsp;вас обычный ноутбук или компьютер с&nbsp;Windows.</p>
+<p class="hint">Нажмите кнопку <b>Mac</b>, если у&nbsp;вас MacBook или&nbsp;iMac. Нажмите <b>Windows</b>, если у&nbsp;вас обычный ноутбук или&nbsp;компьютер с&nbsp;Windows.</p>
 </div></header>
 <main>
-<section id="system" class="alt"><div class="container">
-<h2>Подойдёт ли компьютер</h2>
-<div class="apple">
-<p class="rule">macOS 14 или новее, от&nbsp;2,5&nbsp;ГБ свободного места.</p>
-<p>Нажмите на&nbsp;значок яблока в&nbsp;самом левом верхнем углу экрана → «Об&nbsp;этом Mac» (About This Mac).</p>
-<!-- ../assets/mac-screen-corner.png, screenshot from the owner's Mac -->
-<figure class="big">
-<img src="img/mac-corner-big.png" width="900" height="440" alt="Значок яблока в левом верхнем углу экрана и пункт About This Mac в открытом меню">
-<svg viewBox="0 0 900 440" aria-hidden="true">
-<g transform="translate(55 48)"><path d="M0 26V68M-12 54L0 68 12 54"/><circle r="26"/><path class="digit" d="M-5 -5L2 -10V10"/></g>
-<g transform="translate(470 213)"><path d="M-26 0H-150M-136 -12L-150 0 -136 12"/><circle r="26"/><path class="digit" d="M-6 -5C-5 -14 10 -11 5 -2L-6 10H7"/></g>
-</svg>
-</figure>
-<div class="grid">
-<div><p>Посмотрите <span tabindex="0" data-tip="Чип или процессор указан в строке Chip или Processor.">чип</span> и&nbsp;версию macOS.</p>
-<!-- ../assets/mac-about.png -->
-<figure>
-<img src="img/mac-about.png" width="483" height="197" alt="Строки Chip и macOS в окне «Об этом Mac»">
-<svg viewBox="0 0 483 197" aria-hidden="true"><g transform="translate(34 160)">
-<path transform="scale(1 1)" d="M0 0H72M57 -12L72 0 57 12"/>
-<circle r="23"/><path class="digit" d="M-6 -8C5 -15 12 -3 0 0C12 0 6 15 -6 8"/>
-</g></svg>
-</figure></div>
-</div></div>
-<div class="win">
-<p class="rule">Windows 10 или 11, 64&nbsp;бита, от&nbsp;2,8&nbsp;ГБ свободного места.</p>
-<div class="grid">
-<div><p>Нажмите правой кнопкой мыши на&nbsp;кнопку Пуск&nbsp;⊞ в&nbsp;левом нижнем углу → «Система».</p>
-<figure>
-<img src="img/start.png" width="393" height="88" alt="Пуск слева от поля поиска на панели задач Windows 10">
-<svg viewBox="0 0 393 88" aria-hidden="true"><circle cx="22" cy="65" r="18" fill="none" stroke="var(--accent)" stroke-width="5"/></svg>
-</figure>
-<small>© <a href="https://support.microsoft.com/en-us/windows/experience/personalization/customize-the-taskbar-in-windows">Microsoft</a>, фрагмент экрана Windows 10</small></div>
-<div><p>Посмотрите версию Windows.</p>
-<!-- https://learn.microsoft.com/en-us/windows-insider/check-flighting-status -->
-<figure>
-<img src="img/windows-about.png" width="550" height="40" alt="Строка Edition: Windows 11">
-<svg viewBox="0 0 550 40" aria-hidden="true"><g transform="translate(366 20) scale(.74)">
-<path transform="scale(-1 1)" d="M0 0H72M57 -12L72 0 57 12"/>
-<circle r="23"/><path class="digit" d="M-6 -5C-5 -14 10 -11 5 -2L-6 10H7"/>
-</g></svg>
-</figure></div>
-</div></div>
+<section class="alt" id="s1"><div class="container"><h2>I. Подойдёт ли компьютер</h2>
+<p class="rule mac">Подходит: macOS 14 или&nbsp;новее и&nbsp;от&nbsp;2,5 ГБ свободного места.</p><p class="rule win">Подходит: Windows 10 или&nbsp;11 (64 бита) и&nbsp;от&nbsp;2,8 ГБ свободного места.</p>
+<div class="mac"><ol class="steps"><li><span class="n">1</span><div><div class="t">Найдите значок яблока в&nbsp;самом верхнем левом углу экрана.</div></div></li><li><span class="n">2</span><div><div class="t">Нажмите на&nbsp;него и&nbsp;выберите «Об&nbsp;этом Mac» (About This Mac).</div><figure><img src="img/mac-corner.png" width="900" height="440" alt="Значок яблока в левом верхнем углу экрана и пункт About This Mac" loading="lazy"><svg viewBox="0 0 900 440" aria-hidden="true"><path d="M55 50L55 112M46 96L55 112L64 96"/><circle cx="55" cy="50" r="28"/><text x="55" y="51">1</text><path d="M480 213L315 213M331 204L315 213L331 222"/><circle cx="480" cy="213" r="28"/><text x="480" y="214">2</text></svg></figure></div></li><li><span class="n">3</span><div><div class="t">Посередине экрана откроется окно. Посмотрите строки Chip (чип) и&nbsp;macOS.</div><figure class="tall"><img src="img/mac-about-full.png" width="570" height="1022" alt="Окно «Об этом Mac»: строки Chip и macOS" loading="lazy"><svg viewBox="0 0 570 1022" aria-hidden="true"><path d="M70 612L170 612M154 621L170 612L154 603"/><circle cx="70" cy="612" r="28"/><text x="70" y="613">3</text><path d="M70 740L145 740M129 749L145 740L129 731"/><circle cx="70" cy="740" r="28"/><text x="70" y="741">3</text></svg></figure></div></li></ol></div><div class="win"><ol class="steps"><li><span class="n">1</span><div><div class="t">Найдите кнопку Пуск ⊞ в&nbsp;самом нижнем левом углу экрана.</div><figure class="small"><img src="img/start.png" width="320" height="59" alt="Кнопка Пуск на панели задач Windows 11" loading="lazy"><svg viewBox="0 0 320 59" aria-hidden="true"><circle cx="60" cy="30" r="24" style="fill:none;stroke:#21aa4d;stroke-width:5"/></svg></figure><small>© <a href="https://support.microsoft.com/en-us/windows/experience/personalization/customize-the-taskbar-in-windows">Microsoft Support</a>, фрагмент панели задач</small></div></li><li><span class="n">2</span><div><div class="t">Нажмите на&nbsp;неё правой кнопкой мыши и&nbsp;выберите «Система».</div></div></li><li><span class="n">3</span><div><div class="t">Откроется окно. Посмотрите строку «Выпуск» (Edition): там написано Windows 10 или&nbsp;Windows 11.</div><figure class="small"><img src="img/windows-about.png" width="550" height="40" alt="Строка «Выпуск» (Edition): Windows 11" loading="lazy"><svg viewBox="0 0 550 40" aria-hidden="true"><rect x="190" y="6" width="104" height="28" rx="8" style="fill:none;stroke:#21aa4d;stroke-width:4"/></svg></figure></div></li></ol></div>
 </div></section>
-<section id="download"><div class="container">
-<h2>Установка</h2>
-<ol>
-<li><span class="num">1</span><a class="download" href="https://chatgpt.com/download" target="_blank" rel="noopener">Откройте официальную страницу загрузки</a>
-<figure>
-<img class="apple" src="img/download-mac.png" width="360" height="84" alt="Нажмите Download for macOS">
-<img class="win" src="img/download-win.png" width="360" height="84" alt="Нажмите Download for Windows">
-<svg viewBox="0 0 360 84" aria-hidden="true"><g transform="translate(282 42)">
-<path d="M0 0H-72M-57 -12L-72 0 -57 12"/>
-<circle r="23"/><path class="digit" d="M-5 -5L2 -10V10"/>
-</g></svg>
-</figure>
-</li>
-<li class="apple"><span class="num">2</span><div>Откройте файл .dmg и&nbsp;перетащите ChatGPT в&nbsp;«Программы» (Applications).</div></li>
-<li class="apple"><span class="num">3</span>Откройте ChatGPT из&nbsp;папки «Программы».</li>
-<li class="win"><span class="num">2</span>Запустите скачанный файл.</li>
-<li class="win"><span class="num">3</span>После установки нажмите «Открыть».</li>
-</ol>
-
-<p class="note"><b>Готово.</b> Входить в&nbsp;свой аккаунт ChatGPT не&nbsp;обязательно. Ссылку на&nbsp;корпоративный доступ пришлём в&nbsp;чат.</p>
+<section id="s2"><div class="container"><h2>II. Установка</h2>
+<div class="mac"><ol class="steps"><li><span class="n">1</span><div><div class="t">Откройте <a class="btn" href="https://chatgpt.com/download" target="_blank" rel="noopener">официальную страницу загрузки</a></div></div></li><li><span class="n">2</span><div><div class="t">Нажмите «Download for macOS».</div><figure><img src="img/download-mac.png" width="1200" height="637" alt="Официальная страница chatgpt.com/download, кнопка Download for macOS" loading="lazy"><svg viewBox="0 0 1200 637" aria-hidden="true"><path d="M1040 516L955 516M971 507L955 516L971 525"/><circle cx="1040" cy="516" r="28"/><text x="1040" y="517">2</text></svg></figure></div></li><li><span class="n">3</span><div><div class="t">Откройте скачанный файл ChatGPT.dmg и&nbsp;перетащите значок ChatGPT в&nbsp;папку «Программы» (Applications).</div></div></li><li><span class="n">4</span><div><div class="t">Откройте ChatGPT из&nbsp;папки «Программы». Входить в&nbsp;свой аккаунт ChatGPT не&nbsp;обязательно.</div></div></li></ol></div><div class="win"><ol class="steps"><li><span class="n">1</span><div><div class="t">Откройте <a class="btn" href="https://chatgpt.com/download" target="_blank" rel="noopener">официальную страницу загрузки</a></div></div></li><li><span class="n">2</span><div><div class="t">Нажмите «Download for Windows».</div><figure><img src="img/download-win.png" width="1200" height="473" alt="Официальная страница chatgpt.com/download, кнопка Download for Windows" loading="lazy"><svg viewBox="0 0 1200 473" aria-hidden="true"><path d="M870 381L790 381M806 372L790 381L806 390"/><circle cx="870" cy="381" r="28"/><text x="870" y="382">2</text></svg></figure></div></li><li><span class="n">3</span><div><div class="t">Откройте скачанный файл и&nbsp;нажмите «Установить».</div></div></li><li><span class="n">4</span><div><div class="t">Когда установка закончится, нажмите «Открыть». Входить в&nbsp;свой аккаунт ChatGPT не&nbsp;обязательно.</div></div></li></ol></div>
 </div></section>
-<section class="alt" id="test"><div class="container">
-<h2>Проверка</h2>
-<ul>
-<li>Оставьте ChatGPT и&nbsp;Zoom открытыми на&nbsp;пару минут и&nbsp;поработайте как обычно.</li>
-<li>Компьютер не&nbsp;тормозит: напишите в&nbsp;чат курса <b>«ChatGPT: установлен»</b>.</li>
-<li id="help">Компьютер тормозит или что-то не&nbsp;получилось: напишите мне в&nbsp;личку <a href="https://t.me/stavzzz">@stavzzz</a>.</li>
-</ul>
-</div></section></main>
-<footer><div class="container"><div class="logo">Подготовка к&nbsp;курсу</div><a href="#top">К&nbsp;выбору компьютера ↑</a></div></footer>
-<script>
-const buttons=document.querySelectorAll('[data-pick]');
-function choose(os){
-  document.body.dataset.os=os;
-  buttons.forEach(button=>button.setAttribute('aria-pressed',button.dataset.pick===os));
-}
-buttons.forEach(button=>button.onclick=()=>choose(button.dataset.pick));
-if(navigator.platform.startsWith('Win')) choose('win');
-</script>
+<section class="alt" id="s3"><div class="container"><h2>III. Проверка</h2><ol class="steps"><li><span class="n">1</span><div><div class="t">Оставьте ChatGPT и&nbsp;Zoom открытыми на&nbsp;10 минут и&nbsp;поработайте как обычно.</div></div></li><li><span class="n">2</span><div><div class="t">Zoom ещё не&nbsp;установлен? Установите его по&nbsp;<a href="https://stavzzz.github.io/open-sites/guide-zoom-d60467/">инструкции</a>.</div></div></li><li><span class="n">3</span><div><div class="t">Компьютер не&nbsp;тормозит? Отправьте в&nbsp;чат курса: <span class="quote">«ChatGPT: установлен, всё ок»</span><button class="copy" data-copy="ChatGPT: установлен, всё ок">Скопировать</button></div></div></li><li><span class="n">4</span><div><div class="t">Компьютер тормозит или&nbsp;что-то не&nbsp;получилось? Напишите мне в&nbsp;личные сообщения в&nbsp;Telegram <a href="https://t.me/stavzzz" target="_blank" rel="noopener" data-tip="Откроется личный чат в Telegram">@stavzzz</a>.</div></div></li></ol></div></section>
+</main>
+<footer><div class="container">Подготовка к&nbsp;курсу · <a href="#top">Наверх ↑</a></div></footer>
 
 <div id="tip" role="tooltip"></div>
 <script>
-(function(){
-  var tip=document.getElementById('tip'),cur=null,wasOpen=false;
-  function show(el){
-    if(cur && cur!==el) hide();
-    cur=el;
-    tip.textContent=el.dataset.tip;
-    el.setAttribute('aria-describedby','tip');
-    tip.classList.add('on');
-    place();
-  }
-  function hide(){
-    if(cur) cur.removeAttribute('aria-describedby');
-    cur=null;
-    tip.classList.remove('on');
-  }
-  function place(){
-    if(!cur) return;
-    var r=cur.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
-    if(r.bottom<0 || r.top>innerHeight) return hide();
-    var x=Math.min(Math.max(8,r.left+r.width/2-w/2),innerWidth-w-8);
-    var y=r.top-h-10;
-    if(y<8) y=r.bottom+10;
-    tip.style.left=x+'px';
-    tip.style.top=Math.min(y,innerHeight-h-8)+'px';
-  }
-  document.querySelectorAll('[data-tip]').forEach(function(el){
-    el.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse') show(el)});
-    el.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse' && cur===el) hide()});
-    el.addEventListener('focus',function(){show(el)});
-    el.addEventListener('blur',function(){if(cur===el) hide()});
-    el.addEventListener('click',function(e){if(e.detail ? wasOpen : cur===el) hide(); else show(el)});
-    el.addEventListener('keydown',function(e){
-      if(e.key==='Enter' || e.key===' '){e.preventDefault();el.click()}
-    });
-  });
-  document.addEventListener('pointerdown',function(e){
-    wasOpen=cur && cur.contains(e.target);
-    if(!wasOpen) hide();
-  });
-  document.addEventListener('keydown',function(e){if(e.key==='Escape') hide()});
-  window.addEventListener('scroll',place,{passive:true});
-  window.addEventListener('resize',place);
-})();
+var picks=document.querySelectorAll('[data-pick]');
+function choose(os){document.body.dataset.os=os;picks.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.pick===os)})}
+picks.forEach(function(b){b.onclick=function(){choose(b.dataset.pick)}});
+if(/Win/.test(navigator.platform)) choose('win');
+document.querySelectorAll('.copy').forEach(function(b){b.onclick=function(){
+  navigator.clipboard.writeText(b.dataset.copy).then(function(){b.textContent='Скопировано';b.classList.add('done');
+  setTimeout(function(){b.textContent='Скопировать';b.classList.remove('done')},2000)})}});
+var links=[].slice.call(document.querySelectorAll('.topnav a[href^="#s"]'));
+function spy(){var cur=links[0];links.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));
+  if(s && s.getBoundingClientRect().top<=window.innerHeight*0.35) cur=a});
+  if(window.innerHeight+window.scrollY>=document.body.scrollHeight-4) cur=links[links.length-1];
+  links.forEach(function(a){a.classList.toggle('on',a===cur)})}
+window.addEventListener('scroll',spy,{passive:true});spy();
+(function(){var tip=document.getElementById('tip'),cur=null;
+ function show(el){cur=el;tip.textContent=el.dataset.tip;tip.classList.add('on');var r=el.getBoundingClientRect();
+  tip.style.left=Math.min(Math.max(8,r.left+r.width/2-tip.offsetWidth/2),innerWidth-tip.offsetWidth-8)+'px';
+  var y=r.top-tip.offsetHeight-10;tip.style.top=(y<8?r.bottom+10:y)+'px'}
+ function hide(){cur=null;tip.classList.remove('on')}
+ document.querySelectorAll('[data-tip]').forEach(function(el){
+  el.addEventListener('pointerenter',function(){show(el)});el.addEventListener('pointerleave',hide);
+  el.addEventListener('focus',function(){show(el)});el.addEventListener('blur',hide)});
+ })();
 </script>
-</body>
-</html>
+
+</body></html>
