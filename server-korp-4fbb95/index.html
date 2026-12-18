@@ -93,6 +93,8 @@ td small{display:block;color:var(--gray);margin-top:4px;font-size:13px}
 .chart-key li:last-child::before{border-top:2px dashed #8a8f8a}
 .plot{position:relative}
 #costs{width:100%;height:360px;display:block;touch-action:pan-y;cursor:crosshair;font-size:13px;fill:var(--ink);font-variant-numeric:tabular-nums}
+.values tr.even th,.values tr.even td{background:var(--wash);font-weight:700}
+.values th small{display:block;white-space:normal;font-size:11px;font-weight:600;color:var(--gray);line-height:1.25}
 #costs .mark{font-weight:700;stroke:white;stroke-width:4px;paint-order:stroke;stroke-linejoin:round}
 #totals{position:absolute;top:14px;width:174px;padding:12px 14px;background:white;color:var(--ink);pointer-events:none;border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 18px #0001;font-size:13px;font-variant-numeric:tabular-nums}
 #totals span{display:flex;justify-content:space-between;margin-top:4px}
@@ -184,7 +186,7 @@ summary:hover{background:var(--wash)}
   #costs{height:326px;font-size:11.5px}
   #totals{top:8px;width:150px;padding:9px 10px;font-size:12px}
   .values th,.values td{font-size:12px;padding:8px 2px}
-  .values th:first-child{width:12%}
+  .values th:first-child{width:30%;white-space:normal}
   .folders,.folders tbody,.folders tr,.folders th,.folders td{display:block}
   .folders thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
   .folders th:first-child{width:auto;padding:11px 0 6px;color:var(--tone)}
@@ -574,7 +576,7 @@ summary:hover{background:var(--wash)}
   <div class="sec-num">05 · Выбор</div>
   <h2>Что нужно решить</h2>
   <ol class="decisions">
-    <li>Арендуем netcup на&nbsp;месяц или покупаем Mac&nbsp;mini?</li>
+    <li><b>Главное:</b> арендуем облако помесячно (netcup ≈&nbsp;$93 или AWS ≈&nbsp;$385 в&nbsp;месяц) или покупаем Mac&nbsp;mini (≈&nbsp;$3&nbsp;534 разово и&nbsp;$20 в&nbsp;месяц)? Mac окупается против netcup за&nbsp;49&nbsp;месяцев, против AWS за&nbsp;10.</li>
     <li>Оплачиваем Business помесячно или сразу за&nbsp;год?</li>
     <li>Кто заменяет администратора? Кто отвечает за&nbsp;Mac в&nbsp;США?</li>
     <li>Кто утвердит доступ к&nbsp;каждой папке?</li>
@@ -597,9 +599,13 @@ summary:hover{background:var(--wash)}
   const usd=new Intl.NumberFormat('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2});
   const amount=(s,m)=>s.start+s.monthly*m;
   const price=(s,m)=>'$'+usd.format(amount(s,m)/100);
-  const months=[0,6,12,24,36,48,60];
+  const ticks=[0,6,12,24,36,48,60];
+  const even=s=>Math.ceil(mac.start/(s.monthly-mac.monthly));
+  const beAws=even(aws), beNet=even(netcup);
+  const months=[...new Set([...ticks,beAws,beNet])].sort((a,b)=>a-b);
+  const note=m=>m===beAws?'окупился против AWS':m===beNet?'окупился против netcup':'';
   document.querySelector('.values tbody').innerHTML=months.map(m=>
-    `<tr><th scope="row">${m}</th>${series.map(s=>`<td>${price(s,m)}</td>`).join('')}</tr>`
+    `<tr${note(m)?' class="even"':''}><th scope="row">${m}${note(m)?`<small>${note(m)}</small>`:''}</th>${series.map(s=>`<td>${price(s,m)}</td>`).join('')}</tr>`
   ).join('');
 
   let left,right,bottom,month=0;
@@ -614,12 +620,12 @@ summary:hover{background:var(--wash)}
     let content=`<text x="0" y="16" font-weight="600">Расходы, $</text>`;
     for(let c=0;c<=2400000;c+=400000){
       content+=`<path d="M${left} ${y(c)}H${right}" stroke="#e7eae7"/>
-        <text x="${left-8}" y="${y(c)+4}" text-anchor="end">${(c/100).toLocaleString('ru-RU')}</text>`;
+        <text x="${left-8}" y="${y(c)+4}" text-anchor="end" font-weight="700">${(c/100).toLocaleString('ru-RU')}</text>`;
     }
-    for(let m=0;m<=60;m+=12){
-      content+=`<text x="${x(m)}" y="${h-10}" text-anchor="middle">${m}</text>`;
+    for(const m of ticks){
+      content+=`<path d="M${x(m)} ${bottom}v5" stroke="#acb2ac"/><text x="${x(m)}" y="${h-10}" text-anchor="middle" font-weight="700">${m}</text>`;
     }
-    content+=`<text x="${w-1}" y="${h-10}" text-anchor="end">Месяцы</text>`;
+    content+=`<path d="M${left} ${bottom}H${right}" stroke="#acb2ac"/><text x="${w-1}" y="${h-10}" text-anchor="end" font-weight="700">Месяцы</text>`;
     for(const s of series){
       const end=y(amount(s,60)), label=end+(s===mac?17:s===netcup?-16:0);
       const tx=right+(small?12:20);
@@ -628,12 +634,14 @@ summary:hover{background:var(--wash)}
         <text class="mark" x="${tx}" y="${label+4}">${s.name}</text>`;
       if(!small) content+=`<text x="${tx}" y="${label+20}">${price(s,60)}</text>`;
     }
-    for(const s of [netcup,aws]){
+    for(const s of [aws,netcup]){
       const crossing=mac.start/(s.monthly-mac.monthly);
-      const cx=x(crossing), cy=y(amount(mac,crossing)), dy=s===aws?18:-22;
-      content+=`<path d="M${cx} ${cy}v${dy/2}" stroke="currentColor"/>
-        <circle cx="${cx}" cy="${cy}" r="4.5" stroke="currentColor" stroke-width="2" fill="white"/>
-        <text class="mark" x="${cx}" y="${cy+dy+4}" text-anchor="middle">${Math.ceil(crossing)} мес.</text>`;
+      const cx=x(crossing), cy=y(amount(mac,crossing));
+      const ly=s===aws?58:80, anchor=s===aws?'start':'end', tx=s===aws?cx+6:cx-6;
+      content+=`<path d="M${cx} ${ly+6}V${bottom}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <circle cx="${cx}" cy="${cy}" r="5" stroke="var(--ink)" stroke-width="2" fill="white"/>
+        <circle cx="${cx}" cy="${bottom}" r="3.5" fill="var(--ink)"/>
+        <text class="mark" x="${tx}" y="${ly+4}" text-anchor="${anchor}">${small?`${s.name}: ${Math.ceil(crossing)} мес.`:`Окупился против ${s.name}: ${Math.ceil(crossing)} мес.`}</text>`;
     }
     svg.innerHTML=content+'<g id="cursor"></g>';
     hide();
