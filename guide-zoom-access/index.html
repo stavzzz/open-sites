@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Разрешите Zoom камеру, микрофон и показ экрана</title><meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2321AA4D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#303030;--gray:#606460;--line:#e3e3e3;--bg2:#f2f2f2;--accent:#21aa4d;--tone:#16763a;--wash:#ebf8ef;--light:#82e8a3;
+--display:'DrukCyr','Oswald','Arial Narrow',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font:17px/1.55 'Inter',Arial,sans-serif;color:var(--ink);background:white}
+.container{max-width:1080px;padding:0 24px;margin:auto}
+section{padding:46px 0}
+.alt{background:var(--bg2)}
+a{color:var(--tone);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--tone);outline-offset:3px}
+.topnav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.topnav .container{display:flex;align-items:center;gap:8px;padding-block:10px}
+.topnav a{border-radius:100px;font-size:13px;padding:7px 14px;font-weight:600;color:var(--gray);text-decoration:none}
+.topnav a:first-child{margin-right:auto;padding-left:0;font-weight:800;color:var(--ink)}
+.topnav a:hover,.topnav a.on{background:var(--wash);color:var(--tone)}
+.topnav a.on::before{content:'';display:inline-block;vertical-align:middle;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--accent)}
+.hero{padding:46px 0 36px;background:radial-gradient(ellipse at 84% 10%,#ecf8ef,transparent 42%)}
+.badge{display:inline-block;font-size:12px;font-weight:600;border-radius:100px;padding:7px 14px;border:1px solid #a0deb1;background:var(--wash);color:var(--tone);margin-bottom:28px}
+h1,h2{font-family:var(--display);font-weight:700;line-height:1.09;text-transform:uppercase}
+h1{font-size:clamp(40px,5.1vw,65px);letter-spacing:-.018em}
+h1 span{color:var(--accent)}
+h2{font-size:clamp(30px,4vw,46px);margin-bottom:26px}
+.hero-sub{font-size:18px;color:var(--gray);margin-top:20px}
+.switch{display:flex;gap:6px;margin-top:28px;padding:5px;background:var(--bg2);width:fit-content;border:1px solid var(--line);border-radius:100px}
+button{font:inherit;color:inherit;cursor:pointer}
+.switch button{border-radius:100px;padding:12px 28px;font-weight:700;background:white;border:1px solid #bed5c5}
+.switch [aria-pressed=true]{background:var(--tone);color:white;border-color:var(--tone)}
+.switch [aria-pressed=true]::before{content:'✓ '}
+.switch button:hover{box-shadow:0 0 0 2px var(--accent)}
+.hint{margin-top:12px;font-size:15px;color:var(--gray)}
+[data-os=mac] .win,[data-os=win] .mac{display:none}
+.rule{margin-bottom:22px;color:var(--tone);font-weight:700}
+ol.steps{list-style:none;display:grid;gap:22px}
+ol.steps>li{display:grid;grid-template-columns:44px 1fr;gap:0 14px;align-items:center}
+.n{width:40px;height:40px;border-radius:50%;background:var(--tone);color:white;font:700 20px/40px 'Inter',Arial,sans-serif;text-align:center}
+.extra{grid-column:2;min-width:0}
+.choices{margin:10px 0 0 4px;list-style:none;display:grid;gap:8px}
+.choices li{position:relative;padding-left:20px}
+.choices li::before{content:'';position:absolute;left:0;top:.54em;width:8px;height:8px;background:var(--accent);border-radius:50%}
+.choices b{color:var(--tone)}
+.extra>.btn{margin-top:10px;text-align:center}
+.sources{margin-top:24px}
+.rule:empty{display:none}
+figure{position:relative;margin-top:14px;max-width:900px;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px #0001,0 6px 20px #182b2014;background:white}
+figure.tall{max-width:380px;background:transparent;border-radius:6% / 3.4%}
+figure.small{max-width:480px}
+figure img,figure svg{width:100%;height:auto;display:block}
+figure svg{position:absolute;inset:0}
+figure path{fill:none;stroke:var(--accent);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+figure circle{fill:var(--tone);stroke:white;stroke-width:4}
+figure.windows-download path:nth-of-type(2){stroke:var(--gray)}
+figure.windows-download circle:nth-of-type(2){fill:var(--gray)}
+figure text{fill:white;font:700 30px Arial,sans-serif;text-anchor:middle;dominant-baseline:central}
+small{display:block;margin-top:6px;color:var(--gray);font-size:12px}
+.btn{display:inline-block;padding:12px 22px;border-radius:100px;background:var(--tone);color:white;font-weight:700;text-decoration:none}
+.btn:hover{box-shadow:0 0 0 2px var(--accent)}
+.copy{margin-left:8px;padding:6px 14px;border-radius:100px;border:1px solid var(--tone);background:white;color:var(--tone);font-size:14px;font-weight:700}
+.copy.done{background:var(--tone);color:white}
+.quote{font-weight:700}
+[data-tip]{border-bottom:1px dashed var(--tone)}
+#tip{position:fixed;z-index:50;max-width:min(320px,calc(100vw - 16px));left:0;top:0;background:var(--ink);color:white;font-size:13px;padding:10px 14px;border-radius:10px;pointer-events:none;visibility:hidden;opacity:0;transition:opacity .15s}
+#tip.on{visibility:visible;opacity:1}
+footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;color:var(--gray);font-size:14px}
+@media(max-width:720px){
+ .container{padding:0 16px}
+ .topnav a:first-child{display:none}
+ .topnav .container{gap:0;justify-content:space-between}
+ .topnav a{font-size:12px;padding:7px 6px}
+ section,.hero{padding:30px 0}
+ .switch{width:100%}.switch button{flex:1;padding:11px}
+ ol.steps>li{grid-template-columns:36px 1fr;gap:0 10px}
+ .n{width:34px;height:34px;line-height:34px;font-size:17px}
+ .extra:has(figure){grid-column:1/-1}
+ .btn{font-size:15px;padding:12px 16px}
+ .topnav a.on::before{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#tip{transition:none}}
+</style></head>
+<body id="top" data-os="mac">
+<nav class="topnav" aria-label="Разделы"><div class="container"><a href="#top">ИИ для&nbsp;команды</a><a href="#s1">Камера и&nbsp;микрофон</a><a href="#s2">Показ экрана</a><a href="#s3">Проверка</a></div></nav>
+<header class="hero"><div class="container">
+<span class="badge">Подготовка к&nbsp;курсу</span>
+<h1>Разрешите <span>Zoom</span> камеру, микрофон и&nbsp;показ экрана</h1>
+<p class="hero-sub">5 минут. Если Zoom ещё нет, <a href="https://stavzzz.github.io/open-sites/guide-zoom-d60467/">установите его</a>.</p>
+<div class="switch" role="group" aria-label="Выберите свой компьютер"><button data-pick="mac" aria-pressed="true">Mac</button><button data-pick="win" aria-pressed="false">Windows</button></div>
+<p class="hint">Нажмите кнопку <b>Mac</b>, если у&nbsp;вас MacBook или&nbsp;iMac. Нажмите <b>Windows</b>, если у&nbsp;вас обычный ноутбук или&nbsp;компьютер с&nbsp;Windows.</p>
+</div></header>
+<main>
+<section class="alt" id="s1"><div class="container"><h2>I. Камера и&nbsp;микрофон</h2>
+<p class="rule mac">Если Zoom нет в&nbsp;списке, откройте тестовую встречу из&nbsp;раздела III и&nbsp;разрешите доступ по&nbsp;запросу.</p><p class="rule win">В&nbsp;Windows доступ для&nbsp;классических приложений включается сразу для&nbsp;всех, включая Zoom.</p>
+<div class="mac"><ol class="steps"><li><span class="n">1</span><div class="t">Нажмите на&nbsp;яблоко в&nbsp;самом верхнем левом углу экрана.</div></li><li><span class="n">2</span><div class="t">Выберите «Системные настройки» (System Settings).</div><div class="extra"><figure><img src="img/mac-corner.png" width="900" height="440" alt="Яблоко и пункт System Settings" loading="lazy"><svg viewBox="0 0 900 440" aria-hidden="true"><path d="M55 50L55 112M46 96L55 112L64 96"/><circle cx="55" cy="50" r="28"/><text x="55" y="51">1</text><path d="M475 282L331 282M347 273L331 282L347 291"/><circle cx="475" cy="282" r="28"/><text x="475" y="283">2</text></svg></figure><small>Снимок меню macOS с Mac автора</small></div></li><li><span class="n">3</span><div class="t">Слева выберите «Конфиденциальность и&nbsp;безопасность».</div></li><li><span class="n">4</span><div class="t">Справа откройте «Камера».</div></li><li><span class="n">5</span><div class="t">Включите переключатель рядом с&nbsp;zoom.us (Zoom).</div></li><li><span class="n">6</span><div class="t">Нажмите стрелку назад вверху окна.</div></li><li><span class="n">7</span><div class="t">Откройте «Микрофон».</div></li><li><span class="n">8</span><div class="t">Включите доступ для&nbsp;zoom.us.</div></li></ol></div><div class="win"><ol class="steps"><li><span class="n">1</span><div class="t">Нажмите «Пуск» на&nbsp;панели внизу экрана.</div><div class="extra"><figure class="small"><img src="img/start.png" width="640" height="118" alt="Кнопка Пуск на панели задач Windows 11" loading="lazy"><svg viewBox="0 0 640 118" aria-hidden="true"><path d="M42 69L89 69M73 78L89 69L73 60"/><circle cx="42" cy="69" r="28"/><text x="42" y="70">1</text></svg></figure><small>© <a href="https://support.microsoft.com/en-us/windows/experience/personalization/customize-the-taskbar-in-windows">Microsoft Support</a>, фрагмент панели задач</small></div></li><li><span class="n">2</span><div class="t">Нажмите на&nbsp;шестерёнку «Параметры».</div></li><li><span class="n">3</span><div class="t">Выберите «Конфиденциальность и&nbsp;безопасность» (в&nbsp;Windows 10 «Конфиденциальность»).</div></li><li><span class="n">4</span><div class="t">В&nbsp;списке разрешений приложений откройте «Камера».</div></li><li><span class="n">5</span><div class="t">Вверху включите «Доступ к&nbsp;камере».</div></li><li><span class="n">6</span><div class="t">Разрешите приложениям доступ к&nbsp;камере.</div></li><li><span class="n">7</span><div class="t">Ниже включите «Разрешить классическим приложениям доступ к&nbsp;камере».</div><div class="extra"><figure class="small"><img src="img/camera.png" width="960" height="774" alt="Три переключателя доступа к камере в Windows" loading="lazy"><svg viewBox="0 0 960 774" aria-hidden="true"><path d="M650 56L824 56M808 65L824 56L808 47"/><circle cx="650" cy="56" r="28"/><text x="650" y="57">5</text><path d="M753 161L822 124M812 139L822 124L804 124"/><circle cx="753" cy="161" r="28"/><text x="753" y="162">6</text><path d="M670 674L805 674M789 683L805 674L789 665"/><circle cx="670" cy="674" r="28"/><text x="670" y="675">7</text></svg></figure><small>© <a href="https://support.microsoft.com/en-us/teams/personal/troubleshoot/troubleshoot-video-camera-microsoft-teams-personal">Microsoft Support</a>. Строку Microsoft Teams менять не нужно.</small></div></li><li><span class="n">8</span><div class="t">Вернитесь стрелкой вверху слева к&nbsp;списку разрешений.</div></li><li><span class="n">9</span><div class="t">Откройте «Микрофон».</div></li><li><span class="n">10</span><div class="t">Включите «Доступ к&nbsp;микрофону».</div></li><li><span class="n">11</span><div class="t">Разрешите приложениям доступ к&nbsp;микрофону.</div></li><li><span class="n">12</span><div class="t">Ниже разрешите классическим приложениям доступ к&nbsp;микрофону.</div></li></ol></div>
+</div></section>
+<section id="s2"><div class="container"><h2>II. Показ экрана</h2>
+<div class="mac"><ol class="steps"><li><span class="n">1</span><div class="t">Вернитесь стрелкой назад в&nbsp;раздел «Конфиденциальность и&nbsp;безопасность».</div></li><li><span class="n">2</span><div class="t">Откройте «Запись экрана и&nbsp;системного звука» (на&nbsp;старых Mac «Запись экрана»).</div><div class="extra"><figure class="small"><img src="img/screen-mac.png" width="900" height="774" alt="Пункт Screen Recording в старых версиях macOS" loading="lazy"><svg viewBox="0 0 900 774" aria-hidden="true"><path d="M430 489L303 449M321 446L303 449L315 462"/><circle cx="430" cy="489" r="28"/><text x="430" y="490">2</text></svg></figure><small>© <a href="https://support.microsoft.com/en-us/clipchamp/troubleshoot-camera-microphone-and-screen-recording-permissions-in-clipchamp">Microsoft Support</a>. Пример для старой macOS. Ищите в списке zoom.us.</small></div></li><li><span class="n">3</span><div class="t">Если zoom.us нет в&nbsp;списке, нажмите «+» под ним.</div></li><li><span class="n">4</span><div class="t">Если открылось окно выбора, выберите Zoom в&nbsp;папке «Программы».</div></li><li><span class="n">5</span><div class="t">Включите переключатель рядом с&nbsp;zoom.us.</div></li><li><span class="n">6</span><div class="t">Нажмите «Завершить и&nbsp;открыть снова». Если кнопки нет, перезапустите Zoom.</div></li></ol></div><div class="win"><ol class="steps"><li><span class="n">1</span><div class="t">Закройте окна с&nbsp;личной информацией. Для&nbsp;показа окна в&nbsp;Zoom отдельное разрешение Windows не&nbsp;нужно.</div></li><li><span class="n">2</span><div class="t">Оставьте эту инструкцию открытой для&nbsp;показа на&nbsp;встрече.</div></li></ol></div>
+</div></section>
+<section class="alt" id="s3"><div class="container"><h2>III. Проверка</h2><ol class="steps"><li><span class="n">1</span><div class="t"><a href="https://zoom.us/test" target="_blank" rel="noopener">Откройте тестовую встречу Zoom</a>.</div></li><li><span class="n">2</span><div class="t">Нажмите синюю кнопку «Присоединиться» (Join).</div><div class="extra"><figure class="small"><img src="img/test.png" width="642" height="142" alt="Кнопка «Присоединиться»" loading="lazy"><svg viewBox="0 0 642 142" aria-hidden="true"><path d="M70 71L150 71M134 80L150 71L134 62"/><circle cx="70" cy="71" r="28"/><text x="70" y="72">2</text></svg></figure><small>© <a href="https://zoom.us/test">Zoom</a></small></div></li><li><span class="n">3</span><div class="t">В&nbsp;окне браузера нажмите «Открыть Zoom Meetings».</div></li><li><span class="n">4</span><div class="t">Видите себя на&nbsp;экране? Нажмите «Да».</div></li><li><span class="n">5</span><div class="t">Слышите мелодию? Нажмите «Да».</div></li><li><span class="n">6</span><div class="t">Скажите пару слов в&nbsp;микрофон.</div></li><li><span class="n">7</span><div class="t">Услышали свой голос? Нажмите «Да».</div></li><li><span class="n">8</span><div class="t">Внизу окна встречи нажмите «Демонстрация экрана» (Share).</div><div class="extra"><figure class="small"><img src="img/meeting.png" width="630" height="68" alt="Кнопка Share на нижней панели Zoom" loading="lazy"><svg viewBox="0 0 630 68" aria-hidden="true"><path d="M537 32L321 32M337 23L321 32L337 41"/><circle cx="537" cy="32" r="28"/><text x="537" y="33">8</text></svg></figure><small>© <a href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0064516">Zoom</a>, фрагмент панели встречи</small></div></li><li><span class="n">9</span><div class="t">Выберите окно с&nbsp;этой инструкцией.</div></li><li><span class="n">10</span><div class="t">Нажмите «Поделиться» (Share) справа внизу.</div></li><li><span class="n">11</span><div class="t">Вверху появилась панель показа? Нажмите «Остановить демонстрацию» (Stop Share).</div><div class="extra"><figure><img src="img/controls.png" width="1280" height="136" alt="Красная кнопка Stop Share на панели показа" loading="lazy"><svg viewBox="0 0 1280 136" aria-hidden="true"><path d="M1014 104L898 110M913 101L898 110L914 118"/><circle cx="1014" cy="104" r="28"/><text x="1014" y="105">11</text></svg></figure><small>© <a href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0060596">Zoom</a>, панель показа</small></div></li><li><span class="n">12</span><div class="t">Всё работает? Отправьте в&nbsp;учебный Telegram-чат курса: <span class="quote">«Zoom: доступы включены»</span><button class="copy" data-copy="Zoom: доступы включены">Скопировать</button></div></li><li><span class="n">13</span><div class="t">Что-то не&nbsp;получилось? Напишите мне в&nbsp;личные сообщения в&nbsp;Telegram <a href="https://t.me/stavzzz" target="_blank" rel="noopener" data-tip="Откроется личный чат в Telegram">@stavzzz</a>.</div></li></ol><small class="sources">Справка · <a href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0064868">Zoom на Mac</a> · <a href="https://support.apple.com/ru-ru/guide/mac-help/mchl211c911f/mac">Apple</a> · <a href="https://support.microsoft.com/ru-ru/windows/privacy/windows-camera-microphone-and-privacy">Microsoft</a> · <a href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0063307">Тест Zoom</a> · <a href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0060596">Показ экрана</a></small></div></section>
+</main>
+<footer><div class="container">Подготовка к&nbsp;курсу · <a href="#top">Наверх ↑</a></div></footer>
+
+<div id="tip" role="tooltip"></div>
+<script>
+var picks=document.querySelectorAll('[data-pick]');
+function choose(os){document.body.dataset.os=os;picks.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.pick===os)})}
+picks.forEach(function(b){b.onclick=function(){choose(b.dataset.pick)}});
+if(/Win/.test(navigator.platform)) choose('win');
+document.querySelectorAll('.copy').forEach(function(b){b.onclick=function(){
+  navigator.clipboard.writeText(b.dataset.copy).then(function(){b.textContent='Скопировано';b.classList.add('done');
+  setTimeout(function(){b.textContent='Скопировать';b.classList.remove('done')},2000)})}});
+var links=[].slice.call(document.querySelectorAll('.topnav a[href^="#s"]'));
+function spy(){var cur=links[0];links.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));
+  if(s && s.getBoundingClientRect().top<=window.innerHeight*0.35) cur=a});
+  if(window.innerHeight+window.scrollY>=document.body.scrollHeight-4) cur=links[links.length-1];
+  links.forEach(function(a){a.classList.toggle('on',a===cur)})}
+window.addEventListener('scroll',spy,{passive:true});spy();
+(function(){var tip=document.getElementById('tip'),cur=null;
+ function show(el){cur=el;tip.textContent=el.dataset.tip;tip.classList.add('on');var r=el.getBoundingClientRect();
+  tip.style.left=Math.min(Math.max(8,r.left+r.width/2-tip.offsetWidth/2),innerWidth-tip.offsetWidth-8)+'px';
+  var y=r.top-tip.offsetHeight-10;tip.style.top=(y<8?r.bottom+10:y)+'px'}
+ function hide(){cur=null;tip.classList.remove('on')}
+ document.querySelectorAll('[data-tip]').forEach(function(el){
+  el.addEventListener('pointerenter',function(){show(el)});el.addEventListener('pointerleave',hide);
+  el.addEventListener('focus',function(){show(el)});el.addEventListener('blur',hide)});
+ })();
+</script>
+
+</body></html>
