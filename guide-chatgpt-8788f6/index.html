@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Как установить ChatGPT на компьютер</title>
+<meta name="description" content="Два варианта для 18 личных помощников Hermes Agent. Бюджет на год, доступ к документам и проверка перед курсом.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2321AA4D'/%3E%3Cpath d='M32 12l4.6 11.9L48 28l-11.4 4.1L32 44l-4.6-11.9L16 28l11.4-4.1z' fill='white'/%3E%3Ccircle cx='48' cy='16' r='4' fill='white'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#21AA4D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#303030;--gray:#606460;--line:#e3e3e3;--bg2:#f2f2f2;
+  --accent:#21aa4d;--tone:#16763a;--wash:#ebf8ef;--light:#82e8a3;
+  --display:'DrukCyr','Oswald','Arial Narrow',sans-serif
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font:16px/1.55 'Inter',Arial,sans-serif;color:var(--ink);background:white}
+.container{max-width:1080px;padding:0 24px;margin:auto}
+section{padding:72px 0}
+.alt{background:var(--bg2)}
+p,li,td,th{text-wrap:pretty}
+a{color:var(--tone);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--tone);outline-offset:3px}
+.topnav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.topnav .container,.badges{display:flex;align-items:center;gap:8px}
+.topnav .container{padding-block:10px}
+.topnav a,.badge{border-radius:100px;font-size:13px;line-height:1.4;padding:7px 14px;font-weight:600;color:var(--gray);text-decoration:none}
+.topnav a:first-child{margin-right:auto;padding-left:0;font-weight:800;color:var(--ink)}
+.topnav a:hover,.topnav a:focus-visible,.topnav a.choice,.badge.green{background:var(--wash);color:var(--tone)}
+.topnav a.choice:hover,.topnav a.choice:focus-visible{box-shadow:inset 0 0 0 1px var(--tone)}
+.topnav a.choice::before,.dot{content:'';display:inline-block;vertical-align:middle;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--accent)}
+.hero{padding:62px 0 56px;background:radial-gradient(ellipse at 84% 10%,#ecf8ef,transparent 42%)}
+.badges{flex-wrap:wrap;margin-bottom:28px}
+.badge{font-size:12px;border:1px solid var(--line);background:white}
+.badge.green{border-color:#a0deb1}
+.hero-main{display:grid;grid-template-columns:1fr 34%;align-items:center;gap:20px}
+.hero svg{display:block;width:100%;max-width:340px;justify-self:end}
+h1,h2,.num,.core h3,.n{font-family:var(--display);font-weight:700;line-height:1.09;text-transform:uppercase}
+h1{font-size:clamp(44px,5.7vw,72px);letter-spacing:-.018em}
+h1 span{color:var(--accent)}
+h2{font-size:clamp(32px,4.25vw,50px);margin-bottom:26px;text-wrap:balance}
+h3{font-size:19px;line-height:1.3}
+
+.sec-num{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--tone)}
+
+
+.sec-num{letter-spacing:.16em;margin-bottom:12px}
+[data-tip]{cursor:help}
+#tip{white-space:pre-line;position:fixed;z-index:50;max-width:min(320px,calc(100vw - 16px));left:0;top:0;background:var(--ink);color:white;font-size:13px;line-height:1.45;padding:10px 14px;border-radius:10px;box-shadow:0 10px 30px #0002;pointer-events:none;visibility:hidden;opacity:0;transition:opacity .15s}
+#tip.on{visibility:visible;opacity:1}
+.note{background:var(--ink);color:white;padding:19px 24px;border-radius:14px;line-height:1.55}
+.note b{color:var(--light)}
+.prices{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:18px 0}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:14px 20px}
+thead th{font-size:17px}
+thead th:not(:first-child),.total td{color:var(--tone);background:var(--wash)}
+tbody tr{border-top:1px solid var(--line)}
+.sec-sub{color:var(--gray);font-size:16.5px;max-width:720px;margin-bottom:48px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:28px;transition:transform .3s,border-color .3s,box-shadow .3s;min-width:0;container-type:inline-size}
+.softnote{margin-top:26px;padding:20px 24px;border-radius:14px;background:rgba(33,170,77,.07);border:1px solid rgba(33,170,77,.3);font-size:14.5px;color:var(--gray)}
+.softnote b{color:var(--ink);font-weight:700}
+footer{border-top:1px solid var(--line);padding:44px 0;text-align:center;color:var(--gray);font-size:14px}
+footer .logo{font-family:var(--display);color:var(--accent);letter-spacing:.1em;text-transform:uppercase;font-size:18px;margin-bottom:8px}
+
+:root{--bg:white}
+.hero-sub{max-width:620px;font-size:18px;color:var(--gray);margin-top:22px}
+.switch{display:flex;gap:6px;margin-top:28px;padding:5px;background:var(--bg2);width:fit-content;border:1px solid var(--line);border-radius:100px}
+button{font:inherit;color:inherit;cursor:pointer}
+.switch button{border:none;border-radius:100px;padding:12px 26px;font-weight:700;background:none}
+.switch [aria-pressed=true]{background:var(--tone);color:white}
+[data-os=mac] .win,[data-os=win] .apple{display:none}
+.grid,.step,.help{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.step,.help{align-items:center;gap:5%}
+.step>*{min-width:0}
+.sec-sub{margin:0 0 24px}
+.card p,.step p,.help p{margin-top:12px;color:var(--gray)}
+.step b,.card b{color:var(--ink)}
+.card{display:flex;flex-direction:column;gap:20px}
+.card figure{margin-top:auto}
+.note{margin-top:24px}
+.note a{color:white}
+.softnote{font-size:16px}
+[data-tip]{border-bottom:1px dashed var(--tone)}
+figure{position:relative;container-type:inline-size;width:100%;max-width:500px;margin-inline:auto;background:white;border-radius:15px;box-shadow:0 4px 22px #182b2010,0 0 0 1px #0001;overflow:hidden}
+figure img,.mark{display:block;width:100%}
+.mark{position:absolute;inset:0;height:100%;pointer-events:none;color:var(--accent)}
+.window{font:3.75cqw/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:#222;background:linear-gradient(125deg,#f5f7fb,white)}
+.bar{background:#edeef1;font-size:3.4cqw;font-weight:600;text-align:center;line-height:10cqw;position:relative}
+.bar:before{content:"";position:absolute;left:4cqw;top:3.8cqw;width:2.4cqw;height:2.4cqw;border-radius:50%;background:#fb6059;box-shadow:4cqw 0 #ffbf37,8cqw 0 #33c749}
+[data-os=win] .bar:before{display:none}
+[data-os=win] .bar:after{content:"−　□　×";position:absolute;right:3cqw;font-weight:400}
+.screen{padding:6cqw;display:grid;gap:3cqw}
+.row{display:flex;justify-content:space-between;align-items:center;background:white;border-radius:2cqw;padding:2.5cqw;box-shadow:0 1px 4px #0001}
+.target{position:relative;display:inline-block;width:fit-content;max-width:100%;margin:2cqw 1cqw}
+.target svg{position:absolute;top:50%;transform:translateY(-50%);left:calc(100% + 2cqw);width:19cqw;height:10cqw;overflow:visible}
+.target.left{margin-left:auto}
+.target.left svg:not(.ring){right:calc(100% + 2cqw);left:auto}
+.target .ring{inset:-1.4cqw;width:calc(100% + 2.8cqw);height:calc(100% + 2.8cqw);transform:none}
+.pill{display:inline-block;padding:2cqw 5cqw;background:#151515;color:white;border-radius:8cqw}
+.folder{font-size:9cqw;vertical-align:middle}
+.meter{height:3cqw;background:linear-gradient(to right,#4289ce 68%,#e1e5ea 68%);border-radius:2cqw;margin-top:2cqw}
+figcaption{font:500 12px/1.4 Inter,sans-serif;color:var(--gray);text-align:center;padding:8px 0;background:#fafafa;border-top:1px solid var(--line)}
+.help{margin-top:20px}
+.help figure{max-width:440px}
+.issue{padding:17px 0;border-top:1px solid var(--line)}
+.issue b{display:block;margin-bottom:4px}
+@media(max-width:900px){section,.hero{padding:44px 0}.card{padding:20px}.step{gap:26px}.grid{gap:16px}.hero-sub{font-size:16px}th,td{padding:12px}}
+@media(max-width:720px){
+ .topnav a:first-child,.hero svg{display:none}
+ .topnav .container{gap:0;justify-content:space-between}
+ .topnav a{font-size:12px;padding:7px 5px}
+ .container{padding:0 18px}
+ .step,.hero-main,.grid,.help{grid-template-columns:1fr;gap:22px}
+ .hero-main{display:block}
+ .hero,section{padding:34px 0}
+ .badge{padding:6px 10px}.badges{margin-bottom:20px}
+ h1{font-size:clamp(34px,10.7vw,52px)}
+ h2{margin-bottom:18px}
+ .switch button{padding:11px 21px}
+ .note,.softnote,.card{padding:16px}
+ th,td{padding:10px;font-size:14px;overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,#tip{transition:none}}
+</style>
+</head>
+<body id="top" data-os="mac">
+<nav class="topnav" aria-label="Разделы"><div class="container">
+<a href="#top">ИИ для&nbsp;команды</a><a href="#system">Компьютер</a><a href="#download" class="choice">Установка</a><a href="#test">Проверка</a><a href="#help">Помощь</a>
+</div></nav>
+<header class="hero"><div class="container">
+<div class="badges"><span class="badge green">Подготовка к&nbsp;курсу</span><span class="badge">⏱ 10–15 минут</span></div>
+<div class="hero-main"><div>
+<h1>Как установить<br><span>ChatGPT</span> на&nbsp;компьютер</h1>
+<p class="hero-sub">Вы установите ChatGPT, закрепите его значок и&nbsp;получите ответ на&nbsp;первый вопрос. Codex открывается в&nbsp;том же приложении.</p>
+<div class="switch" role="group" aria-label="Выберите свой компьютер"><button data-pick="mac" aria-pressed="true">Mac</button><button data-pick="win" aria-pressed="false">Windows</button></div>
+</div>
+<svg viewBox="0 0 344 236" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="38" y="34" width="270" height="169" rx="13" fill="#303030"/>
+<rect x="46" y="42" width="254" height="151" rx="7" fill="white"/>
+<path d="M16 201H330Q327 214 312 214H34Q19 214 16 201" fill="#d1dad3" stroke="#303030" stroke-width="2"/>
+<path d="M146 202h54" stroke="#303030" stroke-width="5"/>
+<path d="M86 79h116q10 0 10 10v29q0 10-10 10h-96l-20 14V79" fill="#ebf8ef" stroke="#21aa4d" stroke-width="2.5"/>
+<path d="M103 97h88m-88 13h56" stroke="#16763a" stroke-width="5"/>
+<rect x="154" y="142" width="108" height="32" rx="16" fill="#303030"/>
+<path d="M171 158h52" stroke="white" stroke-width="4"/><path d="M241 163v-11m-5 5 5-5 5 5" stroke="#82e8a3" stroke-width="2.5"/>
+<circle cx="274" cy="49" r="39" fill="#21aa4d" stroke="white" stroke-width="5"/>
+<path d="M274 29v30m-12-12 12 12 12-12m-28 20h32" stroke="white" stroke-width="5"/>
+</svg></div></div></header>
+<main>
+<section class="alt" id="system"><div class="container">
+<div class="sec-num">Шаг 0 · <span class="apple">Mac</span><span class="win">Windows</span></div>
+<h2>Узнайте свой компьютер</h2>
+<p class="sec-sub">Посмотрите версию системы, <span tabindex="0" data-tip="Процессор выполняет команды программ. Для установки важно знать его название.">процессор</span> и&nbsp;свободное место. Цифры на&nbsp;схемах приведены для&nbsp;примера.</p>
+<div class="grid apple">
+<article class="card"><div><h3>💻 Версия macOS и&nbsp;процессор</h3><p>Нажмите на&nbsp;яблоко в&nbsp;левом верхнем углу экрана → <b>«Об&nbsp;этом Mac» (About This Mac)</b>. Найдите версию macOS и&nbsp;строку «Чип» (Chip) или «Процессор» (Processor).</p></div><figure><div class="window" role="img" aria-label="Пример Mac с чипом Apple M2 и macOS 15.4"><div class="bar">Об&nbsp;этом Mac</div><div class="screen"><strong>MacBook Air</strong><div class="target">Чип　　 Apple M2<br>macOS　15.4<svg class="ring" aria-hidden="true"><rect x="1.5" y="1.5" width="100%" height="100%" rx="10" fill="none" stroke="var(--accent)" stroke-width="2.5"/></svg><svg viewBox="0 0 90 46" aria-hidden="true"><g fill="var(--accent)" ><path d="M3 23 19 12v8h35v6H19v8Z"/><circle cx="68" cy="23" r="21" fill="var(--tone)"/></g><text x="68" y="30" text-anchor="middle" font-size="21" font-weight="700" fill="white">0</text></svg></div></div></div><figcaption>схема окна</figcaption></figure></article>
+<article class="card"><div><h3>💾 Место на&nbsp;диске</h3><p>Откройте меню с&nbsp;яблоком → «Системные настройки» (System Settings) → «Основные» (General) → <b>«Хранилище» (Storage)</b>. Если видите только занятое место, вычтите его из&nbsp;общего объёма.</p></div><figure><div class="window" role="img" aria-label="На диске занято 170 ГБ из 250 ГБ, свободно 80 ГБ"><div class="bar">Хранилище</div><div class="screen"><strong>Macintosh HD</strong><div class="target">170 ГБ из&nbsp;250 ГБ<svg class="ring" aria-hidden="true"><rect x="1.5" y="1.5" width="100%" height="100%" rx="10" fill="none" stroke="var(--accent)" stroke-width="2.5"/></svg><svg viewBox="0 0 90 46" aria-hidden="true"><g fill="var(--accent)" ><path d="M3 23 19 12v8h35v6H19v8Z"/><circle cx="68" cy="23" r="21" fill="var(--tone)"/></g><text x="68" y="30" text-anchor="middle" font-size="21" font-weight="700" fill="white">0</text></svg></div><div class="meter"></div></div></div><figcaption>схема окна</figcaption></figure></article>
+</div>
+<div class="grid win">
+<article class="card"><div><h3>💻 Версия Windows и&nbsp;процессор</h3><p>В&nbsp;Windows 11 нажмите внизу экрана «Пуск» (Start, значок с&nbsp;четырьмя квадратами) → «Параметры» (Settings) → «Система» (System) → <b>«О&nbsp;системе» (About)</b>. В&nbsp;Windows 10 нажмите «Пуск» → ⚙️ «Параметры» → «Система» → «О&nbsp;программе» или «О&nbsp;системе» (About).<br><br>Быстрый способ: удерживайте клавишу с&nbsp;логотипом Windows и&nbsp;нажмите Pause. Запишите «Процессор» (Processor), «Тип системы» (System type), «Выпуск» (Edition) и&nbsp;«Сборка ОС» (OS build).</p></div><figure><div class="window" role="img" aria-label="64-разрядная Windows 10 с процессором Intel и сборкой 19045"><div class="bar">О&nbsp;системе</div><div class="screen"><div class="target">Процессор　 Intel Core i5<br>Тип системы　64-разрядная ОС<br>Выпуск　　　 Windows 10 Pro<br>Сборка ОС　 19045.5487<svg class="ring" aria-hidden="true"><rect x="1.5" y="1.5" width="100%" height="100%" rx="10" fill="none" stroke="var(--accent)" stroke-width="2.5"/></svg><svg viewBox="0 0 90 46" aria-hidden="true"><g fill="var(--accent)" ><path d="M3 23 19 12v8h35v6H19v8Z"/><circle cx="68" cy="23" r="21" fill="var(--tone)"/></g><text x="68" y="30" text-anchor="middle" font-size="21" font-weight="700" fill="white">0</text></svg></div></div></div><figcaption>схема окна</figcaption></figure></article>
+<article class="card"><div><h3>💾 Место на&nbsp;диске</h3><p>В&nbsp;Windows 10 и&nbsp;11 удерживайте клавишу с&nbsp;логотипом Windows и&nbsp;нажмите латинскую <b>E</b>. Откроется «Проводник» (File Explorer).<br><br>Слева выберите <b>«Этот компьютер» (This PC)</b>. Под&nbsp;диском (C:) найдите, сколько гигабайт (ГБ) свободно. Если цифр нет, нажмите на&nbsp;диск правой кнопкой → «Свойства» (Properties).</p></div><figure><div class="window" role="img" aria-label="Под диском C указано свободное место"><div class="bar">Этот компьютер</div><div class="screen"><strong>Локальный диск (C:)</strong><div class="meter"></div><div class="target">80 ГБ свободно из&nbsp;250 ГБ<svg class="ring" aria-hidden="true"><rect x="1.5" y="1.5" width="100%" height="100%" rx="10" fill="none" stroke="var(--accent)" stroke-width="2.5"/></svg><svg viewBox="0 0 90 46" aria-hidden="true"><g fill="var(--accent)" ><path d="M3 23 19 12v8h35v6H19v8Z"/><circle cx="68" cy="23" r="21" fill="var(--tone)"/></g><text x="68" y="30" text-anchor="middle" font-size="21" font-weight="700" fill="white">0</text></svg></div></div></div><figcaption>схема окна</figcaption></figure></article>
+</div>
+<div class="prices"><table><thead><tr><th>Если у&nbsp;вас</th><th>Что делать</th></tr></thead><tbody>
+<tr class="apple"><td>macOS 14 или новее и&nbsp;чип Apple M1, M2, M3, M4 или более новый</td><td><a href="#download">Скачайте ChatGPT для&nbsp;macOS</a>.</td></tr>
+<tr class="apple"><td>macOS 14 или новее и&nbsp;процессор Intel</td><td>Подходит та же <a href="#download">кнопка для&nbsp;macOS</a>. Установщик сам выберет версию.</td></tr>
+<tr class="win"><td>Windows 11 или Windows 10 со&nbsp;сборкой от&nbsp;19041. Система 64-разрядная, процессор Intel или AMD (x64) либо ARM64</td><td><a href="#download">Скачайте ChatGPT для&nbsp;Windows</a>. Сравнивайте цифры сборки до&nbsp;точки.</td></tr>
+<tr><td>Система старее<span class="win">, Windows 32-разрядная</span> или вы не&nbsp;уверены в&nbsp;результате</td><td><a href="#browser">Откройте ChatGPT в&nbsp;браузере</a> и&nbsp;напишите в&nbsp;чат курса. Поможем.</td></tr>
+</tbody></table></div>
+<p>Точный минимум свободного места в&nbsp;требованиях <a class="apple" href="https://help.openai.com/en/articles/9275200-downloading-the-chatgpt-macos-app">для&nbsp;Mac</a><a class="win" href="https://apps.microsoft.com/detail/9plm9xgg6vks">для&nbsp;Windows</a> не&nbsp;указан. Если диск заполнен, сначала обратитесь в&nbsp;техподдержку.</p>
+<div class="softnote help" id="browser"><div><b>Как временно работать в&nbsp;браузере</b><p>Откройте <a target="_blank" rel="noopener" href="https://chatgpt.com/">chatgpt.com</a> → «Войти» (Log in) → войдите в&nbsp;свой аккаунт ChatGPT. Внизу страницы введите вопрос и&nbsp;нажмите Enter.</p></div><figure><img src="img/login.png" alt="Кнопка «Войти» вверху страницы ChatGPT"><svg aria-hidden="true" class="mark" viewBox="0 0 480 92"><rect x="135" y="4" width="80" height="53" rx="28" stroke="currentColor" stroke-width="3" fill="none"/><g transform="translate(128 7) scale(-1 1)"><path d="M3 23 19 12v8h35v6H19v8Z" fill="currentColor"/><circle cx="68" cy="23" r="21" fill="var(--tone)"/><text x="68" y="30" text-anchor="middle" font-size="21" font-weight="700" fill="white">0</text></g></svg></figure></div>
+</div></section>
+<div id="download">
+<section class="apple"><div class="container step"><div><div class="sec-num">Шаг 1 · Mac</div><h2>Скачайте установщик</h2><p>На&nbsp;компьютере откройте <a target="_blank" rel="noopener" href="https://chatgpt.com/download/">страницу загрузки ChatGPT</a>. Под&nbsp;заголовком «Скачать ChatGPT для&nbsp;компьютера» (Download ChatGPT for desktop) нажмите <b>Download for macOS</b> («Скачать для&nbsp;macOS»). Даже на&nbsp;русской странице кнопка может быть на&nbsp;английском.</p><p>Если браузер спросит, куда сохранить файл, выберите «Загрузки» (Downloads).</p></div><figure><img src="img/mac.png" alt="В разделе для компьютера выделена кнопка Download for macOS"><svg aria-hidden="true" class="mark" viewBox="0 0 480 356"><rect x="17" y="273" width="184" height="56" rx="28" stroke="currentColor" stroke-width="3" fill="none"/><g transform="translate(207 278)"><path d="M3 23 19 12v8h35v6H19v8Z" fill="currentColor"/><circle cx="68" cy="23" r="21" fill="var(--tone)"/><text x="68" y="30" text-anchor="middle" font-size="21" font-weight="700" fill="white">1</text></g></svg></figure></div></section>
+<section class="win"><div class="container step"><div><div class="sec-num">Шаг 1 · Windows</div><h2>Скачайте установщик</h2><p>На&nbsp;компьютере откройте <a target="_blank" rel="noopener" href="https://chatgpt.com/download/">страницу загрузки ChatGPT</a>. Под&nbsp;заголовком «Скачать ChatGPT для&nbsp;компьютера» (Download ChatGPT for desktop) нажмите <b>Download for Windows</b> («Скачать для&nbsp;Windows»). Даже на&nbsp;русской странице кнопка может быть на&nbsp;английском.</p><p>Сайт скачает установщик из&nbsp;Microsoft Store. Отдельно искать приложение в&nbsp;магазине не&nbsp;нужно.</p></div><figure><img src="img/win.png" alt="В разделе для компьютера выделена кнопка Download for Windows"><svg aria-hidden="true" class="mark" viewBox="0 0 480 356"><rect x="17" y="273" width="195" height="56" rx="28" stroke="currentColor" stroke-width="3" fill="none"/><g transform="translate(218 278)"><path d="M3 23 19 12v8h35v6H19v8Z" fill="currentColor"/><circle cx="68" cy="23" r="21" fill="var(--tone)"/><text x="68" y="30" text-anchor="middle" font-size="21" font-weight="700" fill="white">1</text></g></svg></figure></div></section>
+</div>
+<section  class="alt apple"><div class="container step"><div><div class="sec-num">Шаг 2 · Mac</div><h2>Откройте файл</h2><p>Нажмите на&nbsp;синий значок с&nbsp;лицом внизу экрана. Откроется Finder. Слева выберите «Загрузки» (Downloads). Дважды нажмите на&nbsp;<b>ChatGPTInstaller.dmg</b>. Окончание .dmg может быть скрыто.</p></div><figure><div class="window" role="img" aria-label="В папке загрузок выделен диск ChatGPTInstaller.dmg"><div class="bar">Загрузки</div><div class="screen"><div class="target">💿　ChatGPTInstaller.dmg<svg class="ring" aria-hidden="true"><rect x="1.5" y="1.5" width="100%" height="100%" rx="10" fill="none" stroke="var(--accent)" stroke-width="2.5"/></svg><svg viewBox="0 0 90 46" aria-hidden="true"><g fill="var(--accent)" ><path d="M3 23 19 12v8h35v6H19v8Z"/><circle cx="68" cy="23" r="21" fill="var(--tone)"/></g><text x="68" y="30" text-anchor="middle" font-size="21" font-weight="700" fill="white">2</text></svg></div></div></div><figcaption>схема окна</figcaption></figure></div></section>
+<section  class="alt win"><div class="container step"><div><div class="sec-num">Шаг 2 · Windows</div><h2>Запустите установщик</h2><p>Нажмите Windows + E. Слева откройте «Загрузки» (Downloads). Дважды нажмите на&nbsp;<b>ChatGPT Installer.exe</b>. Окончание .exe может быть скрыто.</p></div><figure><div class="window" role="img" aria-label="В папке загрузок выделен ChatGPT Installer.exe"><div class="bar">Загрузки</div><div class="screen"><div class="target">📦　ChatGPT Installer.exe<svg class="ring" aria-hidden="true"><rect x="1.5" y="1.5" width="100%" height="100%" rx="10" fill="none" stroke="var(--accent)" stroke-width="2.5"/></svg><svg viewBox="0 0 90 46" aria-hidden="true"><g fill="var(--accent)" ><path d="M3 23 19 12v8h35v6H19v8Z"/><circle cx="68" cy="23" r="21" fill="var(--tone)"/></g><text x="68" y="30" text-anchor="middle" font-size="21" font-weight="700" fill="white">2</text></svg></div></div></div><figcaption>схема окна</figcaption></figure></div></section>
+<section class="apple"><div class="container step"><div><div class="sec-num">Шаг 3 · Mac</div><h2>Установите ChatGPT</h2><p>Если в&nbsp;окне один установщик, дважды нажмите на&nbsp;него и&nbsp;следуйте подсказкам. Точный вид этого окна подтвердить не&nbsp;удалось.</p><p>Если видите значок ChatGPT и&nbsp;папку <b>«Программы» (Applications)</b>, зажмите значок мышью, перетащите на&nbsp;папку и&nbsp;отпустите. Дождитесь конца копирования.</p></div><figure><div class="window" role="img" aria-label="Если показаны два значка, перетащите ChatGPT вправо на папку Applications"><div class="bar">ChatGPT</div><div class="screen"><div style="display:flex;align-items:center;text-align:center;justify-content:space-between"><span><span class="folder">💬</span><br>ChatGPT</span><div class="target left"><span class="folder">📁</span><br>Applications<svg class="ring" aria-hidden="true"><rect x="1.5" y="1.5" width="100%" height="100%" rx="10" fill="none" stroke="var(--accent)" stroke-width="2.5"/></svg><svg viewBox="0 0 90 46" aria-hidden="true"><g fill="var(--accent)" transform="translate(90 0) scale(-1 1)"><path d="M3 23 19 12v8h35v6H19v8Z"/><circle cx="68" cy="23" r="21" fill="var(--tone)"/></g><text x="22" y="30" text-anchor="middle" font-size="21" font-weight="700" fill="white">3</text></svg></div></div></div></div><figcaption>схема окна</figcaption></figure></div></section>
+<section class="win"><div class="container step"><div><div class="sec-num">Шаг 3 · Windows</div><h2>Установите ChatGPT</h2><p>Если появится кнопка <b>«Установить» (Install)</b>, нажмите её. Если загрузка уже началась, дождитесь окончания. Вид окна зависит от&nbsp;версии Microsoft Store.</p></div><figure><div class="window" role="img" aria-label="Окно установки ChatGPT с кнопкой «Установить»"><div class="bar">Microsoft Store</div><div class="screen"><strong>ChatGPT</strong><div class="target"><span class="pill" style="background:#0764ab;border-radius:1cqw">Установить</span><svg class="ring" aria-hidden="true"><rect x="1.5" y="1.5" width="100%" height="100%" rx="10" fill="none" stroke="var(--accent)" stroke-width="2.5"/></svg><svg viewBox="0 0 90 46" aria-hidden="true"><g fill="var(--accent)" ><path d="M3 23 19 12v8h35v6H19v8Z"/><circle cx="68" cy="23" r="21" fill="var(--tone)"/></g><text x="68" y="30" text-anchor="middle" font-size="21" font-weight="700" fill="white">3</text></svg></div></div></div><figcaption>схема окна</figcaption></figure></div></section>
+<section  class="alt apple"><div class="container step"><div><div class="sec-num">Шаг 4 · Mac</div><h2>Откройте приложение</h2><p>В&nbsp;Finder слева нажмите «Программы» (Applications). Дважды нажмите <b>ChatGPT</b>. Если система спрашивает, хотите ли вы открыть скачанное из&nbsp;интернета приложение, проверьте имя и&nbsp;нажмите «Открыть» (Open). Если разработчик неизвестен, <a href="#help">остановитесь</a>.</p></div><figure><div class="window" role="img" aria-label="В папке «Программы» выбран ChatGPT"><div class="bar">Программы</div><div class="screen"><div class="target">💬　ChatGPT<svg class="ring" aria-hidden="true"><rect x="1.5" y="1.5" width="100%" height="100%" rx="10" fill="none" stroke="var(--accent)" stroke-width="2.5"/></svg><svg viewBox="0 0 90 46" aria-hidden="true"><g fill="var(--accent)" ><path d="M3 23 19 12v8h35v6H19v8Z"/><circle cx="68" cy="23" r="21" fill="var(--tone)"/></g><text x="68" y="30" text-anchor="middle" font-size="21" font-weight="700" fill="white">4</text></svg></div></div></div><figcaption>схема окна</figcaption></figure></div></section>
+<section  class="alt win"><div class="container step"><div><div class="sec-num">Шаг 4 · Windows</div><h2>Откройте приложение</h2><p>Нажмите клавишу с&nbsp;логотипом Windows. Напечатайте <b>ChatGPT</b> и&nbsp;нажмите на&nbsp;приложение в&nbsp;результатах поиска. Если оно уже открылось, переходите к&nbsp;входу.</p></div><figure><div class="window" role="img" aria-label="В результатах поиска Windows выделено приложение ChatGPT"><div class="bar">Поиск</div><div class="screen"><div class="row">🔍　ChatGPT</div><div class="target">💬　ChatGPT<br><small>　　 Приложение</small><svg class="ring" aria-hidden="true"><rect x="1.5" y="1.5" width="100%" height="100%" rx="10" fill="none" stroke="var(--accent)" stroke-width="2.5"/></svg><svg viewBox="0 0 90 46" aria-hidden="true"><g fill="var(--accent)" ><path d="M3 23 19 12v8h35v6H19v8Z"/><circle cx="68" cy="23" r="21" fill="var(--tone)"/></g><text x="68" y="30" text-anchor="middle" font-size="21" font-weight="700" fill="white">4</text></svg></div></div></div><figcaption>схема окна</figcaption></figure></div></section>
+<section><div class="container step"><div><div class="sec-num">Шаг 5 · ChatGPT</div><h2>Войдите в&nbsp;аккаунт</h2><p>Нажмите <b>«Войти» (Log in)</b> и&nbsp;войдите в&nbsp;свой аккаунт ChatGPT. Если откроется браузер, войдите привычным способом и&nbsp;вернитесь в&nbsp;приложение. Название кнопки входа может отличаться.</p><p class="note"><b>Нет аккаунта ChatGPT?</b> На&nbsp;этом шаге можно остановиться. Приглашение в&nbsp;корпоративный ChatGPT пришлём в&nbsp;чат курса, по&nbsp;нему и&nbsp;войдёте.</p><p>Если видите два приложения, выберите <b>ChatGPT</b>. Предыдущая версия называется <a href="https://help.openai.com/en/articles/20001276-moving-to-the-new-chatgpt-desktop-app">ChatGPT Classic</a>.</p></div><figure><div class="window" role="img" aria-label="Пример кнопки входа в аккаунт ChatGPT"><div class="bar">ChatGPT</div><div class="screen"><div class="target"><span class="pill">Войти / Log in</span><svg class="ring" aria-hidden="true"><rect x="1.5" y="1.5" width="100%" height="100%" rx="10" fill="none" stroke="var(--accent)" stroke-width="2.5"/></svg><svg viewBox="0 0 90 46" aria-hidden="true"><g fill="var(--accent)" ><path d="M3 23 19 12v8h35v6H19v8Z"/><circle cx="68" cy="23" r="21" fill="var(--tone)"/></g><text x="68" y="30" text-anchor="middle" font-size="21" font-weight="700" fill="white">5</text></svg></div></div></div><figcaption>схема окна</figcaption></figure></div></section>
+<section  class="alt apple"><div class="container step"><div><div class="sec-num">Шаг 6 · Mac</div><h2>Оставьте значок в&nbsp;Dock</h2><p>Найдите панель со&nbsp;значками (Dock), обычно она внизу экрана. Удерживая Control, нажмите на&nbsp;значок открытого ChatGPT. Наведите указатель на&nbsp;«Параметры» (Options) → <b>«Оставить в&nbsp;Dock» (Keep in Dock)</b>.</p></div><figure><div class="window" role="img" aria-label="В меню параметров выбран пункт «Оставить в Dock»"><div class="bar">ChatGPT</div><div class="screen"><div class="row">Параметры <span>›</span></div><div class="target left">Оставить в&nbsp;Dock<svg class="ring" aria-hidden="true"><rect x="1.5" y="1.5" width="100%" height="100%" rx="10" fill="none" stroke="var(--accent)" stroke-width="2.5"/></svg><svg viewBox="0 0 90 46" aria-hidden="true"><g fill="var(--accent)" transform="translate(90 0) scale(-1 1)"><path d="M3 23 19 12v8h35v6H19v8Z"/><circle cx="68" cy="23" r="21" fill="var(--tone)"/></g><text x="22" y="30" text-anchor="middle" font-size="21" font-weight="700" fill="white">6</text></svg></div></div></div><figcaption>схема окна</figcaption></figure></div></section>
+<section  class="alt win"><div class="container step"><div><div class="sec-num">Шаг 6 · Windows</div><h2>Закрепите значок</h2><p>Внизу экрана найдите значок открытого ChatGPT на&nbsp;панели задач. Нажмите на&nbsp;него правой кнопкой мыши → <b>«Закрепить на&nbsp;панели задач» (Pin to taskbar)</b>.</p></div><figure><div class="window" role="img" aria-label="Команда закрепления в меню значка ChatGPT"><div class="bar">ChatGPT</div><div class="screen"><div class="target">📌 Закрепить на&nbsp;панели задач<svg class="ring" aria-hidden="true"><rect x="1.5" y="1.5" width="100%" height="100%" rx="10" fill="none" stroke="var(--accent)" stroke-width="2.5"/></svg><svg viewBox="0 0 90 46" aria-hidden="true"><g fill="var(--accent)" ><path d="M3 23 19 12v8h35v6H19v8Z"/><circle cx="68" cy="23" r="21" fill="var(--tone)"/></g><text x="68" y="30" text-anchor="middle" font-size="21" font-weight="700" fill="white">6</text></svg></div><div class="row">Закрыть окно</div></div></div><figcaption>схема окна</figcaption></figure></div></section>
+<section id="test" class=" "><div class="container step"><div><div class="sec-num">Шаг 7 · ChatGPT</div><h2>Как проверить, что всё получилось</h2><p>В&nbsp;открытом приложении выберите <b>ChatGPT → Чат (Chat)</b>. Введите «Сколько минут в&nbsp;двух часах?» и&nbsp;нажмите стрелку вверх справа от&nbsp;вопроса или клавишу Enter. Должен появиться ответ «120 минут».</p><p>Оставьте ChatGPT открытым на&nbsp;3–5 минут. Поработайте с&nbsp;обычными документами. Если вы вошли в&nbsp;аккаунт, получили ответ и&nbsp;компьютер заметно не&nbsp;замедлился, всё получилось.</p></div><figure><div class="window" role="img" aria-label="Пример тестового вопроса в поле сообщения и кнопка отправки"><div class="bar">ChatGPT</div><div class="screen"><strong>Чат</strong><div class="row"><span>Сколько минут<br>в&nbsp;двух часах?</span><div class="target left"><span class="pill" style="padding:1cqw 2cqw">↑</span><svg class="ring" aria-hidden="true"><rect x="1.5" y="1.5" width="100%" height="100%" rx="10" fill="none" stroke="var(--accent)" stroke-width="2.5"/></svg><svg viewBox="0 0 90 46" aria-hidden="true"><g fill="var(--accent)" transform="translate(90 0) scale(-1 1)"><path d="M3 23 19 12v8h35v6H19v8Z"/><circle cx="68" cy="23" r="21" fill="var(--tone)"/></g><text x="22" y="30" text-anchor="middle" font-size="21" font-weight="700" fill="white">7</text></svg></div></div></div></div><figcaption>схема окна</figcaption></figure></div></section>
+<section class="alt" id="help"><div class="container">
+<div class="sec-num">Помощь</div><h2>Если что-то пошло не&nbsp;так</h2>
+<div class="issue"><b>Нет прав на&nbsp;установку<span class="win"> или закрыт Microsoft Store</span></b>Попросите техподдержку установить ChatGPT на&nbsp;рабочий компьютер.</div>
+<div class="issue apple"><b>Mac не&nbsp;может проверить разработчика</b>Отмените запуск и&nbsp;покажите предупреждение техподдержке. Не&nbsp;отключайте защиту.</div>
+<div class="issue win"><b>Защита Windows SmartScreen остановила запуск</b>Закройте окно и&nbsp;покажите предупреждение техподдержке. Не&nbsp;отключайте защиту.</div>
+<div class="issue"><b>Не&nbsp;хватает места</b>Перенесите личные файлы на&nbsp;другой диск или попросите техподдержку освободить место.</div>
+<div class="issue"><b>Версия системы слишком старая</b>Пока работайте <a href="#browser">в&nbsp;браузере</a> и&nbsp;уточните у&nbsp;техподдержки, можно ли обновить систему.</div>
+<div class="issue"><b>Компьютер тормозит</b>Сохраните работу, закройте лишние приложения и&nbsp;повторите <a href="#test">проверку</a>.</div>
+<p class="note"><b>Напишите в&nbsp;чат курса.</b> Выберите один вариант и&nbsp;отправьте одной строкой:<br>ChatGPT: работает нормально / компьютер тормозит / не&nbsp;получилось установить</p>
+</div></section></main>
+<footer><div class="container"><div class="logo">Подготовка к&nbsp;курсу</div><a href="#top">К&nbsp;выбору компьютера ↑</a></div></footer>
+<script>
+const buttons=document.querySelectorAll('[data-pick]');
+function choose(os){
+  document.body.dataset.os=os;
+  buttons.forEach(button=>button.setAttribute('aria-pressed',button.dataset.pick===os));
+}
+buttons.forEach(button=>button.onclick=()=>choose(button.dataset.pick));
+if(navigator.platform.startsWith('Win')) choose('win');
+</script>
+
+<div id="tip" role="tooltip"></div>
+<script>
+(function(){
+  var tip=document.getElementById('tip'),cur=null,wasOpen=false;
+  function show(el){
+    if(cur && cur!==el) hide();
+    cur=el;
+    tip.textContent=el.dataset.tip;
+    el.setAttribute('aria-describedby','tip');
+    tip.classList.add('on');
+    place();
+  }
+  function hide(){
+    if(cur) cur.removeAttribute('aria-describedby');
+    cur=null;
+    tip.classList.remove('on');
+  }
+  function place(){
+    if(!cur) return;
+    var r=cur.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+    if(r.bottom<0 || r.top>innerHeight) return hide();
+    var x=Math.min(Math.max(8,r.left+r.width/2-w/2),innerWidth-w-8);
+    var y=r.top-h-10;
+    if(y<8) y=r.bottom+10;
+    tip.style.left=x+'px';
+    tip.style.top=Math.min(y,innerHeight-h-8)+'px';
+  }
+  document.querySelectorAll('[data-tip]').forEach(function(el){
+    el.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse') show(el)});
+    el.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse' && cur===el) hide()});
+    el.addEventListener('focus',function(){show(el)});
+    el.addEventListener('blur',function(){if(cur===el) hide()});
+    el.addEventListener('click',function(e){if(e.detail ? wasOpen : cur===el) hide(); else show(el)});
+    el.addEventListener('keydown',function(e){
+      if(e.key==='Enter' || e.key===' '){e.preventDefault();el.click()}
+    });
+  });
+  document.addEventListener('pointerdown',function(e){
+    wasOpen=cur && cur.contains(e.target);
+    if(!wasOpen) hide();
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape') hide()});
+  window.addEventListener('scroll',place,{passive:true});
+  window.addEventListener('resize',place);
+})();
+</script>
+</body>
+</html>
