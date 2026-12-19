@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Армения: база, а не дом</title>
+<meta name="description" content="Разбор Ереванa для пары: ВНЖ, деньги, климат, медицина, путь в Испанию.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#E4B8A6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23E4B8A6'/%3E%3Cpath d='M4 52 24 18l10 16 8-9 18 27z' fill='%231D1A20'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Serif+Armenian:wght@700&family=Onest:wght@400;500;600;700&display=swap">
+<style>
+/* Розовый туф и обсидиан: камень, из которого построен Ереван. Плиты вместо карточек. */
+:root{
+  --tuff:#E4B8A6; --slab:#F2DACF; --slab-2:#EBC9BA; --obsidian:#1D1A20; --obsidian-2:#2C2730;
+  --apricot:#F29A2E; --pome:#8C1437; --pine:#1B5544; --ink:#1D1A20; --soft:#5A413A;
+  --line:rgba(29,26,32,.18);
+  --display:'Dela Gothic One','Onest',sans-serif; --sans:'Onest',-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--tuff);color:var(--ink);font:500 17px/1.45 var(--sans);font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--apricot);outline-offset:3px;border-radius:4px}
+
+.s{min-height:100dvh;padding:clamp(28px,5vh,60px) max(clamp(20px,5vw,80px),env(safe-area-inset-left)) 104px;display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,3.4vh,36px);max-width:1360px;margin:0 auto}
+.js .s[hidden]{display:none}
+.s.dark-slide{--slab:var(--obsidian-2);--slab-2:#3a333f;--ink:#F8EBE4;--soft:#CDB5AB;--line:rgba(248,235,228,.2);color:var(--ink)}
+body.dark{background:var(--obsidian)}
+h1,h2{font-family:var(--display);font-weight:400;letter-spacing:-.01em;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(28px,4.1vw,56px);max-width:21ch}
+h3{font-size:19px;font-weight:700;line-height:1.25}
+.lead{font-size:clamp(17px,1.5vw,21px);color:var(--soft);max-width:56ch}
+.lead b{color:var(--ink)}
+small,.sm{font-size:14.5px;color:var(--soft)}
+
+/* обложка */
+.cover{position:relative;max-width:none;padding-inline:0;padding-bottom:0;justify-content:flex-start;overflow:hidden;isolation:isolate}
+.cover .in{width:100%;max-width:1360px;margin:0 auto;padding:0 max(clamp(20px,5vw,80px),env(safe-area-inset-left));display:grid;gap:20px;padding-top:clamp(12px,5vh,64px)}
+.cover .arm{font:700 clamp(20px,2.4vw,32px)/1 'Noto Serif Armenian',serif;color:var(--pome)}
+.cover h1{font-size:clamp(44px,9vw,132px);line-height:.98}
+.cover .lead{color:var(--ink)}
+.cover svg{position:absolute;inset:auto 0 0;width:100%;height:56%;z-index:-1}
+
+/* плиты */
+.g2,.g3,.g4{display:grid;gap:10px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.p{background:var(--slab);border-radius:6px;padding:clamp(18px,1.8vw,26px);display:grid;gap:8px;align-content:start;min-width:0}
+.p{font-size:clamp(16px,1.25vw,18.5px)}
+.p p{color:var(--soft)}
+.p b{color:var(--ink)}
+.p.ob{background:var(--obsidian);color:#F8EBE4}.p.ob p,.p.ob small{color:#CDB5AB}.p.ob b{color:#fff}
+.num{font:400 clamp(28px,3.3vw,46px)/1.05 var(--display);letter-spacing:-.01em}
+.tag{justify-self:start;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;border-radius:4px;padding:3px 9px;color:#fff;white-space:nowrap}
+.yes{background:var(--pine)}.no{background:var(--pome)}.mid{background:var(--apricot);color:#1D1A20}
+
+/* строки */
+.rows{display:grid;border-top:2px solid var(--line)}
+.rows li{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) auto;gap:6px 24px;align-items:center;padding:clamp(11px,1.7vh,17px) 0;border-bottom:1px solid var(--line)}
+.rows li>b{font-size:19px}
+.rows li>span:not(.tag){color:var(--soft)}
+.rows li>em{font:400 20px/1.1 var(--display);white-space:nowrap}
+
+/* оценки */
+.score{display:grid;gap:9px}
+.score li{display:grid;grid-template-columns:170px minmax(0,1fr) 46px;gap:14px;align-items:center}
+.score .why{grid-column:2/4;font-size:14.5px;color:var(--soft);margin-top:-5px}
+.bar{height:16px;background:var(--slab-2);border-radius:0 4px 4px 0;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--obsidian);border-radius:0 4px 4px 0}
+.dark-slide .bar i{background:var(--apricot)}
+.score em{font:400 20px/1 var(--display);text-align:right}
+
+/* фильтры */
+.flt li{display:flex;gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}
+.flt li:last-child{border:0}
+.flt .tag{flex:0 0 78px;justify-content:center}
+
+/* месяцы */
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(3px,.6vw,8px);position:relative}
+.col{position:relative;height:var(--h)}
+.col i{position:absolute;left:0;right:0;border-radius:4px;background:var(--c)}
+.col b{position:absolute;left:-6px;right:-6px;text-align:center;font-size:clamp(12px,1.2vw,17px);font-weight:700;line-height:1}
+.col .in-bar{color:#1D1A20;z-index:1}
+.thr{position:absolute;left:0;right:0;border-top:2px dashed var(--ink);pointer-events:none;z-index:2}
+.thr span{position:absolute;left:0;bottom:4px;font-size:13.5px;font-weight:700;background:var(--obsidian);padding:0 6px;border-radius:3px}
+.mn{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(3px,.6vw,8px);font-size:clamp(11.5px,1vw,14px);text-align:center;color:var(--soft);margin-top:8px}
+.ch h3{margin-bottom:12px}
+
+/* бюджет */
+.bud li{display:grid;grid-template-columns:150px minmax(0,1fr) 78px;gap:12px;align-items:center;padding:5px 0}
+.bud em{font-style:normal;font-weight:700;text-align:right}
+
+/* календарь */
+.gantt{display:grid;gap:6px}
+.gr{display:grid;grid-template-columns:210px repeat(9,minmax(0,1fr));gap:3px;align-items:center}
+.gr>b{font-size:16px;line-height:1.2;padding-right:10px}
+.gr .cell{height:34px;background:var(--slab);border-radius:3px;grid-row:1}
+.gr .fill{grid-row:1;height:34px;border-radius:4px;padding:0 10px;display:flex;align-items:center;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;z-index:1;background:var(--apricot);color:#1D1A20}
+.gr .fill.w{background:#F8EBE4}
+.gr .fill.r{background:#D8486C;color:#fff}
+.gr .cell,.gr .fill{grid-column:calc(var(--a) + 1)/calc(var(--b) + 1)}
+.gr.hd{font-size:14px;color:var(--soft)}.gr.hd span{text-align:center}
+
+/* источники и навигация */
+.src{font-size:13.5px;color:var(--soft);display:flex;flex-wrap:wrap;gap:4px 14px}
+nav{position:fixed;inset:auto 0 0;z-index:9;display:flex;align-items:center;gap:12px;padding:10px max(clamp(20px,5vw,80px),env(safe-area-inset-left)) max(12px,env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--tuff) 34%)}
+body.dark nav{background:linear-gradient(transparent,var(--obsidian) 34%);color:#F8EBE4}
+body.at-cover nav{background:none;color:#F8EBE4}
+nav button{flex:0 0 48px;width:48px;height:48px;border-radius:6px;border:0;background:var(--obsidian);color:#F8EBE4;font:600 20px/1 var(--sans);cursor:pointer}
+body.dark nav button,body.at-cover nav button{background:var(--apricot);color:#1D1A20}
+nav button:disabled{opacity:.35;cursor:default}
+nav select{min-width:0;flex:0 1 300px;height:48px;border-radius:6px;border:2px solid currentColor;background:transparent;color:inherit;font:600 16px var(--sans);padding:0 10px}
+nav select option{color:#1D1A20}
+nav .pos{margin-left:auto;font-weight:700;white-space:nowrap}
+
+@media (max-width:900px){
+  .g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g2{grid-template-columns:1fr}
+  .rows li{grid-template-columns:minmax(0,1fr) auto}
+  .rows li>span:not(.tag){grid-column:1/-1;grid-row:2}
+  .gr{grid-template-columns:repeat(9,minmax(0,1fr))}
+  .gr>b{grid-column:1/-1;padding-top:5px}
+  .gr .cell,.gr .fill{grid-row:2;height:26px;grid-column:var(--a)/var(--b)}
+  .gr.hd>b{display:none}
+  .gr .fill{font-size:12.5px;padding:0 6px}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .s{justify-content:flex-start}
+  .g3,.g4.one{grid-template-columns:1fr}
+  .score li{grid-template-columns:minmax(0,1fr) 46px;gap:4px 12px}
+  .score .nm{grid-column:1}.score .bar{grid-column:1/-1;grid-row:2}.score em{grid-column:2;grid-row:1}
+  .score .why{grid-column:1/-1;margin:0}
+  .bud li{grid-template-columns:104px minmax(0,1fr) 62px}
+  .cover svg{height:46%}
+}
+@media (prefers-reduced-motion:no-preference){
+  .js .s:not([hidden])>*{animation:up .45s cubic-bezier(.2,.7,.2,1) both}
+  .js .s:not([hidden])>*:nth-child(2){animation-delay:.06s}
+  .js .s:not([hidden])>*:nth-child(3){animation-delay:.12s}
+  .js .cover:not([hidden])>svg{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes up{from{opacity:0;transform:translateY(14px)}}
+  @keyframes rise{from{transform:translateY(60px)}}
+}
+@media print{nav{display:none}.js .s[hidden]{display:flex}.s{break-after:page;min-height:0}}
+</style>
+</head>
+<body>
+<main>
+
+<section class="s cover" data-t="Обложка">
+  <div class="in">
+    <p class="arm" lang="hy">Հայաստան</p>
+    <h1>Армения: база, а&nbsp;не&nbsp;дом</h1>
+    <p class="lead">Разбор для пары с&nbsp;паспортами РФ и&nbsp;Украины. Данные на&nbsp;19&nbsp;декабря 2026.</p>
+  </div>
+  <svg viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path fill="#C98E7A" d="M0 520V404l150-34 130-70 110-52 92-96 62-36 44-12 46 18 64 62 92 74 98 54 96 20 70-52 58-42 34-8 40 26 76 66 98 44 80 22v132z"/>
+    <path fill="#FBF0EA" d="m482 152 62-36 44-12 46 18 64 62-40-8-30 22-34-34-30 30-28-22-32 26z"/>
+    <path fill="#FBF0EA" d="m1076 264 36-26 34-8 40 26 22 19-32-7-24 14-26-20-24 12z"/>
+    <path fill="#8A5547" d="M0 520v-74l200-36 260 30 240-34 270 32 220-30 250 26v86z"/>
+    <path fill="#1D1A20" d="M0 520v-40l190-16 310 14 300-18 330 18 310-14v56z"/>
+  </svg>
+</section>
+
+<!--S-->
+<section class="s" data-t="Вердикт">
+<h2>Пожить 6–9 месяцев можно. Остаться не&nbsp;стоит</h2>
+<div class="g2">
+ <div class="p"><span class="tag yes">✓ За</span>
+  <p><b>ВНЖ доступен обоим.</b> Ему через ИП, ей как супруге.</p>
+  <p><b>$2&nbsp;513 в&nbsp;месяц на&nbsp;двоих.</b> Укладываемся в&nbsp;$3&nbsp;000.</p>
+  <p><b>Русский на&nbsp;старте.</b> Врачи, теория на&nbsp;права, бытовые дела.</p></div>
+ <div class="p ob"><span class="tag no">✕ Против</span>
+  <p><b>Январь −3,5&nbsp;°C.</b> Наш минимум +10.</p>
+  <p><b>Зимний смог.</b> В&nbsp;феврале 2026 грязный воздух был 27 дней из&nbsp;28.</p>
+  <p><b>Нет моря и&nbsp;сёрфа.</b> Паспорт открывает 63 страны, хотели 150.</p></div>
+</div>
+<p class="lead"><b>Главное про Испанию:</b> реальный срок подачи там — сентябрь–октябрь 2027, не&nbsp;лето.</p>
+<p class="src"><a href="https://mcs-permits.am/ru/guest/services/5" target="_blank" rel="noopener">Портал ВНЖ: ИП</a><a href="https://mcs-permits.am/ru/guest/services/6" target="_blank" rel="noopener">Портал ВНЖ: семья</a><a href="https://en.wikipedia.org/wiki/Yerevan#Climate" target="_blank" rel="noopener">Климат 1991–2020</a><a href="https://armenia.blsspainvisa.com/faq.php" target="_blank" rel="noopener">Визовый центр BLS</a><a href="https://everyborder.com/passport/armenia" target="_blank" rel="noopener">Паспорт, EveryBorder</a></p>
+</section>
+
+<section class="s dark-slide" data-t="Оценка по анкете">
+<h2>По&nbsp;нашей анкете: 5,3 из&nbsp;10</h2>
+<div class="g2" style="column-gap:56px;row-gap:9px"><ul class="score"><li><b class="nm">Деньги и налоги</b><span class="bar"><i style="width:80.0%"></i></span><em>8,0</em><span class="why">Бюджет сходится. По работе данных мало</span></li><li><b class="nm">Быт</b><span class="bar"><i style="width:80.0%"></i></span><em>8,0</em><span class="why">Рейсы в 33 страны, обмен готовых прав</span></li><li><b class="nm">Язык</b><span class="bar"><i style="width:60.0%"></i></span><em>6,0</em><span class="why">Русский помогает, английский средний</span></li><li><b class="nm">Дети</b><span class="bar"><i style="width:52.0%"></i></span><em>5,2</em><span class="why">Сад бесплатный, пособие через 3 года</span></li><li><b class="nm">Безопасность</b><span class="bar"><i style="width:51.0%"></i></span><em>5,1</em><span class="why">На улице спокойно, риск пожаров и паводков</span></li></ul><ul class="score"><li><b class="nm">Иммиграция</b><span class="bar"><i style="width:50.0%"></i></span><em>5,0</em><span class="why">3 года до подачи, но паспорт слабый</span></li><li><b class="nm">Образование</b><span class="bar"><i style="width:50.0%"></i></span><em>5,0</em><span class="why">Школа бесплатная, уровень ниже среднего</span></li><li><b class="nm">Медицина и роды</b><span class="bar"><i style="width:50.0%"></i></span><em>5,0</em><span class="why">Недорого, но платишь почти за всё сам</span></li><li><b class="nm">Еда и экология</b><span class="bar"><i style="width:42.0%"></i></span><em>4,2</em><span class="why">Продукты дешёвые, воздух плохой</span></li><li><b class="nm">Климат города</b><span class="bar"><i style="width:42.0%"></i></span><em>4,2</em><span class="why">Много солнца, холодная зима, нет моря</span></li></ul></div>
+<div class="g2"><div class="p"><p>С&nbsp;его весами</p><span class="num">5,24</span></div><div class="p"><p>С&nbsp;её весами</p><span class="num">5,29</span></div></div>
+<p class="sm">10 блоков анкеты, внутри 85 пунктов. По&nbsp;76 нашли данные, по&nbsp;9 нет.</p>
+</section>
+
+<section class="s" data-t="Жёсткие фильтры">
+<h2>Жёсткие фильтры: 16 из&nbsp;36 не&nbsp;проходят</h2>
+<div class="g3">
+ <div class="p"><ul class="flt"><li><span class="tag no">✕ нет</span><span>Зима теплее +10&nbsp;°C</span></li><li><span class="tag no">✕ нет</span><span>Море и&nbsp;сёрф</span></li><li><span class="tag no">✕ нет</span><span>Чистый воздух</span></li><li><span class="tag no">✕ нет</span><span>Английский или испанский вокруг</span></li><li><span class="tag no">✕ нет</span><span>Сильный паспорт</span></li><li><span class="tag no">✕ нет</span><span>Гражданство ребёнку по&nbsp;рождению</span></li><li><span class="tag no">✕ нет</span><span>Сильные школы</span></li><li><span class="tag no">✕ нет</span><span>Нет коррупции: 46 из&nbsp;100</span></li><li><span class="tag no">✕ нет</span><span>Крипта без&nbsp;проблем</span></li></ul></div>
+ <div class="p"><ul class="flt"><li><span class="tag mid">! грань</span><span>Бюрократия: два ВНЖ по&nbsp;очереди</span></li><li><span class="tag mid">! грань</span><span>Долгий ВНЖ: карта на&nbsp;год</span></li><li><span class="tag mid">! грань</span><span>Медицина: много за&nbsp;свой счёт</span></li><li><span class="tag mid">! грань</span><span>Помощь семьям</span></li><li><span class="tag mid">! грань</span><span>Дороги зимой</span></li><li><span class="tag mid">! грань</span><span>Работа в&nbsp;IT и&nbsp;преподавании</span></li><li><span class="tag mid">! грань</span><span>Цены на&nbsp;продукты</span></li></ul></div>
+ <div class="p"><ul class="flt"><li><span class="tag yes">✓ да</span><span>$3&nbsp;000 на&nbsp;двоих</span></li><li><span class="tag yes">✓ да</span><span>Горы в&nbsp;30 минутах</span></li><li><span class="tag yes">✓ да</span><span>Инфляция 4,3%</span></li><li><span class="tag yes">✓ да</span><span>3 года до&nbsp;подачи на&nbsp;гражданство</span></li><li><span class="tag yes">✓ да</span><span>Можно жить почти весь год</span></li><li><span class="tag yes">✓ да</span><span>Театры, концерты, кафе</span></li></ul></div>
+</div>
+<p class="sm">36 условий из&nbsp;двух анкет, похожие объединены.</p>
+<p class="src"><a href="https://en.wikipedia.org/wiki/Yerevan#Climate" target="_blank" rel="noopener">Климат 1991–2020</a><a href="https://www.arlis.am/en/acts/218433/latest" target="_blank" rel="noopener">Закон о гражданстве</a><a href="https://www.transparency.org/en/countries/armenia" target="_blank" rel="noopener">Индекс коррупции</a><a href="https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/09/pisa-2025-results-volume-i-country-notes_88d1164e/armenia_baaab6b9/70f8f831-en.pdf" target="_blank" rel="noopener">PISA 2025</a><a href="https://es.numbeo.com/coste-de-vida/ciudad/Erevan" target="_blank" rel="noopener">Numbeo</a></p>
+</section>
+
+<section class="s" data-t="Пять целей">
+<h2>Четыре цели закрываются. Пятая&nbsp;— с&nbsp;условиями</h2>
+<ul class="rows">
+ <li><b>Родинки</b><span>Осмотр, удаление, анализ ткани. 2–4 визита</span><em>$251</em></li>
+ <li><b>Легальный доход</b><span>ИП и&nbsp;договоры с&nbsp;оплатой на&nbsp;счёт, не&nbsp;в&nbsp;крипте</span><em>от 1%</em></li>
+ <li><b>ВНЖ на&nbsp;двоих</b><span>Сначала он, потом она. 4–6 месяцев на&nbsp;оба</span><em>$870</em></li>
+ <li><b>Права</b><span>После карты ВНЖ. Теория есть на&nbsp;русском</span><em>$78</em></li>
+ <li><b>Испания</b><span>Нужны ВНЖ, 6 месяцев в&nbsp;стране и&nbsp;правильный заказчик</span><em>осень 2027</em></li>
+</ul>
+<p class="src"><a href="https://amak.am/derma-cons" target="_blank" rel="noopener">Прайс AMAK</a><a href="https://www.arlis.am/en/acts/231892" target="_blank" rel="noopener">Налоговый кодекс, ст. 258</a><a href="https://www.arlis.am/hy/acts/225847" target="_blank" rel="noopener">Пошлины</a><a href="https://english.hartak.am/guides/driving-license/" target="_blank" rel="noopener">Hartak: права</a><a href="https://armenia.blsspainvisa.com/faq.php" target="_blank" rel="noopener">Визовый центр BLS</a></p>
+</section>
+
+<section class="s" data-t="ВНЖ">
+<h2>ВНЖ: сначала он через ИП, потом она как супруга</h2>
+<div class="g2">
+ <div class="p"><h3>Он: индивидуальный предприниматель</h3><span class="num">$2&nbsp;790</span><p>Столько должно лежать на&nbsp;счёте ИП. Это 1&nbsp;млн драмов. Деньги остаются вашими.</p><p><b>Или</b> такой&nbsp;же оборот за&nbsp;60&nbsp;дней.</p></div>
+ <div class="p"><h3>Она: супруга</h3><span class="num">после карты</span><p>Он подаёт заявку за&nbsp;неё онлайн. Свидетельство о&nbsp;браке нужно с&nbsp;переводом на&nbsp;армянский.</p></div>
+</div>
+<div class="g3">
+ <div class="p"><b>$435 за&nbsp;человека</b><p>Пошлина и&nbsp;карта. При отказе не&nbsp;возвращают.</p></div>
+ <div class="p"><b>2–3 месяца на&nbsp;каждого</b><p>Решение за&nbsp;30 дней, остальное — запись и&nbsp;карта.</p></div>
+ <div class="p ob"><b>ИП должно работать</b><p>Нет налогов за&nbsp;180 дней — ВНЖ могут отменить.</p></div>
+</div>
+<p class="src"><a href="https://www.arlis.am/hy/acts/232965" target="_blank" rel="noopener">Закон об иностранцах</a><a href="https://mcs-permits.am/ru/guest/services/5" target="_blank" rel="noopener">Портал ВНЖ: ИП</a><a href="https://mcs-permits.am/ru/guest/services/6" target="_blank" rel="noopener">Портал ВНЖ: семья</a><a href="https://www.arlis.am/hy/acts/225847" target="_blank" rel="noopener">Пошлины</a><a href="https://www.cba.am/hy/" target="_blank" rel="noopener">Курс ЦБ</a></p>
+</section>
+
+<section class="s" data-t="Доход и налоги">
+<h2>С&nbsp;$4&nbsp;500 на&nbsp;руки останется $3&nbsp;900–4&nbsp;300</h2>
+<div class="g2">
+ <div class="p"><h3>Разработка, боты, автоматизация</h3><span class="num">$4&nbsp;285</span><div class="bar"><i style="width:95.2%"></i></div><p>Налог с&nbsp;оборота <b>1%</b>. Льгота до&nbsp;конца 2031 года.</p></div>
+ <div class="p"><h3>Курсы, реклама, консультации</h3><span class="num">$3&nbsp;880</span><div class="bar"><i style="width:86.2%"></i></div><p>Налог <b>до&nbsp;10%</b>, расходы его уменьшают.</p></div>
+</div>
+<div class="g3">
+ <div class="p"><b>Уже вычтено $170 в&nbsp;месяц</b><p>Бухгалтер, банк, пенсия, медстраховка, сборы.</p></div>
+ <div class="p"><b>Платить криптой нельзя</b><p>Клиент платит на&nbsp;счёт ИП. Хранить и&nbsp;продавать крипту можно.</p></div>
+ <div class="p ob"><b>Банк может отказать</b><p>В&nbsp;счёте или в&nbsp;приёме денег от&nbsp;продажи крипты. Спросить заранее.</p></div>
+</div>
+<p class="src"><a href="https://www.arlis.am/en/acts/231892" target="_blank" rel="noopener">Налоговый кодекс, ст. 258</a><a href="https://www.arlis.am/hy/acts/203094/latest" target="_blank" rel="noopener">Перечень IT-кодов</a><a href="https://arlis.am/ru/acts/231835" target="_blank" rel="noopener">Гражданский кодекс, ст. 142</a></p>
+</section>
+
+<section class="s dark-slide" data-t="Климат и воздух">
+<h2>Тепло с&nbsp;апреля по&nbsp;октябрь. Зимой мороз и&nbsp;смог</h2>
+<div class="ch"><h3>Температура от&nbsp;ночи до&nbsp;дня, внутри средняя. Пунктир — наш минимум</h3>
+<div class="months"><div class="col" style="--h:clamp(170px,27vh,270px);--c:#8FA9BD" title="янв: от -7.8 до 1.7 °C"><i style="bottom:4.3%;top:77.1%"></i><b class="in-bar" style="bottom:calc(13.6% - .5em)">−4°</b></div><div class="col" style="--h:clamp(170px,27vh,270px);--c:#8FA9BD" title="фев: от -5.4 до 6.3 °C"><i style="bottom:9.0%;top:68.0%"></i><b class="in-bar" style="bottom:calc(20.5% - .5em)">0°</b></div><div class="col" style="--h:clamp(170px,27vh,270px);--c:#8FA9BD" title="мар: от 0.9 до 13.7 °C"><i style="bottom:21.4%;top:53.5%"></i><b class="in-bar" style="bottom:calc(33.9% - .5em)">7°</b></div><div class="col" style="--h:clamp(170px,27vh,270px);--c:#F29A2E" title="апр: от 6.4 до 19.8 °C"><i style="bottom:32.2%;top:41.6%"></i><b class="in-bar" style="bottom:calc(45.3% - .5em)">13°</b></div><div class="col" style="--h:clamp(170px,27vh,270px);--c:#F29A2E" title="май: от 10.8 до 25.1 °C"><i style="bottom:40.8%;top:31.2%"></i><b class="in-bar" style="bottom:calc(54.8% - .5em)">18°</b></div><div class="col" style="--h:clamp(170px,27vh,270px);--c:#F29A2E" title="июн: от 15.1 до 30.9 °C"><i style="bottom:49.2%;top:19.8%"></i><b class="in-bar" style="bottom:calc(64.7% - .5em)">23°</b></div><div class="col" style="--h:clamp(170px,27vh,270px);--c:#F29A2E" title="июл: от 19.1 до 34.5 °C"><i style="bottom:57.1%;top:12.7%"></i><b class="in-bar" style="bottom:calc(72.2% - .5em)">27°</b></div><div class="col" style="--h:clamp(170px,27vh,270px);--c:#F29A2E" title="авг: от 18.9 до 34.4 °C"><i style="bottom:56.7%;top:12.9%"></i><b class="in-bar" style="bottom:calc(71.9% - .5em)">27°</b></div><div class="col" style="--h:clamp(170px,27vh,270px);--c:#F29A2E" title="сен: от 13.2 до 29.2 °C"><i style="bottom:45.5%;top:23.1%"></i><b class="in-bar" style="bottom:calc(61.2% - .5em)">21°</b></div><div class="col" style="--h:clamp(170px,27vh,270px);--c:#F29A2E" title="окт: от 7.1 до 21.6 °C"><i style="bottom:33.5%;top:38.0%"></i><b class="in-bar" style="bottom:calc(47.7% - .5em)">14°</b></div><div class="col" style="--h:clamp(170px,27vh,270px);--c:#8FA9BD" title="ноя: от 0.1 до 12.8 °C"><i style="bottom:19.8%;top:55.3%"></i><b class="in-bar" style="bottom:calc(32.3% - .5em)">6°</b></div><div class="col" style="--h:clamp(170px,27vh,270px);--c:#8FA9BD" title="дек: от -4.9 до 4.2 °C"><i style="bottom:10.0%;top:72.2%"></i><b class="in-bar" style="bottom:calc(18.9% - .5em)">−1°</b></div><div class="thr" style="bottom:39.2%"><span>+10&nbsp;°C</span></div></div></div>
+<div class="ch"><h3>Вредная пыль PM2.5, мкг/м³. Красным — выше 25, нашего предела за&nbsp;год</h3>
+<div class="months"><div class="col" style="--h:clamp(90px,15vh,140px);--c:#D8486C" title="янв: 53 мкг/м³"><i style="bottom:0;height:80.3%"></i><b style="bottom:83.3%">53</b></div><div class="col" style="--h:clamp(90px,15vh,140px);--c:#D8486C" title="фев: 44.6 мкг/м³"><i style="bottom:0;height:67.6%"></i><b style="bottom:70.6%">45</b></div><div class="col" style="--h:clamp(90px,15vh,140px);--c:#D8486C" title="мар: 29.4 мкг/м³"><i style="bottom:0;height:44.5%"></i><b style="bottom:47.5%">29</b></div><div class="col" style="--h:clamp(90px,15vh,140px);--c:#CDB5AB" title="апр: 24.8 мкг/м³"><i style="bottom:0;height:37.6%"></i><b style="bottom:40.6%">25</b></div><div class="col" style="--h:clamp(90px,15vh,140px);--c:#CDB5AB" title="май: 23.1 мкг/м³"><i style="bottom:0;height:35.0%"></i><b style="bottom:38.0%">23</b></div><div class="col" style="--h:clamp(90px,15vh,140px);--c:#CDB5AB" title="июн: 21.2 мкг/м³"><i style="bottom:0;height:32.1%"></i><b style="bottom:35.1%">21</b></div><div class="col" style="--h:clamp(90px,15vh,140px);--c:#CDB5AB" title="июл: 20.6 мкг/м³"><i style="bottom:0;height:31.2%"></i><b style="bottom:34.2%">21</b></div><div class="col" style="--h:clamp(90px,15vh,140px);--c:#CDB5AB" title="авг: 23.3 мкг/м³"><i style="bottom:0;height:35.3%"></i><b style="bottom:38.3%">23</b></div><div class="col" style="--h:clamp(90px,15vh,140px);--c:#D8486C" title="сен: 26.1 мкг/м³"><i style="bottom:0;height:39.5%"></i><b style="bottom:42.5%">26</b></div><div class="col" style="--h:clamp(90px,15vh,140px);--c:#D8486C" title="окт: 27.2 мкг/м³"><i style="bottom:0;height:41.2%"></i><b style="bottom:44.2%">27</b></div><div class="col" style="--h:clamp(90px,15vh,140px);--c:#D8486C" title="ноя: 43.9 мкг/м³"><i style="bottom:0;height:66.5%"></i><b style="bottom:69.5%">44</b></div><div class="col" style="--h:clamp(90px,15vh,140px);--c:#D8486C" title="дек: 47.3 мкг/м³"><i style="bottom:0;height:71.7%"></i><b style="bottom:74.7%">47</b></div></div><div class="mn"><span>янв</span><span>фев</span><span>мар</span><span>апр</span><span>май</span><span>июн</span><span>июл</span><span>авг</span><span>сен</span><span>окт</span><span>ноя</span><span>дек</span></div></div>
+<p class="sm">Температура: нормы 1991–2020. Воздух: модель за&nbsp;2024 год. Норма ВОЗ за&nbsp;год — 5. Если воздух важнее, весной смотреть Дилижан.</p>
+<p class="src"><a href="https://en.wikipedia.org/wiki/Yerevan#Climate" target="_blank" rel="noopener">Климат 1991–2020</a><a href="https://cities.ginc.org/city/yerevan/" target="_blank" rel="noopener">PM2.5, GINC</a></p>
+</section>
+
+<section class="s" data-t="Бюджет">
+<h2>Обычный месяц на&nbsp;двоих&nbsp;— $2&nbsp;513</h2>
+<div class="g2">
+ <div class="p"><ul class="bud"><li><b>Аренда</b><span class="bar"><i style="width:100%"></i></span><em>$1&nbsp;116</em></li><li><b>Продукты</b><span class="bar"><i style="width:50%"></i></span><em>$558</em></li><li><b>Быт и запас</b><span class="bar"><i style="width:20%"></i></span><em>$223</em></li><li><b>Кафе</b><span class="bar"><i style="width:16%"></i></span><em>$181</em></li><li><b>Коммуналка</b><span class="bar"><i style="width:14%"></i></span><em>$153</em></li><li><b>Спорт</b><span class="bar"><i style="width:12%"></i></span><em>$139</em></li><li><b>Транспорт</b><span class="bar"><i style="width:9%"></i></span><em>$98</em></li><li><b>Связь</b><span class="bar"><i style="width:4%"></i></span><em>$45</em></li></ul></div>
+ <div style="display:grid;gap:10px;align-content:start">
+  <div class="g2" style="grid-template-columns:1fr 1fr"><div class="p"><p>Скромно</p><span class="num">$1&nbsp;685</span></div><div class="p"><p>Комфортно</p><span class="num">$3&nbsp;637</span></div></div>
+  <div class="p ob"><b>На&nbsp;старт нужно $4&nbsp;600–5&nbsp;400</b><p>Первый месяц, залог, агент, билеты, полисы и&nbsp;одна процедура.</p></div>
+  <div class="p"><h3>Квартира с&nbsp;одной спальней, в&nbsp;месяц</h3><p>Кентрон, самый центр: <b>$1&nbsp;171</b><br>Арабкир: <b>$976</b><br>Канакер-Зейтун: <b>$920</b><br>Ачапняк: <b>$837</b></p><p class="sm">Цены для договора на&nbsp;год. На&nbsp;3–6 месяцев обычно дороже.</p></div>
+ </div>
+</div>
+<p class="src"><a href="https://kvartal.am/ru/analitika/arenda/" target="_blank" rel="noopener">Аренда, Kvartal</a><a href="https://es.numbeo.com/coste-de-vida/ciudad/Erevan" target="_blank" rel="noopener">Numbeo</a><a href="https://www.cba.am/hy/" target="_blank" rel="noopener">Курс ЦБ</a></p>
+</section>
+
+<section class="s" data-t="Медицина и родинки">
+<h2>Родинки: до&nbsp;удаления осмотр, после&nbsp;— анализ ткани</h2>
+<div class="g2">
+ <div class="p ob"><h3>Одна родинка в&nbsp;госцентре AMAK</h3><span class="num">$251</span><p>Врач $28, дерматоскопия $56, удаление $84, анализ ткани $84. Шов и&nbsp;анестезию уточнить.</p></div>
+ <div class="p"><h3>Как не&nbsp;ошибиться</h3><p><b>1.</b> Сначала осмотр под дерматоскопом.</p><p><b>2.</b> Если лазер сожжёт всё, проверять будет нечего.</p><p><b>3.</b> Фото на&nbsp;документы сделать до&nbsp;удаления.</p><p><b>4.</b> Родинка меняется или кровит — к&nbsp;врачу сразу, не&nbsp;ждать поездки.</p></div>
+</div>
+<div class="g3">
+ <div class="p"><b>Приём терапевта $28</b><p>УЗИ живота $42, МРТ головы от&nbsp;$126.</p></div>
+ <div class="p"><b>Полис на&nbsp;90 дней $167</b><p>На&nbsp;двоих, только экстренная помощь.</p></div>
+ <div class="p"><b>Роды в&nbsp;частной клинике от&nbsp;$1&nbsp;116</b><p>Доплаты для иностранцев уточнять.</p></div>
+</div>
+<p class="src"><a href="https://amak.am/derma-cons" target="_blank" rel="noopener">Прайс AMAK</a><a href="https://www.aad.org/public/diseases/a-z/moles-treatment" target="_blank" rel="noopener">AAD о родинках</a><a href="https://www.dalimedmc.am/ru/services/terapevticheskie-uslugi" target="_blank" rel="noopener">Прайс «Далимед»</a><a href="https://regoinsurance.am/ru/rego-tour/" target="_blank" rel="noopener">Полис РЕГО</a><a href="https://wigmore.am/ru/wigmore-womens-childrens-hospital/services/obstetrics" target="_blank" rel="noopener">Wigmore, роды</a></p>
+</section>
+
+<section class="s" data-t="Безопасность">
+<h2>В&nbsp;городе спокойно. Опаснее граница и&nbsp;дороги</h2>
+<div class="g4">
+ <div class="p"><span class="num">77,9</span><p>из&nbsp;100: так люди оценивают безопасность Еревана</p></div>
+ <div class="p"><span class="num">2,2</span><p>убийства на&nbsp;100&nbsp;тысяч в&nbsp;год по&nbsp;стране</p></div>
+ <div class="p"><span class="num">9,2</span><p>смерти на&nbsp;дорогах на&nbsp;100&nbsp;тысяч</p></div>
+ <div class="p"><span class="num">46</span><p>из&nbsp;100 по&nbsp;коррупции, хотели от&nbsp;50</p></div>
+</div>
+<ul class="rows">
+ <li><b>Граница</b><span>Не&nbsp;ездить ближе 5&nbsp;км к&nbsp;Азербайджану. Мирный договор ещё не&nbsp;подписан</span><span class="tag no">✕ не ездить</span></li>
+ <li><b>Россия и&nbsp;ЕАЭС</b><span>22 декабря обсуждают участие Армении. Безвиз пока действует</span><span class="tag mid">! следить</span></li>
+ <li><b>Паспорт РФ</b><span>Были задержания по&nbsp;запросам России. При уголовном деле сначала к&nbsp;адвокату</span><span class="tag mid">! проверить</span></li>
+ <li><b>Паспорт Украины</b><span>Безвиз есть. Консульство работает в&nbsp;Ереване</span><span class="tag yes">✓ порядок</span></li>
+</ul>
+<p class="src"><a href="https://www.numbeo.com/quality-of-life/rankings.jsp?displayColumn=2&amp;title=2026-mid" target="_blank" rel="noopener">Numbeo Safety</a><a href="https://www.realstats.info/country/armenia/homicide-rate" target="_blank" rel="noopener">Убийства, UNODC</a><a href="https://www.gov.uk/foreign-travel-advice/armenia/regional-risks" target="_blank" rel="noopener">Советы МИД Британии</a><a href="https://www.transparency.org/en/countries/armenia" target="_blank" rel="noopener">Индекс коррупции</a><a href="https://www.mfa.am/en/whoneedvisa/" target="_blank" rel="noopener">МИД: безвиз</a><a href="https://thinkhazard.org/en/report/464-armenia-yerevan" target="_blank" rel="noopener">ThinkHazard</a></p>
+</section>
+
+<section class="s" data-t="Если остаться надолго">
+<h2>Для жизни с&nbsp;детьми и&nbsp;паспорта есть страны лучше</h2>
+<ul class="rows">
+ <li><b>Гражданство</b><span>Просить можно через 3 года. Нужны армянский и&nbsp;конституция</span><span class="tag yes">✓ быстро</span></li>
+ <li><b>Второй паспорт</b><span>Ему можно. Она рискует украинским гражданством</span><span class="tag mid">! риск</span></li>
+ <li><b>Ребёнок</b><span>Рождение в&nbsp;Ереване не&nbsp;даёт гражданства и&nbsp;льгот родителям</span><span class="tag no">✕ нет</span></li>
+ <li><b>Сад и&nbsp;школа</b><span>Государственные бесплатно. Частный сад $387 в&nbsp;месяц</span><span class="tag yes">✓ да</span></li>
+ <li><b>Уровень школ</b><span>Средний балл PISA 364, ниже среднего по&nbsp;развитым странам</span><span class="tag no">✕ слабо</span></li>
+ <li><b>Язык</b><span>Вокруг армянский. Русский чаще у&nbsp;старших, английский у&nbsp;молодых</span><span class="tag mid">! средне</span></li>
+</ul>
+<p class="src"><a href="https://www.arlis.am/en/acts/218433/latest" target="_blank" rel="noopener">Закон о гражданстве</a><a href="https://everyborder.com/passport/armenia" target="_blank" rel="noopener">Паспорт, EveryBorder</a><a href="https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/09/pisa-2025-results-volume-i-country-notes_88d1164e/armenia_baaab6b9/70f8f831-en.pdf" target="_blank" rel="noopener">PISA 2025</a><a href="https://es.numbeo.com/coste-de-vida/ciudad/Erevan" target="_blank" rel="noopener">Numbeo</a></p>
+</section>
+
+<section class="s dark-slide" data-t="Испания">
+<h2>Испания: летом 2027 не&nbsp;успеть. Вот четыре условия</h2>
+<div class="g4">
+ <div class="p"><span class="num">6 мес.</span><p><b>Прожить в&nbsp;Армении</b> дольше этого срока. Так пишет визовый центр Испании.</p></div>
+ <div class="p"><span class="num">1 год</span><p><b>Столько работает заказчик.</b> Своё новое ООО подойдёт только к&nbsp;весне 2028.</p></div>
+ <div class="p"><span class="num">3 мес.</span><p><b>Договор и&nbsp;оплаты</b> от&nbsp;этой компании на&nbsp;счёт ИП.</p></div>
+ <div class="p"><span class="num">€4&nbsp;126</span><p><b>Доход в&nbsp;месяц</b> на&nbsp;двоих. Лучше договориться на&nbsp;€4&nbsp;500.</p></div>
+</div>
+<div class="g2">
+ <div class="p"><h3>Не&nbsp;выдавать переезд за&nbsp;отпуск</h3><p>Туристическая виза ради переезда — риск отказа. Сначала спросить про визу кочевника. Принимают&nbsp;ли её в&nbsp;Ереване, неизвестно.</p></div>
+ <div class="p"><h3>Запасной ход: первой едет она</h3><p>Ей виза в&nbsp;Испанию не&nbsp;нужна. Она подаёт сама, он присоединяется как супруг. Тогда договор и&nbsp;доход нужны ей.</p></div>
+</div>
+<p class="src"><a href="https://armenia.blsspainvisa.com/faq.php" target="_blank" rel="noopener">Визовый центр BLS</a><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2013-10074" target="_blank" rel="noopener">Закон Испании 14/2013</a><a href="https://www.inclusion.gob.es/documents/d/unidadgrandesempresas/informacion-documentacion-pagina-web-titular-v2" target="_blank" rel="noopener">Инструкция UGE</a><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24189" target="_blank" rel="noopener">Минимальная зарплата Испании 2027</a></p>
+</section>
+
+<section class="s dark-slide" data-t="Календарь">
+<h2>Календарь 2027: от&nbsp;ИП до&nbsp;Испании</h2>
+<div class="gantt"><div class="gr hd"><b></b><span>фев</span><span>мар</span><span>апр</span><span>май</span><span>июн</span><span>июл</span><span>авг</span><span>сен</span><span>окт</span></div><div class="gr"><b>ИП, счёт, договор</b><span class="cell" style="--a:1;--b:2"></span><span class="cell" style="--a:2;--b:3"></span><span class="cell" style="--a:3;--b:4"></span><span class="cell" style="--a:4;--b:5"></span><span class="cell" style="--a:5;--b:6"></span><span class="cell" style="--a:6;--b:7"></span><span class="cell" style="--a:7;--b:8"></span><span class="cell" style="--a:8;--b:9"></span><span class="cell" style="--a:9;--b:10"></span><span class="fill " style="--a:1;--b:2"></span></div><div class="gr"><b>ВНЖ ему</b><span class="cell" style="--a:1;--b:2"></span><span class="cell" style="--a:2;--b:3"></span><span class="cell" style="--a:3;--b:4"></span><span class="cell" style="--a:4;--b:5"></span><span class="cell" style="--a:5;--b:6"></span><span class="cell" style="--a:6;--b:7"></span><span class="cell" style="--a:7;--b:8"></span><span class="cell" style="--a:8;--b:9"></span><span class="cell" style="--a:9;--b:10"></span><span class="fill " style="--a:2;--b:4"></span></div><div class="gr"><b>ВНЖ ей</b><span class="cell" style="--a:1;--b:2"></span><span class="cell" style="--a:2;--b:3"></span><span class="cell" style="--a:3;--b:4"></span><span class="cell" style="--a:4;--b:5"></span><span class="cell" style="--a:5;--b:6"></span><span class="cell" style="--a:6;--b:7"></span><span class="cell" style="--a:7;--b:8"></span><span class="cell" style="--a:8;--b:9"></span><span class="cell" style="--a:9;--b:10"></span><span class="fill " style="--a:4;--b:7">после его карты</span></div><div class="gr"><b>Права</b><span class="cell" style="--a:1;--b:2"></span><span class="cell" style="--a:2;--b:3"></span><span class="cell" style="--a:3;--b:4"></span><span class="cell" style="--a:4;--b:5"></span><span class="cell" style="--a:5;--b:6"></span><span class="cell" style="--a:6;--b:7"></span><span class="cell" style="--a:7;--b:8"></span><span class="cell" style="--a:8;--b:9"></span><span class="cell" style="--a:9;--b:10"></span><span class="fill " style="--a:4;--b:6"></span></div><div class="gr"><b>Оплаты от заказчика</b><span class="cell" style="--a:1;--b:2"></span><span class="cell" style="--a:2;--b:3"></span><span class="cell" style="--a:3;--b:4"></span><span class="cell" style="--a:4;--b:5"></span><span class="cell" style="--a:5;--b:6"></span><span class="cell" style="--a:6;--b:7"></span><span class="cell" style="--a:7;--b:8"></span><span class="cell" style="--a:8;--b:9"></span><span class="cell" style="--a:9;--b:10"></span><span class="fill " style="--a:2;--b:5">3 месяца подряд</span></div><div class="gr"><b>Можно без ВНЖ</b><span class="cell" style="--a:1;--b:2"></span><span class="cell" style="--a:2;--b:3"></span><span class="cell" style="--a:3;--b:4"></span><span class="cell" style="--a:4;--b:5"></span><span class="cell" style="--a:5;--b:6"></span><span class="cell" style="--a:6;--b:7"></span><span class="cell" style="--a:7;--b:8"></span><span class="cell" style="--a:8;--b:9"></span><span class="cell" style="--a:9;--b:10"></span><span class="fill w" style="--a:1;--b:7">180 дней — чуть меньше</span></div><div class="gr"><b>Срок для визового центра</b><span class="cell" style="--a:1;--b:2"></span><span class="cell" style="--a:2;--b:3"></span><span class="cell" style="--a:3;--b:4"></span><span class="cell" style="--a:4;--b:5"></span><span class="cell" style="--a:5;--b:6"></span><span class="cell" style="--a:6;--b:7"></span><span class="cell" style="--a:7;--b:8"></span><span class="cell" style="--a:8;--b:9"></span><span class="cell" style="--a:9;--b:10"></span><span class="fill w" style="--a:1;--b:7">больше 6 месяцев</span></div><div class="gr"><b>Виза</b><span class="cell" style="--a:1;--b:2"></span><span class="cell" style="--a:2;--b:3"></span><span class="cell" style="--a:3;--b:4"></span><span class="cell" style="--a:4;--b:5"></span><span class="cell" style="--a:5;--b:6"></span><span class="cell" style="--a:6;--b:7"></span><span class="cell" style="--a:7;--b:8"></span><span class="cell" style="--a:8;--b:9"></span><span class="cell" style="--a:9;--b:10"></span><span class="fill r" style="--a:7;--b:9"></span></div><div class="gr"><b>Подача в Испании</b><span class="cell" style="--a:1;--b:2"></span><span class="cell" style="--a:2;--b:3"></span><span class="cell" style="--a:3;--b:4"></span><span class="cell" style="--a:4;--b:5"></span><span class="cell" style="--a:5;--b:6"></span><span class="cell" style="--a:6;--b:7"></span><span class="cell" style="--a:7;--b:8"></span><span class="cell" style="--a:8;--b:9"></span><span class="cell" style="--a:9;--b:10"></span><span class="fill r" style="--a:8;--b:10"></span></div></div>
+<p class="lead">Это план, а&nbsp;не&nbsp;гарантия. Если 6 месяцев считают <b>с&nbsp;карты ВНЖ</b>, Испания сдвинется на&nbsp;зиму.</p>
+<p class="src"><a href="https://armenia.blsspainvisa.com/faq.php" target="_blank" rel="noopener">Визовый центр BLS</a><a href="https://www.arlis.am/hy/acts/232965" target="_blank" rel="noopener">Закон об иностранцах</a><a href="https://mcs-permits.am/ru/guest/services/6" target="_blank" rel="noopener">Портал ВНЖ: семья</a><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2013-10074" target="_blank" rel="noopener">Закон Испании 14/2013</a></p>
+</section>
+
+<section class="s" data-t="До билетов">
+<h2>До&nbsp;покупки билетов: четыре ответа</h2>
+<ul class="rows">
+ <li><b>Визовый центр</b><span>С&nbsp;какого дня считают 6 месяцев? Принимают&nbsp;ли визу кочевника?</span><em>письмо</em></li>
+ <li><b>Банк</b><span>Откроет&nbsp;ли счёт ИП? Примет&nbsp;ли деньги от&nbsp;продажи крипты?</span><em>письмо</em></li>
+ <li><b>Заказчик</b><span>Компании больше года? Подпишет договор с&nbsp;ИП и&nbsp;разрешит работать из&nbsp;Испании?</span><em>звонок</em></li>
+ <li><b>Авиакомпания</b><span>Пустят&nbsp;ли на&nbsp;пересадку с&nbsp;обоими паспортами?</span><em>чат</em></li>
+</ul>
+<div class="p"><h3>С&nbsp;собой</h3><p>Загранпаспорта, свидетельство о&nbsp;браке с&nbsp;апостилем, диплом с&nbsp;приложением, история доходов, пуховики.</p></div>
+<p class="sm">Не&nbsp;юридическая, не&nbsp;налоговая и&nbsp;не&nbsp;медицинская консультация. Правила проверены 19&nbsp;декабря 2026, в&nbsp;2027 сверить заново.</p>
+</section>
+<!--/S-->
+
+</main>
+<nav aria-label="Слайды">
+  <button type="button" id="prev" aria-label="Предыдущий слайд">←</button>
+  <button type="button" id="next" aria-label="Следующий слайд">→</button>
+  <select id="jump" aria-label="Перейти к слайду"></select>
+  <span class="pos" id="pos"></span>
+</nav>
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var S=[].slice.call(document.querySelectorAll('.s')),cur=0,$=function(i){return document.getElementById(i)};
+  S.forEach(function(s,i){var o=document.createElement('option');o.value=i;o.textContent=s.dataset.t;$('jump').appendChild(o)});
+  function show(i,keep){
+    cur=Math.max(0,Math.min(S.length-1,i));
+    S.forEach(function(s,k){s.hidden=k!==cur});
+    document.body.classList.toggle('dark',S[cur].classList.contains('dark-slide'));
+    document.body.classList.toggle('at-cover',cur===0);
+    $('pos').textContent=(cur+1)+' из '+S.length;$('jump').value=cur;
+    $('prev').disabled=cur===0;$('next').disabled=cur===S.length-1;
+    if(!keep){history.replaceState(null,'','#'+(cur+1));scrollTo(0,0)}
+  }
+  $('prev').onclick=function(){show(cur-1)};$('next').onclick=function(){show(cur+1)};
+  $('jump').onchange=function(){show(+this.value)};
+  addEventListener('hashchange',function(){show((parseInt(location.hash.slice(1),10)||1)-1)});
+  addEventListener('keydown',function(e){
+    if(e.target.tagName==='SELECT')return;
+    if(e.key==='ArrowRight'||e.key==='PageDown'){show(cur+1);e.preventDefault()}
+    if(e.key==='ArrowLeft'||e.key==='PageUp'){show(cur-1);e.preventDefault()}
+  });
+  var x=0,y=0;
+  addEventListener('touchstart',function(e){x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
+  addEventListener('touchend',function(e){
+    var dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;
+    if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy))show(cur+(dx<0?1:-1));
+  },{passive:true});
+  show((parseInt(location.hash.slice(1),10)||1)-1,true);
+})();
+</script>
+</body>
+</html>
