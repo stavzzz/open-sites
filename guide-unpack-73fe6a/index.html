@@ -91,41 +91,74 @@ footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;color:v
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#tip{transition:none}}
 
-html{scroll-padding-top:112px}
-.container{max-width:960px}
-.hero-sub,section p{max-width:76ch}
+html{scroll-padding-top:168px}
+.container{max-width:910px}
+.hero-sub{max-width:74ch}
 [data-path=staff] .owner,[data-path=owner] .staff{display:none}
-.topnav .meter{gap:16px;font-size:14px;font-weight:700;color:var(--tone);padding-top:0}
-progress{appearance:none;border:0;height:8px;border-radius:8px;flex:1;min-width:30px;overflow:hidden}
-progress::-webkit-progress-bar{background:var(--bg2)}
-progress::-webkit-progress-value{background:var(--accent)}
+.meter,.card{background:white;border-radius:18px;border:1px solid #dce5df}
+.meter{position:sticky;top:10px;z-index:5;margin:12px 0 0;padding:18px 24px 10px;box-shadow:0 5px 24px #193f2610}
+.score,.actions,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+em,output,#status,.stage>span,.tabs small{font:700 14px/1.35 ui-monospace,Menlo,monospace;color:var(--tone);font-variant-numeric:tabular-nums}
+em{display:block;text-transform:uppercase;letter-spacing:.07em}
+.score em{color:var(--gray)}
+#status{font-size:19px}
+progress{display:block;appearance:none;border:0;height:9px;border-radius:8px;width:100%;overflow:hidden;margin:12px 0}
+progress::-webkit-progress-bar{background:#e5ede7}
+progress::-webkit-progress-value{background:linear-gradient(90deg,#12864a,#38ce78);transition:width .35s ease}
 progress::-moz-progress-bar{background:var(--accent)}
-#next{border:none;background:none;font-weight:600;padding:5px}
-article,details,aside,#done{border:1px solid var(--line);background:white;padding:24px;border-radius:18px;margin:20px 0}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.tabs a{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:8px 12px;font-size:14px;font-weight:600;color:var(--gray);border-radius:10px;text-decoration:none}
+.tabs small{margin:0;color:inherit;font-size:13px}
+.tabs a[aria-current],.tabs a:hover{background:var(--wash);color:var(--tone)}
+.tabs a.complete small:before{content:'✓ ';color:var(--tone)}
+section{padding:36px 0 0}
+.stage{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.stage>span{padding:12px;border-radius:13px;background:var(--wash);font-size:22px}
+.stage output{margin-left:auto;white-space:nowrap}
+h2{font:750 25px/1.25 Inter,Arial,sans-serif;letter-spacing:-.03em;text-transform:none;margin:4px 0 0}
+.card{overflow:hidden}
+.step+.step{border-top:1px solid var(--line)}
+label{display:flex;gap:16px;padding:22px 24px 8px;cursor:pointer}
+label em{font-size:13px;margin-bottom:5px}
+label strong{display:block;font-size:19px;line-height:1.35}
+input{appearance:none;width:24px;height:24px;border-radius:7px;border:2px solid #8b9f91;background:white;flex:none;cursor:pointer;display:grid;place-items:center}
+input:checked{background:var(--tone);border-color:var(--tone)}
+input:checked:after{content:'';width:6px;height:12px;border:solid white;border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}
+.step:has(:checked){background:#f3fbf5}
+label:has(:checked) strong,.chat b,article h3{color:var(--tone)}
+.explain{padding:0 26px 24px 64px}
+.explain>p{color:#4d564f}
+article,aside,#done{border:1px solid var(--line);background:#fafbfa;padding:20px;border-radius:14px;margin:18px 0}
+article:last-child{margin-bottom:0}
 aside,#done{background:var(--wash);border:0}
-h3,.bar{font-size:19px;font-weight:700;margin-bottom:14px}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h3,.bar{font-size:18px;font-weight:700;margin-bottom:14px}
+.bar{flex-wrap:wrap}
 .btn{border:none;font-size:15px}
 pre{font:inherit;white-space:pre-wrap;max-height:325px;overflow:auto;padding-right:12px;scrollbar-color:var(--accent) var(--bg2)}
-label{display:flex;align-items:center;gap:14px;font-weight:600;cursor:pointer;margin-top:24px}
-input{width:24px;height:24px;flex:none;accent-color:var(--tone);cursor:pointer}
-label:has(:checked),summary,.chat b,article h3{color:var(--tone)}
-.chat p{background:var(--bg2);border-radius:16px 16px 16px 0;padding:14px 20px;max-width:78%;margin-bottom:10px}
+.chat p{background:var(--bg2);border-radius:16px 16px 16px 0;padding:14px 20px;max-width:82%;margin-bottom:10px}
 .chat p:nth-child(even){background:var(--wash);margin-left:auto;border-radius:16px 16px 0 16px}
 .chat b{display:block;font-size:13px;margin-bottom:3px}
-summary{cursor:pointer;font-weight:700}
-details p{margin-top:12px}
-textarea{width:100%;display:block;margin:14px 0;padding:12px;font:inherit;border:1px solid #979797;border-radius:10px}
-button:disabled{opacity:.5;cursor:default}
-#done{font-weight:700;color:var(--tone)}
-@media(max-width:600px){.switch button{font-size:14px;padding:10px 4px;white-space:nowrap}
-.switch button:first-child{flex:.8}.topnav .meter{font-size:13px;gap:10px}
-.chat p{max-width:93%}article,details,aside{padding:16px}.bar button{width:100%}pre{font-size:15px}}
+.actions{margin:24px 0 40px;font-size:14px}
+#reset{border:none;background:none;color:var(--gray);text-decoration:underline;text-underline-offset:3px}
+#done{color:var(--tone);text-align:center}
+#done b{display:block;font-size:24px}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:50;pointer-events:none}
+@media(max-width:760px){
+.tabs a{flex-direction:column;padding:6px 2px}
+.meter{padding:12px 10px 6px;top:4px}
+.score{padding:0 5px}.score em,#status{font-size:13px}
+.tabs a,.tabs small{font-size:12px}
+progress{margin:9px 0 6px;height:7px}
+.stage{gap:10px}.stage>span{font-size:17px;padding:10px}
+h2{font-size:20px}.stage em,output{font-size:12px}
+label{padding:18px 16px 10px;gap:12px}label strong{font-size:17px}
+.explain{padding:0 16px 18px;font-size:15px}
+.switch button{font-size:14px;padding:10px 4px;white-space:nowrap}
+.switch button:first-child{flex:.8}
+.chat p{max-width:93%}article,aside{padding:14px}.bar button{width:100%}}
+@media(prefers-reduced-motion:reduce){progress::-webkit-progress-value{transition:none}}
 </style></head><body id="top" data-path="staff">
 
-<nav class="topnav" aria-label="Разделы"><div class="container">
-<a href="#top">ИИ для&nbsp;команды</a><a href="#start">Промпт</a><a href="#talk">Диалог</a><a href="#review">Проверка</a><a href="#save">Файл</a>
-</div><div class="container meter"><span id="status" aria-live="polite"></span><progress max="4" value="0" aria-label="Прогресс"></progress><button id="next">К&nbsp;шагу 1 ↓</button></div></nav>
 <header class="hero"><div class="container">
 <div class="badge">День 01 · Семинар 1.2</div>
 <h1>Распаковка <span>личности<br>и&nbsp;работы</span></h1>
@@ -133,11 +166,15 @@ button:disabled{opacity:.5;cursor:default}
 <div class="switch" role="group" aria-label="Ваша роль"><button data-role="staff" aria-pressed="true">Сотрудник</button><button data-role="owner" aria-pressed="false">Владелец бизнеса</button></div>
 <div class="hint"><div class="staff">Выберите задачу, которую часто делаете сами. Например, сверку двух отчётов.</div><div class="owner">Вспомните заказ, в&nbsp;который вам пришлось вмешаться. Где возникла задержка?</div></div>
 </div></header>
-<main>
-<section class="alt" id="start"><div class="container">
-<h2>I. Начните интервью</h2>
-<p>Скопируйте промпт для&nbsp;своей роли. Откройте <a href="https://chatgpt.com/" target="_blank" rel="noopener">новый чат в&nbsp;ChatGPT ↗</a>, вставьте текст и&nbsp;отправьте его.</p>
-<article><div class="bar"><div class="staff">Распаковка сотрудника</div><div class="owner">Распаковка бизнеса</div><button id="copy" class="btn" aria-live="polite">Скопировать промпт</button></div>
+<main class="container">
+<nav class="meter" aria-label="Прогресс по этапам">
+<div class="score"><em>Прогресс по&nbsp;распаковке</em><b id="status" aria-live="polite"></b></div>
+<progress max="9" value="0" aria-label="Выполнено шагов"></progress>
+<div class="tabs"><a href="#start"><span>Старт</span><small>0 / 3</small></a><a href="#talk"><span>Диалог</span><small>0 / 2</small></a><a href="#review"><span>Проверка</span><small>0 / 2</small></a><a href="#save"><span>Файл</span><small>0 / 2</small></a></div></nav><section id="start">
+<div class="stage"><span>01</span><div><em>Этап 1 · 3 шага</em><h2>Начните интервью</h2></div><output></output></div>
+<div class="card"><div class="step">
+<label><input type="checkbox"><span><em>Шаг 1</em><strong>Скопируйте промпт для&nbsp;своей роли</strong></span></label>
+<div class="explain"><p>Проверьте роль вверху страницы. От&nbsp;неё зависят вопросы и&nbsp;примеры диалога.</p><article><div class="bar"><div class="staff">Распаковка сотрудника</div><div class="owner">Распаковка бизнеса</div><button id="copy" class="btn" aria-live="polite">Скопировать промпт</button></div>
 <div class="staff"><pre tabindex="0">Здравствуй. Я сотрудник компании и&nbsp;хочу понять, где ИИ поможет мне в&nbsp;ежедневной работе. Проведи со&nbsp;мной интервью и&nbsp;составь мой рабочий профиль, чтобы ChatGPT учитывал мои задачи и&nbsp;стиль работы.
 
 Выступи в&nbsp;роли аналитика рабочих процессов. Сначала коротко объясни, как ты понял задачу, предложи план интервью и&nbsp;задай первый вопрос.
@@ -150,7 +187,7 @@ button:disabled{opacity:.5;cursor:default}
 
 В&nbsp;конце покажи черновик от&nbsp;первого лица. Отдели мои ответы от&nbsp;своих предположений. Предложи одно применение ИИ для&nbsp;разобранной задачи и&nbsp;способ проверить пользу. Спроси, что&nbsp;исправить, и&nbsp;дождись моего подтверждения.
 
-После подтверждения подготовь файл profile.md для&nbsp;скачивания. Включи в&nbsp;него только согласованные выводы и&nbsp;один пример. Если файл создать не&nbsp;получится, выведи текст в&nbsp;одном блоке Markdown. Не&nbsp;придумывай факты и&nbsp;цифры.</pre></div><div class="owner"><pre tabindex="0">Здравствуй. Я хочу заняться внедрением ИИ в&nbsp;работу нашей компании. Помоги мне понять, как устроен наш бизнес, где мы теряем время и&nbsp;с&nbsp;какого процесса стоит начать.
+После подтверждения подготовь файл profile.md для&nbsp;скачивания. Включи в&nbsp;него только согласованные выводы и&nbsp;один пример. Не&nbsp;придумывай факты и&nbsp;цифры.</pre></div><div class="owner"><pre tabindex="0">Здравствуй. Я хочу заняться внедрением ИИ в&nbsp;работу нашей компании. Помоги мне понять, как устроен наш бизнес, где мы теряем время и&nbsp;с&nbsp;какого процесса стоит начать.
 
 Выступи в&nbsp;роли бизнес-аналитика и&nbsp;аудитора с&nbsp;опытом внедрения ИИ. Сначала объясни, как ты понял задачу, предложи пошаговый план интервью и&nbsp;задай первый вопрос.
 
@@ -162,35 +199,36 @@ button:disabled{opacity:.5;cursor:default}
 
 В&nbsp;конце покажи черновик от&nbsp;первого лица. Отдели мои ответы от&nbsp;своих предположений. Предложи одно применение ИИ для&nbsp;разобранной задачи и&nbsp;способ проверить пользу. Спроси, что&nbsp;исправить, и&nbsp;дождись моего подтверждения.
 
-После подтверждения подготовь файл profile.md для&nbsp;скачивания. Включи в&nbsp;него только согласованные выводы и&nbsp;один пример. Если файл создать не&nbsp;получится, выведи текст в&nbsp;одном блоке Markdown. Не&nbsp;придумывай факты и&nbsp;цифры.</pre></div></article>
-<label><input type="checkbox">ChatGPT предложил план и&nbsp;задал первый вопрос</label>
-</div></section>
-<section id="talk"><div class="container">
-<h2>II. Разберите один случай</h2>
-<p>Отвечайте так, как объяснили бы работу новому коллеге. Если вопрос слишком общий, напишите «Давай на&nbsp;примере последней задачи. Задай один уточняющий вопрос».</p>
-<aside><b>Удобнее голосом?</b> Поставьте курсор в&nbsp;поле ответа. Включите диктовку в&nbsp;<a href="https://aquavoice.com/" target="_blank" rel="noopener">Aqua Voice ↗</a> или&nbsp;в&nbsp;бесплатном приложении <a href="https://handy.computer/" target="_blank" rel="noopener">Handy ↗</a>. Продиктуйте ответ и&nbsp;сверьте текст перед отправкой. Можно просто печатать.</aside>
-<h3>Пример диалога</h3><div class="chat"><div class="staff"><p><b>ChatGPT</b>Какой результат от&nbsp;вас ждут каждую неделю?</p><p><b>Вы</b>В&nbsp;понедельник я отправляю руководителю отчёт по&nbsp;продажам.</p><p><b>ChatGPT</b>Вспомните прошлый понедельник. На&nbsp;что&nbsp;ушло больше всего времени?</p><p><b>Вы</b>Сверял выгрузки из&nbsp;магазина и&nbsp;1С. Один артикул попал в&nbsp;две строки. Пришлось разбираться, где возврат.</p><p><b>ChatGPT</b>Что&nbsp;вы хотели бы увидеть до&nbsp;того, как начнёте проверку?</p><p><b>Вы</b>Короткую таблицу расхождений с&nbsp;номерами строк. Возвраты проверю сам.</p></div><div class="owner"><p><b>ChatGPT</b>Какая проблема с&nbsp;заказами чаще всего доходит до&nbsp;вас лично?</p><p><b>Вы</b>Клиенту обещали доставку в&nbsp;пятницу, а&nbsp;заказ уехал в&nbsp;понедельник.</p><p><b>ChatGPT</b>В&nbsp;какой момент команда могла заметить задержку?</p><p><b>Вы</b>В&nbsp;четверг склад ещё не&nbsp;подтвердил сборку. Менеджер увидел это только в&nbsp;пятницу.</p><p><b>ChatGPT</b>Кто может принять решение, если заметит это на&nbsp;день раньше?</p><p><b>Вы</b>Менеджер уточнит статус на&nbsp;складе. Если нужно менять дату, он согласует её со&nbsp;мной.</p></div></div>
-<label><input type="checkbox">Я описал задачу, ход работы и&nbsp;место, где нужна помощь</label>
-</div></section>
-<section class="alt" id="review"><div class="container">
-<h2>III. Проверьте выводы</h2>
-<p>Прочитайте черновик. Проверьте, кто принимает решение, что&nbsp;делает ИИ и&nbsp;как вы поймёте, что&nbsp;он помог.</p>
-<article><h3>Фрагмент готовой распаковки</h3>
+После подтверждения подготовь файл profile.md для&nbsp;скачивания. Включи в&nbsp;него только согласованные выводы и&nbsp;один пример. Не&nbsp;придумывай факты и&nbsp;цифры.</pre></div></article></div></div><div class="step">
+<label><input type="checkbox"><span><em>Шаг 2</em><strong>Отправьте промпт в&nbsp;ChatGPT</strong></span></label>
+<div class="explain"><p>Откройте <a href="https://chatgpt.com/" target="_blank" rel="noopener">новый чат в&nbsp;ChatGPT ↗</a>, вставьте скопированный текст и&nbsp;отправьте его.</p></div></div><div class="step">
+<label><input type="checkbox"><span><em>Шаг 3</em><strong>Сверьте план интервью</strong></span></label>
+<div class="explain"><p>ChatGPT предложит план и&nbsp;задаст первый вопрос. Если он перепутал вашу роль, уточните её до&nbsp;начала разговора.</p></div></div></div></section><section id="talk">
+<div class="stage"><span>02</span><div><em>Этап 2 · 2 шага</em><h2>Разберите один случай</h2></div><output></output></div>
+<div class="card"><div class="step">
+<label><input type="checkbox"><span><em>Шаг 4</em><strong>Расскажите о&nbsp;своей работе</strong></span></label>
+<div class="explain"><p>Отвечайте так, как объяснили бы работу новому коллеге. Расскажите, за&nbsp;что&nbsp;отвечаете и&nbsp;кто ждёт от&nbsp;вас результат.</p><aside><b>Удобнее голосом?</b> Поставьте курсор в&nbsp;поле ответа. Включите диктовку в&nbsp;<a href="https://aquavoice.com/" target="_blank" rel="noopener">Aqua Voice ↗</a> или&nbsp;в&nbsp;бесплатном приложении <a href="https://handy.computer/" target="_blank" rel="noopener">Handy ↗</a>. Продиктуйте ответ и&nbsp;сверьте текст перед отправкой. Можно просто печатать.</aside>
+<h3>Пример диалога</h3><div class="chat"><div class="staff"><p><b>ChatGPT</b>Какой результат от&nbsp;вас ждут каждую неделю?</p><p><b>Вы</b>В&nbsp;понедельник я отправляю руководителю отчёт по&nbsp;продажам.</p><p><b>ChatGPT</b>Вспомните прошлый понедельник. На&nbsp;что&nbsp;ушло больше всего времени?</p><p><b>Вы</b>Сверял выгрузки из&nbsp;магазина и&nbsp;1С. Один артикул попал в&nbsp;две строки. Пришлось разбираться, где возврат.</p><p><b>ChatGPT</b>Что&nbsp;вы хотели бы увидеть до&nbsp;того, как начнёте проверку?</p><p><b>Вы</b>Короткую таблицу расхождений с&nbsp;номерами строк. Возвраты проверю сам.</p></div><div class="owner"><p><b>ChatGPT</b>Какая проблема с&nbsp;заказами чаще всего доходит до&nbsp;вас лично?</p><p><b>Вы</b>Клиенту обещали доставку в&nbsp;пятницу, а&nbsp;заказ уехал в&nbsp;понедельник.</p><p><b>ChatGPT</b>В&nbsp;какой момент команда могла заметить задержку?</p><p><b>Вы</b>В&nbsp;четверг склад ещё не&nbsp;подтвердил сборку. Менеджер увидел это только в&nbsp;пятницу.</p><p><b>ChatGPT</b>Кто может принять решение, если заметит это на&nbsp;день раньше?</p><p><b>Вы</b>Менеджер уточнит статус на&nbsp;складе. Если нужно менять дату, он согласует её со&nbsp;мной.</p></div></div></div></div><div class="step">
+<label><input type="checkbox"><span><em>Шаг 5</em><strong>Разберите недавнюю задачу по&nbsp;шагам</strong></span></label>
+<div class="explain"><p>С&nbsp;чего вы начали? Где пришлось ждать или&nbsp;переделывать? Объясните, что&nbsp;можно поручить ИИ и&nbsp;какое решение вы примете сами.</p></div></div></div></section><section id="review">
+<div class="stage"><span>03</span><div><em>Этап 3 · 2 шага</em><h2>Проверьте выводы</h2></div><output></output></div>
+<div class="card"><div class="step">
+<label><input type="checkbox"><span><em>Шаг 6</em><strong>Прочитайте черновик распаковки</strong></span></label>
+<div class="explain"><p>Сверьте его со&nbsp;своими ответами. Проверьте, кто принимает решение, что&nbsp;делает ИИ и&nbsp;как вы поймёте, что&nbsp;он помог.</p><article><h3>Фрагмент готовой распаковки</h3>
 <div class="staff">Я готовлю еженедельный отчёт по&nbsp;продажам. Мне нужна таблица расхождений по&nbsp;артикулам с&nbsp;номерами строк из&nbsp;обеих выгрузок. Возвраты проверяю сам. На&nbsp;следующей сверке сравню время работы и&nbsp;число пропущенных расхождений с&nbsp;ручной проверкой.</div><div class="owner">Я согласую переносы доставки. Хочу за&nbsp;день до&nbsp;отгрузки видеть заказы без подтверждения склада. ИИ составит список по&nbsp;выгрузке, менеджер уточнит статус, а&nbsp;решение по&nbsp;дате приму я. Через неделю проверю, сколько задержек мы заметили заранее.</div>
 </article>
-<b>Если ChatGPT ошибся, поправьте его.</b> <div class="staff">«Я не&nbsp;удаляю дубли. Мне нужны обе строки, чтобы сверить возврат. Исправь профиль и&nbsp;покажи его ещё раз».</div><div class="owner">«Отсутствие подтверждения ещё не&nbsp;означает задержку. Отметь такие заказы для&nbsp;проверки и&nbsp;не&nbsp;меняй обещанную дату».</div>
-<label><input type="checkbox">Я исправил неточности и&nbsp;подтвердил итоговый текст в&nbsp;чате</label>
-</div></section>
-<section id="save"><div class="container">
-<h2>IV. Сохраните распаковку</h2>
-<p>Скачайте <b>profile.md</b> из&nbsp;ответа ChatGPT. Откройте файл и&nbsp;убедитесь, что&nbsp;внутри ваш итоговый текст.</p>
-<details><summary>Если ChatGPT прислал только текст</summary><p>Скопируйте итоговый текст из&nbsp;блока Markdown. Вставьте его в&nbsp;поле ниже и&nbsp;скачайте файл. Текст остаётся в&nbsp;этом окне.</p>
-<textarea aria-label="Текст распаковки" rows="6" placeholder="Вставьте сюда готовую распаковку"></textarea>
-<button id="download" class="btn" disabled>Скачать profile.md</button></details>
-<p>Загрузите файл на&nbsp;учебную платформу в&nbsp;домашнее задание семинара 1.2.</p>
-<label><input type="checkbox">Файл с&nbsp;распаковкой загружен на&nbsp;платформу</label>
-<div id="done" hidden>Готово! Все четыре шага пройдены.</div>
-</div></section></main>
+<b>Если ChatGPT ошибся, поправьте его.</b> <div class="staff">«Я не&nbsp;удаляю дубли. Мне нужны обе строки, чтобы сверить возврат. Исправь профиль и&nbsp;покажи его ещё раз».</div><div class="owner">«Отсутствие подтверждения ещё не&nbsp;означает задержку. Отметь такие заказы для&nbsp;проверки и&nbsp;не&nbsp;меняй обещанную дату».</div></div></div><div class="step">
+<label><input type="checkbox"><span><em>Шаг 7</em><strong>Подтвердите итоговый текст</strong></span></label>
+<div class="explain"><p>Когда всё верно, напишите в&nbsp;том же чате «Подтверждаю. Подготовь итоговую распаковку в&nbsp;файле profile.md для&nbsp;скачивания».</p></div></div></div></section><section id="save">
+<div class="stage"><span>04</span><div><em>Этап 4 · 2 шага</em><h2>Сдайте распаковку</h2></div><output></output></div>
+<div class="card"><div class="step">
+<label><input type="checkbox"><span><em>Шаг 8</em><strong>Скачайте файл profile.md</strong></span></label>
+<div class="explain"><p>Откройте файл из&nbsp;ответа ChatGPT и&nbsp;убедитесь, что&nbsp;внутри согласованный текст.</p></div></div><div class="step">
+<label><input type="checkbox"><span><em>Шаг 9</em><strong>Загрузите файл на&nbsp;платформу</strong></span></label>
+<div class="explain"><p>Прикрепите profile.md к&nbsp;домашнему заданию семинара 1.2 и&nbsp;отправьте его на&nbsp;проверку.</p></div></div></div></section>
+<div id="done" hidden><b>Распаковка готова!</b> Все шаги пройдены. Вы отправили рабочий профиль на&nbsp;проверку.</div>
+<div class="actions"><button id="reset">Сбросить прогресс</button><a href="#top">В&nbsp;начало ↑</a></div>
+</main>
 <footer>ИИ-ВИЗАЦИЯ · День 01 · База ChatGPT · 7.1</footer>
 <script>
 const one=s=>document.querySelector(s)
@@ -198,46 +236,62 @@ const boxes=[...document.querySelectorAll('input')]
 const sections=[...document.querySelectorAll('section')]
 const roles=[...document.querySelectorAll('[data-role]')]
 const key='unpack71.'
+const links=[...document.querySelectorAll('.tabs a')]
+
 function show(){
  const n=boxes.filter(b=>b.checked).length
  one('progress').value=n
- one('#status').textContent='Прогресс '+n+' из 4'
- const next=boxes.findIndex(b=>!b.checked)
- one('#next').textContent=next<0?'В начало ↑':'К шагу '+(next+1)+' ↓'
- one('#done').hidden=next>=0
+ one('#status').textContent=n+' / '+boxes.length
+ one('#done').hidden=n!==boxes.length
+ sections.forEach((s,i)=>{
+  const total=s.querySelectorAll('input').length
+  const count=s.querySelectorAll('input:checked').length
+  links[i].querySelector('small').textContent=s.querySelector('output').textContent=count+' / '+total
+  links[i].classList.toggle('complete',count===total)
+ })
 }
+
 function select(role){
  document.body.dataset.path=role
  roles.forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role))
  let state=''
  try{localStorage.setItem(key+'role',role);state=localStorage.getItem(key+role)||''}catch{}
- boxes.forEach((b,i)=>b.checked=state[i]==='1')
+ // The first version stored a single bit per stage.
+ if(state.length===sections.length){
+  sections.forEach((s,i)=>s.querySelectorAll('input').forEach(b=>b.checked=state[i]==='1'))
+ }else boxes.forEach((b,i)=>b.checked=state[i]==='1')
  one('#copy').textContent='Скопировать промпт'
- one('textarea').value=''
- one('#download').disabled=true
  show()
 }
 let initial='staff'
 try{initial=localStorage.getItem(key+'role')||initial}catch{}
 select(initial)
 roles.forEach(b=>b.onclick=()=>{if(b.dataset.role!==document.body.dataset.path)select(b.dataset.role)})
-boxes.forEach(b=>b.onchange=()=>{
+
+function update(){
  try{localStorage.setItem(key+document.body.dataset.path,boxes.map(x=>+x.checked).join(''))}catch{}
  show()
- if(!one('#done').hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  for(let i=0;i<36;i++){
-   const dot=document.createElement('i')
-   dot.style.cssText='position:fixed;pointer-events:none;z-index:30;top:0;left:'+Math.random()*100+'%;width:8px;height:13px;background:'+['#21aa4d','#82e8a3','#16763a','#ffd55c'][i%4]
-   document.body.append(dot)
-   dot.animate([{transform:'translateY(-20px)'},{transform:'translate(60px,100vh) rotate(520deg)'}],{duration:1200+Math.random()*900,fill:'both'}).onfinish=()=>dot.remove()
-  }
+ if(!one('#done').hidden){
+  one('#done').scrollIntoView({block:'center'})
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)celebrate()
  }
-})
-one('#next').onclick=()=>{const i=boxes.findIndex(b=>!b.checked);(sections[i]||one('#top')).scrollIntoView()}
+}
+boxes.forEach(b=>b.onchange=update)
+one('#reset').onclick=()=>{
+ if(!confirm('Снять все отметки для выбранной роли?'))return
+ boxes.forEach(b=>b.checked=false)
+ update()
+ one('#top').scrollIntoView()
+}
 function highlight(){
- const active=sections.filter(s=>s.getBoundingClientRect().top<150).pop()
- const bottom=innerHeight+scrollY>=document.body.scrollHeight-2
- document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+(bottom?'save':active?.id)))
+ const edge=one('.meter').getBoundingClientRect().bottom+80
+ const active=sections.filter(s=>s.getBoundingClientRect().top<edge).pop()||sections[0]
+ const bottom=innerHeight+scrollY>=document.body.scrollHeight-2 ||
+  (sections.at(-1).getBoundingClientRect().top<innerHeight/2 && !one('#done').hidden)
+ links.forEach((a,i)=>{
+  if(sections[i]===(bottom?sections.at(-1):active))a.setAttribute('aria-current','step')
+  else a.removeAttribute('aria-current')
+ })
 }
 addEventListener('scroll',highlight)
 highlight()
@@ -246,12 +300,76 @@ one('#copy').onclick=async()=>{
  try{await navigator.clipboard.writeText(pre.textContent);one('#copy').textContent='Скопировано ✓'}
  catch{getSelection().selectAllChildren(pre);one('#copy').textContent='Скопируйте выделенный текст'}
 }
-one('textarea').oninput=e=>one('#download').disabled=!e.target.value.trim()
-one('#download').onclick=()=>{
- const a=document.createElement('a')
- a.href=URL.createObjectURL(new Blob([one('textarea').value],{type:'text/markdown;charset=utf-8'}))
- a.download='profile.md'
- a.click()
- setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+
+function celebrate(){
+ if(one('canvas'))return
+ const canvas=document.createElement('canvas')
+ canvas.setAttribute('aria-hidden','true')
+ document.body.append(canvas)
+ const ctx=canvas.getContext('2d')
+ const w=canvas.width=innerWidth,h=canvas.height=innerHeight
+ const palette=['#ff387e','#ffb000','#783fff','#03bd68','#009ffa','#f95e24','#00cabb','#fa46da']
+ const particles=[]
+ const start=performance.now()
+ const waves=[
+  [0,.5,.34,135],[170,.13,.32,90],[170,.87,.32,90],
+  [470,.26,.55,80],[470,.74,.55,80],[710,.5,.18,100],
+  [1050,.04,.68,90],[1050,.96,.68,90],[1400,.5,.38,130],
+  [1920,.2,.22,95],[1920,.8,.22,95],[2200,.5,.12,105],
+  [2800,.1,.48,100],[2800,.9,.48,100],[2990,.5,.3,180]]
+ const scale=Math.min(1,w/700)
+ function burst([,x,y,count]){
+  for(let i=0;i<count;i++){
+   const angle=Math.random()*2*Math.PI
+   const speed=180+Math.random()*870
+   particles.push({x:w*x,y:h*y,vx:Math.cos(angle)*speed*scale,vy:Math.sin(angle)*speed-260,
+    a:angle,spin:(Math.random()-.5)*16,size:7+Math.random()*11,
+    color:palette[i%palette.length],life:2+Math.random()*2,shape:i%6})
+  }
+ }
+ let last=start
+ function frame(now){
+  const dt=Math.min(.05,(now-last)/1000)
+  last=now
+  while(waves.length&&waves[0][0]<=now-start)burst(waves.shift())
+  ctx.clearRect(0,0,w,h)
+  if(one('#done').hidden){canvas.remove();return}
+  const drag=Math.exp(-1.62*dt)
+  for(let i=particles.length-1;i>=0;i--){
+   const p=particles[i]
+   p.life-=dt
+   if(p.life<=0||p.y>h+30){particles.splice(i,1);continue}
+   p.vx*=drag
+   p.vy=p.vy*drag+720*dt
+   p.x+=p.vx*dt
+   p.y+=p.vy*dt
+   p.a+=p.spin*dt
+   const r=p.size*(.65+.35*scale)
+   ctx.save()
+   ctx.translate(p.x,p.y)
+   ctx.rotate(p.a)
+   ctx.globalAlpha=Math.min(1,p.life*2)
+   ctx.fillStyle=p.color
+   if(p.shape===0){
+    ctx.beginPath()
+    for(let j=0;j<8;j++){
+     const len=j%2?r*.22:r*.84
+     ctx.lineTo(Math.cos(j*Math.PI/4)*len,Math.sin(j*Math.PI/4)*len)
+    }
+    ctx.fill()
+   }else if(p.shape===1){
+    ctx.beginPath()
+    ctx.arc(0,0,r*.34,0,Math.PI*2)
+    ctx.fill()
+   }else{
+    const side=r*(.12+.42*Math.abs(Math.cos(p.a)))
+    ctx.fillRect(-r/2,-side/2,r,side)
+   }
+   ctx.restore()
+  }
+  if(waves.length||particles.length)requestAnimationFrame(frame)
+  else canvas.remove()
+ }
+ requestAnimationFrame(frame)
 }
 </script></body></html>
