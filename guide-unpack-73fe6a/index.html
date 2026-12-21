@@ -2,6 +2,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>7.1. Распаковка личности и работы в ChatGPT</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2321AA4D'/%3E%3Cpath d='M15 33L27 45L50 20' fill='none' stroke='white' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#303030;--gray:#606460;--line:#e3e3e3;--bg2:#f2f2f2;--accent:#21aa4d;--tone:#16763a;--wash:#ebf8ef;--light:#82e8a3;
@@ -91,7 +92,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;color:v
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#tip{transition:none}}
 
-html{scroll-padding-top:168px}
+html{scroll-padding-top:178px}
 .container{max-width:910px}
 .hero-sub{max-width:74ch}
 [data-path=staff] .owner,[data-path=owner] .staff{display:none}
@@ -100,17 +101,33 @@ html{scroll-padding-top:168px}
 .score,.actions,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
 em,output,#status,.stage>span,.tabs small{font:700 14px/1.35 ui-monospace,Menlo,monospace;color:var(--tone);font-variant-numeric:tabular-nums}
 em{display:block;text-transform:uppercase;letter-spacing:.07em}
-.score em{color:var(--gray)}
+.score em{color:var(--gray);margin-right:auto}
 #status{font-size:19px}
-progress{display:block;appearance:none;border:0;height:9px;border-radius:8px;width:100%;overflow:hidden;margin:12px 0}
-progress::-webkit-progress-bar{background:#e5ede7}
-progress::-webkit-progress-value{background:linear-gradient(90deg,#12864a,#38ce78);transition:width .35s ease}
-progress::-moz-progress-bar{background:var(--accent)}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.tabs a{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:8px 12px;font-size:14px;font-weight:600;color:var(--gray);border-radius:10px;text-decoration:none}
+progress{position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0 6px}
+.tabs a{display:flex;position:relative;align-items:center;justify-content:space-between;gap:4px;padding:9px 12px 17px;font-size:14px;font-weight:600;color:var(--gray);border-radius:10px;text-decoration:none}
+.tabs i{position:absolute;bottom:0;left:0;width:100%;height:7px;border-radius:8px;background:#dfe9e2}
+.tabs i:after{content:'';display:block;width:var(--amount);height:100%;border-radius:inherit;background:var(--accent);transition:width .3s}
+.tabs a[aria-current] i{outline:2px solid var(--tone);outline-offset:1px}
 .tabs small{margin:0;color:inherit;font-size:13px}
-.tabs a[aria-current],.tabs a:hover{background:var(--wash);color:var(--tone)}
+.tabs a[aria-current],.tabs a[aria-expanded=true],.tabs a:hover{background:var(--wash);color:var(--tone)}
 .tabs a.complete small:before{content:'✓ ';color:var(--tone)}
+#stage-info{padding-top:6px;font-size:13px;color:var(--tone);font-weight:600}
+.part-pop,dialog{padding:18px;border-radius:16px;border:1px solid #92c8a4;background:white;color:var(--ink);box-shadow:0 10px 36px #12371f29;font-size:15px}
+.part-pop{position:absolute;z-index:2;width:min(340px,100% - 16px)}
+.part-pop p,dialog p{font-size:14px;color:var(--gray);margin:4px 0 14px}
+.part-pop>div,dialog form>div{display:flex;gap:8px}
+.part-pop button,dialog button,#reset{border:1px solid #c8dbce;color:var(--tone);background:white;font-size:14px;font-weight:600;border-radius:10px;padding:10px 14px}
+.part-pop button:hover:not(:disabled),#reset:hover:not(:disabled),dialog button:hover{background:var(--wash)}
+.part-pop button:disabled,#reset:disabled{opacity:.48;cursor:default}
+.part-pop [data-act=all]{flex:1;background:var(--tone);color:white;border-color:transparent}
+.part-pop [data-act=all]:hover:not(:disabled){background:#10552a}
+.part-pop [data-act=go]{width:100%;margin-top:8px}
+dialog{margin:auto;width:min(390px,92vw);padding:24px;border:none}
+dialog::backdrop{background:#11241a66}
+dialog form>div{justify-content:flex-end}
+dialog [value=ok]{background:#b52c36;color:white;border-color:transparent}
+dialog [value=ok]:hover{background:#911923}
 section{padding:36px 0 0}
 .stage{display:flex;gap:14px;align-items:center;margin-bottom:16px}
 .stage>span{padding:12px;border-radius:13px;background:var(--wash);font-size:22px}
@@ -138,17 +155,19 @@ pre{font:inherit;white-space:pre-wrap;max-height:325px;overflow:auto;padding-rig
 .chat p{background:var(--bg2);border-radius:16px 16px 16px 0;padding:14px 20px;max-width:82%;margin-bottom:10px}
 .chat p:nth-child(even){background:var(--wash);margin-left:auto;border-radius:16px 16px 0 16px}
 .chat b{display:block;font-size:13px;margin-bottom:3px}
-.actions{margin:24px 0 40px;font-size:14px}
-#reset{border:none;background:none;color:var(--gray);text-decoration:underline;text-underline-offset:3px}
+.actions{margin:24px 0 40px;font-size:14px;justify-content:flex-end}
+#reset{padding:6px 12px;border-radius:24px;font-size:13px}
 #done{color:var(--tone);text-align:center}
 #done b{display:block;font-size:24px}
 canvas{position:fixed;inset:0;width:100%;height:100%;z-index:50;pointer-events:none}
 @media(max-width:760px){
-.tabs a{flex-direction:column;padding:6px 2px}
+.tabs a{flex-direction:column;padding:5px 2px 14px}
 .meter{padding:12px 10px 6px;top:4px}
-.score{padding:0 5px}.score em,#status{font-size:13px}
+.score{gap:5px}.score em,#status,#stage-info{font-size:12px}
+.score em span{display:none}
+#reset{font-size:12px;padding:7px 9px}
+.part-pop{padding:12px}.part-pop button{padding:12px 8px;font-size:13px}
 .tabs a,.tabs small{font-size:12px}
-progress{margin:9px 0 6px;height:7px}
 .stage{gap:10px}.stage>span{font-size:17px;padding:10px}
 h2{font-size:20px}.stage em,output{font-size:12px}
 label{padding:18px 16px 10px;gap:12px}label strong{font-size:17px}
@@ -156,7 +175,7 @@ label{padding:18px 16px 10px;gap:12px}label strong{font-size:17px}
 .switch button{font-size:14px;padding:10px 4px;white-space:nowrap}
 .switch button:first-child{flex:.8}
 .chat p{max-width:93%}article,aside{padding:14px}.bar button{width:100%}}
-@media(prefers-reduced-motion:reduce){progress::-webkit-progress-value{transition:none}}
+@media(prefers-reduced-motion:reduce){.tabs i:after{transition:none}}
 </style></head><body id="top" data-path="staff">
 
 <header class="hero"><div class="container">
@@ -168,9 +187,14 @@ label{padding:18px 16px 10px;gap:12px}label strong{font-size:17px}
 </div></header>
 <main class="container">
 <nav class="meter" aria-label="Прогресс по этапам">
-<div class="score"><em>Прогресс по&nbsp;распаковке</em><b id="status" aria-live="polite"></b></div>
+<div class="score"><em>Прогресс<span> по&nbsp;распаковке</span></em><b id="status" aria-live="polite"></b><button id="reset">Сбросить прогресс</button></div>
 <progress max="9" value="0" aria-label="Выполнено шагов"></progress>
-<div class="tabs"><a href="#start"><span>Старт</span><small>0 / 3</small></a><a href="#talk"><span>Диалог</span><small>0 / 2</small></a><a href="#review"><span>Проверка</span><small>0 / 2</small></a><a href="#save"><span>Файл</span><small>0 / 2</small></a></div></nav><section id="start">
+<div class="tabs"><a href="#start" aria-expanded="false" aria-controls="part-menu"><span>Старт</span><small>0 / 3</small><i></i></a><a href="#talk" aria-expanded="false" aria-controls="part-menu"><span>Диалог</span><small>0 / 2</small><i></i></a><a href="#review" aria-expanded="false" aria-controls="part-menu"><span>Проверка</span><small>0 / 2</small><i></i></a><a href="#save" aria-expanded="false" aria-controls="part-menu"><span>Файл</span><small>0 / 2</small><i></i></a>
+<div class="part-pop" id="part-menu" role="group" aria-labelledby="part-title" hidden>
+<strong id="part-title"></strong><p id="part-count"></p>
+<div><button data-act="all">✓ Отметить все</button><button data-act="reset">Сбросить</button></div>
+<button data-act="go">Перейти к&nbsp;шагу ↓</button>
+</div></div><div id="stage-info"></div></nav><section id="start">
 <div class="stage"><span>01</span><div><em>Этап 1 · 3 шага</em><h2>Начните интервью</h2></div><output></output></div>
 <div class="card"><div class="step">
 <label><input type="checkbox"><span><em>Шаг 1</em><strong>Скопируйте промпт для&nbsp;своей роли</strong></span></label>
@@ -227,8 +251,12 @@ label{padding:18px 16px 10px;gap:12px}label strong{font-size:17px}
 <label><input type="checkbox"><span><em>Шаг 9</em><strong>Загрузите файл на&nbsp;платформу</strong></span></label>
 <div class="explain"><p>Прикрепите profile.md к&nbsp;домашнему заданию семинара 1.2 и&nbsp;отправьте его на&nbsp;проверку.</p></div></div></div></section>
 <div id="done" hidden><b>Распаковка готова!</b> Все шаги пройдены. Вы отправили рабочий профиль на&nbsp;проверку.</div>
-<div class="actions"><button id="reset">Сбросить прогресс</button><a href="#top">В&nbsp;начало ↑</a></div>
+<div class="actions"><a href="#top">В&nbsp;начало ↑</a></div>
 </main>
+<dialog aria-labelledby="confirm-title" aria-describedby="confirm-text">
+<form method="dialog"><h3 id="confirm-title"></h3><p id="confirm-text"></p>
+<div><button value="cancel" autofocus>Отмена</button><button value="ok">Сбросить</button></div></form>
+</dialog>
 <footer>ИИ-ВИЗАЦИЯ · День 01 · База ChatGPT · 7.1</footer>
 <script>
 const one=s=>document.querySelector(s)
@@ -237,18 +265,25 @@ const sections=[...document.querySelectorAll('section')]
 const roles=[...document.querySelectorAll('[data-role]')]
 const key='unpack71.'
 const links=[...document.querySelectorAll('.tabs a')]
+const meter=one('.meter')
+const pop=one('#part-menu')
+const dialog=one('dialog')
+let hideTimer, switchTimer
 
 function show(){
  const n=boxes.filter(b=>b.checked).length
  one('progress').value=n
  one('#status').textContent=n+' / '+boxes.length
+ one('#reset').disabled=n===0
  one('#done').hidden=n!==boxes.length
  sections.forEach((s,i)=>{
   const total=s.querySelectorAll('input').length
   const count=s.querySelectorAll('input:checked').length
   links[i].querySelector('small').textContent=s.querySelector('output').textContent=count+' / '+total
   links[i].classList.toggle('complete',count===total)
+  links[i].style.setProperty('--amount',100*count/total+'%')
  })
+ highlight()
 }
 
 function select(role){
@@ -277,21 +312,111 @@ function update(){
  }
 }
 boxes.forEach(b=>b.onchange=update)
-one('#reset').onclick=()=>{
- if(!confirm('Снять все отметки для выбранной роли?'))return
- boxes.forEach(b=>b.checked=false)
- update()
- one('#top').scrollIntoView()
+function reset(section){
+ one('#confirm-title').textContent=section?'Сбросить этап «'+section.querySelector('h2').textContent+'»?':'Сбросить прогресс?'
+ one('#confirm-text').textContent=section?'Снимутся отметки только этого этапа. Остальные сохранятся.':'Снимутся все отметки для выбранной роли.'
+ dialog.querySelector('form').onsubmit=e=>{
+  if(e.submitter.value!=='ok')return
+  for(const b of section?section.querySelectorAll('input'):boxes)b.checked=false
+  update()
+ }
+ dialog.showModal()
 }
+one('#reset').onclick=()=>reset()
+
+function hideMenu(){
+ clearTimeout(hideTimer)
+ clearTimeout(switchTimer)
+ pop.hidden=true
+ links.forEach(a=>a.setAttribute('aria-expanded','false'))
+}
+function hideSoon(){
+ clearTimeout(switchTimer)
+ clearTimeout(hideTimer)
+ hideTimer=setTimeout(hideMenu,240)
+}
+function openMenu(i,touch=false){
+ hideMenu()
+ const s=sections[i],a=links[i]
+ const n=s.querySelectorAll('input:checked').length,total=s.querySelectorAll('input').length
+ pop.dataset.index=i
+ a.after(pop)
+ a.setAttribute('aria-expanded','true')
+ one('#part-title').textContent='Этап '+(i+1)+' · '+s.querySelector('h2').textContent
+ one('#part-count').textContent='Отмечено '+n+' из '+total
+ one('[data-act=all]').disabled=n===total
+ one('[data-act=reset]').disabled=n===0
+ const go=one('[data-act=go]')
+ go.hidden=!touch
+ go.textContent=n===total?'К началу этапа ↑':'К первому невыполненному шагу ↓'
+ pop.hidden=false
+ const rect=a.getBoundingClientRect(), panel=meter.getBoundingClientRect()
+ const x=rect.left+rect.width/2-panel.left-pop.offsetWidth/2
+ pop.style.left=Math.max(7,Math.min(x,panel.width-pop.offsetWidth-9))+'px'
+ const above=rect.bottom+pop.offsetHeight+8>innerHeight && rect.top>pop.offsetHeight+8
+ pop.style.top=(above?rect.top-pop.offsetHeight-6:rect.bottom+6)-panel.top+'px'
+}
+function jump(i){
+ hideMenu()
+ const s=sections[i],box=s.querySelector('input:not(:checked)')
+ const target=box?box.closest('.step'):s
+ const y=scrollY+target.getBoundingClientRect().top-meter.offsetHeight-24
+ scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+ if(box)box.focus({preventScroll:true})
+}
+links.forEach((a,i)=>{
+ a.onpointerenter=e=>{
+  if(e.pointerType!=='mouse')return
+  clearTimeout(hideTimer)
+  clearTimeout(switchTimer)
+  if(pop.hidden)openMenu(i)
+  else if(pop.dataset.index!==String(i))switchTimer=setTimeout(()=>openMenu(i),130)
+ }
+ a.onpointerleave=e=>{if(e.pointerType==='mouse')hideSoon()}
+ a.onfocus=()=>{if(a.matches(':focus-visible'))openMenu(i)}
+ a.onclick=e=>{
+  e.preventDefault()
+  if(e.pointerType==='touch'||e.pointerType==='pen'){
+   if(a.getAttribute('aria-expanded')==='true')hideMenu()
+   else openMenu(i,true)
+  }else jump(i)
+ }
+})
+pop.onpointerenter=()=>{clearTimeout(hideTimer);clearTimeout(switchTimer)}
+pop.onpointerleave=e=>{if(e.pointerType==='mouse')hideSoon()}
+pop.onclick=e=>{
+ const act=e.target.dataset.act
+ if(!act)return
+ const i=Number(pop.dataset.index)
+ if(act==='go')return jump(i)
+ links[i].focus({preventScroll:true})
+ hideMenu()
+ if(act==='reset')return reset(sections[i])
+ sections[i].querySelectorAll('input').forEach(b=>b.checked=true)
+ update()
+}
+one('.tabs').onfocusout=e=>{if(!e.currentTarget.contains(e.relatedTarget))hideMenu()}
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.tabs'))hideMenu()})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!pop.hidden){
+  if(pop.contains(document.activeElement))links[pop.dataset.index].focus({preventScroll:true})
+  hideMenu()
+ }
+})
+addEventListener('resize',hideMenu)
 function highlight(){
- const edge=one('.meter').getBoundingClientRect().bottom+80
+ const edge=meter.getBoundingClientRect().bottom+80
  const active=sections.filter(s=>s.getBoundingClientRect().top<edge).pop()||sections[0]
  const bottom=innerHeight+scrollY>=document.body.scrollHeight-2 ||
   (sections.at(-1).getBoundingClientRect().top<innerHeight/2 && !one('#done').hidden)
+ const current=bottom?sections.at(-1):active
  links.forEach((a,i)=>{
-  if(sections[i]===(bottom?sections.at(-1):active))a.setAttribute('aria-current','step')
+  if(sections[i]===current)a.setAttribute('aria-current','step')
   else a.removeAttribute('aria-current')
  })
+ const next=current.querySelector('input:not(:checked)')
+ const status=next?next.closest('label').querySelector('em').textContent:'Этап пройден'
+ one('#stage-info').textContent=status+' · '+current.querySelector('h2').textContent
 }
 addEventListener('scroll',highlight)
 highlight()
