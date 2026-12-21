@@ -1,0 +1,257 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>7.1. Распаковка личности и работы в ChatGPT</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#303030;--gray:#606460;--line:#e3e3e3;--bg2:#f2f2f2;--accent:#21aa4d;--tone:#16763a;--wash:#ebf8ef;--light:#82e8a3;
+--display:'DrukCyr','Oswald','Arial Narrow',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font:17px/1.55 'Inter',Arial,sans-serif;color:var(--ink);background:white}
+.container{max-width:1080px;padding:0 24px;margin:auto}
+section{padding:46px 0}
+.alt{background:var(--bg2)}
+a{color:var(--tone);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--tone);outline-offset:3px}
+.topnav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.topnav .container{display:flex;align-items:center;gap:8px;padding-block:10px}
+.topnav a{border-radius:100px;font-size:13px;padding:7px 14px;font-weight:600;color:var(--gray);text-decoration:none}
+.topnav a:first-child{margin-right:auto;padding-left:0;font-weight:800;color:var(--ink)}
+.topnav a:hover,.topnav a.on{background:var(--wash);color:var(--tone)}
+.topnav a.on::before{content:'';display:inline-block;vertical-align:middle;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--accent)}
+.hero{padding:46px 0 36px;background:radial-gradient(ellipse at 84% 10%,#ecf8ef,transparent 42%)}
+.badge{display:inline-block;font-size:12px;font-weight:600;border-radius:100px;padding:7px 14px;border:1px solid #a0deb1;background:var(--wash);color:var(--tone);margin-bottom:28px}
+h1,h2{font-family:var(--display);font-weight:700;line-height:1.09;text-transform:uppercase}
+h1{font-size:clamp(40px,5.1vw,65px);letter-spacing:-.018em}
+h1 span{color:var(--accent)}
+h2{font-size:clamp(30px,4vw,46px);margin-bottom:26px}
+.hero-sub{font-size:18px;color:var(--gray);margin-top:20px}
+.switch{display:flex;gap:6px;margin-top:28px;padding:5px;background:var(--bg2);width:fit-content;border:1px solid var(--line);border-radius:100px}
+button{font:inherit;color:inherit;cursor:pointer}
+.switch button{border-radius:100px;padding:12px 28px;font-weight:700;background:white;border:1px solid #bed5c5}
+.switch [aria-pressed=true]{background:var(--tone);color:white;border-color:var(--tone)}
+.switch [aria-pressed=true]::before{content:'✓ '}
+.switch button:hover{box-shadow:0 0 0 2px var(--accent)}
+.hint{margin-top:12px;font-size:15px;color:var(--gray)}
+[data-os=mac] .win,[data-os=win] .mac{display:none}
+.rule{margin-bottom:22px;color:var(--tone);font-weight:700}
+ol.steps{list-style:none;display:grid;gap:22px}
+ol.steps>li{display:grid;grid-template-columns:44px 1fr;gap:0 14px;align-items:center}
+.n{width:40px;height:40px;border-radius:50%;background:var(--tone);color:white;font:700 20px/40px 'Inter',Arial,sans-serif;text-align:center}
+.extra{grid-column:2;min-width:0}
+.choices{margin:10px 0 0 4px;list-style:none;display:grid;gap:8px}
+.choices li{position:relative;padding-left:20px}
+.choices li::before{content:'';position:absolute;left:0;top:.54em;width:8px;height:8px;background:var(--accent);border-radius:50%}
+.choices b{color:var(--tone)}
+.sub{list-style:none;margin:12px 0 0;display:grid;gap:10px}
+.sub li{display:flex;align-items:baseline;gap:10px}
+.sn{flex:none;min-width:40px;padding:2px 8px;border-radius:100px;background:var(--wash);color:var(--tone);font-weight:800;font-size:15px;text-align:center}
+.sub b{color:var(--tone)}
+figure text.d{font-size:21px}
+.extra>.btn{margin-top:10px;text-align:center}
+.sources{padding-block:30px;font-size:15px}
+.sources h2{font:700 20px/1.3 'Inter',Arial,sans-serif;text-transform:none;margin-bottom:12px}
+.sources ol{padding-left:24px}
+.sources li+li{margin-top:8px}
+.sources li::marker{color:var(--tone);font-weight:700}
+.rule:empty{display:none}
+figure{position:relative;margin-top:14px;max-width:900px;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px #0001,0 6px 20px #182b2014;background:white}
+figure.tall{max-width:380px;background:transparent;border-radius:6% / 3.4%}
+figure.small{max-width:480px}
+figure img,figure svg{width:100%;height:auto;display:block}
+figure svg{position:absolute;inset:0}
+figure path{fill:none;stroke:var(--accent);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+figure circle{fill:var(--tone);stroke:white;stroke-width:4}
+figure.windows-download path:nth-of-type(2){stroke:var(--gray)}
+figure.windows-download circle:nth-of-type(2){fill:var(--gray)}
+figure text{fill:white;font:700 30px Arial,sans-serif;text-anchor:middle;dominant-baseline:central}
+small{display:block;margin-top:6px;color:var(--gray);font-size:12px}
+.btn{display:inline-block;padding:12px 22px;border-radius:100px;background:var(--tone);color:white;font-weight:700;text-decoration:none}
+.btn:hover{box-shadow:0 0 0 2px var(--accent)}
+.copy{margin-left:8px;padding:6px 14px;border-radius:100px;border:1px solid var(--tone);background:white;color:var(--tone);font-size:14px;font-weight:700}
+.copy.done{background:var(--tone);color:white}
+.quote{font-weight:700}
+[data-tip]{border-bottom:1px dashed var(--tone)}
+#tip{position:fixed;z-index:50;max-width:min(320px,calc(100vw - 16px));left:0;top:0;background:var(--ink);color:white;font-size:13px;padding:10px 14px;border-radius:10px;pointer-events:none;visibility:hidden;opacity:0;transition:opacity .15s}
+#tip.on{visibility:visible;opacity:1}
+footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;color:var(--gray);font-size:14px}
+@media(max-width:720px){
+ .container{padding:0 16px}
+ .topnav a:first-child{display:none}
+ .topnav .container{gap:0;justify-content:space-between}
+ .topnav a{font-size:12px;padding:7px 6px}
+ section,.hero{padding:30px 0}
+ .switch{width:100%}.switch button{flex:1;padding:11px}
+ ol.steps>li{grid-template-columns:36px 1fr;gap:0 10px}
+ .n{width:34px;height:34px;line-height:34px;font-size:17px}
+ .extra:has(figure){grid-column:1/-1}
+ .btn{font-size:15px;padding:12px 16px}
+ .topnav a.on::before{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#tip{transition:none}}
+
+html{scroll-padding-top:112px}
+.container{max-width:960px}
+.hero-sub,section p{max-width:76ch}
+[data-path=staff] .owner,[data-path=owner] .staff{display:none}
+.topnav .meter{gap:16px;font-size:14px;font-weight:700;color:var(--tone);padding-top:0}
+progress{appearance:none;border:0;height:8px;border-radius:8px;flex:1;min-width:30px;overflow:hidden}
+progress::-webkit-progress-bar{background:var(--bg2)}
+progress::-webkit-progress-value{background:var(--accent)}
+progress::-moz-progress-bar{background:var(--accent)}
+#next{border:none;background:none;font-weight:600;padding:5px}
+article,details,aside,#done{border:1px solid var(--line);background:white;padding:24px;border-radius:18px;margin:20px 0}
+aside,#done{background:var(--wash);border:0}
+h3,.bar{font-size:19px;font-weight:700;margin-bottom:14px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.btn{border:none;font-size:15px}
+pre{font:inherit;white-space:pre-wrap;max-height:325px;overflow:auto;padding-right:12px;scrollbar-color:var(--accent) var(--bg2)}
+label{display:flex;align-items:center;gap:14px;font-weight:600;cursor:pointer;margin-top:24px}
+input{width:24px;height:24px;flex:none;accent-color:var(--tone);cursor:pointer}
+label:has(:checked),summary,.chat b,article h3{color:var(--tone)}
+.chat p{background:var(--bg2);border-radius:16px 16px 16px 0;padding:14px 20px;max-width:78%;margin-bottom:10px}
+.chat p:nth-child(even){background:var(--wash);margin-left:auto;border-radius:16px 16px 0 16px}
+.chat b{display:block;font-size:13px;margin-bottom:3px}
+summary{cursor:pointer;font-weight:700}
+details p{margin-top:12px}
+textarea{width:100%;display:block;margin:14px 0;padding:12px;font:inherit;border:1px solid #979797;border-radius:10px}
+button:disabled{opacity:.5;cursor:default}
+#done{font-weight:700;color:var(--tone)}
+@media(max-width:600px){.switch button{font-size:14px;padding:10px 4px;white-space:nowrap}
+.switch button:first-child{flex:.8}.topnav .meter{font-size:13px;gap:10px}
+.chat p{max-width:93%}article,details,aside{padding:16px}.bar button{width:100%}pre{font-size:15px}}
+</style></head><body id="top" data-path="staff">
+
+<nav class="topnav" aria-label="Разделы"><div class="container">
+<a href="#top">ИИ для&nbsp;команды</a><a href="#start">Промпт</a><a href="#talk">Диалог</a><a href="#review">Проверка</a><a href="#save">Файл</a>
+</div><div class="container meter"><span id="status" aria-live="polite"></span><progress max="4" value="0" aria-label="Прогресс"></progress><button id="next">К&nbsp;шагу 1 ↓</button></div></nav>
+<header class="hero"><div class="container">
+<div class="badge">День 01 · Семинар 1.2</div>
+<h1>Распаковка <span>личности<br>и&nbsp;работы</span></h1>
+<p class="hero-sub">За&nbsp;15–25 минут вы расскажете ChatGPT, как работаете и&nbsp;принимаете решения. В&nbsp;конце получите свой рабочий профиль в&nbsp;файле <b>profile.md</b>.</p>
+<div class="switch" role="group" aria-label="Ваша роль"><button data-role="staff" aria-pressed="true">Сотрудник</button><button data-role="owner" aria-pressed="false">Владелец бизнеса</button></div>
+<div class="hint"><div class="staff">Выберите задачу, которую часто делаете сами. Например, сверку двух отчётов.</div><div class="owner">Вспомните заказ, в&nbsp;который вам пришлось вмешаться. Где возникла задержка?</div></div>
+</div></header>
+<main>
+<section class="alt" id="start"><div class="container">
+<h2>I. Начните интервью</h2>
+<p>Скопируйте промпт для&nbsp;своей роли. Откройте <a href="https://chatgpt.com/" target="_blank" rel="noopener">новый чат в&nbsp;ChatGPT ↗</a>, вставьте текст и&nbsp;отправьте его.</p>
+<article><div class="bar"><div class="staff">Распаковка сотрудника</div><div class="owner">Распаковка бизнеса</div><button id="copy" class="btn" aria-live="polite">Скопировать промпт</button></div>
+<div class="staff"><pre tabindex="0">Здравствуй. Я сотрудник компании и&nbsp;хочу понять, где ИИ поможет мне в&nbsp;ежедневной работе. Проведи со&nbsp;мной интервью и&nbsp;составь мой рабочий профиль, чтобы ChatGPT учитывал мои задачи и&nbsp;стиль работы.
+
+Выступи в&nbsp;роли аналитика рабочих процессов. Сначала коротко объясни, как ты понял задачу, предложи план интервью и&nbsp;задай первый вопрос.
+
+Выясни, за&nbsp;что&nbsp;я отвечаю, кому передаю результат и&nbsp;по&nbsp;каким признакам понимаю, что&nbsp;работа сделана хорошо. Расспроси, что&nbsp;у&nbsp;меня получается лучше всего, что&nbsp;даётся трудно, как я принимаю решения и&nbsp;в&nbsp;каком виде мне удобно получать помощь.
+
+Разбери со&nbsp;мной одну недавнюю задачу от&nbsp;начала до&nbsp;конца. Что&nbsp;я получил на&nbsp;входе? Что&nbsp;сделал сам, в&nbsp;каких инструментах, с&nbsp;кем согласовал? Где пришлось ждать или&nbsp;переделывать? Какие решения я хочу оставить за&nbsp;собой?
+
+Задавай по&nbsp;одному вопросу и&nbsp;жди ответа. Если отвечаю общими словами, попроси показать на&nbsp;примере. Учитывай то, что&nbsp;я уже рассказал. После каждого блока кратко подведи итог и&nbsp;дай мне его поправить.
+
+В&nbsp;конце покажи черновик от&nbsp;первого лица. Отдели мои ответы от&nbsp;своих предположений. Предложи одно применение ИИ для&nbsp;разобранной задачи и&nbsp;способ проверить пользу. Спроси, что&nbsp;исправить, и&nbsp;дождись моего подтверждения.
+
+После подтверждения подготовь файл profile.md для&nbsp;скачивания. Включи в&nbsp;него только согласованные выводы и&nbsp;один пример. Если файл создать не&nbsp;получится, выведи текст в&nbsp;одном блоке Markdown. Не&nbsp;придумывай факты и&nbsp;цифры.</pre></div><div class="owner"><pre tabindex="0">Здравствуй. Я хочу заняться внедрением ИИ в&nbsp;работу нашей компании. Помоги мне понять, как устроен наш бизнес, где мы теряем время и&nbsp;с&nbsp;какого процесса стоит начать.
+
+Выступи в&nbsp;роли бизнес-аналитика и&nbsp;аудитора с&nbsp;опытом внедрения ИИ. Сначала объясни, как ты понял задачу, предложи пошаговый план интервью и&nbsp;задай первый вопрос.
+
+Выясни, что&nbsp;мы продаём, кто наши ключевые заказчики, что&nbsp;для&nbsp;них важно и&nbsp;как устроена команда. Расспроси, какие решения я принимаю лично, что&nbsp;делегирую, на&nbsp;какие показатели опираюсь и&nbsp;как предпочитаю получать информацию.
+
+Попроси разобрать один реальный заказ от&nbsp;обращения до&nbsp;результата. Уточни, кто за&nbsp;что&nbsp;отвечает, как передаёт работу дальше, какие требования заказчика и&nbsp;регламенты учитывает. Где возникают очереди, ошибки и&nbsp;повторная работа? Как мы это замечаем и&nbsp;во&nbsp;что&nbsp;это обходится?
+
+Веди диалог по&nbsp;одному блоку за&nbsp;раз. Задавай по&nbsp;одному вопросу, дожидайся ответа и&nbsp;уточняй детали на&nbsp;примерах. После каждого блока сверяй со&nbsp;мной выводы. Если данных нет, предложи, что&nbsp;измерить.
+
+В&nbsp;конце покажи черновик от&nbsp;первого лица. Отдели мои ответы от&nbsp;своих предположений. Предложи одно применение ИИ для&nbsp;разобранной задачи и&nbsp;способ проверить пользу. Спроси, что&nbsp;исправить, и&nbsp;дождись моего подтверждения.
+
+После подтверждения подготовь файл profile.md для&nbsp;скачивания. Включи в&nbsp;него только согласованные выводы и&nbsp;один пример. Если файл создать не&nbsp;получится, выведи текст в&nbsp;одном блоке Markdown. Не&nbsp;придумывай факты и&nbsp;цифры.</pre></div></article>
+<label><input type="checkbox">ChatGPT предложил план и&nbsp;задал первый вопрос</label>
+</div></section>
+<section id="talk"><div class="container">
+<h2>II. Разберите один случай</h2>
+<p>Отвечайте так, как объяснили бы работу новому коллеге. Если вопрос слишком общий, напишите «Давай на&nbsp;примере последней задачи. Задай один уточняющий вопрос».</p>
+<aside><b>Удобнее голосом?</b> Поставьте курсор в&nbsp;поле ответа. Включите диктовку в&nbsp;<a href="https://aquavoice.com/" target="_blank" rel="noopener">Aqua Voice ↗</a> или&nbsp;в&nbsp;бесплатном приложении <a href="https://handy.computer/" target="_blank" rel="noopener">Handy ↗</a>. Продиктуйте ответ и&nbsp;сверьте текст перед отправкой. Можно просто печатать.</aside>
+<h3>Пример диалога</h3><div class="chat"><div class="staff"><p><b>ChatGPT</b>Какой результат от&nbsp;вас ждут каждую неделю?</p><p><b>Вы</b>В&nbsp;понедельник я отправляю руководителю отчёт по&nbsp;продажам.</p><p><b>ChatGPT</b>Вспомните прошлый понедельник. На&nbsp;что&nbsp;ушло больше всего времени?</p><p><b>Вы</b>Сверял выгрузки из&nbsp;магазина и&nbsp;1С. Один артикул попал в&nbsp;две строки. Пришлось разбираться, где возврат.</p><p><b>ChatGPT</b>Что&nbsp;вы хотели бы увидеть до&nbsp;того, как начнёте проверку?</p><p><b>Вы</b>Короткую таблицу расхождений с&nbsp;номерами строк. Возвраты проверю сам.</p></div><div class="owner"><p><b>ChatGPT</b>Какая проблема с&nbsp;заказами чаще всего доходит до&nbsp;вас лично?</p><p><b>Вы</b>Клиенту обещали доставку в&nbsp;пятницу, а&nbsp;заказ уехал в&nbsp;понедельник.</p><p><b>ChatGPT</b>В&nbsp;какой момент команда могла заметить задержку?</p><p><b>Вы</b>В&nbsp;четверг склад ещё не&nbsp;подтвердил сборку. Менеджер увидел это только в&nbsp;пятницу.</p><p><b>ChatGPT</b>Кто может принять решение, если заметит это на&nbsp;день раньше?</p><p><b>Вы</b>Менеджер уточнит статус на&nbsp;складе. Если нужно менять дату, он согласует её со&nbsp;мной.</p></div></div>
+<label><input type="checkbox">Я описал задачу, ход работы и&nbsp;место, где нужна помощь</label>
+</div></section>
+<section class="alt" id="review"><div class="container">
+<h2>III. Проверьте выводы</h2>
+<p>Прочитайте черновик. Проверьте, кто принимает решение, что&nbsp;делает ИИ и&nbsp;как вы поймёте, что&nbsp;он помог.</p>
+<article><h3>Фрагмент готовой распаковки</h3>
+<div class="staff">Я готовлю еженедельный отчёт по&nbsp;продажам. Мне нужна таблица расхождений по&nbsp;артикулам с&nbsp;номерами строк из&nbsp;обеих выгрузок. Возвраты проверяю сам. На&nbsp;следующей сверке сравню время работы и&nbsp;число пропущенных расхождений с&nbsp;ручной проверкой.</div><div class="owner">Я согласую переносы доставки. Хочу за&nbsp;день до&nbsp;отгрузки видеть заказы без подтверждения склада. ИИ составит список по&nbsp;выгрузке, менеджер уточнит статус, а&nbsp;решение по&nbsp;дате приму я. Через неделю проверю, сколько задержек мы заметили заранее.</div>
+</article>
+<b>Если ChatGPT ошибся, поправьте его.</b> <div class="staff">«Я не&nbsp;удаляю дубли. Мне нужны обе строки, чтобы сверить возврат. Исправь профиль и&nbsp;покажи его ещё раз».</div><div class="owner">«Отсутствие подтверждения ещё не&nbsp;означает задержку. Отметь такие заказы для&nbsp;проверки и&nbsp;не&nbsp;меняй обещанную дату».</div>
+<label><input type="checkbox">Я исправил неточности и&nbsp;подтвердил итоговый текст в&nbsp;чате</label>
+</div></section>
+<section id="save"><div class="container">
+<h2>IV. Сохраните распаковку</h2>
+<p>Скачайте <b>profile.md</b> из&nbsp;ответа ChatGPT. Откройте файл и&nbsp;убедитесь, что&nbsp;внутри ваш итоговый текст.</p>
+<details><summary>Если ChatGPT прислал только текст</summary><p>Скопируйте итоговый текст из&nbsp;блока Markdown. Вставьте его в&nbsp;поле ниже и&nbsp;скачайте файл. Текст остаётся в&nbsp;этом окне.</p>
+<textarea aria-label="Текст распаковки" rows="6" placeholder="Вставьте сюда готовую распаковку"></textarea>
+<button id="download" class="btn" disabled>Скачать profile.md</button></details>
+<p>Загрузите файл на&nbsp;учебную платформу в&nbsp;домашнее задание семинара 1.2.</p>
+<label><input type="checkbox">Файл с&nbsp;распаковкой загружен на&nbsp;платформу</label>
+<div id="done" hidden>Готово! Все четыре шага пройдены.</div>
+</div></section></main>
+<footer>ИИ-ВИЗАЦИЯ · День 01 · База ChatGPT · 7.1</footer>
+<script>
+const one=s=>document.querySelector(s)
+const boxes=[...document.querySelectorAll('input')]
+const sections=[...document.querySelectorAll('section')]
+const roles=[...document.querySelectorAll('[data-role]')]
+const key='unpack71.'
+function show(){
+ const n=boxes.filter(b=>b.checked).length
+ one('progress').value=n
+ one('#status').textContent='Прогресс '+n+' из 4'
+ const next=boxes.findIndex(b=>!b.checked)
+ one('#next').textContent=next<0?'В начало ↑':'К шагу '+(next+1)+' ↓'
+ one('#done').hidden=next>=0
+}
+function select(role){
+ document.body.dataset.path=role
+ roles.forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role))
+ let state=''
+ try{localStorage.setItem(key+'role',role);state=localStorage.getItem(key+role)||''}catch{}
+ boxes.forEach((b,i)=>b.checked=state[i]==='1')
+ one('#copy').textContent='Скопировать промпт'
+ one('textarea').value=''
+ one('#download').disabled=true
+ show()
+}
+let initial='staff'
+try{initial=localStorage.getItem(key+'role')||initial}catch{}
+select(initial)
+roles.forEach(b=>b.onclick=()=>{if(b.dataset.role!==document.body.dataset.path)select(b.dataset.role)})
+boxes.forEach(b=>b.onchange=()=>{
+ try{localStorage.setItem(key+document.body.dataset.path,boxes.map(x=>+x.checked).join(''))}catch{}
+ show()
+ if(!one('#done').hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  for(let i=0;i<36;i++){
+   const dot=document.createElement('i')
+   dot.style.cssText='position:fixed;pointer-events:none;z-index:30;top:0;left:'+Math.random()*100+'%;width:8px;height:13px;background:'+['#21aa4d','#82e8a3','#16763a','#ffd55c'][i%4]
+   document.body.append(dot)
+   dot.animate([{transform:'translateY(-20px)'},{transform:'translate(60px,100vh) rotate(520deg)'}],{duration:1200+Math.random()*900,fill:'both'}).onfinish=()=>dot.remove()
+  }
+ }
+})
+one('#next').onclick=()=>{const i=boxes.findIndex(b=>!b.checked);(sections[i]||one('#top')).scrollIntoView()}
+function highlight(){
+ const active=sections.filter(s=>s.getBoundingClientRect().top<150).pop()
+ const bottom=innerHeight+scrollY>=document.body.scrollHeight-2
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+(bottom?'save':active?.id)))
+}
+addEventListener('scroll',highlight)
+highlight()
+one('#copy').onclick=async()=>{
+ const pre=one('.'+document.body.dataset.path+' pre')
+ try{await navigator.clipboard.writeText(pre.textContent);one('#copy').textContent='Скопировано ✓'}
+ catch{getSelection().selectAllChildren(pre);one('#copy').textContent='Скопируйте выделенный текст'}
+}
+one('textarea').oninput=e=>one('#download').disabled=!e.target.value.trim()
+one('#download').onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([one('textarea').value],{type:'text/markdown;charset=utf-8'}))
+ a.download='profile.md'
+ a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+</script></body></html>
