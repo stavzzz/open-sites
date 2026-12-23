@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как войти на учебную платформу и сдать домашнее задание</title><meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2321AA4D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#303030;--gray:#606460;--line:#e3e3e3;--bg2:#f2f2f2;--accent:#21aa4d;--tone:#16763a;--wash:#ebf8ef;--light:#82e8a3;
+--display:'DrukCyr','Oswald','Arial Narrow',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font:17px/1.55 'Inter',Arial,sans-serif;color:var(--ink);background:white}
+.container{max-width:1080px;padding:0 24px;margin:auto}
+section{padding:46px 0}
+.alt{background:var(--bg2)}
+a{color:var(--tone);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--tone);outline-offset:3px}
+.topnav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.topnav .container{display:flex;align-items:center;gap:8px;padding-block:10px}
+.topnav a{border-radius:100px;font-size:13px;padding:7px 14px;font-weight:600;color:var(--gray);text-decoration:none}
+.topnav a:first-child{margin-right:auto;padding-left:0;font-weight:800;color:var(--ink)}
+.topnav a:hover,.topnav a.on{background:var(--wash);color:var(--tone)}
+.topnav a.on::before{content:'';display:inline-block;vertical-align:middle;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--accent)}
+.hero{padding:46px 0 36px;background:radial-gradient(ellipse at 84% 10%,#ecf8ef,transparent 42%)}
+.badge{display:inline-block;font-size:12px;font-weight:600;border-radius:100px;padding:7px 14px;border:1px solid #a0deb1;background:var(--wash);color:var(--tone);margin-bottom:28px}
+h1,h2{font-family:var(--display);font-weight:700;line-height:1.09;text-transform:uppercase}
+h1{font-size:clamp(40px,5.1vw,65px);letter-spacing:-.018em}
+h1 span{color:var(--accent)}
+h2{font-size:clamp(30px,4vw,46px);margin-bottom:26px}
+.hero-sub{font-size:18px;color:var(--gray);margin-top:20px}
+.switch{display:flex;gap:6px;margin-top:28px;padding:5px;background:var(--bg2);width:fit-content;border:1px solid var(--line);border-radius:100px}
+button{font:inherit;color:inherit;cursor:pointer}
+.switch button{border-radius:100px;padding:12px 28px;font-weight:700;background:white;border:1px solid #bed5c5}
+.switch [aria-pressed=true]{background:var(--tone);color:white;border-color:var(--tone)}
+.switch [aria-pressed=true]::before{content:'✓ '}
+.switch button:hover{box-shadow:0 0 0 2px var(--accent)}
+.hint{margin-top:12px;font-size:15px;color:var(--gray)}
+[data-os=mac] .win,[data-os=win] .mac{display:none}
+.rule{margin-bottom:22px;color:var(--tone);font-weight:700}
+ol.steps{list-style:none;display:grid;gap:22px}
+ol.steps>li{display:grid;grid-template-columns:44px 1fr;gap:0 14px;align-items:center}
+.n{width:40px;height:40px;border-radius:50%;background:var(--tone);color:white;font:700 20px/40px 'Inter',Arial,sans-serif;text-align:center}
+.extra{grid-column:2;min-width:0}
+.choices{margin:10px 0 0 4px;list-style:none;display:grid;gap:8px}
+.choices li{position:relative;padding-left:20px}
+.choices li::before{content:'';position:absolute;left:0;top:.54em;width:8px;height:8px;background:var(--accent);border-radius:50%}
+.choices b{color:var(--tone)}
+.sub{list-style:none;margin:12px 0 0;display:grid;gap:10px}
+.sub li{display:flex;align-items:baseline;gap:10px}
+.sn{flex:none;min-width:40px;padding:2px 8px;border-radius:100px;background:var(--wash);color:var(--tone);font-weight:800;font-size:15px;text-align:center}
+.sub b{color:var(--tone)}
+figure text.d{font-size:21px}
+.extra>.btn{margin-top:10px;text-align:center}
+.sources{padding-block:30px;font-size:15px}
+.sources h2{font:700 20px/1.3 'Inter',Arial,sans-serif;text-transform:none;margin-bottom:12px}
+.sources ol{padding-left:24px}
+.sources li+li{margin-top:8px}
+.sources li::marker{color:var(--tone);font-weight:700}
+.rule:empty{display:none}
+figure{position:relative;margin-top:14px;max-width:900px;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px #0001,0 6px 20px #182b2014;background:white}
+figure.tall{max-width:380px;background:transparent;border-radius:6% / 3.4%}
+figure.small{max-width:480px}
+figure img,figure svg{width:100%;height:auto;display:block}
+figure svg{position:absolute;inset:0}
+figure path{fill:none;stroke:var(--accent);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+figure circle{fill:var(--tone);stroke:white;stroke-width:4}
+figure.windows-download path:nth-of-type(2){stroke:var(--gray)}
+figure.windows-download circle:nth-of-type(2){fill:var(--gray)}
+figure text{fill:white;font:700 30px Arial,sans-serif;text-anchor:middle;dominant-baseline:central}
+small{display:block;margin-top:6px;color:var(--gray);font-size:12px}
+.btn{display:inline-block;padding:12px 22px;border-radius:100px;background:var(--tone);color:white;font-weight:700;text-decoration:none}
+.btn:hover{box-shadow:0 0 0 2px var(--accent)}
+.copy{margin-left:8px;padding:6px 14px;border-radius:100px;border:1px solid var(--tone);background:white;color:var(--tone);font-size:14px;font-weight:700}
+.copy.done{background:var(--tone);color:white}
+.quote{font-weight:700}
+[data-tip]{border-bottom:1px dashed var(--tone)}
+#tip{position:fixed;z-index:50;max-width:min(320px,calc(100vw - 16px));left:0;top:0;background:var(--ink);color:white;font-size:13px;padding:10px 14px;border-radius:10px;pointer-events:none;visibility:hidden;opacity:0;transition:opacity .15s}
+#tip.on{visibility:visible;opacity:1}
+footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;color:var(--gray);font-size:14px}
+@media(max-width:720px){
+ .container{padding:0 16px}
+ .topnav a:first-child{display:none}
+ .topnav .container{gap:0;justify-content:space-between}
+ .topnav a{font-size:12px;padding:7px 6px}
+ section,.hero{padding:30px 0}
+ .switch{width:100%}.switch button{flex:1;padding:11px}
+ ol.steps>li{grid-template-columns:36px 1fr;gap:0 10px}
+ .n{width:34px;height:34px;line-height:34px;font-size:17px}
+ .extra:has(figure){grid-column:1/-1}
+ .btn{font-size:15px;padding:12px 16px}
+ .topnav a.on::before{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#tip{transition:none}}
+
+html{scroll-snap-type:y proximity;scroll-padding-top:58px}
+.slide{min-height:calc(100svh - 58px);display:flex;align-items:center;padding:40px 0;scroll-snap-align:start}
+.slide>.container{width:100%}
+.slide:nth-of-type(even){background:var(--bg2)}
+.kicker{color:var(--tone);font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.slide h2{margin-bottom:14px}
+.lead{font-size:19px;color:var(--gray);max-width:760px;margin-bottom:26px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:40px;align-items:center}
+.split figure{margin-top:0}
+.hero{min-height:calc(100svh - 58px);display:flex;align-items:center;scroll-snap-align:start}
+.hero .container{width:100%}
+.topnav .container{gap:4px}
+.topnav a.num{min-width:34px;padding:7px 0;text-align:center;border:0}
+.topnav a.num.on::before{display:none}
+.topnav a.num.on{background:var(--tone);color:white}
+.go{position:fixed;right:22px;bottom:22px;z-index:20;display:flex;gap:8px}
+.go button{width:48px;height:48px;border-radius:50%;border:1px solid #a0deb1;background:white;color:var(--tone);font-size:20px;font-weight:700;box-shadow:0 4px 14px #182b2022}
+.go button:hover{background:var(--wash);border-color:var(--tone)}
+.go button:disabled{opacity:.35;cursor:default}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr);gap:22px}}
+@media(max-width:720px){
+ html{scroll-snap-type:none}
+ .slide,.hero{min-height:0;padding:34px 0}
+ .topnav .container{gap:1px}
+ .topnav a.num{flex:1;min-width:0}
+ .go{display:none}
+}
+@media print{.go,.topnav{display:none}.slide,.hero{min-height:0;break-inside:avoid}}
+
+/* deck.py adds scroll-padding and scroll-margin together, so a slide would land 58px too low. */
+.slide{scroll-margin-top:0}
+/* The dashed [data-tip] underline of the guides draws an arc under every slide number. */
+.topnav a.num{border-bottom:0}
+.host{white-space:nowrap}
+.tiles{margin-top:18px}
+.slide .lead{font-size:18px;margin-bottom:20px}
+.slide .text ol.steps{gap:16px}
+.slide .choices{margin-top:8px;gap:3px;font-size:15px}
+.tiles ol.steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tiles ol.steps>li{grid-template-columns:minmax(0,1fr);align-content:start;justify-items:start;gap:16px;padding:28px;background:white;border:1px solid var(--line);border-radius:14px;font-size:21px}
+.tiles .extra{grid-column:1;font-size:16px}
+.pic{min-width:0;margin-top:24px}
+.shots{display:flex;gap:18px;margin:auto;align-items:flex-start}
+.shots.col{flex-direction:column;align-items:center}
+.shot{min-width:0;width:100%}
+.shots figure{margin:0;max-width:none}
+.zoom{position:relative}
+.swipe{display:none;font-size:13px;color:var(--gray);margin-top:6px}
+@media(min-width:1100px){
+ .topnav .container,.hero .container,.slide>.container{max-width:1360px}
+ /* Arrows stand in a column at the edge, so they never cover a picture. */
+ .go{right:8px;bottom:12px;flex-direction:column}
+ .go button{width:40px;height:40px}
+ .slide>.container{padding-right:56px}
+ .slide{padding:28px 0}
+ .slide>.container:has(>.pic){display:grid;grid-template-columns:340px minmax(0,1fr);grid-template-rows:1fr auto auto auto auto 1fr;column-gap:36px}
+ .slide>.container:has(>.pic)>*{grid-column:1}
+ .slide>.container>.kicker{grid-row:2}
+ .slide>.container>h2{grid-row:3}
+ .slide>.container>.lead{grid-row:4}
+ .slide>.container>.text{grid-row:5}
+ .slide>.container:has(>.pic)>.pic{grid-column:2;grid-row:1/-1;align-self:center;margin:0}
+ .slide>.container:has(>.pic)>h2{font-size:clamp(28px,2.7vw,38px)}
+}
+@media(max-width:900px){.tiles ol.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){
+ .shots.row{flex-direction:column;align-items:stretch}
+ .shots .shot{flex:none!important}
+ .shots figure.wide{overflow-x:auto}
+ .shots figure.wide .zoom{width:640px}
+ .shots figure.end{direction:rtl}
+ .shots figure.end .zoom{direction:ltr}
+ .swipe{display:block}
+}
+</style></head>
+<body id="top">
+<nav class="topnav" aria-label="Слайды"><div class="container"><a href="#top">ИИ-ВИЗАЦИЯ</a><a href="#s1" class="num" data-tip="Перед входом" aria-label="Слайд 1. Перед входом">1</a><a href="#s2" class="num" data-tip="Письмо" aria-label="Слайд 2. Письмо">2</a><a href="#s3" class="num" data-tip="Пароль" aria-label="Слайд 3. Пароль">3</a><a href="#s4" class="num" data-tip="Вход" aria-label="Слайд 4. Вход">4</a><a href="#s5" class="num" data-tip="Забыли пароль" aria-label="Слайд 5. Забыли пароль">5</a><a href="#s6" class="num" data-tip="Новый пароль" aria-label="Слайд 6. Новый пароль">6</a><a href="#s7" class="num" data-tip="Главная" aria-label="Слайд 7. Главная">7</a><a href="#s8" class="num" data-tip="Программа" aria-label="Слайд 8. Программа">8</a><a href="#s9" class="num" data-tip="Запись и материалы" aria-label="Слайд 9. Запись и материалы">9</a><a href="#s10" class="num" data-tip="Расписание и Zoom" aria-label="Слайд 10. Расписание и Zoom">10</a><a href="#s11" class="num" data-tip="Найти задание" aria-label="Слайд 11. Найти задание">11</a><a href="#s12" class="num" data-tip="Что отправить" aria-label="Слайд 12. Что отправить">12</a><a href="#s13" class="num" data-tip="Отправить" aria-label="Слайд 13. Отправить">13</a><a href="#s14" class="num" data-tip="Проверка" aria-label="Слайд 14. Проверка">14</a></div></nav>
+<header class="hero"><div class="container"><span class="badge">Материал 1.5 · Подготовка к&nbsp;курсу</span><h1>Как войти на <span>учебную платформу</span> и сдать домашнее задание</h1><p class="hero-sub">Пароль, вход, занятия и&nbsp;сдача работы. Всё делаем на&nbsp;компьютере.</p></div></header>
+<main>
+<section class="slide" id="s1"><div class="container"><p class="kicker">1 из&nbsp;14</p><h2>Перед входом</h2><div class="tiles"><ol class="steps"><li><span class="n">1</span><div class="t">Включите VPN.</div><div class="extra"><a href="https://stavzzz.github.io/open-sites/guide-vpn-15b52b/" target="_blank" rel="noopener">Как настроить VPN: инструкция 1.1 ↗</a></div></li><li><span class="n">2</span><div class="t">Откройте на&nbsp;компьютере сайт <b class="host">ii-vizaciya.tech</b>.</div><div class="extra"><a href="https://ii-vizaciya.tech/" target="_blank" rel="noopener" class="btn">Открыть сайт ↗</a></div></li><li><span class="n">3</span><div class="t">Вспомните, на&nbsp;какую почту пришло приглашение. Эта почта будет вашим логином.</div></li></ol></div></div></section>
+<section class="slide" id="s2"><div class="container"><p class="kicker">2 из&nbsp;14</p><h2>Найдите письмо с&nbsp;приглашением</h2><p class="lead">Ссылка в&nbsp;письме личная и&nbsp;действует 72&nbsp;часа. Не&nbsp;пересылайте её.</p><div class="text"><ol class="steps"><li><span class="n">1</span><div class="t">Найдите в&nbsp;почте письмо <b>«Добро пожаловать в&nbsp;ИИ-ВИЗАЦИЮ · Доступ к&nbsp;курсу»</b>.</div></li><li><span class="n">2</span><div class="t">Письма нет во&nbsp;«Входящих»? Откройте папку «Спам».</div></li><li><span class="n">3</span><div class="t">Нажмите зелёную кнопку <b>«Установить пароль»</b>.</div></li><li><span class="n">4</span><div class="t">Письма нет и&nbsp;в&nbsp;«Спаме» или&nbsp;ссылка не&nbsp;открывается? Напишите мне в&nbsp;личные сообщения в&nbsp;Telegram <a href="https://t.me/stavzzz" target="_blank" rel="noopener" data-tip="Откроется личный чат в Telegram">@stavzzz</a>.</div></li></ol></div><div class="pic"><div class="shots row" style="max-width:min(506px, calc((100svh - 150px) * 0.7330 + 0px))"><div class="shot" style="flex:73.30 1 0"><figure><div class="zoom"><img src="img/mail-invite.png" width="1296" height="1768" alt="Письмо с приглашением: ваша почта для входа и кнопка «Установить пароль»"><svg viewBox="0 0 1296 1768" aria-hidden="true"><g transform="scale(1.8449)"><path d="M29 550L99 550M83 559L99 550L83 542"/><circle cx="29" cy="550" r="28"/><text x="29" y="551">3</text></g></svg></div></figure></div></div></div></div></section>
+<section class="slide" id="s3"><div class="container"><p class="kicker">3 из&nbsp;14</p><h2>Придумайте пароль</h2><p class="lead">Кнопка из&nbsp;письма откроет этот экран.</p><div class="text"><ol class="steps"><li><span class="n">1</span><div class="t">Введите пароль в&nbsp;поле <b>«Новый пароль»</b>.</div><div class="extra"><ul class="choices"><li>От&nbsp;10 до&nbsp;30 символов</li><li>Строчная буква (а, b)</li><li>Заглавная буква (А, B)</li><li>Цифра (0–9)</li><li>Спецсимвол (!, @, #)</li><li>Простой пароль вроде «Qwerty123!» не&nbsp;подойдёт</li></ul></div></li><li><span class="n">2</span><div class="t">Повторите пароль в&nbsp;поле <b>«Повтори новый пароль»</b>.</div></li><li><span class="n">3</span><div class="t">Нажмите <b>«Сохранить пароль»</b>.</div></li></ol></div><div class="pic"><div class="shots row" style="max-width:min(521px, calc((100svh - 150px) * 0.7544 + 0px))"><div class="shot" style="flex:75.44 1 0"><figure><div class="zoom"><img src="img/password-invite.png" width="1032" height="1368" alt="Экран «Установить пароль»: два поля и кнопка «Сохранить пароль»"><svg viewBox="0 0 1032 1368" aria-hidden="true"><g transform="scale(1.4275)"><path d="M49 418L131 418M116 426L131 418L116 409"/><circle cx="49" cy="418" r="28"/><text x="49" y="419">1</text></g><g transform="scale(1.4275)"><path d="M49 689L131 689M116 698L131 689L116 681"/><circle cx="49" cy="689" r="28"/><text x="49" y="690">2</text></g><g transform="scale(1.4275)"><path d="M49 813L131 813M116 821L131 813L116 804"/><circle cx="49" cy="813" r="28"/><text x="49" y="814">3</text></g></svg></div></figure></div></div></div></div></section>
+<section class="slide" id="s4"><div class="container"><p class="kicker">4 из&nbsp;14</p><h2>Войдите в&nbsp;кабинет</h2><p class="lead">Ваш логин: электронная почта.</p><div class="text"><ol class="steps"><li><span class="n">1</span><div class="t">Проверьте адрес в&nbsp;поле <b>«Электронная почта»</b>.</div></li><li><span class="n">2</span><div class="t">Введите пароль в&nbsp;поле <b>«Пароль»</b>.</div></li><li><span class="n">3</span><div class="t">Нажмите <b>«Войти»</b>.</div></li></ol></div><div class="pic"><div class="shots row" style="max-width:min(671px, calc((100svh - 150px) * 1.0078 + 0px))"><div class="shot" style="flex:100.78 1 0"><figure><div class="zoom"><img src="img/login.png" width="1032" height="1024" alt="Экран «Вход на платформу»: почта, пароль и кнопка «Войти»"><svg viewBox="0 0 1032 1024" aria-hidden="true"><g transform="scale(1.1077)"><path d="M89 489L171 489M155 498L171 489L155 481"/><circle cx="89" cy="489" r="28"/><text x="89" y="490">1</text></g><g transform="scale(1.1077)"><path d="M89 634L171 634M155 642L171 634L155 625"/><circle cx="89" cy="634" r="28"/><text x="89" y="635">2</text></g><g transform="scale(1.1077)"><path d="M89 737L171 737M155 745L171 737L155 728"/><circle cx="89" cy="737" r="28"/><text x="89" y="738">3</text></g></svg></div></figure></div></div></div></div></section>
+<section class="slide" id="s5"><div class="container"><p class="kicker">5 из&nbsp;14</p><h2>Забыли пароль? Запросите ссылку</h2><p class="lead">Это для&nbsp;тех, кто уже устанавливал пароль. Если ещё нет, откройте письмо с&nbsp;приглашением.</p><div class="text"><ol class="steps"><li><span class="n">1</span><div class="t">На&nbsp;экране входа нажмите <b>«Не&nbsp;помню пароль»</b>.</div></li><li><span class="n">2</span><div class="t">Впишите свою почту в&nbsp;поле <b>«Электронная почта»</b>.</div></li><li><span class="n">3</span><div class="t">Нажмите <b>«Запросить ссылку»</b>.</div></li></ol></div><div class="pic"><div class="shots row" style="max-width:min(920px, calc((100svh - 150px) * 2.4046 + 18px))"><div class="shot" style="flex:112.42 1 0"><figure><div class="zoom"><img src="img/login-forgot.png" width="1032" height="918" alt="Экран входа: ссылка «Не помню пароль» внизу"><svg viewBox="0 0 1032 918" aria-hidden="true"><g transform="scale(1.7620)"><path d="M369 458L287 458M303 449L287 458L303 467"/><circle cx="369" cy="458" r="28"/><text x="369" y="459">1</text></g></svg></div></figure></div><div class="shot" style="flex:128.04 1 0"><figure><div class="zoom"><img src="img/reset-request.png" width="1032" height="806" alt="Экран «Сброс пароля»: почта и кнопка «Запросить ссылку»"><svg viewBox="0 0 1032 806" aria-hidden="true"><g transform="scale(1.5470)"><path d="M39 314L121 314M105 322L121 314L105 305"/><circle cx="39" cy="314" r="28"/><text x="39" y="315">2</text></g><g transform="scale(1.5470)"><path d="M39 387L121 387M105 396L121 387L105 379"/><circle cx="39" cy="387" r="28"/><text x="39" y="388">3</text></g></svg></div></figure></div></div></div></div></section>
+<section class="slide" id="s6"><div class="container"><p class="kicker">6 из&nbsp;14</p><h2>Задайте новый пароль</h2><p class="lead">Ссылка из&nbsp;письма действует 1&nbsp;час и&nbsp;срабатывает один раз.</p><div class="text"><ol class="steps"><li><span class="n">1</span><div class="t">Откройте письмо <b>«ИИ-ВИЗАЦИЯ · Сброс пароля»</b> и&nbsp;нажмите <b>«Задать новый пароль»</b>.</div></li><li><span class="n">2</span><div class="t">Введите новый пароль два раза.</div></li><li><span class="n">3</span><div class="t">Нажмите <b>«Сохранить пароль»</b> и&nbsp;войдите с&nbsp;новым паролем.</div></li><li><span class="n">4</span><div class="t">Письма нет даже в&nbsp;«Спаме» или&nbsp;сайт пишет «Письмо не&nbsp;отправлено»? Напишите мне в&nbsp;личные сообщения в&nbsp;Telegram <a href="https://t.me/stavzzz" target="_blank" rel="noopener" data-tip="Откроется личный чат в Telegram">@stavzzz</a>.</div></li></ol></div><div class="pic"><div class="shots row" style="max-width:min(920px, calc((100svh - 150px) * 1.6172 + 18px))"><div class="shot" style="flex:86.28 1 0"><figure><div class="zoom"><img src="img/mail-reset.png" width="1296" height="1502" alt="Письмо о сбросе пароля с кнопкой «Задать новый пароль»"><svg viewBox="0 0 1296 1502" aria-hidden="true"><g transform="scale(1.9390)"><path d="M29 489L94 489M78 497L94 489L78 480"/><circle cx="29" cy="489" r="28"/><text x="29" y="490">1</text></g></svg></div></figure></div><div class="shot" style="flex:75.44 1 0"><figure><div class="zoom"><img src="img/password-reset.png" width="1032" height="1368" alt="Экран «Новый пароль»"><svg viewBox="0 0 1032 1368" aria-hidden="true"><g transform="scale(1.7660)"><path d="M29 337L105 337M89 346L105 337L89 329"/><circle cx="29" cy="337" r="28"/><text x="29" y="338">2</text></g><g transform="scale(1.7660)"><path d="M29 657L105 657M89 665L105 657L89 648"/><circle cx="29" cy="657" r="28"/><text x="29" y="658">3</text></g></svg></div></figure></div></div></div></div></section>
+<section class="slide" id="s7"><div class="container"><p class="kicker">7 из&nbsp;14</p><h2>Главная: где что&nbsp;лежит</h2><p class="lead">Эта страница открывается после входа. Разделы находятся слева.</p><div class="text"><ol class="steps"><li><span class="n">1</span><div class="t"><b>«Расписание»:</b> даты и&nbsp;время встреч.</div></li><li><span class="n">2</span><div class="t"><b>«Программа»:</b> занятия, записи и&nbsp;материалы.</div></li><li><span class="n">3</span><div class="t"><b>«Задания»:</b> домашние задания и&nbsp;отзывы.</div></li><li><span class="n">4</span><div class="t"><b>«Результаты»:</b> баллы и&nbsp;посещение.</div></li></ol></div><div class="pic"><div class="shots row" style="max-width:min(920px, calc((100svh - 150px) * 1.3733 + 0px))"><div class="shot" style="flex:137.33 1 0"><figure class="wide"><div class="zoom"><img src="img/home.png" width="2200" height="1602" alt="Главная страница: меню слева, ближайшая встреча и маршрут курса"><svg viewBox="0 0 2200 1602" aria-hidden="true"><g transform="scale(1.4635)"><path style="stroke:white;stroke-width:16" d="M264 216L182 216M198 207L182 216L198 225"/><path d="M264 216L182 216M198 207L182 216L198 225"/><circle cx="264" cy="216" r="28"/><text x="264" y="217">1</text></g><g transform="scale(1.4635)"><path style="stroke:white;stroke-width:16" d="M261 282L179 282M195 273L179 282L195 290"/><path d="M261 282L179 282M195 273L179 282L195 290"/><circle cx="261" cy="282" r="28"/><text x="261" y="283">2</text></g><g transform="scale(1.4635)"><path style="stroke:white;stroke-width:16" d="M230 347L148 347M164 338L148 347L164 356"/><path d="M230 347L148 347M164 338L148 347L164 356"/><circle cx="230" cy="347" r="28"/><text x="230" y="348">3</text></g><g transform="scale(1.4635)"><path style="stroke:white;stroke-width:16" d="M259 413L177 413M193 404L177 413L193 421"/><path d="M259 413L177 413M193 404L177 413L193 421"/><circle cx="259" cy="413" r="28"/><text x="259" y="414">4</text></g></svg></div></figure><p class="swipe">Картинку можно листать вбок ↔</p></div></div></div></div></section>
+<section class="slide" id="s8"><div class="container"><p class="kicker">8 из&nbsp;14</p><h2>Откройте занятие</h2><p class="lead">В&nbsp;каждом учебном дне два семинара.</p><div class="text"><ol class="steps"><li><span class="n">1</span><div class="t">Нажмите <b>«Программа»</b> слева.</div></li><li><span class="n">2</span><div class="t">Нажмите на&nbsp;название дня. Там вход в&nbsp;Zoom и&nbsp;результаты дня.</div></li><li><span class="n">3</span><div class="t">Или&nbsp;нажмите сразу на&nbsp;семинар, например 1.2.</div></li></ol></div><div class="pic"><div class="shots row" style="max-width:min(920px, calc((100svh - 150px) * 2.1569 + 0px))"><div class="shot" style="flex:215.69 1 0"><figure class="wide"><div class="zoom"><img src="img/program.png" width="2200" height="1020" alt="Раздел «Программа»: день 0, день 1 и его семинары"><svg viewBox="0 0 2200 1020" aria-hidden="true"><g transform="scale(1.4635)"><path style="stroke:white;stroke-width:16" d="M264 282L182 282M197 273L182 282L197 290"/><path d="M264 282L182 282M197 273L182 282L197 290"/><circle cx="264" cy="282" r="28"/><text x="264" y="283">1</text></g><g transform="scale(1.7217)"><path d="M608 347L526 347M542 338L526 347L542 355"/><circle cx="608" cy="347" r="28"/><text x="608" y="348">2</text></g><g transform="scale(1.7217)"><path d="M819 537L737 537M753 528L737 537L753 545"/><circle cx="819" cy="537" r="28"/><text x="819" y="538">3</text></g></svg></div></figure><p class="swipe">Картинку можно листать вбок ↔</p></div></div></div></div></section>
+<section class="slide" id="s9"><div class="container"><p class="kicker">9 из&nbsp;14</p><h2>Запись и&nbsp;материалы</h2><p class="lead">Всё по&nbsp;семинару собрано на&nbsp;его странице.</p><div class="text"><ol class="steps"><li><span class="n">1</span><div class="t">После встречи в&nbsp;блоке <b>«Запись»</b> нажмите <b>«Смотреть здесь»</b>.</div></li><li><span class="n">2</span><div class="t">В&nbsp;блоке <b>«Материалы»</b> нажмите на&nbsp;раздел, чтобы открыть список.</div></li><li><span class="n">3</span><div class="t">Нажмите <b>«Открыть здесь»</b> или&nbsp;<b>«Открыть на&nbsp;Диске»</b>.</div></li><li><span class="n">4</span><div class="t">Диск просит доступ? Проверьте, что&nbsp;открыт рабочий аккаунт.</div></li></ol></div><div class="pic"><div class="shots row" style="max-width:min(920px, calc((100svh - 150px) * 1.6042 + 0px))"><div class="shot" style="flex:160.42 1 0"><figure class="wide"><div class="zoom"><img src="img/seminar.png" width="1848" height="1152" alt="Страница семинара: запись встречи и список материалов"><svg viewBox="0 0 1848 1152" aria-hidden="true"><g transform="scale(1.4463)"><path d="M610 152L692 152M676 161L692 152L676 143"/><circle cx="610" cy="152" r="28"/><text x="610" y="153">1</text></g><g transform="scale(1.4463)"><path d="M46 517L128 517M112 526L128 517L112 509"/><circle cx="46" cy="517" r="28"/><text x="46" y="518">2</text></g><g transform="scale(1.4463)"><path d="M627 607L709 607M693 616L709 607L693 598"/><circle cx="627" cy="607" r="28"/><text x="627" y="608">3</text></g></svg></div></figure><p class="swipe">Картинку можно листать вбок ↔</p></div></div></div></div></section>
+<section class="slide" id="s10"><div class="container"><p class="kicker">10 из&nbsp;14</p><h2>Расписание и&nbsp;вход в&nbsp;Zoom</h2><p class="lead">Ссылка личная, не&nbsp;пересылайте её. Она же приходит на&nbsp;почту за&nbsp;сутки до&nbsp;встречи.</p><div class="text"><ol class="steps"><li><span class="n">1</span><div class="t">Нажмите <b>«Расписание»</b>. Время там московское.</div></li><li><span class="n">2</span><div class="t">Нажмите на&nbsp;нужный день.</div></li><li><span class="n">3</span><div class="t">Нажмите <b>«Войти в&nbsp;Zoom»</b>.</div></li><li><span class="n">4</span><div class="t">Кнопки нет? Напишите в&nbsp;учебный чат в&nbsp;Telegram.</div></li></ol></div><div class="pic"><div class="shots col" style="max-width:min(920px, calc((100svh - 168px) / 0.6216))"><div class="shot" style="max-width:920px"><figure class="wide"><div class="zoom"><img src="img/schedule.png" width="2200" height="732" alt="Раздел «Расписание»: встречи в декабре"><svg viewBox="0 0 2200 732" aria-hidden="true"><g transform="scale(1.4635)"><path style="stroke:white;stroke-width:16" d="M267 216L185 216M201 207L185 216L201 225"/><path d="M267 216L185 216M201 207L185 216L201 225"/><circle cx="267" cy="216" r="28"/><text x="267" y="217">1</text></g><g transform="scale(1.7217)"><path d="M583 258L501 258M517 250L501 258L517 267"/><circle cx="583" cy="258" r="28"/><text x="583" y="259">2</text></g></svg></div></figure><p class="swipe">Картинку можно листать вбок ↔</p></div><div class="shot" style="max-width:920px"><figure class="wide end"><div class="zoom"><img src="img/day-zoom.png" width="1876" height="542" alt="Страница дня 1 с кнопкой «Войти в Zoom»"><svg viewBox="0 0 1876 542" aria-hidden="true"><g transform="scale(1.4682)"><path d="M884 297L966 297M950 306L966 297L950 288"/><circle cx="884" cy="297" r="28"/><text x="884" y="298">3</text></g></svg></div></figure><p class="swipe">Картинку можно листать вбок ↔</p></div></div></div></div></section>
+<section class="slide" id="s11"><div class="container"><p class="kicker">11 из&nbsp;14</p><h2>Найдите домашнее задание</h2><p class="lead">Приём открывается в&nbsp;день встречи в&nbsp;18:30 МСК.</p><div class="text"><ol class="steps"><li><span class="n">1</span><div class="t">Нажмите <b>«Задания»</b> слева.</div></li><li><span class="n">2</span><div class="t">Нажмите на&nbsp;задание <b>1.2</b>. Это первое задание курса.</div></li></ol></div><div class="pic"><div class="shots row" style="max-width:min(920px, calc((100svh - 150px) * 2.2587 + 0px))"><div class="shot" style="flex:225.87 1 0"><figure class="wide"><div class="zoom"><img src="img/work-list.png" width="2200" height="974" alt="Раздел «Задания»: задание 1.2 со статусом «К сдаче»"><svg viewBox="0 0 2200 974" aria-hidden="true"><g transform="scale(1.4635)"><path style="stroke:white;stroke-width:16" d="M233 347L151 347M167 338L151 347L167 356"/><path d="M233 347L151 347M167 338L151 347L167 356"/><circle cx="233" cy="347" r="28"/><text x="233" y="348">1</text></g><g transform="scale(1.7217)"><path d="M745 298L663 298M679 289L663 298L679 307"/><circle cx="745" cy="298" r="28"/><text x="745" y="299">2</text></g></svg></div></figure><p class="swipe">Картинку можно листать вбок ↔</p></div></div></div></div></section>
+<section class="slide" id="s12"><div class="container"><p class="kicker">12 из&nbsp;14</p><h2>Прочитайте, что&nbsp;отправить</h2><p class="lead">Срок: до&nbsp;начала следующей встречи. Для&nbsp;задания 1.2 это 29&nbsp;декабря, 16:00&nbsp;МСК.</p><div class="text"><ol class="steps"><li><span class="n">1</span><div class="t">Прочитайте <b>«Условие задания»</b>. Там написано, что&nbsp;сделать.</div></li><li><span class="n">2</span><div class="t">Прочитайте <b>«Для&nbsp;выполнения ДЗ»</b>. Там написано, что&nbsp;отправить.</div></li><li><span class="n">3</span><div class="t">Проверьте срок справа, под статусом.</div></li></ol></div><div class="pic"><div class="shots row" style="max-width:min(920px, calc((100svh - 150px) * 1.3529 + 0px))"><div class="shot" style="flex:135.29 1 0"><figure class="wide"><div class="zoom"><img src="img/work-read.png" width="1848" height="1366" alt="Задание 1.2: условие, список «Для выполнения ДЗ» и срок сдачи"><svg viewBox="0 0 1848 1366" aria-hidden="true"><g transform="scale(1.4463)"><path d="M45 62L127 62M111 70L127 62L111 53"/><circle cx="45" cy="62" r="28"/><text x="45" y="63">1</text></g><g transform="scale(1.4463)"><path d="M45 561L127 561M111 569L127 561L111 552"/><circle cx="45" cy="561" r="28"/><text x="45" y="562">2</text></g><g transform="scale(1.4463)"><path d="M843 173L925 173M909 181L925 173L909 164"/><circle cx="843" cy="173" r="28"/><text x="843" y="174">3</text></g></svg></div></figure><p class="swipe">Картинку можно листать вбок ↔</p></div></div></div></div></section>
+<section class="slide" id="s13"><div class="container"><p class="kicker">13 из&nbsp;14</p><h2>Приложите и&nbsp;отправьте</h2><p class="lead">Приложите всё, что&nbsp;перечислено в&nbsp;блоке «Что&nbsp;приложить».</p><div class="text"><ol class="steps"><li><span class="n">1</span><div class="t">Напишите ответ в&nbsp;поле <b>«Ответ»</b>.</div></li><li><span class="n">2</span><div class="t">Есть ссылка? Вставьте её в&nbsp;поле <b>«Ссылки»</b>. Только https, по&nbsp;одной в&nbsp;строке, до&nbsp;10.</div></li><li><span class="n">3</span><div class="t">Нажмите <b>«Выбери или&nbsp;перетащи файлы»</b>. До&nbsp;8 файлов, 100&nbsp;МБ на&nbsp;файл и&nbsp;110&nbsp;МБ вместе.</div></li><li><span class="n">4</span><div class="t">Нажмите <b>«Отправить на&nbsp;проверку»</b>.</div></li></ol></div><div class="pic"><div class="shots row" style="max-width:min(537px, calc((100svh - 150px) * 0.7776 + 0px))"><div class="shot" style="flex:77.76 1 0"><figure><div class="zoom"><img src="img/work-form.png" width="1294" height="1664" alt="Форма «Отправить работу»: ответ, ссылки, файл PROFILE.md и кнопка отправки"><svg viewBox="0 0 1294 1664" aria-hidden="true"><g transform="scale(1.7363)"><path d="M29 424L105 424M89 433L105 424L89 416"/><circle cx="29" cy="424" r="28"/><text x="29" y="425">1</text></g><g transform="scale(1.7363)"><path d="M29 581L105 581M89 590L105 581L89 572"/><circle cx="29" cy="581" r="28"/><text x="29" y="582">2</text></g><g transform="scale(1.7363)"><path d="M29 753L105 753M89 761L105 753L89 744"/><circle cx="29" cy="753" r="28"/><text x="29" y="754">3</text></g><g transform="scale(1.7363)"><path d="M29 896L105 896M89 904L105 896L89 887"/><circle cx="29" cy="896" r="28"/><text x="29" y="897">4</text></g></svg></div></figure></div></div></div></div></section>
+<section class="slide" id="s14"><div class="container"><p class="kicker">14 из&nbsp;14</p><h2>Что&nbsp;будет дальше</h2><p class="lead">Сначала работу проверяет ИИ, потом наставник.</p><div class="text"><ol class="steps"><li><span class="n">1</span><div class="t">Посмотрите <b>«Статус работы»</b>.</div><div class="extra"><ul class="choices"><li>«На&nbsp;проверке»: ждите отзыв</li><li>«Зачёт»: задание принято</li><li>«На&nbsp;доработке»: нужно исправить</li><li>«Просрочено»: приём закрыт</li></ul></div></li><li><span class="n">2</span><div class="t">Прочитайте комментарий в&nbsp;блоке <b>«Мои отправки»</b>.</div></li><li><span class="n">3</span><div class="t">Нужно исправить? Нажмите <b>«Исправить работу»</b>, затем <b>«Отправить доработку»</b>. Успейте до&nbsp;следующей встречи.</div></li><li><span class="n">4</span><div class="t">Есть вопрос? Напишите в&nbsp;учебный чат или&nbsp;мне в&nbsp;личные сообщения в&nbsp;Telegram <a href="https://t.me/stavzzz" target="_blank" rel="noopener" data-tip="Откроется личный чат в Telegram">@stavzzz</a>.</div></li></ol></div><div class="pic"><div class="shots row" style="max-width:min(920px, calc((100svh - 150px) * 2.6564 + 18px))"><div class="shot" style="flex:143.46 1 0"><figure><div class="zoom"><img src="img/work-comment.png" width="1294" height="902" alt="Блок «Мои отправки»: попытка и комментарий проверки"><svg viewBox="0 0 1294 902" aria-hidden="true"><g transform="scale(1.9126)"><path d="M29 375L94 375M79 384L94 375L79 366"/><circle cx="29" cy="375" r="28"/><text x="29" y="376">2</text></g></svg></div></figure></div><div class="shot" style="flex:122.18 1 0"><figure><div class="zoom"><img src="img/work-status.png" width="694" height="568" alt="Блок «Статус работы» и кнопка «Исправить работу»"><svg viewBox="0 0 694 568" aria-hidden="true"><g transform="scale(1.2044)"><path d="M409 133L327 133M343 125L327 133L343 142"/><circle cx="409" cy="133" r="28"/><text x="409" y="134">1</text></g><g transform="scale(1.2044)"><path d="M71 299L153 299M138 308L153 299L138 290"/><circle cx="71" cy="299" r="28"/><text x="71" y="300">3</text></g></svg></div></figure></div></div></div></div></section>
+</main>
+<div class="go"><button id="back" aria-label="Предыдущий слайд">←</button><button id="next" aria-label="Следующий слайд">→</button></div>
+
+<div id="tip" role="tooltip"></div>
+<script>
+var picks=document.querySelectorAll('[data-pick]');
+function choose(os){document.body.dataset.os=os;picks.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.pick===os)})}
+picks.forEach(function(b){b.onclick=function(){choose(b.dataset.pick)}});
+if(/Win/.test(navigator.platform)) choose('win');
+document.querySelectorAll('.copy').forEach(function(b){b.onclick=function(){
+  navigator.clipboard.writeText(b.dataset.copy).then(function(){b.textContent='Скопировано';b.classList.add('done');
+  setTimeout(function(){b.textContent='Скопировать';b.classList.remove('done')},2000)})}});
+var links=[].slice.call(document.querySelectorAll('.topnav a[href^="#s"]'));
+function spy(){var cur=links[0];links.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));
+  if(s && s.getBoundingClientRect().top<=window.innerHeight*0.35) cur=a});
+  if(window.innerHeight+window.scrollY>=document.body.scrollHeight-4) cur=links[links.length-1];
+  links.forEach(function(a){a.classList.toggle('on',a===cur)})}
+window.addEventListener('scroll',spy,{passive:true});spy();
+(function(){var tip=document.getElementById('tip'),cur=null;
+ function show(el){cur=el;tip.textContent=el.dataset.tip;tip.classList.add('on');var r=el.getBoundingClientRect();
+  tip.style.left=Math.min(Math.max(8,r.left+r.width/2-tip.offsetWidth/2),innerWidth-tip.offsetWidth-8)+'px';
+  var y=r.top-tip.offsetHeight-10;tip.style.top=(y<8?r.bottom+10:y)+'px'}
+ function hide(){cur=null;tip.classList.remove('on')}
+ document.querySelectorAll('[data-tip]').forEach(function(el){
+  el.addEventListener('pointerenter',function(){show(el)});el.addEventListener('pointerleave',hide);
+  el.addEventListener('focus',function(){show(el)});el.addEventListener('blur',hide)});
+ })();
+</script>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.hero,.slide')),back=document.getElementById('back'),next=document.getElementById('next');
+  function now(){var best=0;slides.forEach(function(s,i){if(s.getBoundingClientRect().top<=innerHeight*0.35) best=i});
+    if(innerHeight+scrollY>=document.body.scrollHeight-4) best=slides.length-1;return best}
+  function go(d){var to=slides[now()+d];if(to) to.scrollIntoView({block:'start'})}
+  function state(){var i=now();back.disabled=i===0;next.disabled=i===slides.length-1;
+    if(i===0) document.querySelectorAll('.topnav a.on').forEach(function(a){a.classList.remove('on')})}
+  back.onclick=function(){go(-1)};next.onclick=function(){go(1)};
+  addEventListener('scroll',state,{passive:true});state();
+  addEventListener('keydown',function(e){if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey) return;
+    var d={ArrowRight:1,PageDown:1,ArrowLeft:-1,PageUp:-1}[e.key];if(d){e.preventDefault();go(d)}});
+})();
+</script>
+</body></html>
