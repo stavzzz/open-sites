@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Базовая безопасность</title><meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2321AA4D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#303030;--gray:#606460;--line:#e3e3e3;--bg2:#f2f2f2;--accent:#21aa4d;--tone:#16763a;--wash:#ebf8ef;--light:#82e8a3;
+--display:'DrukCyr','Oswald','Arial Narrow',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font:17px/1.55 'Inter',Arial,sans-serif;color:var(--ink);background:white}
+.container{max-width:1080px;padding:0 24px;margin:auto}
+section{padding:46px 0}
+.alt{background:var(--bg2)}
+a{color:var(--tone);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--tone);outline-offset:3px}
+.topnav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.topnav .container{display:flex;align-items:center;gap:8px;padding-block:10px}
+.topnav a{border-radius:100px;font-size:13px;padding:7px 14px;font-weight:600;color:var(--gray);text-decoration:none}
+.topnav a:first-child{margin-right:auto;padding-left:0;font-weight:800;color:var(--ink)}
+.topnav a:hover,.topnav a.on{background:var(--wash);color:var(--tone)}
+.topnav a.on::before{content:'';display:inline-block;vertical-align:middle;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--accent)}
+.hero{padding:46px 0 36px;background:radial-gradient(ellipse at 84% 10%,#ecf8ef,transparent 42%)}
+.badge{display:inline-block;font-size:12px;font-weight:600;border-radius:100px;padding:7px 14px;border:1px solid #a0deb1;background:var(--wash);color:var(--tone);margin-bottom:28px}
+h1,h2{font-family:var(--display);font-weight:700;line-height:1.09;text-transform:uppercase}
+h1{font-size:clamp(40px,5.1vw,65px);letter-spacing:-.018em}
+h1 span{color:var(--accent)}
+h2{font-size:clamp(30px,4vw,46px);margin-bottom:26px}
+.hero-sub{font-size:18px;color:var(--gray);margin-top:20px}
+.switch{display:flex;gap:6px;margin-top:28px;padding:5px;background:var(--bg2);width:fit-content;border:1px solid var(--line);border-radius:100px}
+button{font:inherit;color:inherit;cursor:pointer}
+.switch button{border-radius:100px;padding:12px 28px;font-weight:700;background:white;border:1px solid #bed5c5}
+.switch [aria-pressed=true]{background:var(--tone);color:white;border-color:var(--tone)}
+.switch [aria-pressed=true]::before{content:'✓ '}
+.switch button:hover{box-shadow:0 0 0 2px var(--accent)}
+.hint{margin-top:12px;font-size:15px;color:var(--gray)}
+[data-os=mac] .win,[data-os=win] .mac{display:none}
+.rule{margin-bottom:22px;color:var(--tone);font-weight:700}
+ol.steps{list-style:none;display:grid;gap:22px}
+ol.steps>li{display:grid;grid-template-columns:44px 1fr;gap:0 14px;align-items:center}
+.n{width:40px;height:40px;border-radius:50%;background:var(--tone);color:white;font:700 20px/40px 'Inter',Arial,sans-serif;text-align:center}
+.extra{grid-column:2;min-width:0}
+.choices{margin:10px 0 0 4px;list-style:none;display:grid;gap:8px}
+.choices li{position:relative;padding-left:20px}
+.choices li::before{content:'';position:absolute;left:0;top:.54em;width:8px;height:8px;background:var(--accent);border-radius:50%}
+.choices b{color:var(--tone)}
+.sub{list-style:none;margin:12px 0 0;display:grid;gap:10px}
+.sub li{display:flex;align-items:baseline;gap:10px}
+.sn{flex:none;min-width:40px;padding:2px 8px;border-radius:100px;background:var(--wash);color:var(--tone);font-weight:800;font-size:15px;text-align:center}
+.sub b{color:var(--tone)}
+figure text.d{font-size:21px}
+.extra>.btn{margin-top:10px;text-align:center}
+.sources{padding-block:30px;font-size:15px}
+.sources h2{font:700 20px/1.3 'Inter',Arial,sans-serif;text-transform:none;margin-bottom:12px}
+.sources ol{padding-left:24px}
+.sources li+li{margin-top:8px}
+.sources li::marker{color:var(--tone);font-weight:700}
+.rule:empty{display:none}
+figure{position:relative;margin-top:14px;max-width:900px;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px #0001,0 6px 20px #182b2014;background:white}
+figure.tall{max-width:380px;background:transparent;border-radius:6% / 3.4%}
+figure.small{max-width:480px}
+figure img,figure svg{width:100%;height:auto;display:block}
+figure svg{position:absolute;inset:0}
+figure path{fill:none;stroke:var(--accent);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+figure circle{fill:var(--tone);stroke:white;stroke-width:4}
+figure.windows-download path:nth-of-type(2){stroke:var(--gray)}
+figure.windows-download circle:nth-of-type(2){fill:var(--gray)}
+figure text{fill:white;font:700 30px Arial,sans-serif;text-anchor:middle;dominant-baseline:central}
+small{display:block;margin-top:6px;color:var(--gray);font-size:12px}
+.btn{display:inline-block;padding:12px 22px;border-radius:100px;background:var(--tone);color:white;font-weight:700;text-decoration:none}
+.btn:hover{box-shadow:0 0 0 2px var(--accent)}
+.copy{margin-left:8px;padding:6px 14px;border-radius:100px;border:1px solid var(--tone);background:white;color:var(--tone);font-size:14px;font-weight:700}
+.copy.done{background:var(--tone);color:white}
+.quote{font-weight:700}
+[data-tip]{border-bottom:1px dashed var(--tone)}
+#tip{position:fixed;z-index:50;max-width:min(320px,calc(100vw - 16px));left:0;top:0;background:var(--ink);color:white;font-size:13px;padding:10px 14px;border-radius:10px;pointer-events:none;visibility:hidden;opacity:0;transition:opacity .15s}
+#tip.on{visibility:visible;opacity:1}
+footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;color:var(--gray);font-size:14px}
+@media(max-width:720px){
+ .container{padding:0 16px}
+ .topnav a:first-child{display:none}
+ .topnav .container{gap:0;justify-content:space-between}
+ .topnav a{font-size:12px;padding:7px 6px}
+ section,.hero{padding:30px 0}
+ .switch{width:100%}.switch button{flex:1;padding:11px}
+ ol.steps>li{grid-template-columns:36px 1fr;gap:0 10px}
+ .n{width:34px;height:34px;line-height:34px;font-size:17px}
+ .extra:has(figure){grid-column:1/-1}
+ .btn{font-size:15px;padding:12px 16px}
+ .topnav a.on::before{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#tip{transition:none}}
+
+html{scroll-snap-type:y proximity;scroll-padding-top:58px}
+.slide{min-height:calc(100svh - 58px);display:flex;align-items:center;padding:40px 0;scroll-snap-align:start}
+.slide>.container{width:100%}
+.slide:nth-of-type(even){background:var(--bg2)}
+.kicker{color:var(--tone);font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.slide h2{margin-bottom:14px}
+.lead{font-size:19px;color:var(--gray);max-width:760px;margin-bottom:26px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:40px;align-items:center}
+.split figure{margin-top:0}
+.hero{min-height:calc(100svh - 58px);display:flex;align-items:center;scroll-snap-align:start}
+.hero .container{width:100%}
+.topnav .container{gap:4px}
+.topnav a.num{min-width:34px;padding:7px 0;text-align:center;border:0}
+.topnav a.num.on::before{display:none}
+.topnav a.num.on{background:var(--tone);color:white}
+.go{position:fixed;right:22px;bottom:22px;z-index:20;display:flex;gap:8px}
+.go button{width:48px;height:48px;border-radius:50%;border:1px solid #a0deb1;background:white;color:var(--tone);font-size:20px;font-weight:700;box-shadow:0 4px 14px #182b2022}
+.go button:hover{background:var(--wash);border-color:var(--tone)}
+.go button:disabled{opacity:.35;cursor:default}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr);gap:22px}}
+@media(max-width:720px){
+ html{scroll-snap-type:none}
+ .slide,.hero{min-height:0;padding:34px 0}
+ .topnav .container{gap:1px}
+ .topnav a.num{flex:1;min-width:0}
+ .go{display:none}
+}
+@media print{.go,.topnav{display:none}.slide,.hero{min-height:0;break-inside:avoid}}
+
+.slide{font-size:19px}
+.slide .lead{font-size:21px;margin-bottom:22px}
+.slide ol.steps{gap:16px}
+.slide h3{font:700 22px/1.3 'Inter',Arial,sans-serif;color:var(--tone);margin:20px 0 12px}
+[id]{scroll-margin-top:0}
+.topnav a.num{border:0}
+.slide h2+.row,.slide h2+.split{margin-top:14px}
+.note+.wide-picture{margin-top:22px}
+.wide-picture .split{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+.wide-text .split{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.side-pic{width:300px}
+.big{font-size:21px;margin-top:20px}
+.note{font-size:15px;color:var(--gray);margin-top:10px}
+.pic{display:block;max-width:100%;height:auto;mix-blend-mode:multiply;margin:0 auto}
+.mid-pic{width:420px}
+.hero .container{position:relative;min-height:440px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.hero h1,.hero .hero-sub{max-width:620px}
+.hero-pic{position:absolute;right:0;top:0;width:440px}
+.row{display:grid;gap:16px}
+.row.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.row.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.row.top{gap:36px;align-items:start}
+.row.top h3{margin-top:0}
+.stack{display:grid;gap:12px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:14px 20px;min-width:0}
+.card.good{background:var(--wash);border-color:#a0deb1}
+.card.bad{background:#fdf1f0;border-color:#eabbb7}
+.card.weak{background:#fff6e4;border-color:#ebd095}
+.tag{font-weight:800;color:var(--ink);margin-bottom:4px}
+.good .tag{color:var(--tone)}
+.bad .tag{color:#a3231b}
+.weak .tag{color:#865000}
+.pw{font:700 clamp(19px,2.4vw,27px)/1.4 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.open{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.5fr);gap:26px;align-items:center}
+.open .key{padding:34px 24px;text-align:center}
+.open .key .tag{font-size:27px;line-height:1.25}
+.open .stack .tag{font-size:22px}
+.op{font-size:36px;font-weight:800;color:var(--tone);text-align:center;align-self:center}
+.chain{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:stretch}
+.acc{list-style:none;display:grid;gap:12px;margin-top:10px}
+.acc li{display:grid;grid-template-columns:minmax(0,1fr) auto 104px;gap:12px;align-items:center}
+.acc .key{font-size:16px;color:var(--gray);white-space:nowrap}
+.state{border-radius:100px;padding:3px 10px;text-align:center;font-weight:700;font-size:16px;color:white}
+.state.no{background:#a3231b}
+.state.ok{background:var(--tone)}
+.warn{margin-top:18px;border-left:5px solid var(--accent);background:var(--wash);border-radius:12px;padding:14px 20px}
+.with-pic{position:relative}
+.with-pic .small-pic{width:140px;margin:-120px 0 0 auto}
+.addr{list-style:none;display:grid;gap:12px;margin-top:8px}
+.addr li{border-left:6px solid;padding-left:14px}
+.addr li.ok{border-color:var(--accent)}
+.addr li.no{border-color:#a3231b}
+.addr code{display:block;font:700 20px/1.35 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.addr span{font-size:16px;color:var(--gray)}
+.no-list .tag{font-size:21px}
+.todo{list-style:none;display:grid;gap:14px;margin-bottom:22px}
+.todo li{position:relative;padding-left:40px}
+.todo li::before{content:'';position:absolute;left:0;top:3px;width:24px;height:24px;border:2px solid var(--tone);border-radius:6px;background:white}
+.todo li.hw{background:var(--wash);border:1px solid #a0deb1;border-radius:14px;padding:14px 18px 14px 58px}
+.todo li.hw::before{left:18px;top:17px}
+.sources{padding-block:0;font-size:16px}
+.sources h3{margin-top:0}
+.sources li+li{margin-top:3px}
+figcaption{background:white;color:var(--gray);font-size:14px;line-height:1.4;padding:10px 16px;text-align:center}
+@media(max-width:900px){
+ .wide-picture .split,.wide-text .split{grid-template-columns:minmax(0,1fr)}
+ .with-pic .small-pic{margin:0 auto}
+ .side-pic{width:200px}
+ .hero .container{min-height:0}
+ .hero-pic{position:static;width:240px;margin:16px auto 0;align-self:center}
+ .row.two,.row.three,.open,.chain{grid-template-columns:minmax(0,1fr)}
+ .open{gap:8px}.chain{gap:6px}
+ .open .op{transform:rotate(90deg)}
+ .mid-pic{width:260px}
+}
+@media(max-width:720px){
+ .slide{font-size:17px}
+ .slide .lead,.big{font-size:18px}
+ .slide h3{font-size:20px}
+ .slide h2{font-size:29px;overflow-wrap:anywhere}
+ .topnav a.num{flex:1;min-width:0}
+ .addr code{font-size:16px}
+}
+</style></head>
+<body id="top">
+<nav class="topnav" aria-label="Слайды"><div class="container"><a href="#top">ИИ-ВИЗАЦИЯ</a><a href="#s1" class="num" data-tip="Почему это важно" aria-label="Слайд 1. Почему это важно">1</a><a href="#s2" class="num" data-tip="Сложный пароль" aria-label="Слайд 2. Сложный пароль">2</a><a href="#s3" class="num" data-tip="Один сервис, один пароль" aria-label="Слайд 3. Один сервис, один пароль">3</a><a href="#s4" class="num" data-tip="Менеджер паролей" aria-label="Слайд 4. Менеджер паролей">4</a><a href="#s5" class="num" data-tip="Двухфакторная аутентификация" aria-label="Слайд 5. Двухфакторная аутентификация">5</a><a href="#s6" class="num" data-tip="Ключ доступа (passkey)" aria-label="Слайд 6. Ключ доступа (passkey)">6</a><a href="#s7" class="num" data-tip="Включаем в Google" aria-label="Слайд 7. Включаем в Google">7</a><a href="#s8" class="num" data-tip="Включаем в ChatGPT" aria-label="Слайд 8. Включаем в ChatGPT">8</a><a href="#s9" class="num" data-tip="Фишинг" aria-label="Слайд 9. Фишинг">9</a><a href="#s10" class="num" data-tip="Что не отправляем" aria-label="Слайд 10. Что не отправляем">10</a><a href="#s11" class="num" data-tip="Если взломали" aria-label="Слайд 11. Если взломали">11</a><a href="#s12" class="num" data-tip="Сделайте сегодня" aria-label="Слайд 12. Сделайте сегодня">12</a></div></nav>
+<header class="hero"><div class="container"><span class="badge">Семинар 1.2 · Материал 6.1</span><h1>Базовая <span>безопасность</span></h1><p class="hero-sub">Как защитить свои аккаунты в&nbsp;Google и&nbsp;ChatGPT. Разберём на&nbsp;занятии, а&nbsp;защиту вы включите дома.</p><img class="pic hero-pic" src="img/17.jpg" width="640" height="640" alt="Щит с замком"></div></header>
+<main>
+<section class="slide" id="s1"><div class="container"><p class="kicker">1 из&nbsp;12</p><h2>Один украденный пароль открывает многое</h2><p class="lead">Представьте, что&nbsp;чужой человек узнал ваш пароль. Вот что&nbsp;он может открыть.</p><!-- источник: https://support.google.com/accounts/answer/6294825?hl=ru --><!-- источник: https://help.openai.com/en/articles/4936824-changing-your-account-sign-in-method --><div class="open"><div class="card bad key"><p class="tag">Украденный пароль</p><p>от&nbsp;вашего аккаунта Google</p></div><span class="op" aria-hidden="true">→</span><div class="stack"><div class="card "><p class="tag">Почта</p><p>Письма. Сюда же приходят ссылки для&nbsp;смены паролей в&nbsp;других сервисах.</p></div><div class="card "><p class="tag">Чаты в&nbsp;ChatGPT</p><p>Если вы входите в&nbsp;ChatGPT через Google или&nbsp;эту почту.</p></div><div class="card "><p class="tag">Рабочие файлы</p><p>Документы и&nbsp;таблицы на&nbsp;Google Диске.</p></div></div></div></div></section>
+<section class="slide" id="s2"><div class="container"><p class="kicker">2 из&nbsp;12</p><h2>Сложный пароль</h2><!-- источник: https://keepassxc.org/screenshots/ --><!-- источник: https://bitwarden.com/help/master-password/ --><div class="row two"><div class="card bad"><p class="tag">Плохо</p><p class="pw">Parol1985!</p><p>Слово и&nbsp;год рождения. Всего 10&nbsp;символов.</p></div><div class="card good"><p class="tag">Хорошо</p><p class="pw">v7#Lq2!fRz9@Tn4$Kp8w&amp;m</p><p>22&nbsp;случайных символа из&nbsp;генератора.</p></div></div><p class="note">Оба пароля придуманы для&nbsp;примера. Не&nbsp;используйте их.</p><div class="wide-picture"><div class="split"><div><ol class="steps"><li><span class="n">1</span><div class="t"><b>Длина от&nbsp;20 символов.</b></div></li><li><span class="n">2</span><div class="t">Большие и&nbsp;маленькие буквы, цифры и&nbsp;знаки вроде # и&nbsp;$.</div></li><li><span class="n">3</span><div class="t">Пароль придумывает <b>генератор</b>: программа, которая подбирает случайные символы.</div></li><li><span class="n">4</span><div class="t">Без имени, фамилии и&nbsp;даты рождения.</div></li></ol></div><div><!-- https://keepassxc.org/screenshots/ --><figure style="max-width:900px"><img src="img/generator.png" width="1000" height="356" alt="Генератор паролей в KeePassXC: длина, виды знаков и готовый пароль"><svg viewBox="0 0 1000 356" aria-hidden="true"><path d="M590 128L674 176M656 176L674 176L665 161"/><circle cx="590" cy="128" r="28"/><text x="590" y="129">1</text><path d="M76 277L138 277M122 286L138 277L122 268"/><circle cx="76" cy="277" r="28"/><text x="76" y="278">2</text><path d="M430 30L298 30M314 21L298 30L314 39"/><circle cx="430" cy="30" r="28"/><text x="430" y="31">3</text></svg></figure></div></div></div></div></section>
+<section class="slide" id="s3"><div class="container"><p class="kicker">3 из&nbsp;12</p><h2>Один сервис, один пароль</h2><p class="lead">Сайты взламывают. Пароль, украденный с&nbsp;одного сайта, пробуют и&nbsp;на&nbsp;других.</p><!-- источник: https://support.google.com/accounts/answer/6294825?hl=ru --><!-- источник: https://help.openai.com/ru-ru/articles/8304786-keeping-your-openai-account-secure --><div class="row two"><div class="card bad"><p class="tag">Один пароль везде</p><ul class="acc"><li><span>Интернет-магазин</span><span class="key">пароль&nbsp;А</span><span class="state no">взломали</span></li><li><span>Почта</span><span class="key">пароль&nbsp;А</span><span class="state no">открыта</span></li><li><span>ChatGPT</span><span class="key">пароль&nbsp;А</span><span class="state no">открыт</span></li></ul></div><div class="card good"><p class="tag">Разные пароли</p><ul class="acc"><li><span>Интернет-магазин</span><span class="key">пароль&nbsp;А</span><span class="state no">взломали</span></li><li><span>Почта</span><span class="key">пароль&nbsp;Б</span><span class="state ok">закрыта</span></li><li><span>ChatGPT</span><span class="key">пароль&nbsp;В</span><span class="state ok">закрыт</span></li></ul></div></div><p class="big">Начните с&nbsp;почты: дайте ей пароль, которого нет больше нигде.</p></div></section>
+<section class="slide" id="s4"><div class="container"><p class="kicker">4 из&nbsp;12</p><h2>Менеджер паролей</h2><p class="lead">Программа, которая придумывает, хранит и&nbsp;подставляет пароли за&nbsp;вас.</p><!-- источник: https://1password.com/personal --><!-- источник: https://bitwarden.com/pricing/ --><!-- источник: https://bitwarden.com/help/master-password/ --><!-- источник: https://keepassxc.org/ --><div class="split"><div><p><b>Мастер-пароль</b>: один пароль от&nbsp;самого менеджера. Сделайте его длинным, запомните и&nbsp;нигде не&nbsp;повторяйте. Восстановить его обычно нельзя.</p><ul class="choices"><li><a href="https://1password.com/" target="_blank" rel="noopener">1Password&nbsp;↗</a>: платная подписка, первые 14&nbsp;дней бесплатно.</li><li><a href="https://bitwarden.com/" target="_blank" rel="noopener">Bitwarden&nbsp;↗</a>: есть бесплатный тариф.</li><li><a href="https://keepassxc.org/" target="_blank" rel="noopener">KeePassXC&nbsp;↗</a>: бесплатный. Пароли лежат в&nbsp;зашифрованном файле на&nbsp;вашем компьютере.</li></ul><p class="note">На&nbsp;рабочем компьютере согласуйте установку с&nbsp;IT‑специалистом.</p></div><div><!-- https://keepassxc.org/screenshots/ --><figure style="max-width:900px"><img src="img/manager.png" width="1000" height="760" alt="Так выглядит менеджер паролей KeePassXC: сайты, логины и скрытые пароли"><svg viewBox="0 0 1000 760" aria-hidden="true"></svg><figcaption>Так выглядит менеджер паролей KeePassXC: сайты, логины и&nbsp;скрытые пароли</figcaption></figure></div></div></div></section>
+<section class="slide" id="s5"><div class="container"><p class="kicker">5 из&nbsp;12</p><h2>Двухфакторная аутентификация</h2><p class="lead">Это вход в&nbsp;два шага: пароль и&nbsp;подтверждение. Google называет его двухэтапной аутентификацией.</p><!-- источник: https://support.google.com/accounts/answer/185839?hl=ru --><!-- источник: https://support.google.com/accounts/answer/46526?hl=ru --><!-- источник: https://support.google.com/accounts/answer/1187538?hl=ru --><!-- источник: https://help.openai.com/ru-ru/articles/7967234-managing-multi-factor-authentication-mfa --><div class="chain"><div class="card "><p class="tag">Шаг 1. Пароль</p><p>То, что&nbsp;вы знаете.</p></div><span class="op" aria-hidden="true">+</span><div class="card "><p class="tag">Шаг 2. Подтверждение</p><p>То, что&nbsp;есть только у&nbsp;вас: телефон или&nbsp;ключ.</p></div><span class="op" aria-hidden="true">=</span><div class="card good"><p class="tag">Вход</p><p>Одного украденного пароля мало.</p></div></div><h3>Чем подтверждать</h3><div class="row three"><div class="card good"><p class="tag">Лучше</p><p><b>Ключ доступа (passkey).</b> О&nbsp;нём следующий слайд.</p></div><div class="card good"><p class="tag">Лучше</p><p><b>Приложение-аутентификатор.</b> Программа на&nbsp;телефоне с&nbsp;одноразовыми кодами, например Google Authenticator.</p></div><div class="card weak"><p class="tag">Слабее</p><p><b>Код по&nbsp;SMS.</b> Мошенники могут захватить ваш номер телефона и&nbsp;получить код.</p></div></div><p class="big"><b>Сохраните резервные коды.</b> Это запасные одноразовые коды на&nbsp;случай, если телефона нет под рукой. Распечатайте или&nbsp;скачайте их и&nbsp;храните в&nbsp;надёжном месте.</p></div></section>
+<section class="slide" id="s6"><div class="container"><p class="kicker">6 из&nbsp;12</p><h2>Ключ доступа (passkey)</h2><p class="lead">Вход без пароля. Вы подтверждаете его отпечатком пальца, лицом или&nbsp;PIN‑кодом своего устройства.</p><!-- источник: https://support.google.com/accounts/answer/13548313?hl=ru --><!-- источник: https://developers.google.com/identity/passkeys?hl=ru --><!-- источник: https://www.google.com/account/about/passkeys/?hl=ru --><div class="split"><div><ul class="choices"><li>Ключ хранится на&nbsp;вашем телефоне, компьютере или&nbsp;в&nbsp;менеджере паролей.</li><li>Отпечаток и&nbsp;лицо остаются на&nbsp;устройстве. Сайт их не&nbsp;получает.</li><li>Поддельный сайт его не&nbsp;получит: ключ срабатывает только на&nbsp;том сайте, для&nbsp;которого создан.</li><li>Его нельзя записать, продиктовать или&nbsp;случайно переслать.</li></ul><div class="warn"><b>Создавайте ключ только на&nbsp;своём устройстве.</b> Кто может его разблокировать, тот войдёт и&nbsp;в&nbsp;аккаунт.</div></div><div><!-- https://www.google.com/account/about/passkeys/?hl=ru --><figure style="max-width:900px"><img src="img/passkey.png" width="1000" height="483" alt="Рисунок Google: отпечаток пальца, лицо, графический ключ и ключ доступа"><svg viewBox="0 0 1000 483" aria-hidden="true"></svg></figure></div></div></div></section>
+<section class="slide" id="s7"><div class="container"><p class="kicker">7 из&nbsp;12</p><h2>Включаем в&nbsp;Google</h2><p class="lead">Достаточно одного из&nbsp;двух способов.</p><!-- источник: https://support.google.com/accounts/answer/13548313?hl=ru --><!-- источник: https://support.google.com/accounts/answer/185839?hl=ru --><!-- источник: https://support.google.com/accounts/answer/1187538?hl=ru --><!-- источник: https://www.google.com/account/about/passkeys/?hl=ru --><div class="row two top"><div><h3>Способ А. Ключ доступа</h3><ol class="steps"><li><span class="n">1</span><div class="t">Откройте <a href="https://myaccount.google.com/signinoptions/passkeys" target="_blank" rel="noopener">страницу ключей доступа</a> и&nbsp;войдите, если попросят.</div></li><li><span class="n">2</span><div class="t">Нажмите <b>«Создать ключ доступа»</b>. В&nbsp;меню выберите этот пункт ещё раз.</div><div class="extra"><!-- https://www.google.com/account/about/passkeys/?hl=ru --><figure style="max-width:800px"><img src="img/google-passkey.png" width="800" height="262" alt="Страница Google о ключах доступа с кнопкой «Создать ключ доступа»"><svg viewBox="0 0 800 262" aria-hidden="true"><path d="M338 230L256 235M271 225L256 235L272 243"/><circle cx="338" cy="230" r="28"/><text x="338" y="231">2</text></svg></figure></div></li><li><span class="n">3</span><div class="t">Разблокируйте устройство: отпечатком, лицом или&nbsp;PIN‑кодом. Дальше Google будет пускать по&nbsp;ключу вместо пароля.</div></li></ol></div><div><h3>Способ Б. Двухэтапная аутентификация</h3><ol class="steps"><li><span class="n">1</span><div class="t">Откройте <a href="https://myaccount.google.com/" target="_blank" rel="noopener">Аккаунт Google</a>.</div></li><li><span class="n">2</span><div class="t">Нажмите <b>«Безопасность и&nbsp;вход»</b>.</div></li><li><span class="n">3</span><div class="t">В&nbsp;разделе «Вход в&nbsp;Google» выберите <b>«Включить двухэтапную аутентификацию»</b>.</div></li><li><span class="n">4</span><div class="t">Следуйте подсказкам. Для&nbsp;второго шага подойдёт приложение-аутентификатор или&nbsp;уведомление от&nbsp;Google.</div></li><li><span class="n">5</span><div class="t">Откройте «Двухэтапная аутентификация», затем <b>«Резервные коды»</b> и&nbsp;сохраните их.</div></li></ol></div></div><p class="note">Новый ключ иногда начинает работать только через 7 дней. Если это рабочий аккаунт и&nbsp;настройка недоступна, напишите IT‑специалисту.</p></div></section>
+<section class="slide" id="s8"><div class="container"><p class="kicker">8 из&nbsp;12</p><h2>Включаем в&nbsp;ChatGPT</h2><!-- источник: https://help.openai.com/ru-ru/articles/7967234-managing-multi-factor-authentication-mfa --><!-- источник: https://help.openai.com/ru-ru/articles/20001039-passkeys-to-secure-your-openai-account --><!-- источник: https://help.openai.com/ru-ru/articles/20001257 --><!-- источник: https://help.openai.com/ru-ru/articles/4936828-resetting-or-changing-your-chatgpt-password --><!-- источник: https://help.openai.com/en/articles/4936824-changing-your-account-sign-in-method --><div class="split"><div><ol class="steps"><li><span class="n">1</span><div class="t">Откройте <a href="https://chatgpt.com/" target="_blank" rel="noopener">chatgpt.com</a> в&nbsp;браузере и&nbsp;войдите как обычно.</div></li><li><span class="n">2</span><div class="t">Откройте <b>«Настройки»</b>, затем <b>«Безопасность и&nbsp;вход»</b>. Пункт может называться «Безопасность».</div></li><li><span class="n">3</span><div class="t">Выберите один способ:</div><div class="extra"><ol class="sub"><li><span class="sn">3.1</span><span><b>«Ключи доступа»</b>, затем «Добавить ключ доступа».</span></li><li><span class="sn">3.2</span><span><b>«Многофакторная аутентификация (MFA)»</b>: так ChatGPT называет двухфакторную. Выберите приложение-аутентификатор.</span></li></ol></div></li><li><span class="n">4</span><div class="t">Следуйте подсказкам на&nbsp;экране.</div></li></ol></div><div><div class="with-pic"><img class="pic small-pic" src="img/18.jpg" width="640" height="640" alt=""><div class="stack"><div class="card good"><p class="tag">Входите через Google?</p><p>Отдельного пароля ChatGPT у&nbsp;вас обычно нет. Сначала защитите <a href="#s7">аккаунт Google</a>. Включив защиту в&nbsp;ChatGPT, входите тем же способом, что&nbsp;и&nbsp;раньше.</p></div><div class="card "><p class="tag">Рабочий тариф ChatGPT Business</p><p>Каждый включает защиту сам, в&nbsp;своём аккаунте.</p></div><div class="card "><p class="tag">Нет нужного пункта?</p><p>Набор способов зависит от&nbsp;того, как создан аккаунт. Напишите мне в&nbsp;личные сообщения в&nbsp;Telegram <a href="https://t.me/stavzzz" target="_blank" rel="noopener" data-tip="Откроется личный чат в Telegram">@stavzzz</a>.</p></div></div></div></div></div></div></section>
+<section class="slide" id="s9"><div class="container"><p class="kicker">9 из&nbsp;12</p><h2>Фишинг: поддельное письмо или&nbsp;сайт</h2><p class="lead">Вам показывают знакомое имя, чтобы вы сами отдали пароль или&nbsp;код.</p><!-- источник: https://support.google.com/mail/answer/8253?hl=ru --><!-- источник: https://support.google.com/accounts/answer/185839?hl=ru --><div class="split"><div><ol class="steps"><li><span class="n">1</span><div class="t"><b>Отправитель.</b> Имя знакомое, а&nbsp;адрес чужой.</div></li><li><span class="n">2</span><div class="t"><b>Домен</b>, то есть название сайта в&nbsp;адресе. Наведите мышь на&nbsp;ссылку, не&nbsp;нажимая, и&nbsp;прочитайте, куда она ведёт.</div></li><li><span class="n">3</span><div class="t"><b>Спешка.</b> «Аккаунт заблокируют через час!»</div></li><li><span class="n">4</span><div class="t"><b>Просят пароль или&nbsp;код.</b> Не&nbsp;вводите. Откройте сайт сами в&nbsp;новой вкладке.</div></li></ol></div><div><div class="card "><p class="tag">Смотрите на&nbsp;конец адреса</p><ul class="addr"><li class="ok"><code>accounts.google.com</code><span>настоящий вход в&nbsp;Google</span></li><li class="no"><code>accounts.g00gle-vhod.com</code><span>подделка: нули вместо букв «o»</span></li><li class="no"><code>google.com.vhod-proverka.ru</code><span>подделка: это сайт vhod-proverka.ru</span></li></ul><p class="note">Поддельные адреса придуманы для&nbsp;примера.</p></div><div class="warn"><b>Никто из&nbsp;поддержки и&nbsp;курса не&nbsp;спрашивает ваш пароль или&nbsp;код.</b> Google не&nbsp;звонит, чтобы проверить код.</div></div></div></div></section>
+<section class="slide" id="s10"><div class="container"><p class="kicker">10 из&nbsp;12</p><h2>Не&nbsp;отправляйте никому и&nbsp;не&nbsp;вставляйте в&nbsp;ИИ</h2><p class="lead">Пароли и&nbsp;коды держите при&nbsp;себе. Данные клиентов не&nbsp;вставляйте в&nbsp;ChatGPT и&nbsp;другие нейросети.</p><!-- источник: https://support.google.com/accounts/answer/1187538?hl=ru --><!-- источник: https://help.openai.com/ru-ru/articles/8304786-keeping-your-openai-account-secure --><div class="split"><div><div class="stack no-list"><div class="card bad"><p class="tag">✕ Пароли</p><p>Даже коллеге или&nbsp;в&nbsp;службу поддержки.</p></div><div class="card bad"><p class="tag">✕ Коды</p><p>Из&nbsp;SMS, из&nbsp;приложения и&nbsp;резервные.</p></div><div class="card bad"><p class="tag">✕ Данные клиентов</p><p>Имена, телефоны, договоры и&nbsp;всё, по&nbsp;чему можно узнать человека.</p></div></div><p class="big">Подробно разберём в&nbsp;следующей презентации, 6.2.</p></div><div><img class="pic mid-pic" src="img/08.jpg" width="640" height="640" alt="Помощник с искусственным интеллектом"></div></div></div></section>
+<section class="slide" id="s11"><div class="container"><p class="kicker">11 из&nbsp;12</p><h2>Если аккаунт взломали</h2><p class="lead">Действуйте по&nbsp;порядку.</p><!-- источник: https://support.google.com/accounts/answer/6294825?hl=ru --><!-- источник: https://support.google.com/accounts/answer/3067630?hl=ru --><!-- источник: https://help.openai.com/ru-ru/articles/20001257 --><!-- источник: https://help.openai.com/ru-ru/articles/8304786-keeping-your-openai-account-secure --><!-- источник: https://help.openai.com/ru-ru/articles/4936828-resetting-or-changing-your-chatgpt-password --><div class="wide-text"><div class="split"><div><ol class="steps"><li><span class="n">1</span><div class="t"><b>Смените пароль</b> здесь и&nbsp;везде, где стоял такой же.</div></li><li><span class="n">2</span><div class="t"><b>Выйдите из&nbsp;аккаунта на&nbsp;чужих устройствах.</b></div><div class="extra"><ul class="choices"><li>Google: «Безопасность и&nbsp;вход», «Ваши устройства», «Управление всеми устройствами». Откройте незнакомое и&nbsp;нажмите «Выйти».</li><li>ChatGPT: «Настройки», «Безопасность и&nbsp;вход», «Активные сеансы». Выйдите на&nbsp;всех устройствах и&nbsp;войдите заново.</li></ul></div></li><li><span class="n">3</span><div class="t"><b>Проверьте защиту:</b> второй шаг включён, а&nbsp;телефон и&nbsp;запасная почта ваши.</div></li><li><span class="n">4</span><div class="t"><b>Сообщите IT‑специалисту.</b></div></li></ol></div><div><img class="pic side-pic" src="img/17.jpg" width="640" height="640" alt="Щит с замком"><div class="card "><p class="tag">Не&nbsp;можете войти в&nbsp;Google?</p><p>Откройте <a href="https://accounts.google.com/signin/recovery" target="_blank" rel="noopener">страницу восстановления аккаунта</a>.</p></div></div></div></div></div></section>
+<section class="slide" id="s12"><div class="container"><p class="kicker">12 из&nbsp;12</p><h2>Сделайте сегодня</h2><div class="split"><div><ul class="todo"><li class="hw"><b>Домашнее задание.</b> Включите двухфакторную аутентификацию или&nbsp;ключ доступа в&nbsp;ChatGPT и&nbsp;в&nbsp;Google.</li><li>Выберите менеджер паролей и&nbsp;придумайте мастер-пароль.</li><li>Замените повторяющиеся пароли. Начните с&nbsp;почты.</li><li>Сохраните резервные коды в&nbsp;надёжном месте.</li></ul><p>Не&nbsp;получается? Напишите мне в&nbsp;личные сообщения в&nbsp;Telegram <a href="https://t.me/stavzzz" target="_blank" rel="noopener" data-tip="Откроется личный чат в Telegram">@stavzzz</a>. Пароли и&nbsp;коды не&nbsp;присылайте.</p></div><div><div class="with-pic"><img class="pic small-pic" src="img/00.jpg" width="640" height="640" alt="Список дел с галочкой"><div class="sources"><h3>Официальные инструкции</h3><ol><li><a href="https://support.google.com/accounts/answer/13548313?hl=ru" target="_blank" rel="noopener">Google. Ключи доступа&nbsp;↗</a></li><li><a href="https://support.google.com/accounts/answer/185839?hl=ru" target="_blank" rel="noopener">Google. Двухэтапная аутентификация&nbsp;↗</a></li><li><a href="https://support.google.com/accounts/answer/1187538?hl=ru" target="_blank" rel="noopener">Google. Резервные коды&nbsp;↗</a></li><li><a href="https://support.google.com/accounts/answer/6294825?hl=ru" target="_blank" rel="noopener">Google. Взломанный аккаунт&nbsp;↗</a></li><li><a href="https://support.google.com/mail/answer/8253?hl=ru" target="_blank" rel="noopener">Google. Фишинг&nbsp;↗</a></li><li><a href="https://help.openai.com/ru-ru/articles/7967234-managing-multi-factor-authentication-mfa" target="_blank" rel="noopener">OpenAI. Двухфакторная аутентификация&nbsp;↗</a></li><li><a href="https://help.openai.com/ru-ru/articles/20001039-passkeys-to-secure-your-openai-account" target="_blank" rel="noopener">OpenAI. Ключи доступа&nbsp;↗</a></li><li><a href="https://help.openai.com/ru-ru/articles/20001257" target="_blank" rel="noopener">OpenAI. Выход из&nbsp;всех сеансов&nbsp;↗</a></li><li><a href="https://1password.com/" target="_blank" rel="noopener">1Password&nbsp;↗</a></li><li><a href="https://bitwarden.com/" target="_blank" rel="noopener">Bitwarden&nbsp;↗</a></li><li><a href="https://keepassxc.org/" target="_blank" rel="noopener">KeePassXC&nbsp;↗</a></li></ol></div></div></div></div></div></section>
+</main>
+<div class="go"><button id="back" aria-label="Предыдущий слайд">←</button><button id="next" aria-label="Следующий слайд">→</button></div>
+
+<div id="tip" role="tooltip"></div>
+<script>
+var picks=document.querySelectorAll('[data-pick]');
+function choose(os){document.body.dataset.os=os;picks.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.pick===os)})}
+picks.forEach(function(b){b.onclick=function(){choose(b.dataset.pick)}});
+if(/Win/.test(navigator.platform)) choose('win');
+document.querySelectorAll('.copy').forEach(function(b){b.onclick=function(){
+  navigator.clipboard.writeText(b.dataset.copy).then(function(){b.textContent='Скопировано';b.classList.add('done');
+  setTimeout(function(){b.textContent='Скопировать';b.classList.remove('done')},2000)})}});
+var links=[].slice.call(document.querySelectorAll('.topnav a[href^="#s"]'));
+function spy(){var cur=links[0];links.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));
+  if(s && s.getBoundingClientRect().top<=window.innerHeight*0.35) cur=a});
+  if(window.innerHeight+window.scrollY>=document.body.scrollHeight-4) cur=links[links.length-1];
+  links.forEach(function(a){a.classList.toggle('on',a===cur)})}
+window.addEventListener('scroll',spy,{passive:true});spy();
+(function(){var tip=document.getElementById('tip'),cur=null;
+ function show(el){cur=el;tip.textContent=el.dataset.tip;tip.classList.add('on');var r=el.getBoundingClientRect();
+  tip.style.left=Math.min(Math.max(8,r.left+r.width/2-tip.offsetWidth/2),innerWidth-tip.offsetWidth-8)+'px';
+  var y=r.top-tip.offsetHeight-10;tip.style.top=(y<8?r.bottom+10:y)+'px'}
+ function hide(){cur=null;tip.classList.remove('on')}
+ document.querySelectorAll('[data-tip]').forEach(function(el){
+  el.addEventListener('pointerenter',function(){show(el)});el.addEventListener('pointerleave',hide);
+  el.addEventListener('focus',function(){show(el)});el.addEventListener('blur',hide)});
+ })();
+</script>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.hero,.slide')),back=document.getElementById('back'),next=document.getElementById('next');
+  function now(){var best=0;slides.forEach(function(s,i){if(s.getBoundingClientRect().top<=innerHeight*0.35) best=i});
+    if(innerHeight+scrollY>=document.body.scrollHeight-4) best=slides.length-1;return best}
+  function go(d){var to=slides[now()+d];if(to) to.scrollIntoView({block:'start'})}
+  function state(){var i=now();back.disabled=i===0;next.disabled=i===slides.length-1;
+    if(i===0) document.querySelectorAll('.topnav a.on').forEach(function(a){a.classList.remove('on')})}
+  back.onclick=function(){go(-1)};next.onclick=function(){go(1)};
+  addEventListener('scroll',state,{passive:true});state();
+  addEventListener('keydown',function(e){if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey) return;
+    var d={ArrowRight:1,PageDown:1,ArrowLeft:-1,PageUp:-1}[e.key];if(d){e.preventDefault();go(d)}});
+})();
+</script>
+</body></html>
