@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.6. Как войти в рабочий аккаунт ChatGPT Business</title><meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2321AA4D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#303030;--gray:#606460;--line:#e3e3e3;--bg2:#f2f2f2;--accent:#21aa4d;--tone:#16763a;--wash:#ebf8ef;--light:#82e8a3;
+--display:'DrukCyr','Oswald','Arial Narrow',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font:17px/1.55 'Inter',Arial,sans-serif;color:var(--ink);background:white}
+.container{max-width:1080px;padding:0 24px;margin:auto}
+section{padding:46px 0}
+.alt{background:var(--bg2)}
+a{color:var(--tone);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--tone);outline-offset:3px}
+.topnav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.topnav .container{display:flex;align-items:center;gap:8px;padding-block:10px}
+.topnav a{border-radius:100px;font-size:13px;padding:7px 14px;font-weight:600;color:var(--gray);text-decoration:none}
+.topnav a:first-child{margin-right:auto;padding-left:0;font-weight:800;color:var(--ink)}
+.topnav a:hover,.topnav a.on{background:var(--wash);color:var(--tone)}
+.topnav a.on::before{content:'';display:inline-block;vertical-align:middle;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--accent)}
+.hero{padding:46px 0 36px;background:radial-gradient(ellipse at 84% 10%,#ecf8ef,transparent 42%)}
+.badge{display:inline-block;font-size:12px;font-weight:600;border-radius:100px;padding:7px 14px;border:1px solid #a0deb1;background:var(--wash);color:var(--tone);margin-bottom:28px}
+h1,h2{font-family:var(--display);font-weight:700;line-height:1.09;text-transform:uppercase}
+h1{font-size:clamp(40px,5.1vw,65px);letter-spacing:-.018em}
+h1 span{color:var(--accent)}
+h2{font-size:clamp(30px,4vw,46px);margin-bottom:26px}
+.hero-sub{font-size:18px;color:var(--gray);margin-top:20px}
+.switch{display:flex;gap:6px;margin-top:28px;padding:5px;background:var(--bg2);width:fit-content;border:1px solid var(--line);border-radius:100px}
+button{font:inherit;color:inherit;cursor:pointer}
+.switch button{border-radius:100px;padding:12px 28px;font-weight:700;background:white;border:1px solid #bed5c5}
+.switch [aria-pressed=true]{background:var(--tone);color:white;border-color:var(--tone)}
+.switch [aria-pressed=true]::before{content:'✓ '}
+.switch button:hover{box-shadow:0 0 0 2px var(--accent)}
+.hint{margin-top:12px;font-size:15px;color:var(--gray)}
+[data-os=mac] .win,[data-os=win] .mac{display:none}
+.rule{margin-bottom:22px;color:var(--tone);font-weight:700}
+ol.steps{list-style:none;display:grid;gap:22px}
+ol.steps>li{display:grid;grid-template-columns:44px 1fr;gap:0 14px;align-items:center}
+.n{width:40px;height:40px;border-radius:50%;background:var(--tone);color:white;font:700 20px/40px 'Inter',Arial,sans-serif;text-align:center}
+.extra{grid-column:2;min-width:0}
+.choices{margin:10px 0 0 4px;list-style:none;display:grid;gap:8px}
+.choices li{position:relative;padding-left:20px}
+.choices li::before{content:'';position:absolute;left:0;top:.54em;width:8px;height:8px;background:var(--accent);border-radius:50%}
+.choices b{color:var(--tone)}
+.sub{list-style:none;margin:12px 0 0;display:grid;gap:10px}
+.sub li{display:flex;align-items:baseline;gap:10px}
+.sn{flex:none;min-width:40px;padding:2px 8px;border-radius:100px;background:var(--wash);color:var(--tone);font-weight:800;font-size:15px;text-align:center}
+.sub b{color:var(--tone)}
+figure text.d{font-size:21px}
+.extra>.btn{margin-top:10px;text-align:center}
+.sources{padding-block:30px;font-size:15px}
+.sources h2{font:700 20px/1.3 'Inter',Arial,sans-serif;text-transform:none;margin-bottom:12px}
+.sources ol{padding-left:24px}
+.sources li+li{margin-top:8px}
+.sources li::marker{color:var(--tone);font-weight:700}
+.rule:empty{display:none}
+figure{position:relative;margin-top:14px;max-width:900px;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px #0001,0 6px 20px #182b2014;background:white}
+figure.tall{max-width:380px;background:transparent;border-radius:6% / 3.4%}
+figure.small{max-width:480px}
+figure img,figure svg{width:100%;height:auto;display:block}
+figure svg{position:absolute;inset:0}
+figure path{fill:none;stroke:var(--accent);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+figure circle{fill:var(--tone);stroke:white;stroke-width:4}
+figure.windows-download path:nth-of-type(2){stroke:var(--gray)}
+figure.windows-download circle:nth-of-type(2){fill:var(--gray)}
+figure text{fill:white;font:700 30px Arial,sans-serif;text-anchor:middle;dominant-baseline:central}
+small{display:block;margin-top:6px;color:var(--gray);font-size:12px}
+.btn{display:inline-block;padding:12px 22px;border-radius:100px;background:var(--tone);color:white;font-weight:700;text-decoration:none}
+.btn:hover{box-shadow:0 0 0 2px var(--accent)}
+.copy{margin-left:8px;padding:6px 14px;border-radius:100px;border:1px solid var(--tone);background:white;color:var(--tone);font-size:14px;font-weight:700}
+.copy.done{background:var(--tone);color:white}
+.quote{font-weight:700}
+[data-tip]{border-bottom:1px dashed var(--tone)}
+#tip{position:fixed;z-index:50;max-width:min(320px,calc(100vw - 16px));left:0;top:0;background:var(--ink);color:white;font-size:13px;padding:10px 14px;border-radius:10px;pointer-events:none;visibility:hidden;opacity:0;transition:opacity .15s}
+#tip.on{visibility:visible;opacity:1}
+footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;color:var(--gray);font-size:14px}
+@media(max-width:720px){
+ .container{padding:0 16px}
+ .topnav a:first-child{display:none}
+ .topnav .container{gap:0;justify-content:space-between}
+ .topnav a{font-size:12px;padding:7px 6px}
+ section,.hero{padding:30px 0}
+ .switch{width:100%}.switch button{flex:1;padding:11px}
+ ol.steps>li{grid-template-columns:36px 1fr;gap:0 10px}
+ .n{width:34px;height:34px;line-height:34px;font-size:17px}
+ .extra:has(figure){grid-column:1/-1}
+ .btn{font-size:15px;padding:12px 16px}
+ .topnav a.on::before{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#tip{transition:none}}
+
+.topnav a[href="#top"]{white-space:nowrap}
+figcaption{background:white;color:var(--gray);font-size:14px;line-height:1.4;padding:12px 16px;text-align:center}
+figure text{font-size:26px}
+figure text.d{font-size:19px}
+@media(max-width:720px){.topnav a{padding-inline:3px}.topnav .container{flex-wrap:wrap}}
+/* On a phone the letter is shown from its text on: the empty left part goes off the picture */
+@media(max-width:600px){.mail img,.mail svg{width:156%;max-width:none;margin-left:-56%}}
+</style></head>
+<body id="top">
+<nav class="topnav" aria-label="Разделы"><div class="container"><a href="#top">ИИ для&nbsp;команды</a><a href="#s1">Подготовка</a><a href="#s2">Вход</a><a href="#s3">Проверка</a><a href="#s4">Официальные инструкции</a></div></nav>
+<header class="hero"><div class="container">
+<span class="badge">Материал 1.6 · Подготовка к&nbsp;курсу</span>
+<h1>Как войти в&nbsp;<span>рабочий аккаунт</span> ChatGPT&nbsp;Business</h1>
+<p class="hero-sub">Около 5 минут, если не&nbsp;копировать историю. Понадобятся VPN и&nbsp;почта, на&nbsp;которую пришло приглашение.</p>
+</div></header>
+<main>
+<section class="alt" id="s1"><div class="container"><h2>I. Подготовка</h2><ol class="steps"><li><span class="n">1</span><div class="t">Включите VPN. Если он ещё не&nbsp;настроен, пройдите <a href="https://stavzzz.github.io/open-sites/guide-vpn-15b52b/" target="_blank" rel="noopener">инструкцию 1.1 про VPN</a>.</div></li><li><span class="n">2</span><div class="t">Откройте почту, на&nbsp;которую вам отправили приглашение.</div></li><li><span class="n">3</span><div class="t">Найдите письмо от&nbsp;OpenAI. Адрес отправителя: <b>noreply@tm.openai.com</b>. Если письма нет во&nbsp;«Входящих», проверьте «Спам».</div></li><li><span class="n">4</span><div class="t"><b>Если письма нет и&nbsp;в&nbsp;«Спаме»,</b> напишите мне в&nbsp;личные сообщения в&nbsp;Telegram <a href="https://t.me/stavzzz" target="_blank" rel="noopener" data-tip="Откроется личный чат в Telegram">@stavzzz</a>.</div></li></ol></div></section>
+<section id="s2"><div class="container"><h2>II. Вход в&nbsp;рабочий аккаунт</h2><ol class="steps"><li><span class="n">1</span><div class="t">Откройте письмо и&nbsp;нажмите зелёную кнопку <b>«Join workspace»</b> («Присоединиться к&nbsp;рабочему пространству»).</div><div class="extra"><figure class="mail" style="max-width:812px"><img src="img/mail.png" width="812" height="477" alt="Письмо от OpenAI с кнопкой Join workspace"><svg viewBox="0 0 812 477" aria-hidden="true"><path d="M560 348L484 348M500 339L484 348L500 357"/><circle cx="560" cy="348" r="24"/><text x="560" y="349">1</text></svg><figcaption>Письмо от&nbsp;OpenAI с&nbsp;кнопкой Join workspace</figcaption></figure></div></li><li><span class="n">2</span><div class="t"><b>Если ChatGPT попросит войти,</b> укажите ту же почту, на&nbsp;которую пришло письмо.</div></li><li><span class="n">3</span><div class="t">Появится сообщение «You've been added to a new workspace on ChatGPT» («Вас добавили в&nbsp;новое рабочее пространство ChatGPT»). Нажмите <b>«Get started»</b> («Начать»).</div><div class="extra"><figure style="max-width:660px"><img src="img/added.png" width="660" height="500" alt="Сообщение о том, что вас добавили"><svg viewBox="0 0 660 500" aria-hidden="true"><path d="M615 456L549 456M565 447L549 456L565 465"/><circle cx="615" cy="456" r="24"/><text x="615" y="457">3</text></svg><figcaption>Сообщение о&nbsp;том, что&nbsp;вас добавили</figcaption></figure></div></li><li><span class="n">4</span><div class="t">Откроется страница «Introduce yourself» («Представьтесь»). Заполните её.</div><div class="extra"><ol class="sub"><li><span class="sn">4.1</span><span><b>«Your name»</b> («Ваше имя»). Введите своё имя.</span></li><li><span class="sn">4.2</span><span><b>«Profile handle»</b> («Короткое имя профиля»). Можно не&nbsp;менять.</span></li><li><span class="sn">4.3</span><span><b>«Your role»</b> («Ваша роль»). Нажмите на&nbsp;поле и&nbsp;выберите, чем занимаетесь. Например, «People &amp; HR» («Персонал»).</span></li><li><span class="sn">4.4</span><span><b>«Continue»</b> («Продолжить»). Нажмите, когда выбрали роль.</span></li></ol><figure style="max-width:610px"><img src="img/profile.png" width="610" height="518" alt="Имя, короткое имя и роль"><svg viewBox="0 0 610 518" aria-hidden="true"><path d="M560 247L495 247M511 238L495 247L511 256"/><circle cx="560" cy="247" r="24"/><text class="d" x="560" y="248">4.1</text><path d="M560 330L495 330M511 321L495 330L511 339"/><circle cx="560" cy="330" r="24"/><text class="d" x="560" y="331">4.2</text><path d="M560 414L495 414M511 405L495 414L511 423"/><circle cx="560" cy="414" r="24"/><text class="d" x="560" y="415">4.3</text><path d="M560 480L495 480M511 471L495 480L511 489"/><circle cx="560" cy="480" r="24"/><text class="d" x="560" y="481">4.4</text></svg><figcaption>Имя, короткое имя и&nbsp;роль</figcaption></figure></div></li><li><span class="n">5</span><div class="t">Откроется страница «Connect the tools you use for work» («Подключите рабочие сервисы»). Сейчас это не&nbsp;нужно. Нажмите <b>«Skip for now»</b> («Пока пропустить»).</div><div class="extra"><figure style="max-width:610px"><img src="img/tools.png" width="610" height="472" alt="Skip for now под чёрной кнопкой"><svg viewBox="0 0 610 472" aria-hidden="true"><path d="M410 441L340 441M356 432L340 441L356 450"/><circle cx="410" cy="441" r="24"/><text x="410" y="442">5</text></svg><figcaption>Skip for now под чёрной кнопкой</figcaption></figure></div></li><li><span class="n">6</span><div class="t">Откроется страница «Bring existing context to your new workspace» («Перенесите историю в&nbsp;новое рабочее пространство»). Решите, нужна ли вам в&nbsp;рабочем аккаунте история из&nbsp;личного ChatGPT. Личный аккаунт не&nbsp;изменится, его подписка сохранится.</div><div class="extra"><ol class="sub"><li><span class="sn">6.1</span><span><b>Нужна.</b> Нажмите <b>«Copy account history»</b> («Скопировать историю аккаунта») и&nbsp;подождите, это займёт время. Скопируются чаты, файлы, память и&nbsp;проекты. Выбрать отдельные чаты или&nbsp;отменить копирование нельзя, доступом к&nbsp;копии управляет компания. Если в&nbsp;личном аккаунте есть личное, не&nbsp;копируйте.</span></li><li><span class="sn">6.2</span><span><b>Не&nbsp;нужна.</b> Нажмите <b>«Continue without copying»</b> («Продолжить без копирования»). Скопировать историю можно и&nbsp;позже, в&nbsp;настройках.</span></li></ol><figure style="max-width:610px"><img src="img/history.png" width="610" height="498" alt="Копировать историю или продолжить без неё"><svg viewBox="0 0 610 498" aria-hidden="true"><path d="M490 403L419 403M435 394L419 403L435 412"/><circle cx="490" cy="403" r="24"/><text class="d" x="490" y="404">6.1</text><path d="M490 460L397 460M413 451L397 460L413 469"/><circle cx="490" cy="460" r="24"/><text class="d" x="490" y="461">6.2</text></svg><figcaption>Копировать историю или&nbsp;продолжить без неё</figcaption></figure></div></li><li><span class="n">7</span><div class="t"><b>Если страницы про историю не&nbsp;было,</b> сразу переходите к&nbsp;<a href="#s3">проверке</a>.</div></li></ol></div></section>
+<section class="alt" id="s3"><div class="container"><h2>III. Проверка</h2><ol class="steps"><li><span class="n">1</span><div class="t">В&nbsp;ChatGPT внизу слева нажмите на&nbsp;свой профиль.</div></li><li><span class="n">2</span><div class="t">В&nbsp;меню нажмите на&nbsp;верхнюю строку с&nbsp;названием рабочего пространства.</div></li><li><span class="n">3</span><div class="t">Галочка должна стоять у&nbsp;рабочего пространства, которое указано в&nbsp;письме. Если она в&nbsp;другой строке, нажмите на&nbsp;нужное название.</div></li><li><span class="n">4</span><div class="t">Чтобы перейти в&nbsp;личный аккаунт, в&nbsp;том же списке нажмите <b>«Personal account»</b> («Личный аккаунт»).</div><div class="extra"><!-- https://help.openai.com/en/articles/8265430-what-is-a-chatgpt-enterprise-workspace-how-can-i-switch-workspaces --><figure style="max-width:632px"><img src="img/menu.png" width="632" height="491" alt="Пример OpenAI. Вместо Acme у вас будет своё рабочее пространство"><svg viewBox="0 0 632 491" aria-hidden="true"><path d="M420 459L344 459M360 450L344 459L360 468"/><circle cx="420" cy="459" r="24"/><text x="420" y="460">1</text><path d="M170 30L170 84M161 68L170 84L179 68"/><circle cx="170" cy="30" r="24"/><text x="170" y="31">2</text><path d="M588 190L588 98M597 114L588 98L579 114"/><circle cx="588" cy="190" r="24"/><text x="588" y="191">3</text><path d="M440 190L440 133M449 149L440 133L431 149"/><circle cx="440" cy="190" r="24"/><text x="440" y="191">4</text></svg><figcaption>Пример OpenAI. Вместо Acme у&nbsp;вас будет своё рабочее пространство</figcaption></figure></div></li><li><span class="n">5</span><div class="t"><b>Если что-то не&nbsp;получилось,</b> напишите мне в&nbsp;личные сообщения в&nbsp;Telegram <a href="https://t.me/stavzzz" target="_blank" rel="noopener" data-tip="Откроется личный чат в Telegram">@stavzzz</a>. Укажите раздел и&nbsp;номер шага.</div></li></ol></div></section>
+<section id="s4"><div class="container"><h2>IV. Официальные инструкции</h2>
+<p class="rule">Если что-то на&nbsp;экране выглядит иначе, сверьтесь со&nbsp;справкой OpenAI. Она на&nbsp;английском.</p><ol class="steps"><li><span class="n">1</span><div class="t"><a href="https://help.openai.com/en/articles/8265430-what-is-a-chatgpt-enterprise-workspace-how-can-i-switch-workspaces" target="_blank" rel="noopener">Как переключаться между рабочими пространствами ↗</a></div></li><li><span class="n">2</span><div class="t"><a href="https://help.openai.com/en/articles/8801890-migrating-your-personal-workspace-to-chatgpt-business-or-enterprise" target="_blank" rel="noopener">Как скопировать историю из&nbsp;личного аккаунта ↗</a></div></li><li><span class="n">3</span><div class="t"><a href="https://help.openai.com/en/articles/8542115-chatgpt-business-general-faq" target="_blank" rel="noopener">Ответы на&nbsp;вопросы о&nbsp;ChatGPT Business ↗</a></div></li></ol></div></section>
+</main>
+<footer><div class="container">Подготовка к&nbsp;курсу · <a href="#top">Наверх ↑</a></div></footer>
+
+<div id="tip" role="tooltip"></div>
+<script>
+var picks=document.querySelectorAll('[data-pick]');
+function choose(os){document.body.dataset.os=os;picks.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.pick===os)})}
+picks.forEach(function(b){b.onclick=function(){choose(b.dataset.pick)}});
+if(/Win/.test(navigator.platform)) choose('win');
+document.querySelectorAll('.copy').forEach(function(b){b.onclick=function(){
+  navigator.clipboard.writeText(b.dataset.copy).then(function(){b.textContent='Скопировано';b.classList.add('done');
+  setTimeout(function(){b.textContent='Скопировать';b.classList.remove('done')},2000)})}});
+var links=[].slice.call(document.querySelectorAll('.topnav a[href^="#s"]'));
+function spy(){var cur=links[0];links.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));
+  if(s && s.getBoundingClientRect().top<=window.innerHeight*0.35) cur=a});
+  if(window.innerHeight+window.scrollY>=document.body.scrollHeight-4) cur=links[links.length-1];
+  links.forEach(function(a){a.classList.toggle('on',a===cur)})}
+window.addEventListener('scroll',spy,{passive:true});spy();
+(function(){var tip=document.getElementById('tip'),cur=null;
+ function show(el){cur=el;tip.textContent=el.dataset.tip;tip.classList.add('on');var r=el.getBoundingClientRect();
+  tip.style.left=Math.min(Math.max(8,r.left+r.width/2-tip.offsetWidth/2),innerWidth-tip.offsetWidth-8)+'px';
+  var y=r.top-tip.offsetHeight-10;tip.style.top=(y<8?r.bottom+10:y)+'px'}
+ function hide(){cur=null;tip.classList.remove('on')}
+ document.querySelectorAll('[data-tip]').forEach(function(el){
+  el.addEventListener('pointerenter',function(){show(el)});el.addEventListener('pointerleave',hide);
+  el.addEventListener('focus',function(){show(el)});el.addEventListener('blur',hide)});
+ })();
+</script>
+
+</body></html>
