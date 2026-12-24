@@ -97,7 +97,7 @@ html{scroll-padding-top:178px}
 .hero-sub{max-width:74ch}
 [data-path=staff] .owner,[data-path=owner] .staff{display:none}
 .meter,.card{background:white;border-radius:18px;border:1px solid #dce5df}
-.meter{position:sticky;top:10px;z-index:5;margin:12px 0 0;padding:18px 24px 10px;box-shadow:0 5px 24px #193f2610}
+.meter{position:sticky;top:0;z-index:5;border-radius:0 0 18px 18px;margin:12px 0 0;padding:18px 24px 10px;box-shadow:0 5px 24px #193f2610}
 .score,.actions,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
 em,output,#status,.stage>span,.tabs small{font:700 14px/1.35 ui-monospace,Menlo,monospace;color:var(--tone);font-variant-numeric:tabular-nums}
 em{display:block;text-transform:uppercase;letter-spacing:.07em}
@@ -162,7 +162,7 @@ pre{font:inherit;white-space:pre-wrap;max-height:325px;overflow:auto;padding-rig
 canvas{position:fixed;inset:0;width:100%;height:100%;z-index:50;pointer-events:none}
 @media(max-width:760px){
 .tabs a{flex-direction:column;padding:5px 2px 14px}
-.meter{padding:12px 10px 6px;top:4px}
+.meter{padding:12px 10px 6px}
 .score{gap:5px}.score em,#status,#stage-info{font-size:12px}
 .score em span{display:none}
 #reset{font-size:12px;padding:7px 9px}
