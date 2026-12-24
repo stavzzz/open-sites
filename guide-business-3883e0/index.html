@@ -144,11 +144,19 @@ window.addEventListener('scroll',spy,{passive:true});spy();
 
 <script>
 (() => {
-  const opener = window.opener;
-  if (!opener) return;
+  if (!window.opener) return;
   // Local links set referrerpolicy="origin", so the only alternate recipient is the opening loopback tab.
   const local = document.referrer.match(/^(http:\/\/127\.0\.0\.1:\d+)\/$/);
-  const target = local ? local[1] : 'https://ii-vizaciya.tech';
+  let platform = window.opener;
+  let target = local ? local[1] : 'https://ii-vizaciya.tech';
+  // A guide opened from another guide reports to the platform that opened the first of them.
+  try {
+    if (platform.guideProgress) ({platform, target} = platform.guideProgress);
+  } catch {
+    // The platform itself is on another origin and cannot be read.
+  }
+  window.guideProgress = {platform, target};
+  for (const link of document.querySelectorAll(`a[href^="${location.origin}/open-sites/guide-"]`)) link.rel = 'opener';
   const url = location.origin + location.pathname;
   const slides = document.querySelectorAll('.slide'); // Numbered on the page: the cover belongs to the first, the sources to the last.
   const sections = Array.from(document.querySelectorAll('.topnav a[href^="#s"]'),
@@ -159,7 +167,7 @@ window.addEventListener('scroll',spy,{passive:true});spy();
   const seen = new Set();
   let part = 0;
   let timer;
-  const report = () => opener.postMessage({
+  const report = () => platform.postMessage({
     type: 'guide-progress', url, part, parts: parts.length, seen: [...seen].sort((a, b) => a - b),
   }, target);
 
