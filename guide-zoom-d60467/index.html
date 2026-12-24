@@ -154,4 +154,60 @@ window.addEventListener('scroll',spy,{passive:true});spy();
  })();
 </script>
 
+<script>
+(() => {
+  const opener = window.opener;
+  if (!opener) return;
+  // Local links set referrerpolicy="origin", so the only alternate recipient is the opening loopback tab.
+  const local = document.referrer.match(/^(http:\/\/127\.0\.0\.1:\d+)\/$/);
+  const target = local ? local[1] : 'https://ii-vizaciya.tech';
+  const url = location.origin + location.pathname;
+  const slides = document.querySelectorAll('.slide'); // Numbered on the page: the cover belongs to the first, the sources to the last.
+  const sections = Array.from(document.querySelectorAll('.topnav a[href^="#s"]'),
+    link => document.getElementById(link.hash.slice(1))).filter(Boolean);
+  const parts = slides.length > 1 ? [...slides] : sections.length ? sections : [...document.querySelectorAll('section')];
+  if (!parts.length) return;
+
+  const seen = new Set();
+  let part = 0;
+  let timer;
+  const report = () => opener.postMessage({
+    type: 'guide-progress', url, part, parts: parts.length, seen: [...seen].sort((a, b) => a - b),
+  }, target);
+
+  function current() {
+    if (innerHeight + scrollY >= document.body.scrollHeight - 4) return parts.length;
+    let number = 1;
+    parts.forEach((section, i) => {
+      if (section.offsetHeight && section.getBoundingClientRect().top <= innerHeight * 0.35) number = i + 1;
+    });
+    return number;
+  }
+
+  function update() {
+    const next = current();
+    if (next !== part || document.hidden) {
+      clearTimeout(timer);
+      timer = undefined;
+    }
+    if (next !== part) {
+      part = next;
+      report();
+    }
+    if (!document.hidden && !seen.has(part) && timer === undefined) {
+      timer = setTimeout(() => {
+        timer = undefined;
+        if (document.hidden || current() !== part) return update();
+        seen.add(part);
+        report();
+      }, 1000);
+    }
+  }
+
+  window.addEventListener('scroll', update, {passive: true});
+  window.addEventListener('resize', update);
+  document.addEventListener('visibilitychange', update);
+  update();
+})();
+</script>
 </body></html>
