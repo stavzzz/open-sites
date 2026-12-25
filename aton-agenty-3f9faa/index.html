@@ -122,7 +122,7 @@ h3{font-weight:800;line-height:1.12;color:var(--green)}
 .tbl td{border-top:calc(2*var(--k)) solid var(--grey-3);padding:calc(24*var(--k)) 0;color:var(--grey)}
 .tbl td:last-child{font-weight:800;color:#17693a}
 .tbl .no td{background:var(--red-bg);color:var(--red)}.tbl .no td:last-child{color:var(--red)}
-.tbl td:first-child,.tbl th:first-child{padding-left:calc(18*var(--k))}
+.lim td:last-child{font-size:calc(52*var(--k));white-space:nowrap;text-align:right;padding-right:calc(18*var(--k))}.lim th:last-child{text-align:right;padding-right:calc(18*var(--k))}.tbl td:first-child,.tbl th:first-child{padding-left:calc(18*var(--k))}
 .pal{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(18*var(--k));align-content:center}
 .pal svg{flex:none;width:100%}
 .tpl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(32*var(--k));margin-top:calc(36*var(--k))}
@@ -556,6 +556,20 @@ text{font-family:Manrope,sans-serif;font-weight:700}
 </div></section>
 
 <section class="slide" data-tab="kontrol"><div class="in">
+  <p class="kick">Контроль лимита</p>
+  <h2>Лимит считает программа, не помощник</h2>
+  <div class="talk">
+    <div class="pic"><h3>Ваша подписка за неделю</h3><table class="tbl lim"><tr><th>Кто</th><th>Уходит</th></tr><tr><td>Бро и все боты, 20⁠–⁠25 декабря</td><td>23%</td></tr><tr><td>Три помощника, прогноз</td><td>до 3%</td></tr></table></div>
+    <ul class="rules">
+      <li><b>У каждого свой счётчик</b>считает расход после каждого шага</li>
+      <li><b>Остаток под каждым ответом</b>«Лимит на сегодня: осталось 64%»</li>
+      <li><b>Ноль, значит стоп</b>новые задания только завтра. Больше даёте вы</li>
+    </ul>
+  </div>
+  <p class="end">Осталось 20% подписки: трое встают, Бро работает</p>
+</div></section>
+
+<section class="slide" data-tab="kontrol"><div class="in">
   <p class="kick">Кто решает</p>
   <h2>На что нужно ваше «да»</h2>
   <div class="duo tri">
@@ -607,7 +621,7 @@ text{font-family:Manrope,sans-serif;font-weight:700}
     <li><span class="n">1</span><h3>Запускаем сразу троих</h3><p>Надежда, Дмитрий и Евгений начинают вместе</p></li>
     <li><span class="n">2</span><h3>Доступ по роли в ERP</h3><p>Помощник Дмитрия видит расходы, как сам Дмитрий. Прибыль закрыта</p></li>
     <li><span class="n">3</span><h3>Выплаты бригадам</h3><p>Помощник считает, Евгений говорит «да». Вы видите это вечером</p></li>
-    <li><span class="n">4</span><h3>Работаем на вашей подписке</h3><p>Троим в неделю около шестой части расхода Бро. Мало осталось: они встают, Бро работает</p></li>
+    <li><span class="n">4</span><h3>Работаем на вашей подписке</h3><p>Троим до 3% в неделю, 100 $ хватает. Мало осталось: они встают, Бро работает</p></li>
   </ol>
 </div></section>
 
