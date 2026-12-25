@@ -137,6 +137,34 @@ h3{font-weight:800;line-height:1.12;color:var(--green)}
 .see h3{margin:calc(12*var(--k)) 0 calc(10*var(--k))}.see .chip{align-self:flex-start}
 text{font-family:Manrope,sans-serif;font-weight:700}
 
+/* доступы: можно и закрыто */
+.duo .acc{height:auto;min-height:calc(520*var(--k));padding:calc(36*var(--k)) calc(44*var(--k))}
+.acc h3{font-size:calc(50*var(--k));margin-bottom:calc(26*var(--k))}
+.acc ul{display:grid;gap:calc(20*var(--k))}
+.acc li{position:relative;padding-left:calc(64*var(--k));font-size:calc(40*var(--k));font-weight:600;line-height:1.25;color:var(--grey)}
+.acc li::before{content:'';position:absolute;left:0;top:calc(4*var(--k));width:calc(42*var(--k));height:calc(42*var(--k));border-radius:50%;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/68% no-repeat}
+.acc.no{background:var(--red-bg)}.acc.no h3{color:var(--red)}
+.acc.no li::before{background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.6' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E") center/68% no-repeat}
+.acc.you{background:var(--gold)}.acc.you h3,.acc.you li{color:var(--grey)}
+.acc.you li::before{background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23EAA417' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/68% no-repeat}
+.duo.tri{grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(32*var(--k))}
+.tri .acc{padding:calc(34*var(--k)) calc(36*var(--k))}.tri .acc h3{font-size:calc(46*var(--k))}.tri .acc li{font-size:calc(37*var(--k));padding-left:calc(58*var(--k))}
+
+/* сообщение в Telegram */
+.talk{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:calc(64*var(--k));align-items:center;margin-top:calc(44*var(--k))}
+.chat{background:var(--mint);border-radius:calc(28*var(--k));padding:calc(36*var(--k));display:grid;gap:calc(22*var(--k));color:var(--grey)}
+.chat p{max-width:90%;justify-self:start;background:var(--white);border-radius:calc(26*var(--k)) calc(26*var(--k)) calc(26*var(--k)) calc(6*var(--k));padding:calc(22*var(--k)) calc(30*var(--k));font-size:calc(37*var(--k));font-weight:600;line-height:1.35}
+.chat .out{justify-self:end;background:var(--green-2);color:var(--white);border-radius:calc(26*var(--k)) calc(26*var(--k)) calc(6*var(--k)) calc(26*var(--k))}
+.chat small{display:block;font-size:calc(28*var(--k));font-weight:700;color:var(--green-3);margin-bottom:calc(6*var(--k))}
+.chat .out small{color:var(--sand)}
+.chat .long{max-width:none;display:grid;gap:calc(12*var(--k))}.chat .long small{margin:0}
+.chat b{font-weight:800;color:var(--green)}
+.rules{display:grid;gap:calc(34*var(--k))}
+.rules li{font-size:calc(38*var(--k));font-weight:600;line-height:1.3;padding-left:calc(34*var(--k));border-left:calc(8*var(--k)) solid var(--gold)}
+.rules b{display:block;font-size:calc(46*var(--k));font-weight:800;color:var(--green);margin-bottom:calc(4*var(--k))}
+.dark .rules b{color:var(--white)}.dark .rules li{color:var(--beige)}
+.wide .see{max-width:none}
+
 /* роли вокруг Дмитрия */
 .hub{position:relative;height:calc(520*var(--k));margin-top:calc(36*var(--k))}
 .hub svg{position:absolute;inset:0;width:100%;height:100%}
@@ -207,7 +235,7 @@ text{font-family:Manrope,sans-serif;font-weight:700}
   .bar{padding:0;justify-content:center}
   .bar .brand,.pg,.prog{display:none}
   .tabs{margin:0;overflow-x:auto;scrollbar-width:none;padding:0 4px}
-  .tabs button{padding:0 1.6vw;font-size:clamp(12px,3.4vw,17px)}
+  .tabs button{padding:0 1.1vw;font-size:clamp(12px,3.4vw,17px)}
   .tabs button::after{left:4px;right:4px;height:4px}
   .slide.cur{display:block}
   .in{width:auto;max-width:640px;height:auto;padding:36px 18px 40px}
@@ -250,6 +278,13 @@ text{font-family:Manrope,sans-serif;font-weight:700}
   .tpl{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:22px}.tpl>li{border-radius:16px;padding-bottom:16px}.tpl img{height:130px}
   .tpl h3{font-size:23px;margin:14px 18px 8px}.tpl ul{margin:0 18px;gap:5px}.tpl ul li{font-size:17px;padding-left:28px}.tpl ul li::before{width:19px;height:19px;top:2px}
   .see p{font-size:18px}.see h3{margin-top:10px}
+  .duo.tri{grid-template-columns:minmax(0,1fr);gap:14px}.duo .acc,.tri .acc{min-height:0;padding:18px 20px}
+  .acc h3,.tri .acc h3{font-size:23px;margin-bottom:12px}.acc ul{gap:10px}
+  .acc li,.tri .acc li{font-size:18px;padding-left:34px}.acc li::before{width:23px;height:23px;top:0}
+  .talk{grid-template-columns:minmax(0,1fr);gap:26px;margin-top:24px}
+  .chat{padding:16px;gap:12px;border-radius:18px}.chat p{font-size:17px;padding:12px 15px;border-radius:15px 15px 15px 4px}
+  .chat .out{border-radius:15px 15px 4px 15px}.chat small{font-size:14px;margin-bottom:3px}.chat .long{gap:7px}
+  .rules{gap:18px}.rules li{font-size:17px;padding-left:16px;border-left-width:4px}.rules b{font-size:21px}
   .check{gap:12px}.check i{width:32px;height:32px}
   .hub{height:auto;margin-top:24px;display:flex;flex-direction:column}
   .hub svg{display:none}
@@ -284,6 +319,7 @@ text{font-family:Manrope,sans-serif;font-weight:700}
     <button data-to="nadezhda">Надежда</button>
     <button data-to="evgeniy">Евгений</button>
     <button data-to="dmitriy">Дмитрий</button>
+    <button data-to="kontrol">Бро</button>
     <button data-to="resheniya">Решения</button>
   </nav>
   <div class="pg"><button id="prev" aria-label="Предыдущий слайд">←</button><span id="count"></span><button id="next" aria-label="Следующий слайд">→</button></div>
@@ -298,7 +334,7 @@ text{font-family:Manrope,sans-serif;font-weight:700}
 <!-- ГЛАВНОЕ -->
 <section class="slide dark s-title" data-tab="glavnoe"><div class="in">
   <h1>Три <em>ИИ‑помощника</em></h1>
-  <p class="sub">Кому какой нужен и с кого начинаем</p>
+  <p class="sub">Что делают, что им закрыто и где решаете вы</p>
   <div class="rule"></div>
   <p class="date">По анкетам и документам команды · декабрь 2026</p>
   <div class="panel"><img class="mascot" src="assets/atonchik-06.webp" alt="Атончик с чек-листом"></div>
@@ -308,33 +344,50 @@ text{font-family:Manrope,sans-serif;font-weight:700}
   <p class="kick">Главное</p>
   <h2>Бро главный, у каждого свой помощник</h2>
   <div class="tree">
-    <div class="bro"><b>БРО</b><span>Каждый вечер будет присылать вам один итог: кто что сделал</span></div>
+    <div class="bro"><b>БРО</b><span>Следит за всеми тремя и каждый вечер присылает вам один итог</span></div>
     <svg class="wires" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M600 0v60M600 28H200v32M600 28h400v32"/></svg>
     <ul class="three">
-      <li><h3>Надежда <small>мебель</small></h3><p>Эскиз, расчёт, договор</p><span class="chip gold">запускаем первой</span></li>
-      <li><h3>Дмитрий <small>ПТО</small></h3><p>Материалы, договоры, планы</p><span class="chip">второй</span></li>
-      <li><h3>Евгений <small>стройка</small></h3><p>Чек‑листы, акты, договоры</p><span class="chip">третий</span></li>
+      <li><h3>Надежда <small>ИИ‑МЕБЕЛЬЩИК</small></h3><p>Картинка по эскизу, расчёт, договор</p><span class="chip gold">запускаем первой</span></li>
+      <li><h3>Дмитрий <small>ИИ‑ПТО</small></h3><p>Материалы, договоры, описание дома</p><span class="chip">второй</span></li>
+      <li><h3>Евгений <small>ИИ‑СТРОИТЕЛЬ</small></h3><p>Чек‑листы, акты, договоры</p><span class="chip">третий</span></li>
     </ul>
     <div class="base"><div>Свои файлы, без ERP</div><div>ERP: каждый видит только своё</div></div>
   </div>
 </div></section>
 
-<section class="slide" data-tab="glavnoe"><div class="in">
-  <p class="kick">Что зашьём внутрь</p>
-  <h2>Помощники работают по вашим же документам</h2>
-  <ul class="tpl">
-    <li><img src="assets/kuhnya-eskiz.webp" alt="Эскиз кухни с размерами" style="object-position:0 18%"><h3>Надежда</h3><ul><li>эскиз с размерами</li><li>список материалов с ценой</li><li>договор на мебель</li></ul></li>
-    <li><img src="assets/seti.webp" alt="Схема труб на планировке дома" style="object-position:0 30%"><h3>Евгений</h3><ul><li>договор с бригадой</li><li>расчёт стоимости работ</li><li>схемы участка и труб</li></ul></li>
-    <li><img src="assets/fasad.webp" alt="Фасад дома с размерами"><h3>Дмитрий</h3><ul><li>расчёт стен и поддонов</li><li>договор и акт для банка</li><li>описание дома с ценой</li></ul></li>
-  </ul>
-  <p class="end">Чек‑лист прорабу и список замечаний соберём сами и поправим в работе</p>
+<section class="slide wide" data-tab="glavnoe"><div class="in">
+  <p class="kick">Безопасность</p>
+  <h2>У каждого своя закрытая комната</h2>
+  <ol class="dec see">
+    <li><span class="chip ok">Отдельно</span><h3>Свой угол</h3><p>Свой бот, файлы и память. Чужим он не отвечает</p></li>
+    <li><span class="chip ok">Только работа</span><h3>Ничего лишнего</h3><p>Есть только инструменты для его задач, других просто нет</p></li>
+    <li><span class="chip ok">Лимит</span><h3>Потолок на день</h3><p>На троих в неделю около шестой части расхода Бро. Кончился дневной: пауза до утра</p></li>
+    <li><span class="chip ok">Тишина</span><h3>Сам никому не пишет</h3><p>Клиенту, прорабу и поставщику отправляет человек</p></li>
+  </ol>
+</div></section>
+
+<section class="slide dark" data-tab="glavnoe"><div class="in">
+  <p class="kick">Только рабочие задачи</p>
+  <h2>Котиков рисовать не будет</h2>
+  <div class="talk">
+    <div class="chat">
+      <p class="out"><small>Сотрудник</small>Нарисуй котика в каске</p>
+      <p><small>Помощник</small>Это не по работе, тут не помогу. Давайте вернёмся к кухне по заказу 41</p>
+    </div>
+    <ul class="rules">
+      <li><b>Отказывает вежливо</b>и возвращает к делу</li>
+      <li><b>Длинных текстов в чат не пишет</b>изредка может проскочить короткий ответ</li>
+      <li><b>Вы это увидите</b>в вечернем итоге от Бро</li>
+    </ul>
+  </div>
+  <p class="end">Видео, музыки и случайных картинок у помощника просто нет</p>
 </div></section>
 
 <section class="slide s-see" data-tab="glavnoe"><div class="in">
   <p class="kick">Нашлось в примерах</p>
-  <h2>Помощник замечает нестыковки сам</h2>
+  <h2>Такие ошибки помощник будет ловить</h2>
   <ol class="dec see">
-    <li><span class="chip bad">Материал</span><h3>Мало поддонов</h3><p>Записано 6, нужно 7</p></li>
+    <li><span class="chip bad">Материал</span><h3>Мало поддонов</h3><p>Записано 6, с запасом нужно 8</p></li>
     <li><span class="chip bad">Участок</span><h3>Размеры не сходятся</h3><p>Разница на схеме 45 см</p></li>
     <li><span class="chip bad">Кухня</span><h3>Цена другая</h3><p>В расчёте одна, в итоге другая</p></li>
     <li><span class="chip bad">Договор</span><h3>Чужие данные</h3><p>В образце остался прошлый клиент</p></li>
@@ -373,6 +426,16 @@ text{font-family:Manrope,sans-serif;font-weight:700}
   <p class="check"><i></i><span><b>Надежда проверяет</b> и только потом отправляет клиенту и в цех</span></p>
 </div></section>
 
+<section class="slide" data-tab="nadezhda"><div class="in">
+  <p class="kick">Доступы помощника Надежды</p>
+  <h2>Мебель отдельно, в ERP он не заходит</h2>
+  <div class="duo">
+    <div class="pic acc"><h3>Можно</h3><ul><li>Эскизы, картинки, расчёты и договоры по мебели</li><li>Цены на сайтах поставщиков из списка</li><li>До 5 картинок в день, только по эскизу заказа</li></ul></div>
+    <div class="pic acc no"><h3>Закрыто</h3><ul><li>Вся ERP: объекты, деньги, люди</li><li>Скидка клиенту: её ставит Надежда</li><li>Паспорта и телефоны клиентов</li></ul></div>
+  </div>
+  <p class="end">Паспорт клиента Надежда вписывает в договор сама. Фото документов боту не шлём</p>
+</div></section>
+
 <!-- ЕВГЕНИЙ -->
 <section class="slide" data-tab="evgeniy"><div class="in">
   <p class="kick">Евгений · стройка</p>
@@ -393,7 +456,7 @@ text{font-family:Manrope,sans-serif;font-weight:700}
 
 <section class="slide dark" data-tab="evgeniy"><div class="in">
   <p class="kick">Помощник Евгения</p>
-  <h2>Сказал голосом, прораб получил чек‑лист</h2>
+  <h2>Сказал голосом, получил чек‑лист</h2>
   <div class="magic">
     <div class="pic"><h3>Голосовое с объекта</h3><svg viewBox="0 0 600 340" role="img" aria-label="Голосовое сообщение"><path d="M30 60q0-26 26-26h488q26 0 26 26v106q0 26-26 26H70l-40 30z" fill="#E3ECDD"/><circle cx="96" cy="113" r="42" fill="#145344"/><path d="M84 93v40l34-20z" fill="#EAA417"/><g stroke="#145344" stroke-width="9" stroke-linecap="round"><path d="M164 100v26M186 88v50M208 74v78M230 92v42M252 82v62M274 100v26M296 68v90M318 86v54M340 96v34M362 78v70M384 90v46"/><path d="M406 102v22M428 84v58M450 94v38M472 104v18" opacity=".4"/></g><text x="500" y="122" font-size="25" fill="#145344">0:42</text><text x="34" y="272" font-size="28" fill="#21282B">«На этой неделе закончить кровлю,</text><text x="34" y="312" font-size="28" fill="#21282B">поставить окна, принять плиту»</text></svg></div>
     <div class="arrow"><svg viewBox="0 0 145 60"><use href="#ar"/></svg>помощник</div>
@@ -405,12 +468,22 @@ text{font-family:Manrope,sans-serif;font-weight:700}
 
 <section class="slide" data-tab="evgeniy"><div class="in">
   <p class="kick">Помощник Евгения</p>
-  <h2>Договор заполнит сам, схему начертит черновиком</h2>
+  <h2>Сначала договор, потом схемы</h2>
   <div class="duo">
     <div class="pic"><h3>Договор на кровлю <span class="chip ok">по образцу</span></h3><svg viewBox="0 0 700 400" role="img" aria-label="Договор с заполненными полями, личные данные закрыты"><g font-size="29" fill="#6D6C68"><text x="10" y="50">Подрядчик</text><text x="10" y="120">Объект</text><text x="10" y="190">Объём</text><text x="10" y="260">Срок</text><text x="10" y="330">Стоимость</text></g><path d="M10 74h680M10 144h680M10 214h680M10 284h680M10 354h680" stroke="#D2D2CF" stroke-width="2"/><g fill="#012D24"><rect x="250" y="24" width="330" height="34" rx="6"/><rect x="250" y="94" width="400" height="34" rx="6"/></g><g font-size="31" fill="#012D24"><text x="250" y="191">158,75 м² кровли</text><text x="250" y="261">2⁠–⁠16 октября</text><text x="250" y="331">посчитана: объём × цена</text></g></svg></div>
-    <div class="pic"><h3>Посадка дома на участке <span class="chip gold">черновик</span></h3><img src="assets/uchastok.webp" alt="Схема посадки дома на участке с размерами"></div>
+    <div class="pic"><h3>Посадка дома на участке <span class="chip gold">позже</span></h3><img src="assets/uchastok.webp" alt="Схема посадки дома на участке с размерами"></div>
   </div>
-  <p class="check"><i></i><span><b>Евгений проверяет</b> размеры и подписывает</span></p>
+  <p class="check"><i></i><span><b>Евгений проверяет</b> и подписывает</span></p>
+</div></section>
+
+<section class="slide" data-tab="evgeniy"><div class="in">
+  <p class="kick">Доступы помощника Евгения</p>
+  <h2>Видит стройку, прибыль закрыта</h2>
+  <div class="duo">
+    <div class="pic acc"><h3>Можно</h3><ul><li>Смотрит объекты, графики, склад и договоры с бригадами</li><li>Записывает этапы, фото и заявки на материал</li><li>Договор и нового рабочего вносит после «да» Евгения</li></ul></div>
+    <div class="pic acc no"><h3>Закрыто</h3><ul><li>Прибыль и суммы заказчиков</li><li>Проводить выплаты, заходить в банк</li><li>Удаление записей</li></ul></div>
+  </div>
+  <p class="end">Каждая запись в ERP подписана: «ИИ‑СТРОИТЕЛЬ»</p>
 </div></section>
 
 <!-- ДМИТРИЙ -->
@@ -433,11 +506,11 @@ text{font-family:Manrope,sans-serif;font-weight:700}
 
 <section class="slide" data-tab="dmitriy"><div class="in">
   <p class="kick">Помощник Дмитрия</p>
-  <h2>Записано 6 поддонов, а нужно 7</h2>
+  <h2>С запасом не хватает четырёх поддонов</h2>
   <div class="magic">
-    <div class="pic"><h3>Расчёт стен одного дома</h3><table class="tbl"><tr><th>Газоблок</th><th>Нужно поддонов</th><th>Записано</th></tr><tr><td>300 мм</td><td>17,42</td><td>18</td></tr><tr class="no"><td>200 мм</td><td>6,76</td><td>6</td></tr><tr><td>150 мм</td><td>6,79</td><td>7</td></tr></table></div>
+    <div class="pic"><h3>Расчёт стен одного дома</h3><table class="tbl"><tr><th>Газоблок</th><th>С запасом 5%</th><th>Записано</th></tr><tr class="no"><td>300 мм</td><td>19</td><td>18</td></tr><tr class="no"><td>200 мм</td><td>8</td><td>6</td></tr><tr class="no"><td>150 мм</td><td>8</td><td>7</td></tr></table></div>
     <div class="arrow"><svg viewBox="0 0 145 60"><use href="#ar"/></svg>сверил</div>
-    <div class="pic"><h3>Одного поддона не хватает</h3><div class="pal" role="img" aria-label="Шесть поддонов есть, седьмого не хватает"><svg viewBox="0 0 120 106" aria-hidden="true"><use href="#pl"/></svg><svg viewBox="0 0 120 106" aria-hidden="true"><use href="#pl"/></svg><svg viewBox="0 0 120 106" aria-hidden="true"><use href="#pl"/></svg><svg viewBox="0 0 120 106" aria-hidden="true"><use href="#pl"/></svg><svg viewBox="0 0 120 106" aria-hidden="true"><use href="#pl"/></svg><svg viewBox="0 0 120 106" aria-hidden="true"><use href="#pl"/></svg><svg viewBox="0 0 120 106" aria-hidden="true"><path d="M10 8h100v94H10z" fill="#FBE6E2" stroke="#A92A21" stroke-width="4" stroke-dasharray="9 7" stroke-linejoin="round"/><path d="M60 36v38M41 55h38" stroke="#A92A21" stroke-width="7" stroke-linecap="round"/></svg></div></div>
+    <div class="pic"><h3>Блок 200 мм: есть 6, нужно 8</h3><div class="pal" role="img" aria-label="Шесть поддонов есть, двух не хватает"><svg viewBox="0 0 120 106" aria-hidden="true"><use href="#pl"/></svg><svg viewBox="0 0 120 106" aria-hidden="true"><use href="#pl"/></svg><svg viewBox="0 0 120 106" aria-hidden="true"><use href="#pl"/></svg><svg viewBox="0 0 120 106" aria-hidden="true"><use href="#pl"/></svg><svg viewBox="0 0 120 106" aria-hidden="true"><use href="#pl"/></svg><svg viewBox="0 0 120 106" aria-hidden="true"><use href="#pl"/></svg><svg viewBox="0 0 120 106" aria-hidden="true"><path d="M10 8h100v94H10z" fill="#FBE6E2" stroke="#A92A21" stroke-width="4" stroke-dasharray="9 7" stroke-linejoin="round"/><path d="M60 36v38M41 55h38" stroke="#A92A21" stroke-width="7" stroke-linecap="round"/></svg><svg viewBox="0 0 120 106" aria-hidden="true"><path d="M10 8h100v94H10z" fill="#FBE6E2" stroke="#A92A21" stroke-width="4" stroke-dasharray="9 7" stroke-linejoin="round"/><path d="M60 36v38M41 55h38" stroke="#A92A21" stroke-width="7" stroke-linecap="round"/></svg></div></div>
   </div>
   <p class="also">Помощник спросит до заказа: <span class="chip gold">есть на складе или докупить?</span></p>
   <p class="check"><i></i><span><b>Дмитрий отвечает</b> и только потом заказывает</span></p>
@@ -454,6 +527,62 @@ text{font-family:Manrope,sans-serif;font-weight:700}
   <p class="check"><i></i><span><b>Дмитрий проверяет</b> и только потом отправляет</span></p>
 </div></section>
 
+<section class="slide" data-tab="dmitriy"><div class="in">
+  <p class="kick">Доступы помощника Дмитрия</p>
+  <h2>Видит то же, что и сам Дмитрий</h2>
+  <div class="duo">
+    <div class="pic acc"><h3>Можно</h3><ul><li>Смотрит объекты, договоры, склад и расходы на материалы</li><li>Записывает документы, график и заявки на материал</li><li>Объект и договор вносит после «да» Дмитрия</li></ul></div>
+    <div class="pic acc no"><h3>Закрыто</h3><ul><li>Прибыль и деньги от заказчиков</li><li>Проводить выплаты, заходить в банк</li><li>Удаление записей</li></ul></div>
+  </div>
+  <p class="end">Каждая запись в ERP подписана: «ИИ‑ПТО»</p>
+</div></section>
+
+<!-- КОНТРОЛЬ -->
+<section class="slide" data-tab="kontrol"><div class="in">
+  <p class="kick">Что приходит вам</p>
+  <h2>Вечером одно сообщение от Бро</h2>
+  <div class="talk">
+    <div class="chat">
+      <p class="long"><small>БРО · пример</small><span><b>Надежда:</b> 2 картинки, 1 договор</span><span><b>Дмитрий:</b> расчёт стен, 3 записи в ERP</span><span><b>Евгений:</b> 4 чек‑листа, 2 этапа закрыты</span><span><b>Лимит:</b> 35%, 50%, 20%</span><span><b>Ждёт вас:</b> 1 просьба</span></p>
+      <p class="out"><small>Вы</small>Что записал Дмитрий?</p>
+    </div>
+    <ul class="rules">
+      <li><b>Каждый вечер</b>кто что сделал и что внёс в ERP</li>
+      <li><b>Каждую пятницу</b>как работают за неделю, где ошибались, сколько лимита ушло</li>
+      <li><b>В любой момент</b>спросите Бро или скажите: «останови помощника Дмитрия»</li>
+    </ul>
+  </div>
+  <p class="end">Записи Бро берёт из самой ERP, а не со слов помощника</p>
+</div></section>
+
+<section class="slide" data-tab="kontrol"><div class="in">
+  <p class="kick">Кто решает</p>
+  <h2>На что нужно ваше «да»</h2>
+  <div class="duo tri">
+    <div class="pic acc"><h3>Без вас</h3><ul><li>Черновики и расчёты</li><li>Этапы, фото, заявки на материал</li><li>Договор: «да» говорит сам сотрудник</li></ul></div>
+    <div class="pic acc you"><h3>Решаете вы</h3><ul><li>Новая возможность помощника</li><li>Больше лимит</li><li>Снять с паузы</li></ul></div>
+    <div class="pic acc no"><h3>Закрыто всем троим</h3><ul><li>Проводить выплаты, заходить в банк</li><li>Удаление</li><li>Прибыль и чужие переписки</li></ul></div>
+  </div>
+  <p class="end">Любое из этих решений можно передать Стасу</p>
+</div></section>
+
+<section class="slide dark" data-tab="kontrol"><div class="in">
+  <p class="kick">Если хотят большего</p>
+  <h2>Сотрудник просит, решаете вы</h2>
+  <div class="talk">
+    <div class="chat">
+      <p><small>БРО · пример</small>Дмитрий просит: пусть помощник готовит ещё и КС-2. Разрешаем?</p>
+      <p class="out"><small>Вы</small>Да</p>
+      <p><small>БРО</small>Передал Стасу. Включим после проверки</p>
+    </div>
+    <ul class="rules">
+      <li><b>Можно сказать «да»</b>новый шаблон, новый чек‑лист, ещё один расчёт</li>
+      <li><b>Лучше «нет»</b>доступ к прибыли, отправка клиентам без проверки</li>
+      <li><b>Сам себя помощник не меняет</b>новое включает Стас после вашего «да»</li>
+    </ul>
+  </div>
+</div></section>
+
 <!-- РЕШЕНИЯ -->
 <section class="slide s-mat" data-tab="resheniya"><div class="in">
   <p class="kick">Общая проблема</p>
@@ -465,7 +594,7 @@ text{font-family:Manrope,sans-serif;font-weight:700}
     <li><span class="ball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-6h4v6"/></svg></span>Стройка<br><span class="chip bad">ждёт</span></li>
   </ol>
   <ul class="fix">
-    <li><span class="chip ok">план</span>Помощники будут передавать заявку друг другу и напоминать, пока материал не заказан</li>
+    <li><span class="chip ok">позже</span>Помощники передают заявку друг другу и напоминают, пока материал не заказан</li>
     <li><span class="chip gold">нужно</span>Заполнить склад: пока внесено меньше 20 материалов</li>
   </ul>
   <img class="mascot cut" src="assets/atonchik-sklad.webp" alt="Атончик на складе">
@@ -476,9 +605,9 @@ text{font-family:Manrope,sans-serif;font-weight:700}
   <h2>Четыре решения за вами</h2>
   <ol class="dec">
     <li><span class="n">1</span><h3>С кого начинаем?</h3><p><b>Предлагаем:</b> Надежда, потом Дмитрий, потом Евгений</p></li>
-    <li><span class="n">2</span><h3>Кто ведёт склад?</h3><p><b>Предлагаем:</b> готовый ИИ‑Кладовщик. Помощник Дмитрия только показывает остатки</p></li>
-    <li><span class="n">3</span><h3>Заявки на выплату голосом?</h3><p><b>Предлагаем:</b> помощник готовит заявку, Евгений проверяет и подтверждает</p></li>
-    <li><span class="n">4</span><h3>Что видит помощник Дмитрия?</h3><p><b>Предлагаем:</b> то же, что и сам Дмитрий. Прибыль закрыта</p></li>
+    <li><span class="n">2</span><h3>Что видит помощник Дмитрия?</h3><p><b>Предлагаем:</b> то же, что и сам Дмитрий. Расходы видит, прибыль нет</p></li>
+    <li><span class="n">3</span><h3>Выплаты бригадам?</h3><p><b>Предлагаем:</b> помощник считает, вносит Евгений сам, как сейчас</p></li>
+    <li><span class="n">4</span><h3>С какого аккаунта платим?</h3><p><b>Предлагаем:</b> отдельный рабочий. Ваш личный по правилам OpenAI нельзя открывать другим</p></li>
   </ol>
 </div></section>
 
@@ -487,8 +616,8 @@ text{font-family:Manrope,sans-serif;font-weight:700}
   <h2>Запускаем и улучшаем в работе</h2>
   <ol class="next">
     <li>Ответы на четыре вопроса<span class="chip gold">вы</span></li>
-    <li>Задание на каждого<span class="chip">Стас, вы утверждаете</span></li>
-    <li>Помощник Надежды<span class="chip">Стас</span></li>
+    <li>Помощник Надежды в закрытом тесте<span class="chip">Стас</span></li>
+    <li>Проверка защиты: котики, чужие, лимит<span class="chip">Стас</span></li>
     <li>Проверка на прошлых заказах<span class="chip">Надежда</span></li>
     <li>Потом Дмитрий и Евгений<span class="chip">так же</span></li>
   </ol>
