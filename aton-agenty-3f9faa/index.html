@@ -223,7 +223,7 @@ text{font-family:Manrope,sans-serif;font-weight:700}
 .next{counter-reset:n;display:grid;gap:calc(18*var(--k));margin-top:calc(40*var(--k));max-width:calc(1160*var(--k))}
 .next li{counter-increment:n;display:grid;grid-template-columns:calc(90*var(--k)) minmax(0,1fr) auto;align-items:center;background:var(--white);border:calc(2*var(--k)) solid var(--grey-3);border-radius:calc(22*var(--k));padding:calc(22*var(--k)) calc(34*var(--k));font-size:calc(40*var(--k));font-weight:800;line-height:1.2;color:var(--green)}
 .next li::before{content:counter(n);font-size:calc(64*var(--k));line-height:1;color:var(--gold)}
-.s-next .mascot{position:absolute;right:calc(30*var(--k));bottom:0;height:calc(880*var(--k))}
+.next.wide{max-width:none}.s-next .mascot{position:absolute;right:calc(30*var(--k));bottom:0;height:calc(880*var(--k))}
 .go{display:none}
 
 @keyframes up{from{opacity:0;translate:0 40px}to{opacity:1;translate:0 0}}
@@ -630,6 +630,19 @@ text{font-family:Manrope,sans-serif;font-weight:700}
     <li><span class="chip gold">нужно</span>Заполнить склад: пока внесено меньше 20 материалов</li>
   </ul>
   <img class="mascot cut" src="assets/atonchik-sklad.webp" alt="Атончик на складе">
+</div></section>
+
+<section class="slide" data-tab="resheniya"><div class="in">
+  <p class="kick">Обсудим на звонке</p>
+  <h2>Данные клиентов: что нужно сделать</h2>
+  <ol class="next wide">
+    <li>Выключить одну настройку в вашем ChatGPT<span class="chip gold">вы, 1 минута</span></li>
+    <li>Пункт о согласии клиента в договоре<span class="chip gold">ваш юрист</span></li>
+    <li>Что подать в Роскомнадзор<span class="chip gold">ваш юрист</span></li>
+    <li>Проверка: в договоре нет данных другого клиента<span class="chip">делаем мы</span></li>
+    <li>Фото паспортов стираем через 7 дней<span class="chip">делаем мы</span></li>
+  </ol>
+  <p class="end">В память и отчёты паспорта и телефоны не попадут</p>
 </div></section>
 
 <section class="slide dark" data-tab="resheniya"><div class="in">
