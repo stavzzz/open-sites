@@ -147,6 +147,9 @@ text{font-family:Manrope,sans-serif;font-weight:700}
 .acc.no li::before{background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.6' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E") center/68% no-repeat}
 .acc.you{background:var(--gold)}.acc.you h3,.acc.you li{color:var(--grey)}
 .acc.you li::before{background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23EAA417' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/68% no-repeat}
+.num ul{counter-reset:v}.num li{counter-increment:v}
+.acc.num li::before{content:counter(v);display:grid;place-content:center;background:var(--green);color:var(--gold);font-size:calc(28*var(--k));font-weight:800;line-height:1}
+.acc.ask li::before{content:'?';display:grid;place-content:center;background:var(--green-3);color:var(--white);font-size:calc(28*var(--k));font-weight:800;line-height:1}
 .duo.tri{grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(32*var(--k))}
 .tri .acc{padding:calc(34*var(--k)) calc(36*var(--k))}.tri .acc h3{font-size:calc(46*var(--k))}.tri .acc li{font-size:calc(37*var(--k));padding-left:calc(58*var(--k))}
 
@@ -643,6 +646,16 @@ text{font-family:Manrope,sans-serif;font-weight:700}
     <li>Проверка каждого договора, фото паспортов стираем<span class="chip">делаем мы</span></li>
   </ol>
   <p class="end">В память и отчёты паспорта и телефоны не попадут</p>
+</div></section>
+
+<section class="slide" data-tab="resheniya"><div class="in">
+  <p class="kick">Данные клиентов</p>
+  <h2>Три вопроса и три варианта</h2>
+  <div class="duo">
+    <div class="pic acc ask"><h3>Вопросы к вам</h3><ul><li>Подавали ли вы уведомление в Роскомнадзор?</li><li>Какой юрист посмотрит и когда ответит?</li><li>Какой вариант берём?</li></ul></div>
+    <div class="pic acc you num"><h3>Варианты</h3><ul><li>Сразу: бот готовит договор, паспорт вписывает сотрудник</li><li>Следом: российский сервер хранит данные и сам вставляет их в договор. ИИ их не видит</li><li>Всё через ИИ: с согласием клиента и уведомлениями</li></ul></div>
+  </div>
+  <p class="end">Предлагаем начать с первого и перейти на второй</p>
 </div></section>
 
 <section class="slide dark" data-tab="resheniya"><div class="in">
