@@ -156,7 +156,7 @@ text{font-family:Manrope,sans-serif;font-weight:700}
 .chat p{max-width:90%;justify-self:start;background:var(--white);border-radius:calc(26*var(--k)) calc(26*var(--k)) calc(26*var(--k)) calc(6*var(--k));padding:calc(22*var(--k)) calc(30*var(--k));font-size:calc(37*var(--k));font-weight:600;line-height:1.35}
 .chat .out{justify-self:end;background:var(--green-2);color:var(--white);border-radius:calc(26*var(--k)) calc(26*var(--k)) calc(6*var(--k)) calc(26*var(--k))}
 .chat small{display:block;font-size:calc(28*var(--k));font-weight:700;color:var(--green-3);margin-bottom:calc(6*var(--k))}
-.chat .out small{color:var(--sand)}
+.chat .out small{color:var(--sand)}.chat small.left{margin:calc(14*var(--k)) 0 0;padding-top:calc(10*var(--k));border-top:calc(2*var(--k)) solid var(--grey-3);color:var(--grey-2)}
 .chat .long{max-width:none;display:grid;gap:calc(12*var(--k))}.chat .long small{margin:0}
 .chat b{font-weight:800;color:var(--green)}
 .rules{display:grid;gap:calc(34*var(--k))}
@@ -347,9 +347,9 @@ text{font-family:Manrope,sans-serif;font-weight:700}
     <div class="bro"><b>БРО</b><span>Следит за всеми тремя и каждый вечер присылает вам один итог</span></div>
     <svg class="wires" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M600 0v60M600 28H200v32M600 28h400v32"/></svg>
     <ul class="three">
-      <li><h3>Надежда <small>ИИ‑МЕБЕЛЬЩИК</small></h3><p>Картинка по эскизу, расчёт, договор</p><span class="chip gold">запускаем первой</span></li>
-      <li><h3>Дмитрий <small>ИИ‑ПТО</small></h3><p>Материалы, договоры, описание дома</p><span class="chip">второй</span></li>
-      <li><h3>Евгений <small>ИИ‑СТРОИТЕЛЬ</small></h3><p>Чек‑листы, акты, договоры</p><span class="chip">третий</span></li>
+      <li><h3>Надежда <small>ИИ‑МЕБЕЛЬЩИК</small></h3><p>Картинка по эскизу, расчёт, договор</p><span class="chip gold">сначала картинка и цена</span></li>
+      <li><h3>Дмитрий <small>ИИ‑ПТО</small></h3><p>Материалы, договоры, описание дома</p><span class="chip gold">сначала расчёт стен</span></li>
+      <li><h3>Евгений <small>ИИ‑СТРОИТЕЛЬ</small></h3><p>Чек‑листы, акты, договоры</p><span class="chip gold">сначала чек‑лист</span></li>
     </ul>
     <div class="base"><div>Свои файлы, без ERP</div><div>ERP: каждый видит только своё</div></div>
   </div>
@@ -361,7 +361,7 @@ text{font-family:Manrope,sans-serif;font-weight:700}
   <ol class="dec see">
     <li><span class="chip ok">Отдельно</span><h3>Свой угол</h3><p>Свой бот, файлы и память. Чужим он не отвечает</p></li>
     <li><span class="chip ok">Только работа</span><h3>Ничего лишнего</h3><p>Есть только инструменты для его задач, других просто нет</p></li>
-    <li><span class="chip ok">Лимит</span><h3>Потолок на день</h3><p>На троих в неделю около шестой части расхода Бро. Кончился дневной: пауза до утра</p></li>
+    <li><span class="chip ok">Лимит</span><h3>Потолок на день</h3><p>Остаток видно под каждым ответом. Кончился: пауза до утра</p></li>
     <li><span class="chip ok">Тишина</span><h3>Сам никому не пишет</h3><p>Клиенту, прорабу и поставщику отправляет человек</p></li>
   </ol>
 </div></section>
@@ -372,7 +372,7 @@ text{font-family:Manrope,sans-serif;font-weight:700}
   <div class="talk">
     <div class="chat">
       <p class="out"><small>Сотрудник</small>Нарисуй котика в каске</p>
-      <p><small>Помощник</small>Это не по работе, тут не помогу. Давайте вернёмся к кухне по заказу 41</p>
+      <p><small>Помощник</small>Это не по работе, тут не помогу. Давайте вернёмся к кухне по заказу 41<small class="left">Лимит на сегодня: осталось 64%</small></p>
     </div>
     <ul class="rules">
       <li><b>Отказывает вежливо</b>и возвращает к делу</li>
@@ -480,8 +480,8 @@ text{font-family:Manrope,sans-serif;font-weight:700}
   <p class="kick">Доступы помощника Евгения</p>
   <h2>Видит стройку, прибыль закрыта</h2>
   <div class="duo">
-    <div class="pic acc"><h3>Можно</h3><ul><li>Смотрит объекты, графики, склад и договоры с бригадами</li><li>Записывает этапы, фото и заявки на материал</li><li>Договор и нового рабочего вносит после «да» Евгения</li></ul></div>
-    <div class="pic acc no"><h3>Закрыто</h3><ul><li>Прибыль и суммы заказчиков</li><li>Проводить выплаты, заходить в банк</li><li>Удаление записей</li></ul></div>
+    <div class="pic acc"><h3>Можно</h3><ul><li>Смотрит объекты, графики, склад и договоры с бригадами</li><li>Записывает этапы, фото и заявки на материал</li><li>Договор, рабочего и выплату бригаде вносит после «да» Евгения</li></ul></div>
+    <div class="pic acc no"><h3>Закрыто</h3><ul><li>Прибыль и суммы заказчиков</li><li>Банк и кассы</li><li>Удаление записей</li></ul></div>
   </div>
   <p class="end">Каждая запись в ERP подписана: «ИИ‑СТРОИТЕЛЬ»</p>
 </div></section>
@@ -531,8 +531,8 @@ text{font-family:Manrope,sans-serif;font-weight:700}
   <p class="kick">Доступы помощника Дмитрия</p>
   <h2>Видит то же, что и сам Дмитрий</h2>
   <div class="duo">
-    <div class="pic acc"><h3>Можно</h3><ul><li>Смотрит объекты, договоры, склад и расходы на материалы</li><li>Записывает документы, график и заявки на материал</li><li>Объект и договор вносит после «да» Дмитрия</li></ul></div>
-    <div class="pic acc no"><h3>Закрыто</h3><ul><li>Прибыль и деньги от заказчиков</li><li>Проводить выплаты, заходить в банк</li><li>Удаление записей</li></ul></div>
+    <div class="pic acc"><h3>Можно</h3><ul><li>Смотрит объекты, договоры, склад и расходы на материалы</li><li>Записывает документы, график и заявки на материал</li><li>Объект, договор и выплату рабочему вносит после «да» Дмитрия</li></ul></div>
+    <div class="pic acc no"><h3>Закрыто</h3><ul><li>Прибыль и деньги от заказчиков</li><li>Банк и кассы</li><li>Удаление записей</li></ul></div>
   </div>
   <p class="end">Каждая запись в ERP подписана: «ИИ‑ПТО»</p>
 </div></section>
@@ -559,9 +559,9 @@ text{font-family:Manrope,sans-serif;font-weight:700}
   <p class="kick">Кто решает</p>
   <h2>На что нужно ваше «да»</h2>
   <div class="duo tri">
-    <div class="pic acc"><h3>Без вас</h3><ul><li>Черновики и расчёты</li><li>Этапы, фото, заявки на материал</li><li>Договор: «да» говорит сам сотрудник</li></ul></div>
+    <div class="pic acc"><h3>Без вас</h3><ul><li>Черновики и расчёты</li><li>Этапы, фото, заявки на материал</li><li>Договор и выплата рабочему: «да» говорит сам сотрудник</li></ul></div>
     <div class="pic acc you"><h3>Решаете вы</h3><ul><li>Новая возможность помощника</li><li>Больше лимит</li><li>Снять с паузы</li></ul></div>
-    <div class="pic acc no"><h3>Закрыто всем троим</h3><ul><li>Проводить выплаты, заходить в банк</li><li>Удаление</li><li>Прибыль и чужие переписки</li></ul></div>
+    <div class="pic acc no"><h3>Закрыто всем троим</h3><ul><li>Банк и кассы</li><li>Удаление</li><li>Прибыль и чужие переписки</li></ul></div>
   </div>
   <p class="end">Любое из этих решений можно передать Стасу</p>
 </div></section>
@@ -601,13 +601,13 @@ text{font-family:Manrope,sans-serif;font-weight:700}
 </div></section>
 
 <section class="slide dark" data-tab="resheniya"><div class="in">
-  <p class="kick">Нужен ваш ответ</p>
-  <h2>Четыре решения за вами</h2>
+  <p class="kick">Нужно ваше «да»</p>
+  <h2>Предлагаем сделать так</h2>
   <ol class="dec">
-    <li><span class="n">1</span><h3>С кого начинаем?</h3><p><b>Предлагаем:</b> Надежда, потом Дмитрий, потом Евгений</p></li>
-    <li><span class="n">2</span><h3>Что видит помощник Дмитрия?</h3><p><b>Предлагаем:</b> то же, что и сам Дмитрий. Расходы видит, прибыль нет</p></li>
-    <li><span class="n">3</span><h3>Выплаты бригадам?</h3><p><b>Предлагаем:</b> помощник считает, вносит Евгений сам, как сейчас</p></li>
-    <li><span class="n">4</span><h3>С какого аккаунта платим?</h3><p><b>Предлагаем:</b> отдельный рабочий. Ваш личный по правилам OpenAI нельзя открывать другим</p></li>
+    <li><span class="n">1</span><h3>Запускаем сразу троих</h3><p>Надежда, Дмитрий и Евгений начинают вместе</p></li>
+    <li><span class="n">2</span><h3>Доступ по роли в ERP</h3><p>Помощник Дмитрия видит расходы, как сам Дмитрий. Прибыль закрыта</p></li>
+    <li><span class="n">3</span><h3>Выплаты бригадам</h3><p>Помощник считает, Евгений говорит «да». Вы видите это вечером</p></li>
+    <li><span class="n">4</span><h3>Работаем на вашей подписке</h3><p>Троим в неделю около шестой части расхода Бро. Мало осталось: они встают, Бро работает</p></li>
   </ol>
 </div></section>
 
@@ -615,13 +615,13 @@ text{font-family:Manrope,sans-serif;font-weight:700}
   <p class="kick">Что дальше</p>
   <h2>Запускаем и улучшаем в работе</h2>
   <ol class="next">
-    <li>Ответы на четыре вопроса<span class="chip gold">вы</span></li>
-    <li>Помощник Надежды в закрытом тесте<span class="chip">Стас</span></li>
+    <li>Одно «да» на весь план<span class="chip gold">вы</span></li>
+    <li>Три помощника в закрытом тесте<span class="chip">Стас</span></li>
     <li>Проверка защиты: котики, чужие, лимит<span class="chip">Стас</span></li>
-    <li>Проверка на прошлых заказах<span class="chip">Надежда</span></li>
-    <li>Потом Дмитрий и Евгений<span class="chip">так же</span></li>
+    <li>Проверка на прошлых заданиях<span class="chip">все трое</span></li>
+    <li>Запуск и первый итог от Бро<span class="chip">вам</span></li>
   </ol>
-  <p class="end">На четыре вопроса можно ответить одним сообщением</p>
+  <p class="end">Дальше дорабатываем по ходу работы</p>
   <img class="mascot" src="assets/atonchik-05.webp" alt="Атончик с ключами">
 </div></section>
 </main>
