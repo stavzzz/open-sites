@@ -122,7 +122,7 @@ h3{font-weight:800;line-height:1.12;color:var(--green)}
 .tbl td{border-top:calc(2*var(--k)) solid var(--grey-3);padding:calc(24*var(--k)) 0;color:var(--grey)}
 .tbl td:last-child{font-weight:800;color:#17693a}
 .tbl .no td{background:var(--red-bg);color:var(--red)}.tbl .no td:last-child{color:var(--red)}
-.lim td:last-child{font-size:calc(52*var(--k));white-space:nowrap;text-align:right;padding-right:calc(18*var(--k))}.lim th:last-child{text-align:right;padding-right:calc(18*var(--k))}.tbl td:first-child,.tbl th:first-child{padding-left:calc(18*var(--k))}
+.tbl td:first-child,.tbl th:first-child{padding-left:calc(18*var(--k))}
 .pal{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(18*var(--k));align-content:center}
 .pal svg{flex:none;width:100%}
 .tpl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(32*var(--k));margin-top:calc(36*var(--k))}
@@ -149,6 +149,19 @@ text{font-family:Manrope,sans-serif;font-weight:700}
 .acc.you li::before{background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23EAA417' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/68% no-repeat}
 .duo.tri{grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(32*var(--k))}
 .tri .acc{padding:calc(34*var(--k)) calc(36*var(--k))}.tri .acc h3{font-size:calc(46*var(--k))}.tri .acc li{font-size:calc(37*var(--k));padding-left:calc(58*var(--k))}
+
+/* неделя подписки одной полосой */
+.week{margin-top:calc(36*var(--k))}
+.week .cap{font-size:calc(38*var(--k));font-weight:700;margin-bottom:calc(16*var(--k))}
+.band{display:flex;height:calc(116*var(--k));border-radius:calc(22*var(--k));overflow:hidden;border:calc(2*var(--k)) solid var(--grey-3);background:var(--white)}
+.band i{flex:0 0 auto;display:grid;place-content:center;font-style:normal;font-size:calc(46*var(--k));font-weight:800;background:var(--green);color:var(--white)}
+.band .new{background:var(--gold)}.band .free{flex:1 1 0;background:none;color:var(--green-3)}
+.who{display:flex;flex-wrap:wrap;gap:calc(14*var(--k)) calc(60*var(--k));margin-top:calc(20*var(--k));font-size:calc(35*var(--k));font-weight:700}
+.who li::before{content:'';display:inline-block;width:calc(30*var(--k));height:calc(30*var(--k));border-radius:calc(8*var(--k));margin-right:calc(14*var(--k));vertical-align:calc(-4*var(--k));background:var(--green)}
+.who .new::before{background:var(--gold)}
+.day{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(28*var(--k));margin-top:calc(44*var(--k))}
+.day li{background:var(--white);border:calc(2*var(--k)) solid var(--grey-3);border-radius:calc(24*var(--k));padding:calc(28*var(--k)) calc(32*var(--k));font-size:calc(35*var(--k));font-weight:600;line-height:1.3}
+.day b{display:block;font-size:calc(44*var(--k));font-weight:800;line-height:1.15;color:var(--green);margin-bottom:calc(10*var(--k))}
 
 /* сообщение в Telegram */
 .talk{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:calc(64*var(--k));align-items:center;margin-top:calc(44*var(--k))}
@@ -284,6 +297,9 @@ text{font-family:Manrope,sans-serif;font-weight:700}
   .talk{grid-template-columns:minmax(0,1fr);gap:26px;margin-top:24px}
   .chat{padding:16px;gap:12px;border-radius:18px}.chat p{font-size:17px;padding:12px 15px;border-radius:15px 15px 15px 4px}
   .chat .out{border-radius:15px 15px 4px 15px}.chat small{font-size:14px;margin-bottom:3px}.chat .long{gap:7px}
+  .week .cap{font-size:18px;margin-bottom:10px}.band{height:58px;border-radius:12px}.band i{font-size:20px}
+  .who{display:grid;gap:8px;font-size:17px;margin-top:14px}.who li::before{width:16px;height:16px;border-radius:4px;margin-right:9px;vertical-align:-2px}
+  .day{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:24px}.day li{font-size:17px;padding:14px 18px;border-radius:14px}.day b{font-size:21px;margin-bottom:4px}
   .rules{gap:18px}.rules li{font-size:17px;padding-left:16px;border-left-width:4px}.rules b{font-size:21px}
   .check{gap:12px}.check i{width:32px;height:32px}
   .hub{height:auto;margin-top:24px;display:flex;flex-direction:column}
@@ -556,17 +572,19 @@ text{font-family:Manrope,sans-serif;font-weight:700}
 </div></section>
 
 <section class="slide" data-tab="kontrol"><div class="in">
-  <p class="kick">Контроль лимита</p>
-  <h2>Лимит считает программа, не помощник</h2>
-  <div class="talk">
-    <div class="pic"><h3>Ваша подписка за неделю</h3><table class="tbl lim"><tr><th>Кто</th><th>Уходит</th></tr><tr><td>Бро и все боты, 20⁠–⁠25 декабря</td><td>23%</td></tr><tr><td>Три помощника, прогноз</td><td>до 3%</td></tr></table></div>
-    <ul class="rules">
-      <li><b>У каждого свой счётчик</b>считает расход после каждого шага</li>
-      <li><b>Остаток под каждым ответом</b>«Лимит на сегодня: осталось 64%»</li>
-      <li><b>Ноль, значит стоп</b>новые задания только завтра. Больше даёте вы</li>
-    </ul>
+  <p class="kick">Хватит ли подписки</p>
+  <h2>За неделю тратим около трети</h2>
+  <div class="week">
+    <p class="cap">Вся ваша подписка на неделю: 100%</p>
+    <div class="band" role="img" aria-label="Бро и боты около 30%, три помощника до 3%, свободно около 67%"><i style="flex-basis:30%">30%</i><i class="new" style="flex-basis:3%"></i><i class="free">67% свободно</i></div>
+    <ul class="who"><li>Бро и боты, которые уже работают</li><li class="new">Три новых помощника: не больше 3%</li></ul>
   </div>
-  <p class="end">Осталось 20% подписки: трое встают, Бро работает</p>
+  <ol class="day">
+    <li><b>Утром 100%</b>У каждого помощника свой лимит на день</li>
+    <li><b>Днём видно остаток</b>Под каждым ответом: «осталось 64%»</li>
+    <li><b>Дошло до 0%</b>Новые задания завтра. Или вы добавите лимит</li>
+  </ol>
+  <p class="end">Останется 20% всей подписки: трое встанут, Бро продолжит работать</p>
 </div></section>
 
 <section class="slide" data-tab="kontrol"><div class="in">
@@ -621,7 +639,7 @@ text{font-family:Manrope,sans-serif;font-weight:700}
     <li><span class="n">1</span><h3>Запускаем сразу троих</h3><p>Надежда, Дмитрий и Евгений начинают вместе</p></li>
     <li><span class="n">2</span><h3>Доступ по роли в ERP</h3><p>Помощник Дмитрия видит расходы, как сам Дмитрий. Прибыль закрыта</p></li>
     <li><span class="n">3</span><h3>Выплаты бригадам</h3><p>Помощник считает, Евгений говорит «да». Вы видите это вечером</p></li>
-    <li><span class="n">4</span><h3>Работаем на вашей подписке</h3><p>Троим до 3% в неделю, 100 $ хватает. Мало осталось: они встают, Бро работает</p></li>
+    <li><span class="n">4</span><h3>Работаем на вашей подписке</h3><p>Троим не больше 3% недельного лимита. Тариф за 100 $ пока менять не нужно</p></li>
   </ol>
 </div></section>
 
